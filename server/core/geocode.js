@@ -1,6 +1,8 @@
 import { inferIndoor } from './classify.js';
 import { ApiError, HttpError } from './errors.js';
-import { activityTarget, isInTricity, matchingHits, queryTarget, singleHit } from './geocodeMatch.js';
+import {
+  activityTarget, isInTricity, isSameBuilding, matchingHits, queryTarget, singleHit,
+} from './geocodeMatch.js';
 import { haversineKm } from './geo.js';
 import { readJson, setAside, writeJson } from './jsonFile.js';
 import { findDistricts } from './places.js';
@@ -94,7 +96,7 @@ export function createActivityGeocoder({
       let error = null;
 
       for (const activity of activities) {
-        const known = applyVenue(activity, venues);
+        const known = applyVenue(activity, venues, isDistrict);
         // Tytuł miejsca stałego jest jego nazwą.
         const venueName = known.venueName ?? (known.kind === 'place' ? known.title : null);
         const target = known.lat === null
@@ -146,9 +148,10 @@ function makeEntry(hit, now) {
  *
  * @param {import('./normalize.js').Activity} activity
  * @param {import('./places.js').Venue[]} venues
+ * @param {(text: string) => boolean} [isDistrict] rozpoznaje dzielnice w adresach
  */
-export function applyVenue(activity, venues) {
-  const venue = findVenue(activity, venues);
+export function applyVenue(activity, venues, isDistrict = () => false) {
+  const venue = findVenue(activity, venues, isDistrict);
   if (!venue) return { ...activity, venueId: null };
 
   const { title, description, venueName } = activity;
@@ -171,7 +174,7 @@ export function applyVenue(activity, venues) {
   };
 }
 
-function findVenue(activity, venues) {
+function findVenue(activity, venues, isDistrict) {
   const key = nameKey(activity.venueName);
   const byId = venues.filter(({ id }) => id === activity.venueId);
   const matches = byId.length > 0 || !key
@@ -181,13 +184,9 @@ function findVenue(activity, venues) {
   if (matches.length !== 1) return null;
 
   const distance = haversineKm(activity, venue);
-  const otherAddress = activity.address && venue.address && !isSameAddress(activity.address, venue.address);
+  const otherAddress = activity.address && venue.address
+    && !isSameBuilding(activity.address, venue.address, isDistrict);
   return otherAddress || (distance !== null && distance > OTHER_PLACE_KM) ? null : venue;
-}
-
-function isSameAddress(a, b) {
-  const [first, second] = [a, b].map((address) => activityTarget({ venueName: null, address }, () => false)?.key);
-  return first && second ? first === second : nameKey(a) === nameKey(b);
 }
 
 /**

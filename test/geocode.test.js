@@ -4,7 +4,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { HttpError, RobotsDisallowedError } from '../server/core/errors.js';
 import { applyVenue, createActivityGeocoder, createUserGeocoder } from '../server/core/geocode.js';
-import { matchingHits, queryTarget, singleHit } from '../server/core/geocodeMatch.js';
+import { activityTarget, isSameBuilding, matchingHits, queryTarget, singleHit } from '../server/core/geocodeMatch.js';
 import { createHttp } from '../server/core/http.js';
 import { makeActivity, makeClock, makeFetch, makeLogger, makeTempDir, silentLogger } from './helpers.js';
 
@@ -211,6 +211,40 @@ test('miejsce z bazy nie pasuje przy sprzecznym adresie, odległym punkcie ani n
   assert.equal(venueId({}, [venue, { ...venue, id: 'drugi' }]), null);
   assert.equal(venueId({ venueName: null }), null);
   assert.equal(venueId({ venueName: null, venueId: 'nieznane' }), null);
+});
+
+test('adres z dzielnicą zapisaną po nazwie miasta: „Gdańsk Zaspa”, „Gdańsk-Oliwa”', () => {
+  for (const address of [
+    'ul. Testowa 11, Gdańsk Zaspa', 'ul. Testowa 11, Gdańsk-Oliwa', 'Testowa 11, Gdansk – Oliwa',
+    'Zaspa, ul. Testowa 11', 'Gdańsk Zaspa, ul. Testowa 11',
+  ]) {
+    assert.equal(activityTarget({ venueName: null, address }, isDistrict)?.key, 'address:gdansk:testowa 11', address);
+  }
+  // Nieznany fragment po nazwie miasta nadal może być inną miejscowością.
+  assert.equal(activityTarget({ venueName: null, address: 'ul. Testowa 11, Gdańsk Kowale' }, isDistrict), null);
+});
+
+test('ten sam budynek: dzielnice, zapis numeru i adres bez numeru na tej samej ulicy', () => {
+  const same = (a, b) => isSameBuilding(a, b, isDistrict);
+  assert.ok(same('ul. Testowa 11a, Gdańsk Zaspa', 'Testowa 11A, Gdańsk'));
+  assert.ok(same('Zaspa, ul. Testowa 11', 'ul. Testowa 11, Gdańsk'));
+  assert.ok(same('Testowa, Gdańsk', 'ul. Testowa 11, Gdańsk'), 'adres bez numeru nie przeczy numerowi');
+  assert.ok(!same('ul. Testowa 12, Gdańsk Zaspa', 'ul. Testowa 11, Gdańsk'));
+  assert.ok(!same('ul. Inna 11, Gdańsk', 'ul. Testowa 11, Gdańsk'));
+  assert.ok(!same('Inna, Gdańsk', 'ul. Testowa 11, Gdańsk'));
+  assert.ok(!same('ul. Testowa 11, Sopot', 'ul. Testowa 11, Gdańsk'));
+  assert.ok(!same('ul. Testowa 11, Gdańsk Kowale', 'ul. Testowa 11, Gdańsk'), 'nieznany fragment: porównanie tekstu');
+  assert.ok(same('Plener', 'plener'));
+});
+
+test('pipeline: miejsce z bazy pasuje do adresu z dzielnicą, ale nie do innego numeru', async () => {
+  const geocoder = makeGeocoder(makeHttp(new Error('nie powinno być zapytań')), { venues: [venue] });
+  const { activities } = await geocoder.locate([
+    makeActivity({ id: 'a', venueName: 'KP', address: 'ul. Testowa 11, Gdańsk Zaspa' }),
+    makeActivity({ id: 'b', venueName: 'KP', address: 'Zaspa, Testowa 11' }),
+    makeActivity({ id: 'c', venueName: 'KP', address: 'ul. Testowa 15, Gdańsk Zaspa' }),
+  ], { now });
+  assert.deepEqual(activities.map(({ venueId }) => venueId), ['klub', 'klub', null]);
 });
 
 test('plener w klubie daje indoor: null, a wartość podana przez źródło zostaje', () => {
