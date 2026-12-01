@@ -6,9 +6,9 @@ Stan sprawdzony: 1 grudnia 2026. Źródłem prawdy jest gałąź main.
 
 - Ostatni scalony PR: [#24](https://github.com/Hulajboom/Aplikacja/pull/24), commit b93cbc7769d429c5f7645c4a52877fca357d58b3.
 - Podczas przeglądu nie było otwartych PR-ów.
-- Otwarte Issues: [#4](https://github.com/Hulajboom/Aplikacja/issues/4), [#23](https://github.com/Hulajboom/Aplikacja/issues/23), [#25](https://github.com/Hulajboom/Aplikacja/issues/25). [#12](https://github.com/Hulajboom/Aplikacja/issues/12) zawiera starsze notatki; prace z niego są już opisane w #4, #23 i #25.
+- Otwarte Issues: [#4](https://github.com/Hulajboom/Aplikacja/issues/4) (WBPG/współrzędne), [#23](https://github.com/Hulajboom/Aplikacja/issues/23) (asystent), [#25](https://github.com/Hulajboom/Aplikacja/issues/25) (plan, mapa i przegląd gałęzi Michała). [#12](https://github.com/Hulajboom/Aplikacja/issues/12) jest zamknięte jako archiwalny notatnik; jego aktywne tematy są przeniesione do tych zgłoszeń.
 - Kod planu dnia jest w main, ale dane miejsc na main nie mają współrzędnych: data/venues.json jest puste. Z tego powodu planu z prawdziwymi danymi nie da się obecnie zweryfikować w UI.
-- Michał zgłosił w #25 gałąź michu/dokonczenie: jest 2 commity przed main, zawiera 30 zmienionych plików, współrzędne 63/76 wydarzeń oraz szkice Profilu, Kalendarza i Ustawień. Michał raportuje 555/555 testów i czysty lint. To nie jest część main i nie ma dla tego otwartego PR-u; wymaga przeglądu oraz decyzji Michała o scaleniu.
+- Michał zgłosił w #25 gałąź michu/dokonczenie: porównanie GitHuba pokazuje 2 commity przed main, 0 za main i 30 zmienionych plików. W gałęzi jest 12/12 miejsc z punktami i źródłami oraz 63/76 rekordów wydarzeń ze współrzędnymi; 13 rekordów nadal ich nie ma. Gałąź zawiera też szkice Profilu, Kalendarza i Ustawień. Michał raportuje 555/555 testów i czysty lint; w tej sesji nie było niezależnego statusu CI. To nie jest część main i nie ma dla tego otwartego PR-u; wymaga przeglądu oraz decyzji Michała o scaleniu.
 
 ## Co działa na main
 
@@ -30,7 +30,7 @@ PR #24 podaje 541/541 testów i czysty lint. To raport z tego PR-u, nie wynik po
 | Biblioteka wbpg | Adapter istnieje, ale pobrania nie udało się potwierdzić; źródło jest odłożone | Zostawić wyłączone; wrócić po bezpiecznej, pojedynczej próbie zgodnej z #4 |
 | Pogoda i plan B | Brak potwierdzonego dozwolonego źródła prognozy | Nie obiecywać prognozy; wrócić po wskazaniu źródła i sprawdzeniu jego zasad |
 | Bezpieczeństwo serwera | Ograniczenie do localhost jest jeszcze zadaniem z #25 | Maks przed udostępnieniem aplikacji poza własnym komputerem |
-| Dokumentacja | README i ten handoff są aktualizowane | Po każdym scaleniu aktualizować status, nie kopiować starych list zadań |
+| Dokumentacja | README, handoff i tabela w docs/PLAN.md zostały odświeżone | Po każdym scaleniu aktualizować status, nie kopiować starych list zadań |
 
 ## Podział kolejnych prac z #25
 
