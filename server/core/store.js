@@ -10,6 +10,12 @@ import { isHttpUrl } from './values.js';
 
 export const SNAPSHOT_FILE = path.resolve(import.meta.dirname, '../../data/cache/activities.json');
 export const SCHEMA_VERSION = 1;
+/**
+ * Godziny otwarcia starsze niż 3 dni (źródło od tego czasu się nie pobrało) uznajemy za nieznane:
+ * mogły się zmienić, a komunikaty o zamknięciu przychodzą z tego samego źródła. Odświeżanie
+ * co 3 h i strony filii raz na dobę dają dość prób przed tym progiem.
+ */
+export const MAX_OPENING_HOURS_AGE_MS = 3 * 24 * 3600_000;
 
 /**
  * @typedef {import('./normalize.js').Activity} Activity
@@ -143,11 +149,15 @@ export function createStore({ file = null, logger = console } = {}) {
 
     /**
      * Aktywności po deduplikacji, bez zakończonych wydarzeń. Traktuj je jako tylko do odczytu.
+     * Zbyt stare godziny otwarcia (`MAX_OPENING_HOURS_AGE_MS`) mają tu wartość `null`;
+     * zapisane dane się nie zmieniają.
      * @param {Date} now
      * @returns {Activity[]}
      */
     getActivities(now) {
-      return activities.filter((activity) => !isFinished(activity, now));
+      return activities
+        .filter((activity) => !isFinished(activity, now))
+        .map((activity) => (hasStaleHours(activity, now) ? { ...activity, openingHours: null } : activity));
     },
 
     /** @returns {{ lastUpdated: string | null, sources: SourceStatus[] }} */
@@ -172,6 +182,12 @@ export function createStore({ file = null, logger = console } = {}) {
       });
     },
   };
+}
+
+function hasStaleHours({ openingHours, source }, now) {
+  if (openingHours === null) return false;
+  const fetchedAt = parseIso(source?.fetchedAt);
+  return fetchedAt === null || now.getTime() - fetchedAt > MAX_OPENING_HOURS_AGE_MS;
 }
 
 function sortedEntries({ sources }) {
