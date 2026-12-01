@@ -66,10 +66,10 @@ test('trasa korzysta z dzielnic, zegara i języka przy każdym żądaniu', async
 
   current = now;
   const duration = await parse({ text: 'na 3 godziny', selectedDate: '2026-12-02' });
-  assert.deepEqual([duration.params.date, duration.params.from, duration.params.to], ['2026-12-02', '11:00', '14:00']);
-  assert.deepEqual(duration.understood, [{ field: 'from', text: 'na 3 godziny' }]);
+  assert.deepEqual([duration.params.date, duration.params.from, duration.params.to], ['2026-12-02', '09:00', '21:00']);
+  assert.ok(duration.missing.includes('time'));
   const textDateWins = await parse({ text: 'jutro na 3 godziny', selectedDate: '2026-12-03' });
-  assert.deepEqual([textDateWins.params.date, textDateWins.params.from, textDateWins.params.to], ['2026-12-02', '11:00', '14:00']);
+  assert.deepEqual([textDateWins.params.date, textDateWins.params.from, textDateWins.params.to], ['2026-12-02', '09:00', '21:00']);
 });
 
 test('pusty tekst i tekst o maksymalnej długości są poprawne', async (t) => {

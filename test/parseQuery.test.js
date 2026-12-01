@@ -518,7 +518,7 @@ test('czas trwania od teraz albo od podanej godziny', () => {
     ['jutro o 17 na 3 godziny', { date: '2026-12-02', from: '17:00', to: '20:00' }],
     ['od 22 na 3 godziny', { from: '22:00', to: '23:59' }],
     ['mam dwie godziny', {}, ['dwie godziny']],
-    ['jutro mam 2 godziny', { date: '2026-12-02', from: '11:00', to: '13:00' }],
+    ['jutro mam 2 godziny', { date: '2026-12-02' }, ['2 godziny']],
     ['wieczorem na 3 godziny', { from: '17:00', to: '23:00' }, ['na 3 godziny']],
     ['od 12 do 20 na 3 godziny', { from: '12:00', to: '20:00' }, ['na 3 godziny']],
     ['2 godziny od domu', {}, ['2 godziny']],
@@ -526,12 +526,15 @@ test('czas trwania od teraz albo od podanej godziny', () => {
     ['mam 30 godzin', {}, ['30 godzin']],
   ]);
   check('od 17 na 3 godziny', { from: '17:00', to: '20:00' }, { understood: [['from', 'od 17'], ['to', 'na 3 godziny']] });
-  check('na 3 godziny', { date: '2026-12-02', from: '11:00', to: '14:00' }, {
-    selectedDate: '2026-12-02', understood: [['from', 'na 3 godziny']],
-  });
-  check('jutro na 3 godziny', { date: '2026-12-02', from: '11:00', to: '14:00' }, {
-    understood: [['date', 'jutro'], ['from', 'na 3 godziny']],
-  });
+  // Bieżąca godzina nic nie mówi o innym dniu, więc nie zgadujemy początku.
+  const other = parse('na 3 godziny', { selectedDate: '2026-12-02' });
+  assert.deepEqual([other.params.date, other.params.from, other.params.to], ['2026-12-02', '09:00', '21:00']);
+  assert.ok(other.missing.includes('time'));
+  assert.ok(other.notUnderstood.join(' ').includes('3 godziny'));
+  const sameDay = parse('na 3 godziny', { selectedDate: '2026-12-01' });
+  assert.deepEqual([sameDay.params.date, sameDay.params.from, sameDay.params.to], ['2026-12-01', '11:00', '14:00']);
+  const stated = parse('od 17 na 3 godziny', { selectedDate: '2026-12-02' });
+  assert.deepEqual([stated.params.date, stated.params.from, stated.params.to], ['2026-12-02', '17:00', '20:00']);
   check('mam 3 godziny', { date: '2026-12-31', from: '23:50', to: '23:59' }, { now: new Date('2026-12-31T22:50:00Z') });
   check('mam 2 godziny', { to: '23:59' }, { now: new Date('2026-12-01T22:59:00Z'), notUnderstood: ['2 godziny'] });
 });

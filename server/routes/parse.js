@@ -10,7 +10,7 @@ const router = Router();
 
 /**
  * Treść: `{ text, lang, selectedDate? }`. Data formularza jest używana tylko wtedy, gdy tekst
- * sam nie podaje daty; dzięki temu czas trwania może utworzyć okno na wybrany dzień.
+ * sam nie podaje daty. Dzięki temu „na 3 godziny” liczymy od teraz tylko wtedy, gdy wybrano dziś.
  * `text` może być pusty, wtedy wynik to wartości domyślne.
  * Nieznane pola są pomijane. Tekstu użytkownika nie zapisujemy w logach.
  */
