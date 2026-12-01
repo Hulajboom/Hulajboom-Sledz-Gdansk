@@ -32,6 +32,8 @@ const START_Z_OFFSET = -10_000;
  * @property {{ lat: number, lon: number } | null} centre
  * @property {import('./query.js').Start | null} start
  * @property {import('./facts.js').Activity[]} items tylko pozycje ze współrzędnymi
+ * @property {Record<string, number>} [planNumbers] numer przystanku w planie
+ * @property {[number, number][]} [planPoints] punkty orientacyjnej linii planu
  *
  * @typedef {{ key: string, items: import('./facts.js').Activity[], marker: any }} Group
  */
@@ -223,6 +225,9 @@ export function createMapPanel({
   function drawMarkers() {
     map.closePopup();
     markers.clearLayers();
+    if (data.planPoints?.length > 1) {
+      new L.Polyline(data.planPoints, { className: 'plan-map-line', interactive: false }).addTo(markers);
+    }
     groups = groupByPlace(data.items);
     groups.forEach(addMarker);
     if (data.start) addStartMarker(data.start);
@@ -236,11 +241,15 @@ export function createMapPanel({
       icon: new L.DivIcon({
         className: 'marker',
         iconSize: null,
-        html: h(
+      html: h(
           'span',
           { class: 'marker__body' },
-          h('span', { class: 'marker__dot' }),
-          isShared && h('span', { class: 'marker__label', text: () => groupLabel(group) }),
+          h('span', { class: 'marker__dot', text: () => group.items.map(({ id }) => data.planNumbers?.[id]).filter(Boolean).join(', ') || '' }),
+          h('span', { class: 'marker__label', hidden: !isShared && !group.items.some(({ id }) => data.planNumbers?.[id]), text: () => {
+            const numbers = group.items.map(({ id }) => data.planNumbers?.[id]).filter(Boolean);
+            const label = isShared ? groupLabel(group) : first.title;
+            return numbers.length ? `${t('plan.mapStop')} ${numbers.join(', ')} · ${label}` : label;
+          } }),
         ),
       }),
       autoPanOnFocus: false,
@@ -249,7 +258,10 @@ export function createMapPanel({
     group.marker = marker.on('click', () => activate(group)).addTo(markers);
 
     const element = marker.getElement();
-    const label = isShared ? () => groupLabel(group) : first.title;
+    const label = () => {
+      const numbers = group.items.map(({ id }) => data.planNumbers?.[id]).filter(Boolean);
+      return `${numbers.length ? `${t('plan.mapStop')} ${numbers.join(', ')}. ` : ''}${isShared ? groupLabel(group) : first.title}`;
+    };
     bind(element, 'aria-label', label);
     bind(element, 'title', label);
     if (!isShared) bind(element, 'lang', 'pl');
