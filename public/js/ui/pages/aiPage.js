@@ -1,23 +1,42 @@
 /**
- * Strona „Asystent AI” i pasek rozmowy widoczny na każdej stronie (PROMPT §7, SPEC §5–6).
+ * Strona „Asystent AI” i miniaturowy szklany wskaźnik rozmowy poza sekcją AI.
  * Logika rozmowy jest w voice.js. Bez ustawień na serwerze strona tylko o tym informuje,
  * a reszta aplikacji działa bez zmian.
  */
+import * as actions from '../../actions.js';
 import { getAgentConfig } from '../../api.js';
 import { showSection } from '../../flow.js';
 import { t } from '../../i18n.js';
-import { createVoiceAssistant } from '../../voice.js';
+import { state, subscribe } from '../../state.js';
+import { createClientTools, createDictation, createVoiceAssistant, REVEAL_CHAR_MS } from '../../voice.js';
 import { announce, bind, button, h } from '../dom.js';
 import { icon } from '../icons.js';
 import { message } from '../messages.js';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const ERROR_KEYS = {
   microphone: 'ai.error.microphone',
   sdk: 'ai.error.sdk',
   connection: 'ai.error.connection',
+  dictation: 'ai.error.dictation',
 };
 
-/** Tekst stanu rozmowy. */
+const PROPOSAL_OPEN_KEYS = {
+  map: 'ai.proposal.openMap',
+  list: 'ai.proposal.openList',
+  plan: 'ai.proposal.openPlan',
+};
+
+function inspectorContext() {
+  return [
+    `persona: ${t('ai.tagline')}.`,
+    `If details are missing, briefly ask aloud: ${t('ai.prompt1')} ${t('ai.prompt2')} ${t('ai.prompt3')}`,
+    'Always reply aloud by voice. Never switch views automatically; when a tool returns needs_confirmation, ask the user aloud whether they want to switch to the map, list, or plan to see directions or details.',
+  ].join(' ');
+}
+
+/** Tekst stanu rozmowy (używany przy łączeniu i błędach). */
 function statusText({ status, mode, error }) {
   if (status === 'connecting') return t('ai.status.connecting');
   if (status === 'error') return t(ERROR_KEYS[error] ?? ERROR_KEYS.connection);
@@ -25,96 +44,433 @@ function statusText({ status, mode, error }) {
   return t('ai.status.idle');
 }
 
-/** Wiersz napisów: kto mówi i co. Treść wstawiamy jako tekst, nigdy jako HTML. */
-function transcriptRow({ role, text }) {
+/** Pytanie w propozycji przełączenia widoku w czacie. */
+function proposalText(proposal) {
+  if (proposal.view === 'map') {
+    return proposal.title ? t('ai.proposal.mapItem', { title: proposal.title }) : t('ai.proposal.map');
+  }
+  if (proposal.view === 'plan') return t('ai.proposal.plan');
+  return t('ai.proposal.list');
+}
+
+/** Ikona 3 kropeczek cyklicznie zmieniających się 1 → 2 → 3 → 1. */
+function cyclingDots(extraClass = '') {
   return h(
-    'li',
-    { class: `transcript__row transcript__row--${role}` },
-    h('span', { class: 'transcript__who', text: () => t(role === 'user' ? 'ai.you' : 'ai.agent') }),
-    h('span', { class: 'transcript__text', text }),
+    'span',
+    { class: `ai-dots${extraClass ? ` ${extraClass}` : ''}`, 'aria-hidden': 'true' },
+    h('span', { class: 'ai-dots__dot ai-dots__dot--1' }),
+    h('span', { class: 'ai-dots__dot ai-dots__dot--2' }),
+    h('span', { class: 'ai-dots__dot ai-dots__dot--3' }),
   );
+}
+
+/**
+ * Neonowa obwódka SVG dla pola tekstowego: dwie symetryczne nitki startujące z lewego
+ * dolnego rogu, spotykające się w prawym górnym rogu i odbijające się z powrotem.
+ */
+function createNeonBorder() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'ai-composer__neon');
+  svg.setAttribute('viewBox', '0 0 400 132');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+
+  const paths = [
+    'M 10 122 Q 2 114 2 102 L 2 30 Q 2 2 30 2 L 370 2 Q 382 2 390 10',
+    'M 10 122 Q 18 130 30 130 L 370 130 Q 398 130 398 102 L 398 30 Q 398 18 390 10',
+  ];
+  for (const d of paths) {
+    const pathEl = document.createElementNS(SVG_NS, 'path');
+    pathEl.setAttribute('class', 'ai-composer__neon-path');
+    pathEl.setAttribute('d', d);
+    pathEl.setAttribute('pathLength', '100');
+    svg.append(pathEl);
+  }
+  return svg;
+}
+
+/** Klonuje logo Śledzia z nagłówka do małego pływającego wskaźnika. */
+function cloneLogo() {
+  const source = document.querySelector('.brand__mark');
+  if (!source) return null;
+  const copy = source.cloneNode(true);
+  copy.setAttribute('class', 'brand__mark voice-pill__logo');
+  return copy;
+}
+
+/** Wiersz napisów: kto mówi i co. Treść wstawiamy jako tekst, nigdy jako HTML. */
+function transcriptRow({ role, text, live = false, speaking = false }) {
+  const rowClass = `transcript__row transcript__row--${role}${live ? ' transcript__row--live' : ''}`;
+  const head = h(
+    'span',
+    { class: 'transcript__head' },
+    h('span', { class: 'transcript__who', text: () => t(role === 'user' ? 'ai.you' : 'ai.agent') }),
+    role === 'agent' && speaking && cyclingDots('ai-dots--agent'),
+  );
+  return h('li', { class: rowClass }, head, h('span', { class: 'transcript__text', text }));
 }
 
 /** @returns {{ element: HTMLElement, refresh?: () => void }} */
 export function createAiPage() {
-  let snapshot = { status: 'idle', mode: null, error: null, transcript: [] };
+  let snapshot = {
+    status: 'idle',
+    mode: null,
+    error: null,
+    transcript: [],
+    liveUser: '',
+    liveAgent: '',
+    agentReveal: null,
+    inputLevel: 0,
+    micMuted: false,
+  };
   let enabled = null;
+  let userScrolledUp = false;
+  let hintsDismissed = false;
+  let pendingProposal = null;
+  let dictationState = { active: false, text: '', level: 0, error: null };
 
-  const status = h('p', { class: 'voice-status', role: 'status', text: () => statusText(snapshot) });
-  const transcript = h('ol', { class: 'transcript', 'aria-live': 'polite', 'aria-relevant': 'additions' });
-  const empty = h('p', { class: 'hint', text: () => t('ai.transcriptEmpty') });
-  const textInput = h('input', {
-    id: 'ai-text', class: 'control', type: 'text', maxlength: '500', autocomplete: 'off', disabled: true,
+  const status = h('p', { class: 'voice-status', role: 'status', hidden: true, text: () => statusText(snapshot) });
+  const scrollHint = h('p', { class: 'ai-chat__hint', hidden: true, text: () => t('ai.scrollHistory') });
+  const transcript = h('ol', {
+    class: 'transcript ai-transcript',
+    tabindex: '0',
+    'aria-live': 'polite',
+    'aria-relevant': 'additions text',
+    'aria-label': () => t('ai.transcript'),
+    on: {
+      scroll: () => {
+        const distanceFromBottom = transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight;
+        userScrolledUp = distanceFromBottom > 24;
+      },
+    },
   });
-  const sendButton = button({ label: () => t('ai.send'), type: 'submit', disabled: true });
-  const startButton = button({ label: () => t('ai.start'), icon: 'ai', variant: 'primary' });
-  const stopButton = button({ label: () => t('ai.stop'), icon: 'close', hidden: true });
 
-  // Pasek na dole ekranu: rozmowa trwa także wtedy, gdy agent przełącza widok wyników.
-  const barCaption = h('p', { class: 'voice-bar__caption', 'aria-live': 'polite' });
-  const barStatus = h('p', { class: 'voice-bar__status', text: () => statusText(snapshot) });
-  const barStop = button({ label: () => t('ai.stop'), icon: 'close', variant: 'plain' });
-  const barOpen = button({ label: () => t('ai.showConversation'), variant: 'plain', on: { click: () => showSection('ai') } });
-  const bar = h(
+  const proposalMessage = h('p', { class: 'ai-proposal__text' });
+  const proposalOpen = button({
+    label: () => t(PROPOSAL_OPEN_KEYS[pendingProposal?.view] ?? 'ai.proposal.openMap'),
+    variant: 'primary',
+    on: {
+      click: () => {
+        const chosen = pendingProposal;
+        if (!chosen) return;
+        clearProposal();
+        actions.openResults(chosen.view, chosen.id);
+        assistant.sendContext(`user_switched_view: ${chosen.view}`);
+      },
+    },
+  });
+  const proposalStay = button({
+    label: () => t('ai.proposal.stay'),
+    variant: 'secondary',
+    on: {
+      click: () => {
+        if (!pendingProposal) return;
+        clearProposal();
+        assistant.sendContext('user_stayed_in_chat');
+      },
+    },
+  });
+  const proposalCard = h(
     'div',
-    { class: 'voice-bar', role: 'region', 'aria-label': () => t('ai.barLabel'), hidden: true },
-    h('div', { class: 'voice-bar__text' }, barStatus, barCaption),
-    h('div', { class: 'voice-bar__actions' }, barOpen, barStop),
+    { class: 'ai-proposal', role: 'group', hidden: true },
+    proposalMessage,
+    h('div', { class: 'ai-proposal__actions' }, proposalOpen, proposalStay),
   );
-  document.body.append(bar);
+
+  const chatBox = h('div', { class: 'ai-chat', hidden: true }, scrollHint, transcript, proposalCard);
+
+  const hints = h(
+    'ul',
+    { class: 'ai-hints', 'aria-hidden': 'true' },
+    h('li', { text: () => t('ai.prompt1') }),
+    h('li', { text: () => t('ai.prompt2') }),
+    h('li', { text: () => t('ai.prompt3') }),
+  );
+
+  const textInput = h('textarea', {
+    id: 'ai-text',
+    class: 'ai-composer__input',
+    rows: '3',
+    maxlength: '500',
+    autocomplete: 'off',
+    on: {
+      pointerdown: () => {
+        if (dictation.active) dictation.stop();
+      },
+      focus: () => {
+        if (dictation.active) dictation.stop();
+      },
+      input: () => {
+        if (dictation.active) dictation.stop();
+        syncComposer();
+        if (isConversationActive() && !snapshot.micMuted) {
+          assistant.setMicMuted(true);
+        }
+      },
+      keydown: (event) => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      },
+    },
+  });
+
+  const sendButton = button({ label: () => t('ai.send'), type: 'submit', variant: 'secondary', disabled: true });
+  sendButton.classList.add('ai-composer__send');
+
+  const composerField = h(
+    'div',
+    { class: 'ai-composer__field' },
+    createNeonBorder(),
+    textInput,
+    hints,
+    sendButton,
+  );
+
+  const talkLead = h('span', { class: 'ai-talk__lead', text: () => t('ai.talkLead') });
+  const levelDots = [
+    h('span', { class: 'ai-level-dots__dot' }),
+    h('span', { class: 'ai-level-dots__dot' }),
+    h('span', { class: 'ai-level-dots__dot' }),
+  ];
+  const levelMeter = h('span', { class: 'ai-level-dots', 'aria-hidden': 'true', hidden: true }, ...levelDots);
+  const micIcon = icon('mic');
+  const talkButton = h(
+    'button',
+    {
+      type: 'button',
+      class: 'button button--primary ai-mic-button',
+      'aria-label': () => t('ai.start'),
+      title: () => t('ai.start'),
+    },
+    micIcon,
+    levelMeter,
+  );
+  const stopButton = h(
+    'button',
+    {
+      type: 'button',
+      class: 'button button--secondary ai-mic-button ai-mic-button--stop',
+      'aria-label': () => t('ai.stop'),
+      title: () => t('ai.stop'),
+      hidden: true,
+    },
+    icon('close'),
+  );
+
+  // Miniaturowy szklany push-up w prawym dolnym rogu — widoczny tylko poza sekcją AI podczas aktywnej rozmowy.
+  const pillBack = h(
+    'button',
+    {
+      type: 'button',
+      class: 'button button--secondary voice-pill__back',
+      'aria-label': () => t('ai.showConversation'),
+      title: () => t('ai.showConversation'),
+      on: { click: () => showSection('ai') },
+    },
+    icon('back'),
+  );
+  const pill = h(
+    'div',
+    { class: 'voice-bar voice-pill', role: 'region', 'aria-label': () => t('ai.barLabel'), hidden: true },
+    cloneLogo(),
+    h(
+      'p',
+      { class: 'voice-pill__text' },
+      h('span', { text: () => t('ai.interacting') }),
+      cyclingDots('ai-dots--inline'),
+    ),
+    pillBack,
+  );
+  document.body.append(pill);
+
+  function isConversationActive() {
+    return snapshot.status === 'connecting' || snapshot.status === 'connected';
+  }
+
+  function syncPillVisibility() {
+    pill.hidden = !isConversationActive() || state.view === 'ai';
+  }
+
+  subscribe(['view'], syncPillVisibility);
+
+  function syncComposer() {
+    const hasText = textInput.value.length > 0;
+    hints.hidden = hintsDismissed || hasText;
+    bind(textInput, 'placeholder', hintsDismissed ? () => t('ai.placeholder') : null);
+    sendButton.disabled = textInput.value.trim().length === 0;
+    composerField.classList.toggle('ai-composer__field--has-text', hasText);
+  }
+
+  function updateLevelDots(level, listening) {
+    levelMeter.hidden = !listening;
+    if (!listening) return;
+    const weights = [0.72, 1, 0.82];
+    const thresholds = [0.06, 0.24, 0.5];
+    levelDots.forEach((dot, idx) => {
+      const intensity = Math.max(0, Math.min(1, (level - thresholds[idx]) / 0.45));
+      const scale = 0.72 + intensity * 0.68 * weights[idx];
+      dot.style.transform = `scale(${scale.toFixed(2)})`;
+      dot.style.opacity = (0.52 + intensity * 0.48).toFixed(2);
+    });
+  }
+
+  function renderProposal() {
+    if (!pendingProposal) {
+      proposalCard.hidden = true;
+      return;
+    }
+    bind(proposalMessage, 'text', () => proposalText(pendingProposal));
+    bind(proposalOpen.querySelector('span'), 'text', () => t(PROPOSAL_OPEN_KEYS[pendingProposal.view] ?? 'ai.proposal.openMap'));
+    proposalCard.hidden = false;
+    chatBox.hidden = false;
+  }
+
+  function showProposal(proposal) {
+    pendingProposal = proposal;
+    renderProposal();
+  }
+
+  function clearProposal() {
+    pendingProposal = null;
+    proposalCard.hidden = true;
+    chatBox.hidden = transcript.childElementCount === 0;
+  }
+
+  function syncStatusDisplay() {
+    const activeError = dictationState.error ?? (snapshot.status === 'error' ? (snapshot.error ?? 'connection') : null);
+    const showStatus = snapshot.status === 'connecting' || Boolean(activeError);
+    bind(status, 'text', () => (
+      activeError ? t(ERROR_KEYS[activeError] ?? ERROR_KEYS.connection) : statusText(snapshot)
+    ));
+    status.hidden = !showStatus;
+    status.classList.toggle('voice-status--error', Boolean(activeError));
+  }
+
+  function renderDictation(nextDictation) {
+    const prevError = dictationState.error;
+    dictationState = nextDictation;
+    textInput.readOnly = nextDictation.active;
+    if (nextDictation.text && nextDictation.text !== textInput.value) {
+      textInput.value = nextDictation.text;
+    }
+    syncComposer();
+    talkLead.hidden = nextDictation.active || isConversationActive();
+    talkButton.classList.toggle('ai-mic-button--active', nextDictation.active);
+    updateLevelDots(nextDictation.level, nextDictation.active);
+    syncStatusDisplay();
+    if (nextDictation.error && nextDictation.error !== prevError) {
+      announce(t(ERROR_KEYS[nextDictation.error] ?? ERROR_KEYS.dictation));
+    }
+  }
+
+  const dictation = createDictation({ onChange: renderDictation });
 
   function render(next) {
     const previousStatus = snapshot.status;
     snapshot = next;
     const active = next.status === 'connecting' || next.status === 'connected';
-    bind(status, 'text', () => statusText(snapshot));
-    bind(barStatus, 'text', () => statusText(snapshot));
-    startButton.hidden = active;
-    stopButton.hidden = !active;
-    textInput.disabled = next.status !== 'connected';
-    sendButton.disabled = next.status !== 'connected';
-    bar.hidden = !active;
+    const agentSpeaking = next.status === 'connected'
+      && (next.mode === 'speaking' || Boolean(next.liveAgent) || next.agentReveal !== null);
 
-    transcript.replaceChildren(...next.transcript.map(transcriptRow));
-    empty.hidden = next.transcript.length > 0;
-    const lastAgent = [...next.transcript].reverse().find(({ role }) => role === 'agent');
-    barCaption.textContent = lastAgent?.text ?? '';
+    if (!hintsDismissed && (next.liveUser || next.transcript.some(({ role }) => role === 'user'))) {
+      hintsDismissed = true;
+      syncComposer();
+    }
+
+    syncStatusDisplay();
+    talkLead.hidden = dictation.active || active;
+    stopButton.hidden = !active;
+    talkButton.classList.toggle('ai-mic-button--active', dictation.active);
+    updateLevelDots(dictationState.level, dictation.active);
+
+    syncPillVisibility();
+    if (!active && pendingProposal) clearProposal();
+
+    const lastAgentIdx = next.transcript.findLastIndex(({ role }) => role === 'agent');
+    const rows = next.transcript.map((item, index) => {
+      const isRevealing = index === next.transcript.length - 1
+        && item.role === 'agent'
+        && next.agentReveal !== null;
+      const isSpeakingRow = !next.liveAgent && index === lastAgentIdx && agentSpeaking;
+      const text = isRevealing ? item.text.slice(0, next.agentReveal) : item.text;
+      return transcriptRow({ role: item.role, text, live: isRevealing, speaking: isSpeakingRow });
+    });
+    if (next.liveUser) {
+      rows.push(transcriptRow({ role: 'user', text: next.liveUser, live: true }));
+    }
+    if (next.liveAgent) {
+      rows.push(transcriptRow({ role: 'agent', text: next.liveAgent, live: true, speaking: true }));
+    }
+    transcript.replaceChildren(...rows);
+
+    const hasMessages = rows.length > 0;
+    chatBox.hidden = !hasMessages && !pendingProposal;
+    scrollHint.hidden = rows.length <= 2;
+
+    if (hasMessages && !userScrolledUp) {
+      transcript.scrollTop = transcript.scrollHeight;
+    }
+
     if (previousStatus !== next.status && next.status === 'error') announce(statusText(next));
   }
 
-  const assistant = createVoiceAssistant({ onChange: render });
-  startButton.addEventListener('click', () => assistant.start());
-  stopButton.addEventListener('click', () => assistant.stop());
-  barStop.addEventListener('click', () => assistant.stop());
+  const tools = createClientTools({ confirmView: showProposal });
+  const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+  const assistant = createVoiceAssistant(
+    { onChange: render, context: inspectorContext },
+    { tools, revealMs: reducedMotion ? 0 : REVEAL_CHAR_MS },
+  );
+
+  talkButton.addEventListener('click', () => {
+    if (dictation.active) {
+      dictation.stop();
+      return;
+    }
+    if (isConversationActive() && !snapshot.micMuted) assistant.setMicMuted(true);
+    dictation.start(textInput.value);
+  });
+  stopButton.addEventListener('click', () => {
+    if (dictation.active) dictation.stop();
+    assistant.stop();
+  });
 
   const form = h(
     'form',
     {
-      class: 'voice-form',
+      class: 'ai-composer',
       on: {
         submit: (event) => {
           event.preventDefault();
-          if (assistant.sendText(textInput.value)) textInput.value = '';
+          if (dictation.active) dictation.stop();
+          const text = textInput.value.trim();
+          if (!text) return;
+          userScrolledUp = false;
+          hintsDismissed = true;
+          textInput.value = '';
+          syncComposer();
+          assistant.startWithText(text);
         },
       },
     },
-    h('label', { class: 'label', for: 'ai-text', text: () => t('ai.textLabel') }),
-    h('div', { class: 'voice-form__row' }, textInput, sendButton),
+    h('label', { class: 'visually-hidden', for: 'ai-text', text: () => t('ai.textLabel') }),
+    composerField,
   );
 
+  const talkRow = h('div', { class: 'ai-talk' }, talkLead, talkButton, stopButton);
   const disabledNotice = message('info', h('p', { text: () => t('ai.disabled') }));
+  disabledNotice.hidden = true;
+
   const panel = h(
     'div',
-    { class: 'voice-panel', hidden: true },
-    h('p', { class: 'hint', text: () => t('ai.microphoneNote') }),
-    h('div', { class: 'button-row' }, startButton, stopButton),
-    status,
-    h('h3', { class: 'label', text: () => t('ai.transcript') }),
-    empty,
-    transcript,
+    { class: 'voice-panel ai-stage', hidden: true },
+    chatBox,
     form,
+    talkRow,
+    status,
   );
-  disabledNotice.hidden = true;
 
   getAgentConfig()
     .then(({ enabled: value }) => { enabled = value; })
@@ -126,16 +482,10 @@ export function createAiPage() {
 
   const element = h(
     'section',
-    { class: 'view view--form', 'aria-labelledby': 'ai-title' },
-    h('div', { class: 'page-title' }, icon('ai'), h('h2', { id: 'ai-title', class: 'title', tabindex: '-1', text: () => t('ai.title') })),
-    h('p', { text: () => t('ai.text') }),
+    { class: 'view view--ai', 'aria-labelledby': 'ai-title' },
+    h('h2', { id: 'ai-title', class: 'ai-tagline', tabindex: '-1', text: () => t('ai.tagline') }),
     disabledNotice,
     panel,
-    h(
-      'div',
-      { class: 'button-row' },
-      button({ label: () => t('page.back'), icon: 'back', on: { click: () => showSection('home') } }),
-    ),
   );
   return { element };
 }

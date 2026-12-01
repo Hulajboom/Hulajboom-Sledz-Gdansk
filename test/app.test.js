@@ -4,7 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { createApp } from '../server/index.js';
+import { createApp, DEFAULT_HOST, startServer } from '../server/index.js';
 import { loadRoutes } from '../server/loadRoutes.js';
 
 const LIMIT_BYTES = 32 * 1024;
@@ -156,4 +156,28 @@ test('loadRoutes wczytuje moduły według nazw i odrzuca niepoprawne', async (t)
 
   await add('e.js', 'export const router = {};');
   await assert.rejects(loadRoutes(dir), /e\.js: wymagany jest export default/);
+});
+
+test('startServer nasłuchuje domyślnie wyłącznie na 127.0.0.1 bez sieci, .env i pobierania danych', async (t) => {
+  const logs = [];
+  const errors = [];
+  const started = await startServer({
+    port: 0,
+    autoRefresh: false,
+    services: {},
+    useEnv: false,
+    startScheduler: false,
+    log: (text) => logs.push(text),
+    errorLog: (text) => errors.push(text),
+  });
+  t.after(() => new Promise((resolve) => {
+    started.close(resolve);
+    started.closeAllConnections();
+  }));
+
+  assert.equal(DEFAULT_HOST, '127.0.0.1');
+  assert.equal(started.address().address, '127.0.0.1');
+  assert.deepEqual(errors, []);
+  assert.ok(logs.includes(`Śledź Gdańsk: http://127.0.0.1:${started.address().port}`));
+  assert.ok(logs.includes('AUTO_REFRESH=off: serwer nie pobiera danych w tle.'));
 });

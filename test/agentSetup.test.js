@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElevenLabsClient } from '../server/core/elevenlabs.js';
-import { ENABLE_PLAN_TOOLS, MANAGED_TOOL_DEFINITIONS } from '../scripts/agent/config.js';
+import { ENABLE_PLAN_TOOLS, MANAGED_TOOL_DEFINITIONS, MAX_CONVERSATION_SECONDS } from '../scripts/agent/config.js';
 import { dryRunConfiguration, loadEnvFile, runAgentSetup } from '../scripts/agent-setup.js';
 
 const TEST_KEY = 'test-key-never-log-this';
@@ -153,7 +153,7 @@ test('--dry-run wypisuje konfigurację i nie wysyła żądań', async () => {
   assert.deepEqual(JSON.parse(printed), dryRunConfiguration());
 });
 
-test('bez ID tworzy agenta prywatnego z polską konfiguracją i narzędziami etapu 1', async () => {
+test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 narzędziami', async () => {
   const api = makeApi();
   const output = capture();
   const code = await runAgentSetup({
@@ -165,38 +165,41 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i narzędziami eta
 
   assert.equal(code, 0);
   assert.equal(api.agents.size, 1);
-  assert.equal(api.tools.size, 3);
+  assert.equal(api.tools.size, 7);
   assert.match(output.out.join('\n'), /Wpisz do \.env: ELEVENLABS_AGENT_ID=agent_1/);
   assert.doesNotMatch([...output.out, ...output.err].join('\n'), new RegExp(TEST_KEY));
 
   const createCall = api.calls.find(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/agents/create');
   const body = JSON.parse(createCall.options.body);
   const agent = body.conversation_config.agent;
-  const stageOneNames = new Set(['search_activities', 'show_on_map', 'switch_view']);
+  const expectedNames = [
+    'build_day_plan', 'get_travel', 'get_weather', 'modify_plan', 'search_activities', 'show_on_map', 'switch_view',
+  ];
   const attachedTools = [...api.tools.values()];
 
   assert.equal(agent.language, 'pl');
   assert.equal(agent.first_message, 'Skąd ruszasz i ile masz wolnego czasu?');
   assert.match(agent.prompt.prompt, /Nie zgaduj położenia ani odległości/);
   assert.match(agent.prompt.prompt, /dataMissing: true/);
+  assert.match(agent.prompt.prompt, /needs_confirmation/);
   assert.deepEqual(Object.keys(body.conversation_config.language_presets).sort(), ['en', 'uk']);
   // API odrzuca język bez `overrides` (422).
   for (const preset of Object.values(body.conversation_config.language_presets)) {
     assert.equal(typeof preset.overrides?.agent?.first_message, 'string');
   }
   assert.equal(body.platform_settings.auth.enable_auth, true);
+  assert.equal(body.conversation_config.conversation.max_duration_seconds, MAX_CONVERSATION_SECONDS);
   assert.equal(agent.prompt.built_in_tools.language_detection.params.system_tool_type, 'language_detection');
   assert.deepEqual(
     attachedTools.map(({ tool_config }) => tool_config.name).sort(),
-    [...stageOneNames].sort(),
+    expectedNames,
   );
+  const switchViewTool = attachedTools.find(({ tool_config }) => tool_config.name === 'switch_view');
+  assert.deepEqual(switchViewTool.tool_config.parameters.properties.view.enum, ['list', 'map', 'plan']);
   assert.ok(attachedTools.every(({ tool_config }) => tool_config.type === 'client' && tool_config.expects_response));
   assert.deepEqual(agent.prompt.tool_ids, attachedTools.map(({ id }) => id));
-  assert.equal(ENABLE_PLAN_TOOLS, false);
-  assert.deepEqual(
-    MANAGED_TOOL_DEFINITIONS.filter(({ enabled }) => !enabled).map(({ name }) => name).sort(),
-    ['build_day_plan', 'get_travel', 'get_weather', 'modify_plan'],
-  );
+  assert.equal(ENABLE_PLAN_TOOLS, true);
+  assert.deepEqual(MANAGED_TOOL_DEFINITIONS.filter(({ enabled }) => !enabled), []);
   assert.equal(createCall.options.headers['xi-api-key'], TEST_KEY);
 });
 
@@ -224,7 +227,7 @@ test('z podanym ID aktualizuje agenta i ponowne uruchomienie nie tworzy duplikat
 
   assert.equal(secondCode, 0);
   assert.equal(api.agents.size, 1);
-  assert.equal(api.tools.size, 3);
+  assert.equal(api.tools.size, 7);
   assert.match(secondOutput.out.join('\n'), /Zaktualizowano agenta agent_1/);
   assert.doesNotMatch([...firstOutput.out, ...secondOutput.out, ...secondOutput.err].join('\n'), new RegExp(TEST_KEY));
   assert.ok(api.calls.some(({ url, options }) => options.method === 'PATCH' && url.pathname === '/v1/convai/agents/agent_1'));
@@ -244,9 +247,9 @@ test('drugie tworzenie bez zapisanego ID używa ponownie własnych narzędzi', a
     assert.equal(code, 0);
   }
 
-  assert.equal(api.tools.size, 3);
+  assert.equal(api.tools.size, 7);
   assert.equal(api.agents.size, 2);
-  assert.equal(api.calls.filter(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/tools').length, 3);
+  assert.equal(api.calls.filter(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/tools').length, 7);
 });
 
 test('zgodne współdzielone narzędzie jest ponownie użyte, a nie duplikowane ani zmieniane', async () => {
@@ -266,7 +269,7 @@ test('zgodne współdzielone narzędzie jest ponownie użyte, a nie duplikowane 
   });
 
   assert.equal(code, 0);
-  assert.equal(api.tools.size, 3);
+  assert.equal(api.tools.size, 7);
   assert.ok(api.calls.some(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/agents/create'));
   assert.equal(api.calls.some(({ url, options }) => options.method === 'PATCH' && url.pathname === '/v1/convai/tools/tool_shared'), false);
   const body = JSON.parse(api.calls.find(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/agents/create').options.body);

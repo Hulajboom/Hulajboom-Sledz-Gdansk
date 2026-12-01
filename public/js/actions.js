@@ -43,11 +43,11 @@ function waitForResults(id) {
 /**
  * Czyta pole tekstowe przez flow.js, a potem zwraca parsowanie i wyniki tego wyszukiwania.
  * Przycisk formularza i narzędzie głosowe korzystają z tej samej funkcji.
- * @param {{ text?: string }} [input]
+ * @param {{ text?: string, navigate?: boolean }} [input]
  */
-export async function search({ text } = {}) {
+export async function search({ text, navigate: shouldNavigate = true } = {}) {
   if (typeof text === 'string') updateForm({ text });
-  const query = await flow.submitQuestion();
+  const query = await flow.submitQuestion({ navigate: shouldNavigate });
   if (!query) return null;
   const results = await waitForResults(query.id);
   return { query, results };
@@ -61,13 +61,13 @@ function currentParams(params, { preferPlan = false } = {}) {
   return value;
 }
 
-/** @param {{ params?: import('./query.js').Params }} [input] */
-export async function buildPlan({ params } = {}) {
+/** @param {{ params?: import('./query.js').Params, navigate?: boolean }} [input] */
+export async function buildPlan({ params, navigate: shouldNavigate = true } = {}) {
   const selectedParams = currentParams(params);
   const queryId = state.search?.id ?? null;
   const controller = beginRequest('plan');
   update({ plan: { status: 'loading', data: state.plan.data, error: null }, resultsView: 'plan' });
-  if (state.view !== 'results' && state.search) navigate('results', { id: state.search.id, replace: true });
+  if (shouldNavigate && state.view !== 'results' && state.search) navigate('results', { id: state.search.id, replace: true });
   try {
     const plan = await api.buildDayPlan(selectedParams, controller.signal);
     if (!isCurrent('plan', controller) || (state.search?.id ?? null) !== queryId) return null;
@@ -81,8 +81,8 @@ export async function buildPlan({ params } = {}) {
   }
 }
 
-/** @param {{ command: string, itemId?: string | null, params?: import('./query.js').Params }} input */
-export async function modifyPlan({ command, itemId = null, params } = {}) {
+/** @param {{ command: string, itemId?: string | null, params?: import('./query.js').Params, navigate?: boolean }} input */
+export async function modifyPlan({ command, itemId = null, params, navigate: shouldNavigate = true } = {}) {
   const selectedParams = currentParams(params, { preferPlan: true });
   const queryId = state.search?.id ?? null;
   const previous = state.plan.data;
@@ -91,7 +91,7 @@ export async function modifyPlan({ command, itemId = null, params } = {}) {
     .map(({ id }) => id) ?? [];
   const controller = beginRequest('plan');
   update({ plan: { status: 'loading', data: previous, error: null }, resultsView: 'plan' });
-  if (state.view !== 'results' && state.search) navigate('results', { id: state.search.id, replace: true });
+  if (shouldNavigate && state.view !== 'results' && state.search) navigate('results', { id: state.search.id, replace: true });
   try {
     const plan = await api.modifyDayPlan({
       params: selectedParams,
@@ -169,6 +169,13 @@ export function switchView(view) {
   if (view === 'map' || view === 'list') flow.switchLayout(view);
   else update({ resultsView: 'plan', layout: 'list' });
   return view === 'plan' ? state.plan.data : view === 'map' ? state.results.items : state.results;
+}
+
+/** Otwiera ekran wyników w wybranym widoku (po potwierdzeniu propozycji w czacie AI). */
+export function openResults(view, id = null) {
+  if (id) showOnMap(id);
+  else switchView(view);
+  if (state.view !== 'results' && state.search) navigate('results', { id: state.search.id });
 }
 
 /** Skrót ekranu startowego również jest dostępny przez wspólny moduł działań. @param {string} id */

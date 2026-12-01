@@ -66,6 +66,7 @@ const ICONS = {
   plus: [path('M12 5v14M5 12h14')],
   minus: [path('M5 12h14')],
   retry: [path('M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6')],
+  mic: [rect(9, 3, 6, 11, 3), path('M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8')],
 };
 
 /** @returns {boolean} czy taka ikona istnieje */

@@ -75,7 +75,9 @@ const PAIRS = [
 
 /** Półprzezroczyste białe tła: nazwa → [r, g, b, krycie]. Liczy się pierwsza, główna definicja. */
 const glass = new Map();
-for (const [, name, ...parts] of tokensCss.matchAll(/--(glass|glass-clear|panel):\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)\s*;/g)) {
+for (const [, name, ...parts] of tokensCss.matchAll(
+  /--(glass|glass-clear|panel|ai-glass|ai-glass-hi|ai-glass-bubble|ai-glass-bubble-user|ai-glass-pill):\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)\s*;/g,
+)) {
   if (!glass.has(name)) glass.set(name, parts.map(Number));
 }
 
@@ -93,6 +95,7 @@ const PAGE = ['bg', 'surface-2', ...GLOWS];
 const ANYTHING = ['#000000', '#FFFFFF'];
 
 /** [opis, kolory na wierzchu, szkło, tła pod szkłem, próg] */
+const AI_GLASS = ['ai-glass', 'ai-glass-hi', 'ai-glass-bubble', 'ai-glass-bubble-user'];
 const GLASS_PAIRS = [
   ['tekst na szklanym przycisku i w menu', ['ink'], ['glass', 'glass-clear'], [...ANYTHING, ...PAGE], TEXT],
   ['fokus na szklanym menu', ['sea'], ['glass'], [...ANYTHING, ...PAGE], GRAPHICS],
@@ -100,6 +103,9 @@ const GLASS_PAIRS = [
   ['obramowanie szklanego przycisku', ['control-line'], ['glass', 'glass-clear'], PAGE, GRAPHICS],
   ['tekst i linki na karcie', ['ink', 'ink-2', 'sea', 'sea-strong', 'ok'], ['panel'], PAGE, TEXT],
   ['fokus, ramki i wybrana karta', ['sea', 'control-line', 'red'], ['panel'], PAGE, GRAPHICS],
+  ['tekst na szkle ekranu AI', ['ink', 'ink-2', 'red'], AI_GLASS, PAGE, TEXT],
+  ['fokus i ramki na szkle ekranu AI', ['sea', 'red'], AI_GLASS, PAGE, GRAPHICS],
+  ['tekst na pigułce aktywnej rozmowy', ['ink'], ['ai-glass-pill'], [...ANYTHING, ...PAGE], TEXT],
 ];
 
 test('wzór na kontrast daje znane wartości', () => {
@@ -126,7 +132,7 @@ test('pary kolorów mają wymagany kontrast', (t) => {
 });
 
 test('tekst, fokus i ramki na szkle mają wymagany kontrast', (t) => {
-  assert.deepEqual([...glass.keys()].sort(), ['glass', 'glass-clear', 'panel']);
+  assert.deepEqual([...glass.keys()].sort(), [...AI_GLASS, 'ai-glass-pill', 'glass', 'glass-clear', 'panel'].sort());
   assert.equal(blend([255, 255, 255, 0.5], '#000000'), '#808080');
   let lowest = Infinity;
   for (const [label, foregrounds, layers, backdrops, minimum] of GLASS_PAIRS) {
@@ -154,7 +160,11 @@ test('każdy kolor tekstu, obramowania i tła z CSS jest w tabeli par', () => {
   const foregrounds = new Set(PAIRS.map(([, foreground]) => foreground));
   const backgrounds = new Set(PAIRS.flatMap(([, , names]) => names));
   for (const [, , layers] of GLASS_PAIRS) layers.forEach((name) => backgrounds.add(name));
-  const DECORATIVE = new Set(['line', 'glass-edge', 'gloss', 'bubbles-image']);
+  // Ozdobne linie, refleksy i neonowe akcenty ekranu AI (tekst, ikony i fokus używają --ink, --ink-2 i --sea).
+  const DECORATIVE = new Set([
+    'line', 'glass-edge', 'gloss', 'bubbles-image',
+    'ai-glass-edge', 'ai-neon', 'ai-neon-soft', 'ai-dot-glass',
+  ]);
   // WCAG nie wymaga kontrastu od logo. Złoty obrys może mieć tylko lupa w logo.
   const goldStrokes = otherCss.flatMap(({ css }) => css.match(/[^{}]+\{[^{}]*stroke:\s*var\(--gold\)[^{}]*\}/g) ?? []);
   assert.deepEqual(goldStrokes.map((rule) => rule.split('{')[0].trim()), ['.fish-rim']);

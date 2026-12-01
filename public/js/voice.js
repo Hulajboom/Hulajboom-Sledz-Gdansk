@@ -27,6 +27,7 @@ const MAX_COMMAND = 300;
 const MAX_ID = 100;
 const MAX_TRANSCRIPT = 100;
 const VIEWS = ['list', 'map', 'plan'];
+const SPEECH_LANGS = { pl: 'pl-PL', uk: 'uk-UA', en: 'en-US' };
 
 /** @typedef {'idle' | 'connecting' | 'connected' | 'error'} VoiceStatus */
 /** @typedef {'microphone' | 'sdk' | 'connection'} VoiceError */
@@ -81,6 +82,8 @@ export function summarizeActivity(activity) {
     price: priceOf(activity.price),
     indoor: activity.indoor ?? null,
     stepFree: activity.access?.stepFree ?? null,
+    lat: typeof activity.lat === 'number' ? activity.lat : null,
+    lon: typeof activity.lon === 'number' ? activity.lon : null,
     distanceKm: activity.distanceKm ?? null,
     walkMin: activity.walkMin ?? null,
   };
@@ -133,6 +136,8 @@ function summarizePlanItem(item) {
       cost: typeof item.cost === 'number' ? item.cost : null,
       indoor: activity.indoor ?? null,
       stepFree: activity.access?.stepFree ?? null,
+      lat: typeof activity.lat === 'number' ? activity.lat : null,
+      lon: typeof activity.lon === 'number' ? activity.lon : null,
       sourceUrl: activity.source?.url ?? null,
     };
   }
@@ -194,9 +199,20 @@ function readObject(value) {
  * Narzędzia agenta. Każde zwraca tekst JSON (tego wymaga biblioteka) i nigdy nie rzuca:
  * błąd jest wynikiem, który agent może opisać.
  *
- * @param {{ actions?: Partial<typeof actions>, getState?: () => typeof state }} [deps]
+ * @param {{ actions?: Partial<typeof actions>, getState?: () => typeof state,
+ *   confirmView?: ((proposal: { view: 'list' | 'map' | 'plan', id: string | null }) => void) | null }} [deps]
+ *   `confirmView`: zamiast przełączać widok, narzędzia zgłaszają propozycję, a ekran pyta użytkownika
  */
-export function createClientTools({ actions: act = actions, getState = () => state } = {}) {
+export function createClientTools({ actions: act = actions, getState = () => state, confirmView = null } = {}) {
+  /** Gdy ekran ma pytać o zgodę, narzędzie nie przełącza widoku, tylko zgłasza propozycję. */
+  const propose = (proposal) => {
+    try {
+      confirmView(proposal);
+    } catch {
+      // Propozycja jest tylko podpowiedzią dla ekranu.
+    }
+    return JSON.stringify({ status: 'needs_confirmation', view: proposal.view });
+  };
   const reply = (value) => JSON.stringify(value);
   let planSeq = 0;
   let travelSeq = 0;
@@ -209,10 +225,11 @@ export function createClientTools({ actions: act = actions, getState = () => sta
       const question = typeof text === 'string' ? text.trim().slice(0, MAX_TEXT) : '';
       if (!question) return reply({ status: 'error', reason: 'TEXT_REQUIRED' });
       try {
-        const found = await act.search({ text: question });
+        const searchInput = confirmView ? { text: question, navigate: false } : { text: question };
+        const found = await act.search(searchInput);
         const current = getState();
         if (!found?.results) {
-          return reply({ status: current.view === 'where' ? 'need_start' : 'cancelled' });
+          return reply({ status: current.view === 'where' || current.pending ? 'need_start' : 'cancelled' });
         }
         const { results, query } = found;
         if (results.status !== 'ready') return reply({ status: 'error', reason: 'SEARCH_FAILED' });
@@ -233,9 +250,11 @@ export function createClientTools({ actions: act = actions, getState = () => sta
     show_on_map(input) {
       const { id } = readObject(input);
       const items = getState().results?.items ?? [];
-      if (typeof id !== 'string' || !items.some((item) => item.id === id)) {
+      const found = typeof id === 'string' ? items.find((item) => item.id === id) : null;
+      if (!found) {
         return reply({ status: 'error', reason: 'UNKNOWN_ID' });
       }
+      if (confirmView) return propose({ view: 'map', id, title: found.title ?? null });
       try {
         act.showOnMap(id);
         return reply({ status: 'ok' });
@@ -248,6 +267,7 @@ export function createClientTools({ actions: act = actions, getState = () => sta
     switch_view(input) {
       const { view } = readObject(input);
       if (!VIEWS.includes(view)) return reply({ status: 'error', reason: 'UNKNOWN_VIEW' });
+      if (confirmView) return propose({ view, id: null, title: null });
       try {
         act.switchView(view);
         return reply({ status: 'ok' });
@@ -265,7 +285,7 @@ export function createClientTools({ actions: act = actions, getState = () => sta
         if (!params) return reply({ status: 'error', reason: 'NO_SEARCH' });
         const seq = ++planSeq;
         const searchId = current.search?.id ?? null;
-        const plan = await act.buildPlan();
+        const plan = await (confirmView ? act.buildPlan({ navigate: false }) : act.buildPlan());
         if (!plan || seq !== planSeq || (getState().search?.id ?? null) !== searchId) {
           return reply({ status: 'cancelled' });
         }
@@ -295,7 +315,7 @@ export function createClientTools({ actions: act = actions, getState = () => sta
         const seq = ++planSeq;
         const searchId = current.search?.id ?? null;
         const payload = cleanItemId !== undefined ? { command: text, itemId: cleanItemId } : { command: text };
-        const plan = await act.modifyPlan(payload);
+        const plan = await act.modifyPlan(confirmView ? { ...payload, navigate: false } : payload);
         if (!plan || seq !== planSeq || (getState().search?.id ?? null) !== searchId) {
           return reply({ status: 'cancelled' });
         }
@@ -391,38 +411,218 @@ export function createClientTools({ actions: act = actions, getState = () => sta
   };
 }
 
+/** Tempo odsłaniania napisów agenta podczas mówienia (ok. 16 znaków na sekundę, jak mowa syntezatora). */
+export const REVEAL_CHAR_MS = 60;
+/** Lokalny bezpiecznik czasu pojedynczej sesji głosowej (3 minuty) — chroni kredyty przed wiszącą kartą. */
+export const MAX_SESSION_MS = 180_000;
+const INPUT_METER_MS = 70;
+
 /**
  * Jedna rozmowa z asystentem. Stan zmienia się tylko przez `onChange`, który dostaje kopię.
  *
+ * Napisy na bieżąco:
+ * - `liveUser`: wstępna transkrypcja tego, co użytkownik właśnie mówi (`tentative_user_transcript`);
+ *   po zakończeniu wypowiedzi trafia do `transcript` jako ostateczny tekst.
+ * - `liveAgent`: odpowiedź agenta budowana z części strumienia, zanim przyjdzie całość.
+ * - `agentReveal`: ile znaków ostatniej odpowiedzi agenta pokazać. Tekst odsłania się słowo po słowie
+ *   w tempie mowy, a gdy agent skończy mówić, pokazuje się cały. `null` = cały tekst.
+ *
  * @param {object} options
  * @param {(snapshot: { status: VoiceStatus, mode: 'speaking' | 'listening' | null,
- *   error: VoiceError | null, transcript: { role: 'user' | 'agent', text: string }[] }) => void} options.onChange
+ *   error: VoiceError | null, transcript: { role: 'user' | 'agent', text: string }[],
+ *   liveUser: string, liveAgent: string, agentReveal: number | null }) => void} options.onChange
+ * @param {string | (() => string)} [options.context] lokalny kontekst wysyłany przez sendContextualUpdate
  * @param {object} [deps] podmieniane w testach
  */
-export function createVoiceAssistant({ onChange }, deps = {}) {
+export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
   const {
     load = loadSdk,
     getToken = getAgentToken,
     tools = createClientTools(),
     language = getLanguage,
     media = () => globalThis.navigator?.mediaDevices,
+    revealMs = REVEAL_CHAR_MS,
+    maxDurationMs = MAX_SESSION_MS,
+    timer = { set: (fn, ms) => setTimeout(fn, ms), clear: (id) => clearTimeout(id) },
   } = deps;
 
   let conversation = null;
   let attempt = 0;
-  const snapshot = { status: 'idle', mode: null, error: null, transcript: [] };
+  let liveAgentBuffer = '';
+  let pendingText = '';
+  let revealTimer = null;
+  let sessionTimer = null;
+  let meterTimer = null;
+  const snapshot = {
+    status: 'idle',
+    mode: null,
+    error: null,
+    transcript: [],
+    liveUser: '',
+    liveAgent: '',
+    agentReveal: null,
+    inputLevel: 0,
+    micMuted: false,
+  };
 
   const emit = () => onChange({ ...snapshot, transcript: [...snapshot.transcript] });
   const set = (patch) => {
     Object.assign(snapshot, patch);
     emit();
   };
+
+  const lastAgentText = () => {
+    const last = snapshot.transcript.at(-1);
+    return last?.role === 'agent' ? last.text : '';
+  };
+
+  function stopReveal() {
+    if (revealTimer !== null) timer.clear(revealTimer);
+    revealTimer = null;
+  }
+
+  /** Pokazuje całą ostatnią odpowiedź agenta. */
+  function finishReveal({ silent = false } = {}) {
+    stopReveal();
+    if (snapshot.agentReveal === null) return;
+    snapshot.agentReveal = null;
+    if (!silent) emit();
+  }
+
+  /** Odsłania ostatnią odpowiedź agenta słowo po słowie. */
+  function startReveal() {
+    stopReveal();
+    const text = lastAgentText();
+    if (!text || !(revealMs > 0)) {
+      snapshot.agentReveal = null;
+      return;
+    }
+    const firstSpace = text.indexOf(' ');
+    if (firstSpace === -1) {
+      snapshot.agentReveal = null;
+      return;
+    }
+    snapshot.agentReveal = firstSpace;
+    const step = () => {
+      const full = lastAgentText();
+      const shown = snapshot.agentReveal;
+      if (shown === null || !full) return;
+      const nextSpace = full.indexOf(' ', shown + 1);
+      const next = nextSpace === -1 ? full.length : nextSpace;
+      if (next >= full.length) {
+        finishReveal();
+        return;
+      }
+      snapshot.agentReveal = next;
+      emit();
+      revealTimer = timer.set(step, Math.max(1, next - shown) * revealMs);
+      revealTimer?.unref?.();
+    };
+    revealTimer = timer.set(step, Math.max(1, firstSpace) * revealMs);
+    revealTimer?.unref?.();
+  }
+
   const addMessage = (role, text) => {
     const clean = typeof text === 'string' ? text.trim() : '';
     if (!clean) return;
+    finishReveal({ silent: true });
     snapshot.transcript = [...snapshot.transcript, { role, text: clean }].slice(-MAX_TRANSCRIPT);
+    if (role === 'user') snapshot.liveUser = '';
     emit();
   };
+
+  const setLive = (key, text) => {
+    const clean = typeof text === 'string' ? text.trim() : '';
+    if (clean === snapshot[key]) return;
+    snapshot[key] = clean;
+    emit();
+  };
+
+  const replaceLastAgent = (text) => {
+    const clean = typeof text === 'string' ? text.trim() : '';
+    if (!clean) return;
+    const index = snapshot.transcript.findLastIndex(({ role }) => role === 'agent');
+    if (index === -1 || snapshot.transcript[index].text === clean) return;
+    snapshot.transcript = snapshot.transcript.map((item, i) => (i === index ? { role: 'agent', text: clean } : item));
+    if (snapshot.agentReveal !== null) snapshot.agentReveal = Math.min(snapshot.agentReveal, clean.length);
+    emit();
+  };
+
+  function stopSessionTimer() {
+    if (sessionTimer !== null) timer.clear(sessionTimer);
+    sessionTimer = null;
+  }
+
+  function stopMeter() {
+    if (meterTimer !== null) timer.clear(meterTimer);
+    meterTimer = null;
+  }
+
+  function setInputLevel(raw) {
+    const clamped = typeof raw === 'number' && Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0;
+    const rounded = Math.round(clamped * 20) / 20;
+    if (Math.abs(rounded - snapshot.inputLevel) < 0.04 && (rounded !== 0 || snapshot.inputLevel === 0)) return;
+    snapshot.inputLevel = rounded;
+    emit();
+  }
+
+  function startMeter(session, current) {
+    stopMeter();
+    if (typeof session?.getInputVolume !== 'function') return;
+    const poll = () => {
+      if (current !== attempt || conversation !== session) return;
+      try {
+        const level = snapshot.mode === 'speaking' ? 0 : session.getInputVolume() * 2.5;
+        setInputLevel(level);
+      } catch {
+        // Brak analizatora audio — zostajemy przy onVadScore.
+      }
+      meterTimer = timer.set(poll, INPUT_METER_MS);
+      meterTimer?.unref?.();
+    };
+    meterTimer = timer.set(poll, INPUT_METER_MS);
+    meterTimer?.unref?.();
+  }
+
+  function resetLive() {
+    stopReveal();
+    stopSessionTimer();
+    stopMeter();
+    liveAgentBuffer = '';
+    pendingText = '';
+    snapshot.liveUser = '';
+    snapshot.liveAgent = '';
+    snapshot.agentReveal = null;
+    snapshot.inputLevel = 0;
+    snapshot.micMuted = false;
+  }
+
+  function unlockAudio() {
+    try {
+      const AudioCtx = globalThis.AudioContext ?? globalThis.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      ctx.resume?.().catch(() => {});
+      const id = timer.set(() => ctx.close?.().catch(() => {}), 250);
+      id?.unref?.();
+    } catch {
+      // Środowisko bez Web Audio (np. testy w Node).
+    }
+  }
+
+  function ensureAudioPlayback(session) {
+    try {
+      session?.setVolume?.({ volume: 1 });
+      if (typeof document === 'undefined') return;
+      for (const el of document.querySelectorAll('audio')) {
+        el.muted = false;
+        el.volume = 1;
+        el.play?.().catch(() => {});
+      }
+    } catch {
+      // Ignorujemy ograniczenia środowiska bez audio.
+    }
+  }
 
   async function askForMicrophone() {
     const devices = media();
@@ -438,9 +638,14 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
 
   return {
     /** Prosi o mikrofon (po kliknięciu użytkownika), pobiera token i zaczyna rozmowę. */
-    async start() {
+    async start({ muted = false } = {}) {
       if (conversation || snapshot.status === 'connecting') return;
+      unlockAudio();
       const current = ++attempt;
+      const queued = pendingText;
+      resetLive();
+      pendingText = queued;
+      snapshot.micMuted = Boolean(muted);
       set({ status: 'connecting', mode: null, error: null });
       try {
         await askForMicrophone();
@@ -458,28 +663,139 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
           connectionType: 'webrtc',
           clientTools: tools,
           libsampleratePath: LIBSAMPLERATE_URL,
-          onConnect: () => set({ status: 'connected', mode: 'listening' }),
+          onConnect: () => {
+            ensureAudioPlayback(conversation);
+            set({ status: 'connected', mode: 'listening' });
+          },
           onDisconnect: () => {
             conversation = null;
+            resetLive();
             if (snapshot.status !== 'error') set({ status: 'idle', mode: null });
+            else emit();
           },
-          onError: () => set({ status: 'error', error: 'connection' }),
-          onModeChange: ({ mode }) => set({ mode }),
-          onMessage: ({ role, message }) => (
-            role === 'user' ? addMessage('user', message) : addMessage('agent', captionOf(message))
-          ),
+          onError: () => {
+            resetLive();
+            set({ status: 'error', error: 'connection' });
+          },
+          onModeChange: ({ mode }) => {
+            if (mode === 'speaking') {
+              ensureAudioPlayback(conversation);
+              snapshot.inputLevel = 0;
+            }
+            // Agent skończył mówić: pokazujemy całą odpowiedź, nawet jeśli mówił szybciej niż nasze tempo.
+            if (snapshot.mode === 'speaking' && mode !== 'speaking') finishReveal({ silent: true });
+            set({ mode });
+          },
+          onVadScore: ({ vadScore } = {}) => {
+            try {
+              if (snapshot.micMuted || snapshot.mode === 'speaking') return;
+              if (typeof conversation?.getInputVolume === 'function') return;
+              setInputLevel(vadScore);
+            } catch {
+              // Nie przerywamy obsługi zdarzeń SDK.
+            }
+          },
+          onIncomingEvent: (event) => {
+            try {
+              if (event?.type !== 'tentative_user_transcript') return;
+              setLive('liveUser', event.tentative_user_transcription_event?.user_transcript);
+            } catch {
+              // Nie przerywamy obsługi zdarzeń SDK.
+            }
+          },
+          onAgentChatResponsePart: (part) => {
+            try {
+              const chunk = typeof part?.text === 'string' ? part.text : '';
+              if (part?.type === 'start') liveAgentBuffer = chunk;
+              else if (part?.type === 'delta') liveAgentBuffer += chunk;
+              else if (part?.type === 'stop' && chunk && !liveAgentBuffer) liveAgentBuffer = chunk;
+              setLive('liveAgent', captionOf(liveAgentBuffer));
+            } catch {
+              // Nie przerywamy obsługi strumienia SDK.
+            }
+          },
+          onDebug: (event) => {
+            try {
+              if (event?.type === 'audio_element_ready') {
+                ensureAudioPlayback(conversation);
+                return;
+              }
+              if (event?.type === 'tentative_agent_response' && typeof event.response === 'string') {
+                liveAgentBuffer = event.response;
+                setLive('liveAgent', captionOf(liveAgentBuffer));
+              }
+            } catch {
+              // Nie przerywamy diagnostyki SDK.
+            }
+          },
+          onAgentResponseCorrection: (event) => {
+            try {
+              const corrected = event?.corrected_agent_response;
+              if (typeof corrected === 'string') replaceLastAgent(captionOf(corrected));
+            } catch {
+              // Nie przerywamy korekty odpowiedzi SDK.
+            }
+          },
+          onMessage: ({ role, message }) => {
+            if (role === 'user') {
+              addMessage('user', message);
+              return;
+            }
+            liveAgentBuffer = '';
+            snapshot.liveAgent = '';
+            const clean = typeof message === 'string' ? captionOf(message).trim() : '';
+            if (!clean) {
+              emit();
+              return;
+            }
+            finishReveal({ silent: true });
+            snapshot.transcript = [...snapshot.transcript, { role: 'agent', text: clean }].slice(-MAX_TRANSCRIPT);
+            startReveal();
+            emit();
+          },
         });
         if (current !== attempt) {
           await session.endSession();
           return;
         }
         conversation = session;
+        ensureAudioPlayback(session);
+        if (snapshot.micMuted) {
+          session.setMicMuted?.(true);
+        } else {
+          session.setMicMuted?.(false);
+          startMeter(session, current);
+        }
+        if (maxDurationMs > 0) {
+          stopSessionTimer();
+          sessionTimer = timer.set(() => {
+            if (current === attempt && conversation === session) {
+              attempt += 1;
+              conversation = null;
+              resetLive();
+              set({ status: 'idle', mode: null, error: null });
+              session.endSession().catch(() => {});
+            }
+          }, maxDurationMs);
+          sessionTimer?.unref?.();
+        }
         if (snapshot.status === 'connecting') set({ status: 'connected', mode: 'listening' });
         // Kontekst dla agenta (nie tekst interfejsu): język ekranu; agent i tak rozpoznaje język rozmówcy.
         session.sendContextualUpdate?.(`ui_language: ${language()}`);
+        const extraContext = typeof context === 'function' ? context() : context;
+        if (typeof extraContext === 'string' && extraContext.trim()) {
+          session.sendContextualUpdate?.(extraContext.trim());
+        }
+        if (pendingText) {
+          const text = pendingText;
+          pendingText = '';
+          session.sendUserMessage(text);
+          addMessage('user', text);
+        }
       } catch (err) {
         if (current !== attempt) return;
         conversation = null;
+        resetLive();
         set({ status: 'error', mode: null, error: err?.kind ?? 'connection' });
       }
     },
@@ -489,6 +805,7 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
       attempt += 1;
       const session = conversation;
       conversation = null;
+      resetLive();
       set({ status: 'idle', mode: null, error: null });
       await session?.endSession().catch(() => {});
     },
@@ -502,8 +819,215 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
       return true;
     },
 
+    /** Wycisza lub odcisza mikrofon podczas aktywnej rozmowy (pisanie nie wymusza mówienia). */
+    setMicMuted(muted) {
+      const nextMuted = Boolean(muted);
+      if (!conversation) return false;
+      conversation.setMicMuted?.(nextMuted);
+      if (nextMuted) {
+        stopMeter();
+        snapshot.inputLevel = 0;
+      } else {
+        startMeter(conversation, attempt);
+      }
+      if (snapshot.micMuted !== nextMuted || nextMuted) {
+        snapshot.micMuted = nextMuted;
+        emit();
+      }
+      return true;
+    },
+
+    /** Wysyła wiadomość tekstową z wyciszonym mikrofonem; jeśli rozmowa nie trwa, uruchamia ją w trybie pisania. */
+    async startWithText(text) {
+      const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TEXT) : '';
+      if (!clean) return false;
+      if (conversation) {
+        this.setMicMuted(true);
+        return this.sendText(clean);
+      }
+      pendingText = clean;
+      if (snapshot.status !== 'connecting') await this.start({ muted: true });
+      return true;
+    },
+
+    /** Kontekst dla agenta (np. decyzja użytkownika o przełączeniu widoku). Nie pojawia się w napisach. */
+    sendContext(text) {
+      const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TEXT) : '';
+      if (!clean || !conversation) return false;
+      conversation.sendContextualUpdate?.(clean);
+      return true;
+    },
+
     get snapshot() {
       return { ...snapshot, transcript: [...snapshot.transcript] };
+    },
+  };
+}
+
+/**
+ * Lokalne dyktowanie głosem do pola tekstowego (przed zatwierdzeniem i wysłaniem wiadomości).
+ * Nie wysyła niczego do ElevenLabs — tylko wpisuje na żywo słowa do chmurki użytkownika
+ * i mierzy poziom głośności mikrofonu dla wskaźnika na przycisku.
+ *
+ * @param {object} options
+ * @param {(state: { active: boolean, text: string, level: number, error: 'microphone' | 'dictation' | null }) => void} options.onChange
+ * @param {() => string} [options.language]
+ * @param {object} [deps] podmieniane w testach
+ */
+export function createDictation({ onChange, language = getLanguage } = {}, deps = {}) {
+  const {
+    recognition = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition,
+    media = () => globalThis.navigator?.mediaDevices,
+    audioContext = () => globalThis.AudioContext ?? globalThis.webkitAudioContext,
+    timer = { set: (fn, ms) => setTimeout(fn, ms), clear: (id) => clearTimeout(id) },
+  } = deps;
+
+  let active = false;
+  let rec = null;
+  let stream = null;
+  let ctx = null;
+  let meterId = null;
+  let prefix = '';
+  let text = '';
+  let level = 0;
+
+  const emit = (error = null) => onChange({ active, text, level, error });
+
+  function cleanupAudio() {
+    if (meterId !== null) timer.clear(meterId);
+    meterId = null;
+    if (stream) {
+      for (const track of stream.getTracks()) track.stop();
+      stream = null;
+    }
+    if (ctx) {
+      ctx.close?.().catch(() => {});
+      ctx = null;
+    }
+    level = 0;
+  }
+
+  async function startAudioMeter() {
+    const devices = media();
+    const AudioCtx = audioContext();
+    if (!devices?.getUserMedia || !AudioCtx) return;
+    try {
+      const captured = await devices.getUserMedia({ audio: true });
+      if (!active) {
+        for (const track of captured.getTracks()) track.stop();
+        return;
+      }
+      stream = captured;
+      ctx = new AudioCtx();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      const source = ctx.createMediaStreamSource(captured);
+      source.connect(analyser);
+      const samples = new Uint8Array(analyser.fftSize);
+      const poll = () => {
+        if (!active || !ctx) return;
+        analyser.getByteTimeDomainData(samples);
+        let sum = 0;
+        for (let i = 0; i < samples.length; i += 1) {
+          const centered = (samples[i] - 128) / 128;
+          sum += centered * centered;
+        }
+        const rms = Math.sqrt(sum / samples.length);
+        const nextLevel = Math.round(Math.min(1, rms * 4.5) * 20) / 20;
+        if (Math.abs(nextLevel - level) >= 0.04 || (nextLevel === 0 && level !== 0)) {
+          level = nextLevel;
+          emit();
+        }
+        meterId = timer.set(poll, INPUT_METER_MS);
+        meterId?.unref?.();
+      };
+      meterId = timer.set(poll, INPUT_METER_MS);
+      meterId?.unref?.();
+    } catch {
+      // Sam analizator głośności jest opcjonalny; dyktowanie nadal działa.
+    }
+  }
+
+  function finish(error = null) {
+    const wasActive = active;
+    active = false;
+    const currentRec = rec;
+    rec = null;
+    cleanupAudio();
+    if (currentRec) {
+      try {
+        currentRec.onresult = null;
+        currentRec.onerror = null;
+        currentRec.onend = null;
+        currentRec.stop();
+      } catch {
+        // Rozpoznawanie mogło już się zakończyć.
+      }
+    }
+    if (wasActive || error) emit(error);
+  }
+
+  return {
+    get active() {
+      return active;
+    },
+
+    start(initialText = '') {
+      if (active) return true;
+      const Ctor = recognition();
+      if (!Ctor) {
+        emit('dictation');
+        return false;
+      }
+      prefix = typeof initialText === 'string' ? initialText.trim() : '';
+      text = prefix;
+      active = true;
+      level = 0;
+
+      const instance = new Ctor();
+      rec = instance;
+      instance.lang = SPEECH_LANGS[language()] ?? 'pl-PL';
+      instance.continuous = true;
+      instance.interimResults = true;
+
+      instance.onresult = (event) => {
+        if (!active || rec !== instance) return;
+        const parts = [];
+        const results = event?.results ?? [];
+        for (let i = 0; i < results.length; i += 1) {
+          const phrase = results[i]?.[0]?.transcript?.trim();
+          if (phrase) parts.push(phrase);
+        }
+        const spoken = parts.join(' ').trim();
+        text = [prefix, spoken].filter(Boolean).join(' ').slice(0, MAX_TEXT);
+        emit();
+      };
+
+      instance.onerror = (event) => {
+        if (rec !== instance) return;
+        const code = event?.error;
+        if (code === 'no-speech' || code === 'aborted') return;
+        finish(code === 'not-allowed' || code === 'service-not-allowed' ? 'microphone' : 'dictation');
+      };
+
+      instance.onend = () => {
+        if (rec !== instance) return;
+        finish();
+      };
+
+      try {
+        instance.start();
+      } catch {
+        finish('dictation');
+        return false;
+      }
+      emit();
+      startAudioMeter();
+      return true;
+    },
+
+    stop() {
+      finish();
     },
   };
 }
