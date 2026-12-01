@@ -449,6 +449,10 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
           getToken().catch(() => { throw Object.assign(new Error('token'), { kind: 'connection' }); }),
         ]);
         if (current !== attempt) return;
+        // Znaczniki sposobu mówienia, np. „[slow]”, są dla głosu, a nie do czytania. Słów użytkownika nie zmieniamy.
+        const captionOf = (message) => (
+          typeof message === 'string' && sdk.stripAudioTags ? sdk.stripAudioTags(message) : message
+        );
         const session = await sdk.Conversation.startSession({
           conversationToken,
           connectionType: 'webrtc',
@@ -461,7 +465,9 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
           },
           onError: () => set({ status: 'error', error: 'connection' }),
           onModeChange: ({ mode }) => set({ mode }),
-          onMessage: ({ role, message }) => addMessage(role === 'user' ? 'user' : 'agent', message),
+          onMessage: ({ role, message }) => (
+            role === 'user' ? addMessage('user', message) : addMessage('agent', captionOf(message))
+          ),
         });
         if (current !== attempt) {
           await session.endSession();

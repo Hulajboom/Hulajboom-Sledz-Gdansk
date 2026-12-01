@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
   buildPlan, modifyPlan, search, showOnMap, switchView, travel, weather,
 } from '../public/js/actions.js';
+import { showInList } from '../public/js/flow.js';
 import { state, update } from '../public/js/state.js';
 import { makeParams } from '../public/js/query.js';
 
@@ -178,4 +179,12 @@ test('działania planu, modyfikacji, pogody, podróży i widoku korzystają ze w
   assert.equal(state.resultsView, 'plan');
   assert.equal(switchView('list'), state.results);
   assert.equal(state.resultsView, 'list');
+});
+
+test('karta wybrana na mapie zamyka plan, żeby była widoczna i przyjęła fokus', () => {
+  update({ resultsView: 'plan', layout: 'map' });
+  showInList('karta');
+  assert.equal(state.resultsView, 'list');
+  assert.equal(state.layout, 'list');
+  assert.deepEqual(state.reveal, { target: 'card', id: 'karta' });
 });

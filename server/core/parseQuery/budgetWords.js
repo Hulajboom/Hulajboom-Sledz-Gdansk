@@ -53,6 +53,14 @@ export const FREE_LINKS_AFTER = wordSet('and but so');
 /** „Step-free” i podobne nie mówią o cenie. */
 export const FREE_SUFFIX_BEFORE = wordSet('- step barrier stair smoke alcohol gluten sugar');
 
+/** Kwoty w dychach zapisane słowami. Same cyfry („5 dych”) czyta `budget.js`. */
+export const SPOKEN_TENS = createMatcher([
+  [20, 'dwie|dwóch dychy|dych|dyszki|dyszek'], [30, 'trzy|trzech dychy|dych|dyszki|dyszek'],
+  [40, 'cztery|czterech dychy|dych|dyszki|dyszek'], [50, 'pięć|pięciu dych|dyszek'],
+  [60, 'sześć|sześciu dych|dyszek'], [70, 'siedem|siedmiu dych|dyszek'],
+  [80, 'osiem|ośmiu dych|dyszek'], [90, 'dziewięć|dziewięciu dych|dyszek'],
+]);
+
 /** Luźna preferencja: konkretna kwota ma przed nią pierwszeństwo. */
 export const PREFERENCE = createMatcher([[true, `
   najlepiej; najchętniej; chętnie; może być; preferably; ideally; maybe; найкраще; бажано; краще

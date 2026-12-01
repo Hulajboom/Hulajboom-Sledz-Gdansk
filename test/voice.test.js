@@ -415,6 +415,28 @@ function setupAssistant({ micDenied = false, token = async () => 'tok_1', sdk } 
   return { assistant, snapshots, stopped, sessions, session, tools };
 }
 
+test('napisy agenta nie pokazują znaczników głosu, a słowa użytkownika zostają bez zmian', async () => {
+  let options;
+  const { assistant } = setupAssistant({
+    sdk: {
+      stripAudioTags: (text) => text.replace(/\s*\[[a-z]+\]/g, '').trim(),
+      Conversation: {
+        async startSession(given) {
+          options = given;
+          return { sendContextualUpdate() {}, async endSession() {} };
+        },
+      },
+    },
+  });
+  await assistant.start();
+  options.onMessage({ role: 'agent', message: 'Niestety [sad] brak danych.' });
+  options.onMessage({ role: 'agent', message: '[slow]' });
+  options.onMessage({ role: 'user', message: 'Napis [slow]' });
+  assert.deepEqual(assistant.snapshot.transcript, [
+    { role: 'agent', text: 'Niestety brak danych.' }, { role: 'user', text: 'Napis [slow]' },
+  ]);
+});
+
 test('rozmowa: mikrofon, token, narzędzia, napisy, tekst i zakończenie', async () => {
   const { assistant, snapshots, stopped, sessions, session, tools } = setupAssistant();
   await assistant.start();

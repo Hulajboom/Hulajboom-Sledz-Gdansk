@@ -578,6 +578,20 @@ test('kwoty i limity', () => {
   });
 });
 
+test('potoczne „dychy” to dziesiątki złotych, zapisane cyfrą albo słowem', () => {
+  checkAll([
+    ...['budżet pięć dych', 'budżet jest pięć dych', 'mam pięć dych', 'do pięciu dych', 'budżet 5 dych', 'do 5 dych',
+      'wydać 5 dych', 'maksymalnie pięć dych'].map((text) => [text, { budget: 50 }]),
+    ['do dwóch dych', { budget: 20 }], ['dwie dychy', { budget: 20 }], ['3 dychy', { budget: 30 }],
+  ], { missing: ['start', 'time', 'interests'] });
+});
+
+test('„dychy” z przeczeniem, dolną granicą albo ułamkiem nie są budżetem', () => {
+  for (const text of ['nie mam pięciu dych', 'co najmniej pięć dych', '2,5 dychy']) {
+    assert.equal(parseQuery(text, { lang: 'pl', now: TUESDAY, districts }).params.budget, null, text);
+  }
+});
+
 test('budżet zero i bez limitu', () => {
   const missing = ['start', 'time', 'interests'];
   for (const text of [
