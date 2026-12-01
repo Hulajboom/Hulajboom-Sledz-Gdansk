@@ -1,0 +1,28 @@
+# Decyzje
+
+- **Źródło wymagań.** `docs/PROMPT_v1.md` powstał automatycznie z `Prompt_v1.docx`, który był w `main`. Plik Word zostaje bez zmian.
+- **Bez osobnego zatwierdzania specyfikacji.** PROMPT każe działać samodzielnie, więc SPEC i PLAN nie czekały na akceptację. Można je zmieniać w kolejnych iteracjach.
+- **Praca lokalna na gałęzi.** Aplikację trzeba uruchamiać i testować, dlatego pracujemy w lokalnym klonie na gałęzi `michu/gdansk-na-dzis-v1`. Zgodnie z PROMPT §9 bez pusha.
+- **Istniejące pliki.** Demo `index.html`, `testowo` i `testowa2` zostają, bo są pracą zespołu. Aplikacja jest w `public/`.
+- **Data bez godziny.** Dodaliśmy `dateStart` i `dateEnd`, żeby nie wpisywać zmyślonej godziny 00:00. Takie wydarzenia są w propozycjach, ale nie w planie.
+- **Brak godziny zakończenia.** Planer przyjmuje 90 minut i oznacza to jako szacunek; w danych `end` zostaje `null`.
+- **Przedział cen.** Do budżetu liczymy najwyższą znaną cenę, żeby plan nie okazał się droższy niż obiecany.
+- **„Bez schodów” to preferencja.** Wykluczamy tylko miejsca, o których źródło mówi, że mają bariery. Brak danych nie oznacza dostępności i jest wyraźnie opisany.
+- **Plan jako linia tramwajowa.** Lista i mapa mają te same numery i rodzaje linii. Nie używamy herbu ani logo miasta, żeby nie udawać oficjalnego serwisu.
+- **User-Agent.** `HackathonCityGuide/0.1`, bez danych osobowych i kontaktowych.
+- **Lokalizacja.** Stan zapytania jest w `sessionStorage`, a nie w adresie strony. O lokalizację prosimy dopiero po kliknięciu.
+- **Snapshot w repo.** Commitujemy go, żeby pierwsze uruchomienie pokazało prawdziwe dane. Zakończone wydarzenia są ukrywane, a UI podaje czas pobrania.
+- **Źródła v1.** Budujemy `ikm`, `nck`, `gak` i `wbpg`. `jzg` (zastrzeżone prawa, duża baza) czeka na decyzję zespołu; szczegóły są w `docs/sources.md`. W żadnym z tych źródeł nie znaleźliśmy wyraźnej zgody na pobieranie ani zakazu, więc zapisujemy fakty, krótki opis i link.
+- **Geokodowanie.** robots.txt Nominatim zabrania `/search`, a overpass-api.de `/api/`, więc nie wysyłamy tam zapytań. `/api/geocode` znajduje dzielnice, a dla innych adresów zwraca błąd 503. Współrzędne miejsc pochodzą ze źródeł i z `venues.json`.
+- **Dane OSM.** Pobieramy je rzadko, skryptami, z Overpass Private.coffee. To niezależny serwis: jego regulamin (10.04.2026) pozwala używać API w dowolnym projekcie, a robots.txt nie istnieje (404). Zaleca też podanie kontaktu w User-Agent, ale nie wysyłamy danych osobowych. Dane są na licencji ODbL (© autorzy OpenStreetMap).
+- **Współrzędne dzielnic.** Pochodzą z OSM (dane z 24.07.2026). Zaspa, Przymorze i Wrzeszcz używają punktu dzielnicy z większą liczbą mieszkańców (`covers`, `pointFrom`), bo w OSM nie mają własnego.
+- **Wyjątki od godzin bibliotek.** Jeśli aktualny komunikat wskazuje konkretną filię i zmianę godzin, ustawiamy jej `openingHours: null`, więc nie trafi do planu. Wolimy pominąć miejsce, niż wysłać kogoś pod zamknięte drzwi.
+- **Sala niedostępna dla wózków.** Gdy źródło mówi to wprost o sali danego wydarzenia, ustawiamy `stepFree: false` z linkiem. Sprzeczne lub ogólne opisy to `null`.
+- **Tylko Gdańsk.** Adaptery pomijają wydarzenia, przy których źródło podaje inną miejscowość.
+- **Brak roku w dacie.** Wybieramy pierwszą datę, która była najwyżej 60 dni temu i będzie najpóźniej za 310 dni. W zakresie dat tę regułę stosujemy do daty końca.
+- **Koszt 0 bez `free: true`** (np. „od 0 zł”) to cena nieznana, a nie darmowe wydarzenie.
+- **Okno czasu** nie przechodzi przez północ, a 23:59 oznacza koniec dnia. Zakres dat ma najwyżej 31 dni.
+- **Snapshot.** Rekordy każdego źródła zapisujemy przed deduplikacją. Wspólna blokada nie pozwala, żeby serwer i CLI pobierały dane jednocześnie.
+- **Zależności tras.** Trasy czytają je z `req.app.locals.services`. Domyślnie `createApp()` ma puste dane i wyłączoną sieć.
+- **Font Noto Sans.** Pakiet Fontsource z Atkinson Hyperlegible Next (5.3.0) ma tylko latin i latin-ext, bez cyrylicy. Noto Sans ma wszystkie cztery potrzebne podzbiory.
+- **`npm run dev` śledzi tylko importowane moduły.** Dlatego zapis w `data/` nie restartuje serwera, o ile pliki JSON czytamy przez `fs`, a nie przez `import`. Po dodaniu nowego pliku trasy serwer trzeba uruchomić ponownie.

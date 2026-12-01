@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+public/build/
+data/cache/http/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+~$*

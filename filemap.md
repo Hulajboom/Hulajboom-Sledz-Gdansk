@@ -1,0 +1,30 @@
+# Filemap
+
+- `CLAUDE.md` — zasady i komendy dla każdej sesji
+- `docs/PROMPT_v1.md` — wymagania zespołu (wersja tekstowa `Prompt_v1.docx`)
+- `docs/SPEC.md` — kontrakty modułów i API, reguły danych, projekt UI
+- `docs/HANDOFF.md` — stan prac i zakazy; przeczytaj przed przejeciem pracy
+- `docs/PLAN.md` — zadania, zależności, status
+- `docs/decisions.md` — decyzje; dopisz tu każdą nową
+- `docs/sources.md` — sprawdzone źródła: adresy, selektory, pułapki, robots.txt i warunki; przeczytaj przed zmianą adaptera
+- `test/fixtures/<id>/` — prawdziwe, skrócone odpowiedzi źródeł do testów; opis w `meta.json`
+- `package.json` — zależności i komendy npm
+- `.env.example` — nazwy zmiennych środowiskowych
+- `eslint.config.js` — reguły lintera (Node i przeglądarka)
+- `.gitattributes` — końce linii LF i pliki binarne
+- `server/index.js` — `createApp()`, pliki statyczne, obsługa błędów, start serwera
+- `server/loadRoutes.js` — automatyczne montowanie tras i opis konwencji
+- `server/services.js` — zależności tras (`req.app.locals.services`)
+- `server/scheduler.js` — odświeżanie danych w tle
+- `server/routes/` — jeden moduł na trasę (`health`, `sources`, `activities`, `districts`, `geocode`)
+- `server/core/` — `http`, `robots`, `hostLimiter` (sieć); `normalize`, `polishDate`, `price`, `classify` (dane źródeł); `filter`, `params`, `geo`, `dedupe` (propozycje); `store`, `pipeline`, `lock`, `jsonFile` (zapis); `geocode`, `geocodeMatch`, `places` (miejsca); `time`, `text`, `values`, `errors` (pomocnicze)
+- `server/sources/` — adaptery źródeł (na razie pusty)
+- `data/cache/` — snapshoty i cache (na razie pusty)
+- `data/districts.json`, `data/venues.json` — dzielnice i miejsca ze źródłami
+- `scripts/scrape.js` — pobieranie danych z CLI
+- `scripts/build-districts.js` — budowa `districts.json` z OSM
+- `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
+- `public/index.html` — strona aplikacji (na razie sama nazwa)
+- `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
+- `test/*.test.js` — testy modułów i API; `test/helpers.js` — wspólne atrapy
+- `index.html`, `testowo`, `testowa2` — wcześniejsze pliki zespołu, niezwiązane z aplikacją; nie zmieniaj

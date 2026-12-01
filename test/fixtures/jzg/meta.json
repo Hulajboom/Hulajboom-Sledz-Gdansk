@@ -1,0 +1,70 @@
+{
+  "url": "https://jestemzgdanska.pl/pl/wydarzenia",
+  "fetchedAt": "2026-12-01T10:21:46.286Z",
+  "httpStatus": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "trimmed": true,
+  "notes": "Pola na tym poziomie opisują list.html; pozostałe pliki są opisane w „files”. Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano 8 z 21 kart pierwszej strony (w tym karty z umowną godziną 00:00 i trwającą wystawę); usunięto całe pozostałe karty.",
+  "files": [
+    {
+      "file": "list.html",
+      "url": "https://jestemzgdanska.pl/pl/wydarzenia",
+      "fetchedAt": "2026-12-01T10:21:46.286Z",
+      "httpStatus": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "originalBytes": 253607,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano 8 z 21 kart pierwszej strony (w tym karty z umowną godziną 00:00 i trwającą wystawę); usunięto całe pozostałe karty."
+    },
+    {
+      "file": "event-bez-godziny.html",
+      "url": "https://jestemzgdanska.pl/pl/wydarzenia/kurs-zarzadzania-stresem---dla-osob-60-+.-samopomoc-plus-(sh+)---kurs-bezplatny-opracowany-przez-swiatowa-organizacje-zdrowia-(who).-168253292?dataFiltra=2026-12-01",
+      "fetchedAt": "2026-12-01T10:23:00.291Z",
+      "httpStatus": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "originalBytes": 179539,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano element main i tylko ten skrypt, który zawiera współrzędne wydarzenia (lokalizacjaLat/lokalizacjaLng). Usunięto listę „Ostatnio dodane wydarzenia” (inne rekordy). Adresy w linkach mailto: zastąpiono znakiem #."
+    },
+    {
+      "file": "event-jarmark-terminy.html",
+      "url": "https://jestemzgdanska.pl/pl/wydarzenia/jarmark-swiateczny---hala-targowa-168619245?dataFiltra=2026-12-01",
+      "fetchedAt": "2026-12-01T10:23:01.617Z",
+      "httpStatus": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "originalBytes": 185634,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano element main i tylko ten skrypt, który zawiera współrzędne wydarzenia (lokalizacjaLat/lokalizacjaLng). Usunięto listę „Ostatnio dodane wydarzenia” (inne rekordy)."
+    },
+    {
+      "file": "event-aniolki-po-angielsku.html",
+      "url": "https://jestemzgdanska.pl/pl/wydarzenia/aniolki-po-angielsku-168216170?dataFiltra=2026-12-01",
+      "fetchedAt": "2026-12-01T10:23:02.898Z",
+      "httpStatus": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "originalBytes": 182008,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano element main i tylko ten skrypt, który zawiera współrzędne wydarzenia (lokalizacjaLat/lokalizacjaLng). Usunięto listę „Ostatnio dodane wydarzenia” (inne rekordy). Usunięto akapit z numerem komórkowym do zapisów (może być prywatny)."
+    },
+    {
+      "file": "event-bieganie-platne-bez-kwoty.html",
+      "url": "https://jestemzgdanska.pl/pl/wydarzenia/wtorkowe-bieganie-na-zbiorniku-przy-jasien-pkm-163842568?dataFiltra=2026-12-01",
+      "fetchedAt": "2026-12-01T10:30:35.252Z",
+      "httpStatus": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "originalBytes": 178672,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano element main i tylko ten skrypt, który zawiera współrzędne wydarzenia (lokalizacjaLat/lokalizacjaLng). Usunięto listę „Ostatnio dodane wydarzenia” (inne rekordy)."
+    },
+    {
+      "file": "event-jucho-koncert.html",
+      "url": "https://jestemzgdanska.pl/pl/wydarzenia/jucho-157715454?dataFiltra=2026-12-01",
+      "fetchedAt": "2026-12-01T10:30:36.815Z",
+      "httpStatus": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "originalBytes": 182371,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano element main i tylko ten skrypt, który zawiera współrzędne wydarzenia (lokalizacjaLat/lokalizacjaLng). Usunięto listę „Ostatnio dodane wydarzenia” (inne rekordy)."
+    }
+  ]
+}

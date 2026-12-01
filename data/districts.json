@@ -1,0 +1,542 @@
+[
+  {
+    "id": "aniolki",
+    "name": "Aniołki",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3665439,
+    "lon": 18.6291189,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330775"
+  },
+  {
+    "id": "bretowo",
+    "name": "Brętowo",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3741415,
+    "lon": 18.5676576,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905306265"
+  },
+  {
+    "id": "brzezno",
+    "name": "Brzeźno",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.4073023,
+    "lon": 18.6373054,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330776"
+  },
+  {
+    "id": "chelm",
+    "name": "Chełm",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3379912,
+    "lon": 18.6186695,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905343301"
+  },
+  {
+    "id": "jasien",
+    "name": "Jasień",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3400887,
+    "lon": 18.560014,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905343302"
+  },
+  {
+    "id": "kokoszki",
+    "name": "Kokoszki",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.354766,
+    "lon": 18.4911709,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905294143"
+  },
+  {
+    "id": "krakowiec-gorki-zachodnie",
+    "name": "Krakowiec-Górki Zachodnie",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3579642,
+    "lon": 18.7540667,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569275369"
+  },
+  {
+    "id": "letnica",
+    "name": "Letnica",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3895725,
+    "lon": 18.6484108,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330777"
+  },
+  {
+    "id": "matarnia",
+    "name": "Matarnia",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3763473,
+    "lon": 18.5083951,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905306266"
+  },
+  {
+    "id": "mlyniska",
+    "name": "Młyniska",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3782795,
+    "lon": 18.6331321,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330779"
+  },
+  {
+    "id": "nowy-port",
+    "name": "Nowy Port",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3999229,
+    "lon": 18.668784,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330780"
+  },
+  {
+    "id": "oliwa",
+    "name": "Oliwa",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.4087889,
+    "lon": 18.5568465,
+    "sourceUrl": "https://www.openstreetmap.org/node/2906217575"
+  },
+  {
+    "id": "olszynka",
+    "name": "Olszynka",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3366197,
+    "lon": 18.6709054,
+    "sourceUrl": "https://www.openstreetmap.org/node/2911351595"
+  },
+  {
+    "id": "orunia-sw-wojciech-lipce",
+    "name": "Orunia-Św. Wojciech-Lipce",
+    "aliases": [
+      "Orunia-Święty Wojciech-Lipce"
+    ],
+    "kind": "official",
+    "lat": 54.3101047,
+    "lon": 18.6292494,
+    "sourceUrl": "https://www.openstreetmap.org/node/4586135758"
+  },
+  {
+    "id": "orunia-gorna-gdansk-poludnie",
+    "name": "Orunia Górna-Gdańsk Południe",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3129434,
+    "lon": 18.6082649,
+    "sourceUrl": "https://www.openstreetmap.org/node/9228861670"
+  },
+  {
+    "id": "osowa",
+    "name": "Osowa",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.4301317,
+    "lon": 18.4698659,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905277854"
+  },
+  {
+    "id": "piecki-migowo",
+    "name": "Piecki-Migowo",
+    "aliases": [
+      "Morena"
+    ],
+    "kind": "official",
+    "lat": 54.3578437,
+    "lon": 18.5802681,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569227409"
+  },
+  {
+    "id": "przerobka",
+    "name": "Przeróbka",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3576487,
+    "lon": 18.6835926,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905317097"
+  },
+  {
+    "id": "przymorze-male",
+    "name": "Przymorze Małe",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.4091767,
+    "lon": 18.5832127,
+    "sourceUrl": "https://www.openstreetmap.org/node/2906217576"
+  },
+  {
+    "id": "przymorze-wielkie",
+    "name": "Przymorze Wielkie",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.4095245,
+    "lon": 18.5982615,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569252042"
+  },
+  {
+    "id": "rudniki",
+    "name": "Rudniki",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3500434,
+    "lon": 18.6982517,
+    "sourceUrl": "https://www.openstreetmap.org/node/2911351599"
+  },
+  {
+    "id": "siedlce",
+    "name": "Siedlce",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3486881,
+    "lon": 18.6160917,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905343303"
+  },
+  {
+    "id": "stogi",
+    "name": "Stogi",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3611008,
+    "lon": 18.7128242,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569287218"
+  },
+  {
+    "id": "strzyza",
+    "name": "Strzyża",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3869446,
+    "lon": 18.5829104,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330782"
+  },
+  {
+    "id": "suchanino",
+    "name": "Suchanino",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3558049,
+    "lon": 18.6071618,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905343304"
+  },
+  {
+    "id": "srodmiescie",
+    "name": "Śródmieście",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3502045,
+    "lon": 18.6543087,
+    "sourceUrl": "https://www.openstreetmap.org/node/3009670215"
+  },
+  {
+    "id": "ujescisko-lostowice",
+    "name": "Ujeścisko-Łostowice",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3310286,
+    "lon": 18.5844499,
+    "sourceUrl": "https://www.openstreetmap.org/node/4552490204"
+  },
+  {
+    "id": "vii-dwor",
+    "name": "VII Dwór",
+    "aliases": [
+      "Siódmy Dwór"
+    ],
+    "kind": "official",
+    "lat": 54.3880598,
+    "lon": 18.5711949,
+    "sourceUrl": "https://www.openstreetmap.org/node/2908238053"
+  },
+  {
+    "id": "wrzeszcz-dolny",
+    "name": "Wrzeszcz Dolny",
+    "aliases": [
+      "Dolny Wrzeszcz"
+    ],
+    "kind": "official",
+    "lat": 54.3830193,
+    "lon": 18.61511,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569274473"
+  },
+  {
+    "id": "wrzeszcz-gorny",
+    "name": "Wrzeszcz Górny",
+    "aliases": [
+      "Górny Wrzeszcz"
+    ],
+    "kind": "official",
+    "lat": 54.3777703,
+    "lon": 18.6073445,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905330784"
+  },
+  {
+    "id": "wyspa-sobieszewska",
+    "name": "Wyspa Sobieszewska",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3343001,
+    "lon": 18.8785405,
+    "sourceUrl": "https://www.openstreetmap.org/node/402167879"
+  },
+  {
+    "id": "wzgorze-mickiewicza",
+    "name": "Wzgórze Mickiewicza",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3433869,
+    "lon": 18.6083085,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905343305"
+  },
+  {
+    "id": "zaspa-mlyniec",
+    "name": "Zaspa-Młyniec",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3919941,
+    "lon": 18.5974085,
+    "sourceUrl": "https://www.openstreetmap.org/node/2911352904"
+  },
+  {
+    "id": "zaspa-rozstaje",
+    "name": "Zaspa-Rozstaje",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.3988613,
+    "lon": 18.6074495,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569270544"
+  },
+  {
+    "id": "zabianka-wejhera-jelitkowo-tysiaclecia",
+    "name": "Żabianka-Wejhera-Jelitkowo-Tysiąclecia",
+    "aliases": [],
+    "kind": "official",
+    "lat": 54.420412,
+    "lon": 18.5831153,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569266455"
+  },
+  {
+    "id": "zaspa",
+    "name": "Zaspa",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3919941,
+    "lon": 18.5974085,
+    "sourceUrl": "https://www.openstreetmap.org/node/2911352904",
+    "covers": [
+      "zaspa-mlyniec",
+      "zaspa-rozstaje"
+    ],
+    "pointFrom": "zaspa-mlyniec"
+  },
+  {
+    "id": "przymorze",
+    "name": "Przymorze",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.4095245,
+    "lon": 18.5982615,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569252042",
+    "covers": [
+      "przymorze-wielkie",
+      "przymorze-male"
+    ],
+    "pointFrom": "przymorze-wielkie"
+  },
+  {
+    "id": "wrzeszcz",
+    "name": "Wrzeszcz",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3830193,
+    "lon": 18.61511,
+    "sourceUrl": "https://www.openstreetmap.org/node/4569274473",
+    "covers": [
+      "wrzeszcz-dolny",
+      "wrzeszcz-gorny"
+    ],
+    "pointFrom": "wrzeszcz-dolny"
+  },
+  {
+    "id": "orunia",
+    "name": "Orunia",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3239034,
+    "lon": 18.6329388,
+    "sourceUrl": "https://www.openstreetmap.org/node/31531140"
+  },
+  {
+    "id": "swiety-wojciech",
+    "name": "Święty Wojciech",
+    "aliases": [
+      "Św. Wojciech"
+    ],
+    "kind": "colloquial",
+    "lat": 54.2864719,
+    "lon": 18.6381913,
+    "sourceUrl": "https://www.openstreetmap.org/node/31530582"
+  },
+  {
+    "id": "lipce",
+    "name": "Lipce",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3027957,
+    "lon": 18.6313222,
+    "sourceUrl": "https://www.openstreetmap.org/node/31531621"
+  },
+  {
+    "id": "orunia-gorna",
+    "name": "Orunia Górna",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3247964,
+    "lon": 18.6181892,
+    "sourceUrl": "https://www.openstreetmap.org/node/2068644092"
+  },
+  {
+    "id": "mackowy",
+    "name": "Maćkowy",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.303668,
+    "lon": 18.6101031,
+    "sourceUrl": "https://www.openstreetmap.org/node/2913477710"
+  },
+  {
+    "id": "stare-miasto",
+    "name": "Stare Miasto",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3544073,
+    "lon": 18.6500661,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905346863"
+  },
+  {
+    "id": "glowne-miasto",
+    "name": "Główne Miasto",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3484777,
+    "lon": 18.6534817,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905346862"
+  },
+  {
+    "id": "dolne-miasto",
+    "name": "Dolne Miasto",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3421707,
+    "lon": 18.6608919,
+    "sourceUrl": "https://www.openstreetmap.org/node/2911351585"
+  },
+  {
+    "id": "stare-przedmiescie",
+    "name": "Stare Przedmieście",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3450544,
+    "lon": 18.6487679,
+    "sourceUrl": "https://www.openstreetmap.org/node/2911351600"
+  },
+  {
+    "id": "zabianka",
+    "name": "Żabianka",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.4201197,
+    "lon": 18.5756153,
+    "sourceUrl": "https://www.openstreetmap.org/node/2906217579"
+  },
+  {
+    "id": "jelitkowo",
+    "name": "Jelitkowo",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.4240618,
+    "lon": 18.5967674,
+    "sourceUrl": "https://www.openstreetmap.org/node/2906217573"
+  },
+  {
+    "id": "piecki",
+    "name": "Piecki",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3589397,
+    "lon": 18.5873197,
+    "sourceUrl": "https://www.openstreetmap.org/node/1836204780"
+  },
+  {
+    "id": "migowo",
+    "name": "Migowo",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3522027,
+    "lon": 18.574928,
+    "sourceUrl": "https://www.openstreetmap.org/node/1836204782"
+  },
+  {
+    "id": "niedzwiednik",
+    "name": "Niedźwiednik",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3768196,
+    "lon": 18.5657872,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905306268"
+  },
+  {
+    "id": "ujescisko",
+    "name": "Ujeścisko",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3337106,
+    "lon": 18.5911818,
+    "sourceUrl": "https://www.openstreetmap.org/node/2912806403"
+  },
+  {
+    "id": "lostowice",
+    "name": "Łostowice",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.31911,
+    "lon": 18.5918006,
+    "sourceUrl": "https://www.openstreetmap.org/node/31531594"
+  },
+  {
+    "id": "krakowiec",
+    "name": "Krakowiec",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3604017,
+    "lon": 18.7356812,
+    "sourceUrl": "https://www.openstreetmap.org/node/2905317096"
+  },
+  {
+    "id": "gorki-zachodnie",
+    "name": "Górki Zachodnie",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3558071,
+    "lon": 18.771004,
+    "sourceUrl": "https://www.openstreetmap.org/node/31532192"
+  },
+  {
+    "id": "sobieszewo",
+    "name": "Sobieszewo",
+    "aliases": [],
+    "kind": "colloquial",
+    "lat": 54.3443119,
+    "lon": 18.8256616,
+    "sourceUrl": "https://www.openstreetmap.org/node/2925282402"
+  }
+]

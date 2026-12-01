@@ -1,0 +1,192 @@
+# SPEC: „Gdańsk na dziś” v1
+
+Źródło wymagań: [PROMPT_v1.md](PROMPT_v1.md) (dalej „PROMPT”). Ten plik go nie powtarza: ustala kontrakty między modułami i projekt UI. Przy sprzeczności wygrywa PROMPT, a twarde zasady z jego sekcji 2 obowiązują zawsze.
+
+## 1. Zakres
+
+- Cel: plan dnia i propozycje na prawdziwych danych, działające lokalnie po `npm install && npm run dev` (port z `PORT`, domyślnie 3000).
+- Poza v1: konta użytkowników, baza danych, tłumaczenie treści wydarzeń, kanał telefoniczny, rezerwacje, droga powrotna do domu, dokładne rozkłady jazdy.
+- Stack: Node 22+ (ESM, JS + JSDoc), Express 5, cheerio (tylko do HTML), `node --test`. Frontend bez frameworka i bez bundlera. Leaflet i font są serwowane z `node_modules` przez Express (bez CDN). esbuild tylko dla modułu głosu i tylko, jeśli jest konieczny.
+- Przeglądarka łączy się tylko z naszym serwerem i kafelkami OSM (oraz ElevenLabs po włączeniu głosu).
+
+## 2. Moduły
+
+| Plik | Odpowiedzialność |
+|---|---|
+| `server/index.js` | Express, pliki statyczne, montowanie tras, start schedulera; eksportuje `createApp()` bez nasłuchu (do testów) |
+| `server/routes/*.js` | walidacja wejścia i odpowiedzi; bez logiki domenowej |
+| `server/core/http.js` | JEDYNE wyjście do sieci: robots.txt, 1 req/s na host, cache, timeout, User-Agent |
+| `server/core/normalize.js` | schemat (JSDoc), `normalizeActivity`, `parsePrice`, `parsePolishDateTime`, `categorize`, `inferIndoor` |
+| `server/core/time.js` | operacje na czasie Europe/Warsaw, w tym zmiana czasu |
+| `server/core/dedupe.js`, `geo.js`, `geocode.js` | deduplikacja; haversine, dojścia; miejsca → Nominatim z cache |
+| `server/core/store.js` | snapshot w pamięci i na dysku (zapis atomowy), statusy źródeł |
+| `server/core/filter.js` | filtrowanie i ranking, wspólne dla `/api/activities` i planera |
+| `server/core/pipeline.js` | źródła → normalizacja → geokodowanie → deduplikacja → store |
+| `server/core/parseQuery.js` | parser regułowy PL/EN/UK |
+| `server/core/planner.js`, `modifyPlan.js` | czyste funkcje: bez sieci, plików i zegara (`now` jest argumentem) |
+| `server/core/weather.js` | Open-Meteo, cache 30 min |
+| `server/sources/<id>.js` | jeden adapter na źródło, wykrywany automatycznie (bez wspólnego rejestru do edycji) |
+| `server/scheduler.js` | odświeżanie co 3 h; równoległe uruchomienia są łączone w jedno |
+| `scripts/scrape.js` | CLI: `npm run scrape -- [--source=id] [--dry-run]` |
+
+### Adapter źródła
+
+```js
+export default {
+  id: 'nazwa', name: 'Nazwa dla człowieka', homepage: 'https://…',
+  /** @param {{ http: Http, now: Date }} ctx  @returns {Promise<RawActivity[]>} */
+  async fetch(ctx) {},
+  /** Czysta funkcja testowana na fixture. */
+  parse(payload, ctx) {},
+};
+```
+
+- `RawActivity` ma pola schematu z PROMPT §4.2; pominięte pole staje się `null`. Może też zawierać surowe `priceText`, `dateText` i `placeText`, które przetwarza `normalizeActivity`.
+- Rekord bez `title` albo bez `source.url` prowadzącego do strony konkretnego wydarzenia lub miejsca jest odrzucany i liczony w statusie.
+- Adapter korzysta tylko z `ctx.http`, nie geokoduje i nie zapisuje plików. `--dry-run` niczego nie zapisuje i nie geokoduje.
+- Błąd jednego źródła nie przerywa pozostałych. Wynik pusty, gdy poprzednio były rekordy, jest traktowany jak błąd. W obu przypadkach zostają ostatnie dobre rekordy tego źródła.
+
+### `core/http.js`
+
+- Przed pierwszym zapytaniem do hosta pobiera i respektuje robots.txt (także `Crawl-delay`, jeśli dłuższy niż 1 s). Zakaz → `RobotsDisallowedError`. Odpowiedź 4xx dla robots.txt = brak ograniczeń; 5xx albo błąd sieci = nie pobieramy.
+- Najwyżej 1 zapytanie na sekundę na host w całym procesie, też przy przekierowaniach. Timeout 15 s, maks. 2 ponowienia tylko dla 429/5xx i błędów sieci, z poszanowaniem `Retry-After`.
+- User-Agent: `HackathonCityGuide/0.1`. Bez danych osobowych i kontaktowych.
+- Nie obchodzimy logowania, CAPTCHA, blokad botów ani odmów 401/403.
+
+## 3. Dane
+
+Schemat jak w PROMPT §4.2, z dwoma polami dodatkowymi, dzięki którym nie trzeba wymyślać godzin:
+
+- `dateStart`, `dateEnd`: `'YYYY-MM-DD' | null`, daty podane w źródle. Wydarzenie z datą bez godziny ma `start: null` i `dateStart` ustawione. Nigdy nie zapisujemy umownej godziny 00:00.
+- Wydarzenie bez godziny rozpoczęcia pojawia się w „Propozycjach” („godzina: brak danych”), ale nigdy w planie. Wystawa wielodniowa może wejść do planu tylko wtedy, gdy źródło podaje godziny otwarcia.
+
+Ustalenia:
+
+- `openingHours.day`: 0 = niedziela … 6 = sobota (jak `Date#getDay`), czas lokalny.
+- Cena: koszt w planie = `price.max ?? price.min` (ostrożnie, najwyższa znana). `free: true` tylko przy jednoznacznym tekście. „Wstęp wolny dla dzieci” albo „od 0 zł” nie oznacza darmowego wydarzenia.
+- `id`: stabilny skrót z id źródła, URL-a źródła i daty/godziny terminu, żeby każde wystąpienie wydarzenia cyklicznego było osobnym rekordem.
+- `access`: każde pole `true | false | null`; bez `sourceUrl` wszystkie pola są `null`.
+- Każdy wpis w `venues.json` i `districts.json` ma `sourceUrl` (np. obiekt OSM). Współrzędne pochodzą z pobranych danych, a nie z pamięci modelu.
+- Geokoder nie może zmyślać: przyjmujemy tylko wynik w granicach Gdańska (lub Trójmiasta, gdy źródło podaje Sopot lub Gdynię), który odpowiada szukanemu adresowi lub miejscu. W innym razie `null`.
+- Snapshot i cache geokodowania są commitowane, żeby pierwsze uruchomienie miało co pokazać. Zakończone wydarzenia są ukrywane przy odczycie, a UI pokazuje czas pobrania danych.
+
+## 4. Kontrakt API
+
+JSON. Błąd: `{ "error": { "code", "message" } }` z odpowiednim statusem 4xx/5xx, bez stack trace. Limit treści żądania 32 KB.
+
+```js
+/** Params — wspólne dla parse, activities, plan, modify i UI */
+{
+  date: 'YYYY-MM-DD', dateTo: 'YYYY-MM-DD' | null,   // dateTo przy „weekend” / „w tym tygodniu”
+  from: 'HH:MM', to: 'HH:MM',
+  start: { label, lat, lon } | null,
+  budget: number | null,                             // null = bez limitu, 0 = tylko free:true
+  interests: Category[],
+  speedKmh: 4.5 | 3, maxWalkMin: number | null, maxKm: number | null,
+  stepFree: boolean, indoorOnly: boolean
+}
+```
+
+| Endpoint | Odpowiedź |
+|---|---|
+| `GET /api/sources` | `{ lastUpdated, sources: [{ id, name, homepage, ok, lastSuccess, lastAttempt, count, rejected, lastError }] }` |
+| `GET /api/activities?…` | `{ items: Activity[], total, params }`; każdy element ma też `distanceKm` i `walkMin` (`null`, gdy brak współrzędnych lub punktu startu). Poza parametrami z PROMPT przyjmuje `dateTo`, `speed` i `limit` (domyślnie 60) |
+| `POST /api/parse` `{text, lang}` | `{ params, understood: [{ field, text }], notUnderstood: string[], missing: string[] }` |
+| `GET /api/districts` | `{ items: [{ id, name, aliases, lat, lon }] }` dla listy startu w UI |
+| `GET /api/geocode?q` | `{ items: [{ label, lat, lon, kind }] }` |
+| `GET /api/weather?date&from&to` | `{ date, hours: [{ time, temp, precipProb, precip, code }], rainRisk: boolean \| null, rainFrom: 'HH:MM' \| null, source }`; gdy pogoda jest niedostępna, `rainRisk: null` i komunikat |
+| `GET /api/travel?from&to&speed` | `from`/`to` jako `lat,lon`; `{ mode: 'walk' \| 'transit', minutes, estimated: true, distanceKm, transitUrl }` |
+| `POST /api/plan` | `{ items, totalKnownCost, unknownCostCount, warnings, weather, params, planB }` |
+| `POST /api/plan/modify` `{params, command, itemId?, currentItemIds?, excludeIds?}` | to samo co plan + `{ changes, understood: boolean, excludeIds }` |
+| `GET /api/agent/config` | `{ enabled: boolean }` |
+| `GET /api/agent/token` | poświadczenie sesji; 503 bez kluczy |
+
+`warnings` i `changes` to tablice obiektów `{ code, data }`, a nie gotowe zdania. Tłumaczy je frontend.
+
+Elementy planu:
+
+```js
+{ type: 'activity', id, start, end, endEstimated: boolean, activity: Activity, cost: number | null }
+{ type: 'travel', start, end, mode: 'walk' | 'transit', minutes, estimated: true, distanceKm, from, to, transitUrl: string | null }
+{ type: 'break', start, end, kind: 'meal' | 'buffer' }
+```
+
+`planB`: `null` albo `{ items, totalKnownCost, unknownCostCount, warnings }`.
+
+### Zasady filtrowania i planowania
+
+- `stepFree` to preferencja: `true` przed `null`, a `false` jest wykluczane. Brak danych nigdy nie oznacza dostępności. `indoorOnly` jest ścisłe: tylko `indoor === true`.
+- Budżet > 0: odrzuć pozycje o koszcie wyższym niż budżet. Nieznane ceny są dozwolone z oznaczeniem, w planie maks. jedna. Budżet 0: wyłącznie `free === true`, bez nieznanych.
+- Zainteresowania zwiększają ranking, ale nie są filtrem w planie. Gdy pasujących pozycji jest mało, plan dopełniają inne pozycje lub miejsca stałe, z ostrzeżeniem.
+- Gdy data to dziś, okno zaczyna się najwcześniej od `now`. Wydarzenia, które już się zaczęły, nie wchodzą do planu.
+- Wydarzenie bez godziny zakończenia: do planowania przyjmujemy 90 min z `endEstimated: true`. W UI „do ok. HH:MM (szacunek)”. W danych `end` zostaje `null`.
+- Pozycje bez współrzędnych nie wchodzą do planu. Bez punktu startu plan zaczyna się przy pierwszym punkcie, a API dodaje ostrzeżenie.
+- Komunikacja (szacunek): `10 min + odległość × 1,3 / 18 km/h`, w górę do 5 min. Zawsze pokazujemy oznaczenie szacunku.
+- `maxWalkMin` ogranicza pojedyncze dojście pieszo. Dłuższa trasa to odcinek komunikacją, a próg 25 min obowiązuje także wtedy, gdy `maxWalkMin` ma wyższą wartość. `maxKm` ogranicza odległość od punktu startu.
+- Zakres dat: „Propozycje” obejmują cały zakres. Plan dotyczy jednego dnia, tego z najlepszym planem, a API zwraca go w `params.date` z ostrzeżeniem `DAY_CHOSEN`.
+- Plan B jest potrzebny, gdy `rainRisk === true`. Gdy pogoda jest nieznana, plan B nie powstaje, a API zwraca ostrzeżenie.
+- Planer działa deterministycznie: te same dane dają ten sam plan. Pusty plan jest poprawnym wynikiem i ma ostrzeżenie z podpowiedzią, co poluzować.
+- „Zamień” wyklucza odrzuconą pozycję (`excludeIds`). Gdy nie ma zamiennika, API to mówi i nie wstawia przypadkowej pozycji.
+
+## 5. Projekt UI
+
+Tryb Operate: najważniejsze są szybkość, czytelność i zaufanie. Używamy w telefonie, często na zewnątrz i w świetle dziennym, dlatego motyw jest jasny.
+
+### Motyw przewodni: plan jako linia tramwajowa
+
+Plan dnia wygląda jak schemat linii tramwajowej: pionowa linia i ponumerowane przystanki (aktywności). Dojście pieszo to odcinek kropkowany, komunikacja to odcinek ciągły, a przerwa to mniejszy pusty przystanek. Te same numery i rodzaje linii są na mapie, więc łatwo powiązać listę z mapą. To jedyny wyrazisty element; reszta interfejsu jest spokojna. Rodzaj odcinka zawsze jest też opisany tekstem. Linie na mapie są proste i mają opis „schemat, nie dokładna trasa”.
+
+Nie używamy herbu, logo ani identyfikacji wizualnej miasta: aplikacja nie może wyglądać na oficjalny serwis Gdańska.
+
+### Tokeny (`public/css/tokens.css`)
+
+| Token | Wartość | Użycie |
+|---|---|---|
+| `--bg` | `#FBF7F0` | tło strony (ciepła biel) |
+| `--surface` | `#FFFFFF` | karty, pola |
+| `--surface-2` | `#F3ECE0` | paski, tło przełączników |
+| `--ink` | `#12263F` | tekst główny, granat |
+| `--ink-2` | `#45566B` | tekst pomocniczy |
+| `--line` | `#D9CFBF` | dekoracyjne linie podziału |
+| `--control-line` | `#7A7468` | obramowania pól i kontrolek (≥ 3:1) |
+| `--red` / `--red-strong` | `#B3202C` / `#8E1520` | główna akcja, linia planu / hover |
+| `--gold` | `#E8B23A` | tło wybranego elementu i ostrzeżeń z tekstem `--ink`; nigdy kolor tekstu |
+| `--sea` | `#1B4B7A` | linki, odcinki komunikacją, fokus |
+| `--ok` | `#1F6B45` | stany pozytywne, zawsze z tekstem |
+
+- Kontrast par kolorów sprawdza test (`test/contrast.test.js`): tekst ≥ 4,5:1, kontrolki, fokus i grafika znacząca ≥ 3:1. Jeśli para nie przechodzi, zmień wartość tokenu, nie próg.
+- Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px. Promienie: kontrolki 10 px, karty 16 px, chipy w pełni zaokrąglone. Jeden miękki cień tylko dla warstw nad treścią; karty mają cienką linię zamiast cienia.
+- Font: rodzina jest jedna. Najpierw sprawdź w metadanych pakietu, czy Atkinson Hyperlegible Next ma cyrylicę. Jeśli nie, użyj Noto Sans (pakiet npm z podzbiorami latin, latin-ext, cyrillic i cyrillic-ext). Fallback `system-ui, sans-serif`. Skala w rem: 0,875 / 1 / 1,125 / 1,375 / 1,75 / 2,25; tekst podstawowy 1,0625 rem, interlinia 1,55. Godziny i ceny: `tabular-nums`.
+- Cele dotykowe min. 44 × 44 px (tryb prosty: 56 px). Fokus: 3 px `--sea` z odstępem 2 px; na ciemnym lub czerwonym tle dodatkowa biała obwódka.
+- Zaznaczenie tekstu i `caret-color` z palety. Ruch 150–200 ms i tylko przy zmianie stanu; wyłączony przy `prefers-reduced-motion`.
+- Ikony: własne inline SVG, siatka 24 px, kreska 2 px, zaokrąglone końce, zawsze z tekstem. Bez emoji.
+- Zakazane: tekst nad nagłówkiem (eyebrow), kolorowe boczne krawędzie kart, gradientowy tekst, szkło i rozmycia, karty w kartach, kolor jako jedyny nośnik informacji.
+
+### Ekrany
+
+1. **Start** (jedna kolumna, maks. 720 px). Nagłówek: nazwa, przełącznik języka (PL / УКР / EN), „Tryb prosty”. Pod nim H1 „Masz wolny czas? Co dziś robimy?”, duże pole tekstowe z widoczną etykietą i przykładem, wybór dnia (dziś / jutro / weekend / data), wybór startu: lista dzielnic albo „Użyj mojej lokalizacji”, a niżej czerwony przycisk „Pokaż propozycje”. Pod przyciskiem 4 skróty jako zwykłe przyciski z ikoną i tekstem, a nie siatka kart. Skrót od razu pokazuje wyniki. Jeśli nie ma punktu startu, najpierw pojawia się tylko pytanie „Skąd ruszasz?” z dzielnicami, lokalizacją i opcją „Pomiń”. Tekst wpisany w polu ma pierwszeństwo przed kontrolkami, a wynik widać w chipach.
+2. **Wyniki.** Od góry: skrócone pole wyszukiwania, chipy, pasek pogody (z banerem planu B), zakładki „Plan dnia” i „Propozycje”. Od 1024 px dwie kolumny: treść (min. 480 px) i przyklejona mapa na wysokość okna. Na węższych ekranach przełącznik Lista/Mapa; mapa wypełnia dostępną przestrzeń.
+   - Chip to przycisk „etykieta: wartość”. Otwiera edytor w miejscu (popover lub panel pod chipem, nie modal). Enter zatwierdza, Esc zamyka i fokus wraca na chip. Niezrozumiane fragmenty: „Nie zrozumieliśmy: …”.
+   - Nad osią planu: suma, np. „Razem: 40 zł + 1 pozycja bez podanej ceny”, przyciski zmian i „Drukuj plan”. Po zmianie pojawia się krótki opis, co się zmieniło (`aria-live="polite"`) i przycisk „Cofnij”.
+   - Przystanek: godzina, tytuł, miejsce, cena, „Źródło ↗” i „Odpada? Zamień”. Szczegóły (opis, dostępność, telefon) w rozwijanym `<details>`.
+   - Karta propozycji: wszystkie pola z PROMPT §6. Fakty w `<dl>` z etykietami, przycisk „Pokaż na mapie”. „Brak danych” w `--ink-2`, bez kursywy i bez ukrywania.
+   - Lista i mapa są połączone: wybór przystanku centruje marker, a wybór markera przewija do karty i przenosi na nią fokus. Markery działają z klawiatury. Mapa nie jest jedynym źródłem informacji.
+3. **Tryb prosty.** Tekst min. 20 px, tekst czarny na białym, jedna kolumna bez mapy („Pokaż mapę” na żądanie), maks. 3 propozycje, przyciski „Blisko domu?”, „Za darmo?”, „Z ludźmi?” (przełączniki z `aria-pressed`), pełne etykiety, numer telefonu jako duży przycisk.
+4. **Druk.** Tylko plan: tytuł z datą, godziny, miejsca, adresy, dojścia, koszty, telefony i adresy URL źródeł. Min. 16 pt, czarny na białym, pozycje się nie dzielą między strony.
+5. **Stany.** Ładowanie: szkielety o wymiarach treści. Brak wyników: konkretne przyciski, np. „Zwiększ odległość” albo „Usuń limit 20 zł”, tylko te, które mogą coś zmienić. Błąd API: komunikat i „Spróbuj ponownie” z zachowaniem wpisanych danych. Źródło niedostępne: informacja z nazwą źródła i datą ostatnich danych. Mapa się nie ładuje: komunikat, a lista działa.
+6. **Stopka.** Źródła z linkami i czasem aktualizacji, atrybucja OSM i Open-Meteo, informacja „Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska”.
+
+Teksty w trzech językach są w `i18n.js`, a test sprawdza, czy wszystkie języki mają te same klucze. Liczby i daty formatuje `Intl` (z `timeZone: 'Europe/Warsaw'`), liczbę mnogą `Intl.PluralRules`. Treści wydarzeń mają `lang="pl"`, chyba że źródło podaje inny język. Dane ze źródeł wstawiamy przez `textContent`, a link tworzymy tylko z adresu `http(s)`.
+
+Stan zapytania jest w `sessionStorage`, a nie w adresie strony, żeby lokalizacja nie trafiła do URL-a ani historii. O geolokalizację prosimy tylko po kliknięciu.
+
+## 6. Głos (faza 4)
+
+Według PROMPT §7 i aktualnej dokumentacji ElevenLabs. Narzędzia klienta wywołują te same funkcje z `public/js` co przyciski, więc ekran i rozmowa mają ten sam stan. Wymagania dla frontendu: `app.js` udostępnia wewnętrzny moduł `actions.js` z funkcjami `search`, `buildPlan`, `modifyPlan`, `travel`, `weather`, `showOnMap` i `switchView`, które zmieniają UI i zwracają dane.
+
+## 7. Definicja ukończenia
+
+- `npm test` przechodzi, a `npm run dev` uruchamia aplikację, która działa na zapisanym snapshocie także bez dostępu do źródeł.
+- Co najmniej 3 źródła z prawdziwymi rekordami. Losowe rekordy z każdego źródła zgadzają się z ich stronami.
+- Scenariusze z PROMPT §8 są sprawdzone na prawdziwych danych. Wyniki, także negatywne (np. brak darmowych wydarzeń danego dnia), są opisane uczciwie.
+- Zrzuty ekranu (390 px i 1440 px, tryb prosty, druk, język ukraiński) są sprawdzone przez orkiestratora.

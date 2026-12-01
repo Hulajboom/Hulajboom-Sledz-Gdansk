@@ -1,0 +1,280 @@
+{
+  "url": "https://gak.gda.pl/kalendarz-wydarzen/",
+  "fetchedAt": "2026-12-01T10:20:20.302Z",
+  "httpStatus": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "trimmed": true,
+  "notes": "Pola na tym poziomie opisują list.html; pozostałe pliki są opisane w „files”. Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano 8 z 43 kart wydarzeń (razem z linkami); usunięto całe pozostałe karty i ich kontener.",
+  "files": [
+    {
+      "file": "list.html",
+      "url": "https://gak.gda.pl/kalendarz-wydarzen/",
+      "fetchedAt": "2026-12-01T10:20:20.302Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 141352,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano 8 z 43 kart wydarzeń (razem z linkami); usunięto całe pozostałe karty i ich kontener."
+    },
+    {
+      "file": "event-danka-bilety.html",
+      "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny/",
+      "fetchedAt": "2026-12-01T10:21:01.793Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69120,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-tworczy-stol-cykl.html",
+      "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
+      "fetchedAt": "2026-12-01T10:21:03.082Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69616,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko element main. Usunięto akapit z nazwiskiem osoby prowadzącej zajęcia."
+    },
+    {
+      "file": "event-weekend-bez-godziny.html",
+      "url": "https://gak.gda.pl/weekend-mikolajkowy-w-windzie/",
+      "fetchedAt": "2026-12-01T10:26:00.405Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69322,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-piatki-z-klasyka-niedostepna-sala.html",
+      "url": "https://gak.gda.pl/piatki-z-klasyka-cykl-koncertow/",
+      "fetchedAt": "2026-12-01T10:26:01.623Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69228,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-slam-plama.html",
+      "url": "https://gak.gda.pl/slam-w-blokowisku-koniec/",
+      "fetchedAt": "2026-12-01T10:26:04.036Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69910,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-danka-dom-sztuki.html",
+      "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny-2/",
+      "fetchedAt": "2026-12-01T11:02:42.588Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69087,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-cyrk-regula-z-koncem.html",
+      "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
+      "fetchedAt": "2026-12-01T11:02:23.138Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 68463,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main. Usunięto adresy e-mail i numery telefonów."
+    },
+    {
+      "file": "event-zdolna-orunia-regula-bez-konca.html",
+      "url": "https://gak.gda.pl/dolacz-do-zdolnej-oruni/",
+      "fetchedAt": "2026-12-01T11:02:22.118Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 68869,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-pracownia-pierwszy-wtorek.html",
+      "url": "https://gak.gda.pl/otwarta-pracownia-szycia/",
+      "fetchedAt": "2026-12-01T11:02:34.415Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 67495,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-seniorki-wiele-miejsc.html",
+      "url": "https://gak.gda.pl/seniorki-seniory-do-dziela/",
+      "fetchedAt": "2026-12-01T11:02:24.203Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 71798,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main. Usunięto adresy e-mail i numery telefonów."
+    },
+    {
+      "file": "event-kultura-laczy-program.html",
+      "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
+      "fetchedAt": "2026-12-01T11:02:28.389Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 75896,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-tuwim-program-bez-roku.html",
+      "url": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/",
+      "fetchedAt": "2026-12-01T11:02:26.819Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 72310,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main. Usunięto akapit z nazwiskami osób prowadzących."
+    },
+    {
+      "file": "event-mistrzowie-program-godziny.html",
+      "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
+      "fetchedAt": "2026-12-01T11:02:25.138Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 73545,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main. Usunięto akapity z nazwiskami osób prowadzących."
+    },
+    {
+      "file": "event-zgielk-niepelne-godziny.html",
+      "url": "https://gak.gda.pl/zgielk-wystawa-obrazow-filipa-rzodkiewicza/",
+      "fetchedAt": "2026-12-01T11:02:29.407Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 71615,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-obecnosc-godziny-wystawy.html",
+      "url": "https://gak.gda.pl/obecnosc-miejsca-orunia-miedzy-wspomnieniem-a-przyszloscia-wystawa-fotografii-wojciecha-szulca/",
+      "fetchedAt": "2026-12-01T11:02:30.444Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 72070,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-peligro-wystawa-plama.html",
+      "url": "https://gak.gda.pl/peligro-mortal-wystawa-mileny-krasnopiorko/",
+      "fetchedAt": "2026-12-01T11:02:48.615Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 70850,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-pierniki-dwie-tury.html",
+      "url": "https://gak.gda.pl/pierniki-w-plamie/",
+      "fetchedAt": "2026-12-01T11:02:58.646Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 68289,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-komiksy-inna-data-na-karcie.html",
+      "url": "https://gak.gda.pl/spotkania-komiksowe-w-gamie/",
+      "fetchedAt": "2026-12-01T11:02:35.996Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 69577,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-dom-literatury-schody.html",
+      "url": "https://gak.gda.pl/spotkania-wilenskie-rozmowa-z-akvilina-cicenaite/",
+      "fetchedAt": "2026-12-01T11:02:47.063Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 70447,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-wedzarnia-bez-toalety.html",
+      "url": "https://gak.gda.pl/rozswietl-swieta-warsztaty-kreatywne-z-evioont/",
+      "fetchedAt": "2026-12-01T11:02:56.622Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 70036,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main. Usunięto adresy e-mail i numery telefonów. Usunięto całe zdanie o rezygnacji z adresem e-mail."
+    },
+    {
+      "file": "event-skorupka-bez-roku.html",
+      "url": "https://gak.gda.pl/skorupka-spektakl-dla-dzieci-archipelag-mlodego-widza/",
+      "fetchedAt": "2026-12-01T11:03:04.834Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 72277,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-radio-online.html",
+      "url": "https://gak.gda.pl/radio-stogi-wlacza-radio-stogi-connects-%d1%80%d0%b0%d0%b4%d1%96%d0%be-%d1%81%d1%82%d0%be%d0%b3%d0%b8-%d0%be%d0%b1%d1%94%d0%b4%d0%bd%d1%83%d1%94/",
+      "fetchedAt": "2026-12-01T11:02:27.654Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 75926,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "calendar-2026-12.html",
+      "url": "https://gak.gda.pl/kalendarz-wydarzen/",
+      "fetchedAt": "2026-12-01T11:02:19.526Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 141382,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano nazwę miesiąca z linkami do innych miesięcy oraz listę wydarzeń, a w niej 22 z 43 kart."
+    },
+    {
+      "file": "calendar-2027-01.html",
+      "url": "https://gak.gda.pl/kalendarz-wydarzen/?msc=01-2027",
+      "fetchedAt": "2026-12-01T11:02:21.207Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 75091,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano nazwę miesiąca z linkami do innych miesięcy oraz listę wydarzeń, a w niej 3 z 4 kart."
+    },
+    {
+      "file": "event-mikolajkowe-brak-miejsc.html",
+      "url": "https://gak.gda.pl/warsztaty-mikolajkowe/",
+      "fetchedAt": "2026-12-01T12:23:21.696Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 67626,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    },
+    {
+      "file": "event-antropologia-online.html",
+      "url": "https://gak.gda.pl/antropologia-pilota-bezplatne-warsztaty-medioznawcze-online/",
+      "fetchedAt": "2026-12-01T12:23:23.739Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 71204,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG, przyciski udostępniania i atrybuty bez znaczenia dla parsera; HTML zapisany ponownie przez cheerio, pozostałe wartości pól bez zmian. Zachowano tylko element main."
+    }
+  ]
+}
