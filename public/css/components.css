@@ -1213,15 +1213,19 @@ legend.legend {
 
 /* --- Asystent głosowy (ui/pages/aiPage.js) --- */
 
+body[data-view='ai'] .footer {
+  display: none;
+}
+
 .view--ai {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-5);
-  max-width: calc(var(--form-width) + 2 * var(--gutter));
+  max-width: 100%;
   min-height: min(72vh, 38rem);
-  margin-inline: auto;
+  padding-bottom: var(--space-4);
 }
 
 .ai-tagline {
@@ -1753,6 +1757,64 @@ legend.legend {
   box-shadow: var(--ai-focus-glow);
 }
 
+/* Półprzezroczysty, płynnie pojawiający się podgląd informacji profilu w lewym dolnym rogu ekranu AI. */
+.ai-profile-hud {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  max-width: min(26rem, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.ai-profile-hud[hidden] {
+  display: none;
+}
+
+.ai-profile-hud__item {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  opacity: 0.56;
+  animation: ai-hud-in 380ms var(--ease) both;
+}
+
+.ai-profile-hud__item--updated {
+  animation: ai-hud-update 480ms var(--ease) both;
+}
+
+@keyframes ai-hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 0.56;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ai-hud-update {
+  0% {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+
+  50% {
+    opacity: 0.84;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0.56;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ai-transcript {
     scroll-behavior: auto;
@@ -1763,7 +1825,9 @@ legend.legend {
   .ai-dots__dot--3,
   .ai-composer__send:hover:not(:disabled),
   .ai-mic-button:hover,
-  .ai-proposal__actions .button:hover {
+  .ai-proposal__actions .button:hover,
+  .ai-profile-hud__item,
+  .ai-profile-hud__item--updated {
     animation: none;
   }
 }

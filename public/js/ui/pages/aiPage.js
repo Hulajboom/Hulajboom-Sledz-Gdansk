@@ -4,13 +4,16 @@
  * a reszta aplikacji działa bez zmian.
  */
 import * as actions from '../../actions.js';
-import { getAgentConfig } from '../../api.js';
+import { getAgentConfig, parseQuestion } from '../../api.js';
 import { showSection } from '../../flow.js';
-import { getLanguage, t, translate } from '../../i18n.js';
+import { formatPrice, getLanguage, t, translate } from '../../i18n.js';
 import { chooseLanguage } from '../../language.js';
 import { detectSpeechLanguage } from '../../speechLanguage.js';
 import { state, subscribe } from '../../state.js';
-import { createClientTools, createDictation, createVoiceAssistant, REVEAL_CHAR_MS } from '../../voice.js';
+import {
+  computeDurationMinutes, createClientTools, createDictation, createVoiceAssistant,
+  extractPreferences, formatPreferencesContext, mergeParsedPreferences, REVEAL_CHAR_MS,
+} from '../../voice.js';
 import { announce, bind, button, h } from '../dom.js';
 import { icon } from '../icons.js';
 import { message } from '../messages.js';
@@ -30,11 +33,60 @@ const PROPOSAL_OPEN_KEYS = {
   plan: 'ai.proposal.openPlan',
 };
 
-function inspectorContext() {
+function formatDuration(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours > 0 && rest > 0) return t('ai.profile.durationHoursMin', { hours, minutes: rest });
+  if (hours > 0) return t('ai.profile.durationHours', { hours });
+  return t('ai.profile.durationMin', { minutes: rest });
+}
+
+/** Buduje listę widocznych, półprzezroczystych wierszy profilu dla lewego dolnego rogu ekranu AI. */
+function profileHudEntries(prefs) {
+  if (!prefs) return [];
+  const entries = [];
+  if (prefs.district) {
+    entries.push(['start', t('ai.profile.start', { value: prefs.district })]);
+  }
+  if (prefs.interests?.length > 0) {
+    const names = prefs.interests.map((id) => t(`category.${id}`)).join(', ');
+    entries.push(['activity', t('ai.profile.activity', { value: names })]);
+  }
+  if (prefs.from) {
+    const hoursValue = prefs.to ? `${prefs.from}\u2013${prefs.to}` : t('ai.profile.hoursFrom', { from: prefs.from });
+    entries.push(['hours', t('ai.profile.hours', { value: hoursValue })]);
+  }
+  if (prefs.durationMinutes) {
+    entries.push(['duration', t('ai.profile.duration', { value: formatDuration(prefs.durationMinutes) })]);
+  }
+  if (typeof prefs.budget === 'number') {
+    const budgetValue = prefs.budget === 0
+      ? t('profile.freeOnly')
+      : t('profile.upTo', { amount: formatPrice(prefs.budget) });
+    entries.push(['budget', t('ai.profile.budget', { value: budgetValue })]);
+  }
+  const needs = [
+    prefs.slow && t('profile.slow'),
+    prefs.stepFree && t('profile.stepFree'),
+    prefs.indoorOnly && t('profile.indoor'),
+  ].filter(Boolean);
+  if (needs.length > 0) {
+    entries.push(['needs', t('ai.profile.needs', { value: needs.join(', ') })]);
+  }
+  return entries;
+}
+
+function inspectorContext(currentPrefs = null) {
+  const prefs = currentPrefs ?? extractPreferences(state.results?.params ?? state.search?.params, state.profile);
   return [
     `persona: ${t('ai.tagline')}.`,
-    `If details are missing, briefly ask aloud: ${t('ai.prompt1')} ${t('ai.prompt2')} ${t('ai.prompt3')}`,
-    'Always reply aloud by voice. Never switch views automatically; when a tool returns needs_confirmation, ask the user aloud whether they want to switch to the map, list, or plan to see directions or details.',
+    formatPreferencesContext(prefs, state.today),
+    'Track and update 4 key preferences during the conversation: district, time/hours, duration, and activity (plus budget and accessibility needs when mentioned).',
+    'Captured preferences are saved to the user profile automatically and shown live in the bottom-left corner of the screen.',
+    'Keep answers short (2-3 sentences). Ask at most 1-2 short questions at once; never re-ask known preferences.',
+    'As soon as the user mentions a district or activity, call search_activities right away and present at most TOP 3 choices briefly (title, hour, venue, price or missing data) without reading IDs.',
+    'If search_activities returns noResults=true (and dataMissing=false), ask concisely what to change: different hours, different district/place, or different activity — then search again with the updated preferences and present TOP 3.',
+    'Always reply aloud by voice. Never switch views automatically; when a tool returns needs_confirmation, ask the user aloud whether they want to switch to the map, list, or plan.',
   ].join(' ');
 }
 
@@ -432,6 +484,83 @@ export function createAiPage() {
     }
   }
 
+  let livePrefs = extractPreferences(state.results?.params ?? state.search?.params, state.profile);
+  const hudItems = new Map();
+  const profileHud = h('ul', {
+    class: 'ai-profile-hud',
+    'aria-live': 'polite',
+    'aria-label': () => t('ai.profile.label'),
+    hidden: true,
+  });
+
+  function renderProfileHud() {
+    const entries = profileHudEntries(livePrefs);
+    const activeKeys = new Set(entries.map(([key]) => key));
+    for (const [key, item] of [...hudItems.entries()]) {
+      if (!activeKeys.has(key)) {
+        item.li.remove();
+        hudItems.delete(key);
+      }
+    }
+    entries.forEach(([key, text], index) => {
+      let item = hudItems.get(key);
+      if (!item) {
+        const li = h('li', { class: 'ai-profile-hud__item', text });
+        item = { li, text };
+        hudItems.set(key, item);
+      } else if (item.text !== text) {
+        item.text = text;
+        item.li.textContent = text;
+        item.li.classList.remove('ai-profile-hud__item--updated');
+        void item.li.offsetWidth;
+        item.li.classList.add('ai-profile-hud__item--updated');
+      }
+      if (profileHud.children[index] !== item.li) {
+        profileHud.insertBefore(item.li, profileHud.children[index] ?? null);
+      }
+    });
+    profileHud.hidden = entries.length === 0;
+  }
+
+  function syncPrefsFromState() {
+    const base = extractPreferences(state.results?.params ?? state.search?.params, state.profile);
+    const from = base.from ?? livePrefs.from;
+    const to = base.to ?? livePrefs.to;
+    livePrefs = { ...base, from, to, durationMinutes: computeDurationMinutes(from, to) };
+    renderProfileHud();
+  }
+
+  subscribe(['profile', 'search', 'results'], syncPrefsFromState);
+  renderProfileHud();
+
+  let assistant = null;
+  let parsedUserTurns = 0;
+  let pendingTypedText = null;
+
+  async function captureFromMessage(text) {
+    const trimmed = typeof text === 'string' ? text.trim() : '';
+    if (!trimmed) return;
+    try {
+      const parsed = await parseQuestion({
+        text: trimmed,
+        lang: getLanguage(),
+        ...(state.today ? { selectedDate: state.today } : {}),
+      });
+      const merged = mergeParsedPreferences(parsed, {
+        currentPrefs: livePrefs,
+        currentProfile: state.profile,
+        text: trimmed,
+      });
+      if (merged.changed) {
+        livePrefs = merged.preferences;
+        renderProfileHud();
+        assistant?.sendContext(formatPreferencesContext(livePrefs, state.today));
+      }
+    } catch {
+      // Cichy odczyt preferencji z wypowiedzi nie przerywa rozmowy.
+    }
+  }
+
   const dictation = createDictation({ onChange: renderDictation });
 
   function render(next) {
@@ -444,6 +573,18 @@ export function createAiPage() {
     if (!hintsDismissed && (next.liveUser || next.transcript.some(({ role }) => role === 'user'))) {
       hintsDismissed = true;
       syncComposer();
+    }
+
+    const userTurns = next.transcript.filter(({ role }) => role === 'user');
+    if (userTurns.length < parsedUserTurns) parsedUserTurns = userTurns.length;
+    while (parsedUserTurns < userTurns.length) {
+      const spoken = userTurns[parsedUserTurns].text;
+      parsedUserTurns += 1;
+      if (pendingTypedText !== null && spoken.trim() === pendingTypedText) {
+        pendingTypedText = null;
+      } else {
+        captureFromMessage(spoken);
+      }
     }
 
     syncStatusDisplay();
@@ -490,10 +631,17 @@ export function createAiPage() {
     if (previousStatus !== next.status && next.status === 'error') announce(statusText(next));
   }
 
-  const tools = createClientTools({ confirmView: showProposal });
+  const tools = createClientTools({
+    confirmView: showProposal,
+    onPreferencesChange: (prefs) => {
+      livePrefs = prefs;
+      renderProfileHud();
+      assistant?.sendContext(formatPreferencesContext(prefs, state.today));
+    },
+  });
   const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
-  const assistant = createVoiceAssistant(
-    { onChange: render, context: inspectorContext },
+  assistant = createVoiceAssistant(
+    { onChange: render, context: () => inspectorContext(livePrefs) },
     { tools, revealMs: reducedMotion ? 0 : REVEAL_CHAR_MS },
   );
 
@@ -524,6 +672,8 @@ export function createAiPage() {
           hintsDismissed = true;
           textInput.value = '';
           syncComposer();
+          pendingTypedText = text;
+          captureFromMessage(text);
           assistant.startWithText(text);
         },
       },
@@ -559,6 +709,7 @@ export function createAiPage() {
     h('h2', { id: 'ai-title', class: 'ai-tagline', tabindex: '-1', text: () => t('ai.tagline') }),
     disabledNotice,
     panel,
+    profileHud,
   );
-  return { element };
+  return { element, refresh: renderProfileHud };
 }
