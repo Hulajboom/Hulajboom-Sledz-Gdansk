@@ -6,7 +6,7 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 
 ## Stan na 2026-12-01
 
-Tabela pokazuje stan main, nie kod z niepołączonych gałęzi. Gałąź michu/dokonczenie jest 2 commity przed main; według issue #25 zawiera współrzędne dla 63/76 wydarzeń oraz szkice podstron. Nie ma jeszcze PR-u ani zgody na scalenie.
+Tabela pokazuje stan main, nie kod z niepołączonych gałęzi. Gałąź michu/dokonczenie ma 2 własne commity i jest 10 commitów za main; według issue #25 zawiera współrzędne dla 63/76 wydarzeń oraz szkice podstron. Nie ma jeszcze PR-u ani zgody na scalenie.
 
 | # | Zadanie | Poziom | Po | Status na main |
 |---|---|---|---|---|
