@@ -42,29 +42,47 @@ export function createCalendarPage() {
     else focusQuietly(heading);
   }
 
+  /** Link „Szczegóły” do strony wydarzenia albo zwykły tekst, gdy poprawnego adresu nie ma. */
+  function createDetails(event, titleId) {
+    const link = externalLink(
+      event.source?.url,
+      { class: 'link saved-event__details', 'aria-describedby': titleId },
+      h('span', { text: () => t('calendar.details') }),
+      h('span', { class: 'visually-hidden', lang: 'pl', text: `– ${event.source?.name ?? ''}` }),
+    );
+    return link ?? h('span', { class: 'no-data', text: () => t('calendar.noLink') });
+  }
+
   function createItem(event) {
     const titleId = `saved-${event.id}`;
     const place = [event.venueName, event.address].filter(Boolean).join(', ');
     const date = (day) => formatDays({ date: day, dateTo: null }, getLanguage(), { today: state.today });
     return h(
       'li',
-      { class: 'card' },
-      h('h3', { id: titleId, class: 'card__title', lang: 'pl', text: event.title }),
-      finalDay(event) < state.today && h('p', { class: 'selected-label', text: () => t('calendar.past') }),
-      h('p', { class: 'tabular', text: () => whenText(event, getLanguage(), state.today) }),
+      { class: 'card saved-event' },
+      h('h3', { id: titleId, class: 'saved-event__title', lang: 'pl', text: event.title }),
+      h(
+        'p',
+        { class: 'saved-event__when' },
+        h('span', { class: 'tabular', text: () => whenText(event, getLanguage(), state.today) }),
+        finalDay(event) < state.today && h('span', { class: 'saved-event__past', text: () => t('calendar.past') }),
+      ),
       place ? h('p', { lang: 'pl', text: place }) : h('p', { class: 'no-data', text: () => t('fact.noData') }),
-      h('p', { class: 'hint', text: () => t('calendar.mayChange', { date: date(event.savedOn) }) }),
+      h('p', { class: 'saved-event__note', text: () => t('calendar.mayChange', { date: date(event.savedOn) }) }),
       h(
         'div',
-        { class: 'card__actions' },
+        { class: 'saved-event__actions' },
+        createDetails(event, titleId),
+        event.source?.name && h('span', {
+          class: 'saved-event__source', lang: 'pl', title: event.source.name, 'aria-hidden': 'true', text: event.source.name,
+        }),
         button({
           label: () => t('calendar.remove'),
           icon: 'close',
-          class: 'button button--secondary saved-event__remove',
+          class: 'button button--secondary button--small saved-event__remove',
           'aria-describedby': titleId,
           on: { click: () => remove(event.id) },
         }),
-        externalLink(event.source.url, {}, h('span', { text: () => t('plan.source') }), h('span', { text: `: ${event.source.name}` })),
       ),
     );
   }
