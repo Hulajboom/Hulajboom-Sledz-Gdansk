@@ -1,0 +1,83 @@
+import { formatDays } from '../dates.js';
+import { formatKm, formatPrice, getLanguage, t } from '../i18n.js';
+import { DAY_END, DAY_START, isAllDay } from '../query.js';
+import { h } from './dom.js';
+import { message, quotes } from './messages.js';
+import { startLabel } from './startPicker.js';
+
+const SLOW_SPEED_KMH = 3;
+
+function timeText({ from, to }) {
+  const end = to ?? DAY_END;
+  if (end === DAY_END) return t('summary.timeFrom', { from });
+  return (from ?? DAY_START) === DAY_START ? t('summary.timeTo', { to: end }) : `${from}–${end}`;
+}
+
+function needs({ indoorOnly, stepFree, speedKmh }) {
+  return [
+    indoorOnly && 'summary.indoorOnly',
+    stepFree && 'summary.stepFree',
+    speedKmh === SLOW_SPEED_KMH && 'summary.slow',
+  ].filter(Boolean);
+}
+
+function item(label, value, valueProps = {}) {
+  return h(
+    'li',
+    {},
+    h('span', { class: 'summary__label', text: () => `${t(label)} ` }),
+    h('span', { class: 'summary__value tabular', ...valueProps, text: value }),
+  );
+}
+
+/**
+ * Opis wyszukiwania, tylko do czytania. Pokazuje to, co naprawdę zostało zastosowane.
+ *
+ * @param {import('../query.js').Params} params
+ * @param {import('../query.js').Start | null} start API nie odsyła nazwy, więc bierzemy ją stąd
+ * @param {string} today
+ */
+export function createSummary(params, start, today) {
+  const { date, dateTo, budget, maxKm, interests } = params;
+  const list = (keys) => keys.map((key) => t(key)).join(', ');
+  const needKeys = needs(params);
+  return h(
+    'ul',
+    { class: 'summary', role: 'list', 'aria-label': () => t('summary.label') },
+    item('summary.days', () => formatDays({ date, dateTo }, getLanguage(), { today, weekday: dateTo ? 'short' : 'long' })),
+    !isAllDay(params) && item('summary.time', () => timeText(params)),
+    item(
+      'summary.start',
+      () => (start ? startLabel(start) : t('summary.noStart')),
+      { lang: () => (start?.label ? 'pl' : null) },
+    ),
+    start && maxKm !== null
+      && item('summary.distance', () => t('summary.maxKm', { distance: formatKm(maxKm, getLanguage()) })),
+    budget !== null && item('summary.budget', () => (
+      budget === 0 ? t('summary.freeOnly') : t('summary.maxPrice', { amount: formatPrice(budget, getLanguage()) })
+    )),
+    interests.length > 0
+      && item('summary.interests', () => list(interests.map((name) => `category.${name}`)).toLocaleLowerCase(getLanguage())),
+    needKeys.length > 0 && item('summary.needs', () => list(needKeys)),
+  );
+}
+
+/**
+ * Uwagi nad wynikami: czego nie zrozumieliśmy i czego lista nie uwzględnia.
+ *
+ * @param {import('../state.js').Query} query `maxWalkMin` jest tylko tutaj, bo trasa go nie zna
+ * @param {import('../query.js').Params} params
+ */
+export function createNotices({ notUnderstood, unclear, noDetails, params: { maxWalkMin } }, params) {
+  const distance = () => formatKm(params.maxKm, getLanguage());
+  return [
+    notUnderstood.length > 0
+      && message('info', h('p', { text: () => t('notice.notUnderstood') }), quotes(notUnderstood)),
+    unclear.length > 0 && message('info', h('p', { text: () => t('notice.unclear') }), quotes(unclear)),
+    noDetails && message('info', h('p', { text: () => t('notice.noDetails') })),
+    !params.start && params.maxKm !== null
+      && message('warning', h('p', { text: () => t('notice.noStart', { distance: distance() }) })),
+    maxWalkMin !== null
+      && message('warning', h('p', { text: () => t('notice.walkLimit', { count: maxWalkMin }) })),
+  ].filter(Boolean);
+}

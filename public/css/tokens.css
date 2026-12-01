@@ -1,0 +1,122 @@
+/*
+ * Jedyne miejsce z kolorami, odstępami i rozmiarami (SPEC §5).
+ * Kontrast par kolorów sprawdza test/contrast.test.js.
+ */
+:root {
+  color-scheme: light;
+
+  /* Kolory */
+  --bg: #FBF7F0;
+  --surface: #FFFFFF;
+  --surface-2: #F3ECE0;
+  --ink: #12263F;
+  --ink-2: #45566B;
+  --line: #D9CFBF;
+  --control-line: #7A7468;
+  --red: #B3202C;
+  --red-strong: #8E1520;
+  --gold: #E8B23A;
+  --sea: #1B4B7A;
+  --ok: #1F6B45;
+  /* Tekst na czerwonym i granatowym tle oraz obwódka znaczników. */
+  --on-dark: #FFFFFF;
+
+  /* Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Promienie */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-full: 999px;
+
+  /* Tekst */
+  --font: 'Noto Sans Variable', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-body: 1.0625rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-body: 1.55;
+  --tracking-title: -0.015em;
+  --prose: 70ch;
+
+  /* Linie, fokus i ikony */
+  --border: 1px;
+  --border-strong: 2px;
+  --focus-width: 3px;
+  --focus-gap: 2px;
+  --underline: 1px;
+  --underline-strong: 2px;
+  --underline-gap: 0.2em;
+  --icon-sm: 1.25rem;
+  --icon: 1.5rem;
+  --icon-stroke: 2px;
+
+  /* Układ */
+  --target: 2.75rem;
+  --target-primary: 3.25rem;
+  --gutter: var(--space-4);
+  --header: 4rem;
+  --switch: 4.25rem;
+  --form-width: 45rem;
+  --content-min: 30rem;
+  --content-max: 44rem;
+  --select-min: 14rem;
+  --date-width: 14rem;
+  --map-min: 24rem;
+  --textarea-min: 9.5rem;
+  --brand-width: 2.5rem;
+  --brand-height: 1.25rem;
+  --brand-stroke: 3px;
+
+  /* Mapa */
+  --marker: 1.125rem;
+  --marker-selected: 1.625rem;
+  --marker-outline: 3px;
+  --marker-ring: 3px;
+
+  /* Cień tylko dla warstw nad treścią */
+  --shadow: 0 4px 16px rgb(18 38 63 / 0.18);
+
+  /* Ruch tylko przy zmianie stanu */
+  --motion-fast: 150ms;
+  --motion: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --press: 0.98;
+
+  /* Warstwy */
+  --z-map: 0;
+  --z-choice: 1;
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-skip: 30;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gutter: var(--space-5);
+    --textarea-min: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0s;
+    --motion: 0s;
+    --press: 1;
+  }
+}
