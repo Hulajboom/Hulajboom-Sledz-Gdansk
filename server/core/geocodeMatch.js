@@ -95,18 +95,50 @@ function withoutCity(text) {
   return nameKey(text).replace(CITY_WORDS, ' ').replace(/\s+/g, ' ').trim();
 }
 
-function addressTarget(address, isDistrict, city) {
+/** Dzielnica zapisana razem z miastem: „Gdańsk Zaspa”, „Gdańsk-Brzeźno”. */
+const CITY_PREFIX = /^(?:gdańsk|gdansk|sopot|gdynia)(?:\s*[-–]\s*|\s+)/i;
+
+/**
+ * Jedyna ulica z adresu, z numerem albo bez. Pomija miasto, kod, dzielnice (także po nazwie
+ * miasta) i szczegóły budynku. Inny nieznany fragment może być inną miejscowością, więc `null`.
+ *
+ * @returns {{ text: string, road: string[], houseNumber: string | null } | null}
+ */
+function readStreet(address, isDistrict, city) {
   if (!city) return null;
   let street = null;
   for (const part of address.replace(/\b\d{2}-\d{3}\b/g, ',').split(/[,;()]/)) {
     const text = part.trim().replace(/\s+(gdańsk|sopot|gdynia)$/i, '');
     const detail = BUILDING_DETAIL.test(nameKey(text));
-    if (!withoutCity(text) || detail || isDistrict(text)) continue;
+    if (!withoutCity(text) || detail || isDistrict(text) || isDistrict(text.replace(CITY_PREFIX, ''))) continue;
+    if (street) return null;
     const match = HOUSE_NUMBER.exec(text);
-    if (!match || street) return null;
-    street = { text, road: roadWords(match[1]), houseNumber: houseKey(match[2]) };
+    street = match
+      ? { text, road: roadWords(match[1]), houseNumber: houseKey(match[2]) }
+      : { text, road: roadWords(text), houseNumber: null };
   }
-  if (!street || street.road.length === 0) return null;
+  return street && street.road.length > 0 ? street : null;
+}
+
+/**
+ * Czy dwa adresy ze źródeł mogą być tym samym budynkiem: to samo miasto i ulica oraz ten sam
+ * numer. Adres bez numeru („Targ Rakowy, Gdańsk”) nie przeczy żadnemu numerowi na tej ulicy.
+ * Adresy, których nie da się odczytać, porównujemy jako tekst.
+ *
+ * @param {string} a
+ * @param {string} b
+ * @param {(text: string) => boolean} isDistrict
+ */
+export function isSameBuilding(a, b, isDistrict) {
+  const [first, second] = [a, b].map((address) => ({ city: findCity(address), ...readStreet(address, isDistrict, findCity(address)) }));
+  if (!first.road || !second.road) return nameKey(a) === nameKey(b);
+  if (first.city !== second.city || first.road.join(' ') !== second.road.join(' ')) return false;
+  return first.houseNumber === null || second.houseNumber === null || first.houseNumber === second.houseNumber;
+}
+
+function addressTarget(address, isDistrict, city) {
+  const street = readStreet(address, isDistrict, city);
+  if (!street?.houseNumber) return null;
 
   const { text, road, houseNumber } = street;
   return {
