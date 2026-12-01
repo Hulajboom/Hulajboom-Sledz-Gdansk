@@ -1,7 +1,6 @@
 import { hasPoint } from '../facts.js';
-import {
-  selectActivity, showInList, showOnMap, showQuestion, showSection, switchLayout,
-} from '../flow.js';
+import { showOnMap, switchView } from '../actions.js';
+import { selectActivity, showInList, showQuestion, showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
 import { state, subscribe } from '../state.js';
@@ -113,7 +112,7 @@ export function createResultsView() {
   function layoutButton(layout, label) {
     return h(
       'button',
-      { type: 'button', class: 'toggle', on: { click: () => switchLayout(layout) } },
+      { type: 'button', class: 'toggle', on: { click: () => switchView(layout) } },
       icon('check'),
       icon(layout),
       h('span', { text: label }),

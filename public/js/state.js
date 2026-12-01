@@ -41,6 +41,10 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {{ status: 'loading' | 'ready' | 'error', items: { id: string, name: string, lat: number, lon: number }[] }} districts
  * @property {Results} results
  * @property {'list' | 'map'} layout widok wyników na wąskim ekranie
+ * @property {'plan' | 'list' | 'map'} resultsView aktywna zakładka wyników
+ * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} plan
+ * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} weather
+ * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} travel
  * @property {string | null} selectedId pozycja wybrana na liście lub mapie
  * @property {{ target: 'map' | 'card', id: string } | null} reveal co trzeba teraz pokazać
  */
@@ -68,6 +72,10 @@ export const state = {
   districts: { status: 'loading', items: [] },
   results: NO_RESULTS,
   layout: 'list',
+  resultsView: 'list',
+  plan: { status: 'idle', data: null, error: null },
+  weather: { status: 'idle', data: null, error: null },
+  travel: { status: 'idle', data: null, error: null },
   selectedId: null,
   reveal: null,
 };
