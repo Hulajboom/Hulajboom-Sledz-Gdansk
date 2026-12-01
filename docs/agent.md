@@ -1,6 +1,6 @@
 # Asystent głosowy
 
-> **Status 1.12.2026 — decyzja w toku:** Issue [#23](https://github.com/Hulajboom/Aplikacja/issues/23) ponownie otworzyło pytanie o robots.txt i używanie wspólnego klucza. Nie uruchamiaj `npm run agent:setup` ani nie rozsyłaj wspólnego klucza, dopóki zespół nie podejmie decyzji. Klucze trzymaj wyłącznie w lokalnym, ignorowanym przez Git pliku `.env`; nie umieszczaj ich w Issues, repozytorium ani zrzutach ekranu.
+> **Status 1.12.2026 — decyzja w toku:** Issue [#23](https://github.com/Hulajboom/Aplikacja/issues/23) ponownie otworzyło pytanie o robots.txt i używanie wspólnego klucza. Nie uruchamiaj `npm run agent:setup` ani nie rozsyłaj wspólnego klucza, dopóki Mikołaj — upoważniony przez zespół — nie zapisze decyzji w #23. Klucze trzymaj wyłącznie w lokalnym, ignorowanym przez Git pliku `.env`; nie umieszczaj ich w Issues, repozytorium ani zrzutach ekranu.
 
 ## Konfiguracja
 
