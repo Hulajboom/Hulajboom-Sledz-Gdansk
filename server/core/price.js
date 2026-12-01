@@ -32,8 +32,8 @@ const NOT_A_PRICE = /\b(?:nagrod|wygra|pul[aie]\b|dofinansow|budzet|stypend|gran
 
 const FREE_WORD = '(?:bezplatn(?:y|a|e|ie|ych)|darmow(?:y|a|e|ych)|nieodplatn(?:y|a|e|ie)|za darmo|gratis|bez oplat|bez oplaty|free)';
 const EVENT_WORD = '(?:wstep|wejscie|udzial|uczestnictwo|wydarzeni\\w+|imprez\\w+|koncert\\w*|warsztat\\w*|zajecia|spotkani\\w+|wyklad\\w*|spektakl\\w*|seans\\w*|pokaz\\w*|projekcj\\w+|prelekcj\\w+|wystaw\\w+|spacer\\w*|zwiedzani\\w+|bilety|wejsciowki|entry|admission)';
-// Po przymiotniku nie może stać inny rzeczownik („wstęp i bezpłatny napój”).
-const PHRASE_END = '(?=\\s*$|\\s+(?:dla|na|do|w|we|od|po|przy|pod|z|za|i|oraz|ale|a|jednak|obowiazuj\\w+|wymagan\\w+|zapis\\w+|dzieki)\\b)';
+// Po przymiotniku nie może stać inny rzeczownik („wstęp i bezpłatny napój”, „bezpłatne zapisy”).
+const PHRASE_END = '(?=\\s*$|\\s+(?:dla|na|do|w|we|od|po|przy|pod|z|za|i|oraz|ale|a|jednak|obowiazuj\\w+|wymagan\\w+|dzieki)\\b)';
 /** Dopuszczalne słowa między wydarzeniem a ceną: „wstęp na wszystkie koncerty jest wolny”. */
 const DETAILS = '(?:\\s+(?:na|do|w)\\s+\\w+(?:\\s+\\w+)?)?(?:\\s+(?:dla\\s+\\w+|jest|sa|calkowicie))*';
 const FREE_PHRASES = new RegExp([

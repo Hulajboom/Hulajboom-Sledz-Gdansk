@@ -156,6 +156,16 @@ test('cena: warunki, zaprzeczenia i inne darmowe rzeczy nie oznaczają darmowego
   assertPrices(null, [['od 0 zł', 0], ['0–20 zł', 0, 20], ['wstęp wolny, warsztaty 20 zł', null, 20], ['Wstęp wolny - warsztaty 20 zł', null, 20]]);
 });
 
+test('cena: bezpłatne zapisy nie oznaczają bezpłatnego wydarzenia', () => {
+  assertPrices(null, [
+    'Bezpłatne zapisy', 'darmowe zapisy', 'Obowiązują bezpłatne zapisy', 'Bezpłatne zapisy online',
+  ].map((text) => [text, null, null]));
+  assertPrices(false, [['Bezpłatne zapisy; 20 zł', 20, 20]]);
+  assertPrices(true, [
+    'bezpłatny, zapisy', 'Wstęp wolny, obowiązują zapisy', 'Wstęp bezpłatny, bezpłatne zapisy',
+  ].map((text) => [text, 0, 0]));
+});
+
 test('cena: kwoty, przedziały i zapis liczb', () => {
   assertPrices(false, [
     ['20 zł', 20, 20], ['20zł', 20, 20], ['20 PLN', 20, 20], ['PLN 20', 20, 20], ['20,- zł', 20, 20], ['20 złotych', 20, 20],
