@@ -32,49 +32,74 @@ function contrast(a, b) {
   return (light + 0.05) / (dark + 0.05);
 }
 
+/** Najciemniejsze miejsca gradientu i baniek. Reszta tła strony leży między nimi a --bg. */
+const GLOWS = ['glow-aqua', 'glow-blue', 'glow-mint', 'bubble'];
+
 /** [opis, kolor na wierzchu, tła, próg] */
 const PAIRS = [
-  ['tekst główny', 'ink', ['bg', 'surface', 'surface-2'], TEXT],
-  ['tekst na wybranym elemencie, ostrzeżeniu i zaznaczeniu', 'ink', ['gold'], TEXT],
-  ['tekst pomocniczy, „brak danych”, podpowiedzi i placeholder', 'ink-2', ['bg', 'surface'], TEXT],
+  ['tekst główny', 'ink', ['bg', ...GLOWS, 'surface', 'surface-2'], TEXT],
+  ['tekst na wybranym elemencie, ostrzeżeniu i zaznaczeniu', 'ink', ['aqua', 'gold'], TEXT],
+  ['tekst pomocniczy, „brak danych”, podpowiedzi i placeholder', 'ink-2', ['bg', ...GLOWS, 'surface'], TEXT],
   ['zajęty przycisk', 'ink-2', ['surface-2'], TEXT],
-  ['linki i przyciski bez tła, także po najechaniu', 'sea', ['bg', 'surface', 'surface-2'], TEXT],
-  ['link i przycisk bez tła w chwili kliknięcia', 'red-strong', ['bg', 'surface', 'surface-2'], TEXT],
-  ['„Zapytaj AI”: tekst, także po najechaniu i kliknięciu', 'on-dark', ['sea', 'ink'], TEXT],
-  ['„Zapytaj AI” wobec tła strony', 'sea', ['bg'], GRAPHICS],
-  ['„Zapytaj AI” po najechaniu i kliknięciu wobec tła strony', 'ink', ['bg'], GRAPHICS],
-  ['biała obwódka fokusu wobec „Zapytaj AI”', 'on-dark', ['sea', 'ink'], GRAPHICS],
-  ['nagłówek: nazwa i języki, także po najechaniu i kliknięciu', 'on-dark', ['ink', 'sea'], TEXT],
-  ['nagłówek: wybrany język', 'ink', ['gold'], TEXT],
-  ['nagłówek: obramowanie języków, także po najechaniu, i fokus', 'on-dark', ['ink', 'sea'], GRAPHICS],
-  ['nagłówek: linia tramwajowa i tło wybranego języka', 'gold', ['ink'], GRAPHICS],
-  ['ikona strony', 'sea', ['bg'], GRAPHICS],
-  ['menu: tekst pozycji, także po najechaniu i wybranej', 'ink', ['bg', 'surface-2'], TEXT],
-  ['menu: pasek wybranej pozycji', 'ink', ['surface-2', 'bg'], GRAPHICS],
-  ['menu: fokus na wybranej pozycji', 'sea', ['surface-2'], GRAPHICS],
-  ['pasek rozmowy: ramka', 'ink', ['bg', 'surface'], GRAPHICS],
+  ['linki i przyciski bez tła, także po najechaniu', 'sea', ['bg', ...GLOWS, 'surface', 'surface-2'], TEXT],
+  ['link i przycisk bez tła w chwili kliknięcia', 'sea-strong', ['bg', ...GLOWS, 'surface', 'surface-2'], TEXT],
+  ['nazwa i języki', 'ink', ['bg', ...GLOWS, 'surface-2', 'aqua'], TEXT],
+  ['znak w nagłówku', 'sea', ['bg', ...GLOWS, 'surface'], GRAPHICS],
+  ['ikona strony', 'sea', ['bg', ...GLOWS], GRAPHICS],
+  ['menu: tekst pozycji po najechaniu', 'ink', ['surface-2'], TEXT],
+  ['menu: wybrana pozycja', 'on-dark', ['sea-bright', 'sea'], TEXT],
+  ['menu: fokus na wybranej pozycji', 'on-dark', ['sea-bright', 'sea'], GRAPHICS],
   ['podpis wybranego znacznika: ramka', 'red', ['surface'], GRAPHICS],
-  ['błąd pola', 'red', ['bg'], TEXT],
+  ['błąd pola', 'red', ['bg', ...GLOWS], TEXT],
   ['potwierdzone udogodnienie', 'ok', ['surface'], TEXT],
-  ['główny przycisk', 'on-dark', ['red'], TEXT],
-  ['główny przycisk: najechanie i kliknięcie', 'on-dark', ['red-strong'], TEXT],
+  ['główny przycisk i „Zapytaj AI”', 'on-dark', ['sea-bright', 'sea'], TEXT],
+  ['główny przycisk: najechanie i kliknięcie', 'on-dark', ['sea', 'sea-strong'], TEXT],
   ['zajęty główny przycisk i podpis startu na mapie', 'on-dark', ['ink-2', 'ink'], TEXT],
 
-  ['obramowanie kontrolek, komunikatów i podpisu znacznika', 'control-line', ['bg', 'surface', 'surface-2'], GRAPHICS],
-  ['obramowanie kontrolki: najechanie i kliknięcie', 'ink', ['bg', 'surface', 'surface-2'], GRAPHICS],
-  ['obramowanie klikniętego pola', 'sea', ['bg', 'surface'], GRAPHICS],
-  ['obramowanie wybranego elementu wobec jego tła i strony', 'ink', ['gold', 'bg', 'surface'], GRAPHICS],
-  ['obramowanie pola z błędem, komunikatu o błędzie i wybranej karty', 'red', ['bg', 'surface'], GRAPHICS],
+  ['obramowanie kontrolek, komunikatów i podpisu znacznika', 'control-line', ['bg', ...GLOWS, 'surface', 'surface-2'], GRAPHICS],
+  ['obramowanie kontrolki: najechanie i kliknięcie', 'ink', ['bg', ...GLOWS, 'surface', 'surface-2'], GRAPHICS],
+  ['obramowanie klikniętego pola', 'sea', ['bg', ...GLOWS, 'surface'], GRAPHICS],
+  ['obramowanie wybranego elementu wobec jego tła i strony', 'sea', ['aqua', 'bg', ...GLOWS, 'surface'], GRAPHICS],
+  ['obramowanie pola z błędem, komunikatu o błędzie i wybranej karty', 'red', ['bg', ...GLOWS, 'surface'], GRAPHICS],
   ['ikona błędu', 'red', ['surface'], GRAPHICS],
-  ['główny przycisk wobec tła strony', 'red', ['bg'], GRAPHICS],
-  ['główny przycisk po najechaniu i zajęty wobec tła strony', 'red-strong', ['bg'], GRAPHICS],
-  ['ozdobna linia nad tytułem', 'red', ['bg'], GRAPHICS],
-  ['fokus', 'sea', ['bg', 'surface', 'surface-2'], GRAPHICS],
-  ['fokus wobec białej obwódki na czerwonym przycisku i mapie', 'sea', ['on-dark'], GRAPHICS],
-  ['biała obwódka fokusu wobec czerwonego przycisku', 'on-dark', ['red', 'red-strong'], GRAPHICS],
+  ['główny przycisk wobec tła strony (górna część)', 'sea-bright', ['bg', ...GLOWS], GRAPHICS],
+  ['główny przycisk wobec tła strony', 'sea', ['bg', ...GLOWS], GRAPHICS],
+  ['główny przycisk po najechaniu i zajęty wobec tła strony', 'sea-strong', ['bg', ...GLOWS], GRAPHICS],
+  ['fokus', 'sea', ['bg', ...GLOWS, 'surface', 'surface-2'], GRAPHICS],
+  ['fokus wobec białej obwódki na niebieskim przycisku i mapie', 'sea', ['on-dark'], GRAPHICS],
+  ['biała obwódka fokusu wobec głównego przycisku', 'on-dark', ['sea-bright', 'sea', 'sea-strong'], GRAPHICS],
   ['znacznik wobec białego obrysu', 'sea', ['on-dark'], GRAPHICS],
   ['wybrany znacznik i pierścień wobec białego obrysu', 'red', ['on-dark'], GRAPHICS],
   ['znacznik startu wobec białego obrysu', 'ink', ['on-dark'], GRAPHICS],
+];
+
+/** Półprzezroczyste białe tła: nazwa → [r, g, b, krycie]. Liczy się pierwsza, główna definicja. */
+const glass = new Map();
+for (const [, name, ...parts] of tokensCss.matchAll(/--(glass|glass-clear|panel):\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)\s*;/g)) {
+  if (!glass.has(name)) glass.set(name, parts.map(Number));
+}
+
+/** Kolor szkła położonego na nieprzezroczystym tle. */
+function blend([r, g, b, alpha], backdrop) {
+  const channels = [r, g, b].map((value, index) => {
+    const under = Number.parseInt(backdrop.slice(1 + 2 * index, 3 + 2 * index), 16);
+    return Math.round(value * alpha + under * (1 - alpha)).toString(16).padStart(2, '0');
+  });
+  return `#${channels.join('')}`;
+}
+
+const PAGE = ['bg', 'surface-2', ...GLOWS];
+/** Przyciski i menu leżą nad kartami i mapą, więc tłem może być wszystko: skrajne są czerń i biel. */
+const ANYTHING = ['#000000', '#FFFFFF'];
+
+/** [opis, kolory na wierzchu, szkło, tła pod szkłem, próg] */
+const GLASS_PAIRS = [
+  ['tekst na szklanym przycisku i w menu', ['ink'], ['glass', 'glass-clear'], [...ANYTHING, ...PAGE], TEXT],
+  ['fokus na szklanym menu', ['sea'], ['glass'], [...ANYTHING, ...PAGE], GRAPHICS],
+  ['wybrana pozycja wobec szklanego menu', ['sea-bright', 'sea'], ['glass'], PAGE, GRAPHICS],
+  ['obramowanie szklanego przycisku', ['control-line'], ['glass', 'glass-clear'], PAGE, GRAPHICS],
+  ['tekst i linki na karcie', ['ink', 'ink-2', 'sea', 'sea-strong', 'ok'], ['panel'], PAGE, TEXT],
+  ['fokus, ramki i wybrana karta', ['sea', 'control-line', 'red'], ['panel'], PAGE, GRAPHICS],
 ];
 
 test('wzór na kontrast daje znane wartości', () => {
@@ -100,6 +125,25 @@ test('pary kolorów mają wymagany kontrast', (t) => {
   }
 });
 
+test('tekst, fokus i ramki na szkle mają wymagany kontrast', (t) => {
+  assert.deepEqual([...glass.keys()].sort(), ['glass', 'glass-clear', 'panel']);
+  assert.equal(blend([255, 255, 255, 0.5], '#000000'), '#808080');
+  let lowest = Infinity;
+  for (const [label, foregrounds, layers, backdrops, minimum] of GLASS_PAIRS) {
+    for (const foreground of foregrounds) {
+      for (const layer of layers) {
+        for (const backdrop of backdrops) {
+          const under = backdrop.startsWith('#') ? backdrop : tokens.get(backdrop);
+          const ratio = contrast(tokens.get(foreground), blend(glass.get(layer), under));
+          lowest = Math.min(lowest, ratio / minimum);
+          assert.ok(ratio >= minimum, `${label}: --${foreground} na --${layer} nad ${backdrop} ma ${ratio.toFixed(2)}, a trzeba ${minimum}`);
+        }
+      }
+    }
+  }
+  t.diagnostic(`najmniejszy zapas na szkle: ${lowest.toFixed(2)} razy próg`);
+});
+
 /** Kolory właściwości, które niosą treść. `--line` i tła są sprawdzane jako tło albo są ozdobą. */
 function usedColors(property) {
   const pattern = new RegExp(`(?:^|[\\s;{])${property}:[^;]*?var\\(--([\\w-]+)\\)`, 'g');
@@ -109,7 +153,8 @@ function usedColors(property) {
 test('każdy kolor tekstu, obramowania i tła z CSS jest w tabeli par', () => {
   const foregrounds = new Set(PAIRS.map(([, foreground]) => foreground));
   const backgrounds = new Set(PAIRS.flatMap(([, , names]) => names));
-  const DECORATIVE = new Set(['line']);
+  for (const [, , layers] of GLASS_PAIRS) layers.forEach((name) => backgrounds.add(name));
+  const DECORATIVE = new Set(['line', 'glass-edge', 'gloss', 'bubbles-image']);
 
   for (const name of usedColors('color')) {
     assert.ok(foregrounds.has(name), `color: var(--${name}) nie ma swojej pary`);
@@ -121,14 +166,14 @@ test('każdy kolor tekstu, obramowania i tła z CSS jest w tabeli par', () => {
   }
   for (const property of ['background', 'background-color']) {
     for (const name of usedColors(property)) {
-      assert.ok(backgrounds.has(name) || foregrounds.has(name), `${property}: var(--${name}) nie ma swojej pary`);
+      assert.ok(backgrounds.has(name) || foregrounds.has(name) || DECORATIVE.has(name), `${property}: var(--${name}) nie ma swojej pary`);
     }
   }
 });
 
 const COLOR_PROPERTY = /^(?:color|background|border|outline|fill|stroke|box-shadow|text-decoration|caret|accent|scrollbar|column-rule|text-shadow|filter)/;
 /** W trybie wymuszonych kolorów wolno użyć tylko kolorów systemowych. */
-const ALLOWED_WORDS = new Set(['Highlight', 'ButtonText']);
+const ALLOWED_WORDS = new Set(['Highlight', 'ButtonText', 'Canvas']);
 
 test('poza tokens.css nie ma surowych kolorów ani stylów w HTML', () => {
   const colorFunction = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i;
@@ -162,6 +207,6 @@ test('tokeny mają wartości kolorów z SPEC §5', () => {
     const list = (text) => [...text.matchAll(/`([^`]+)`/g)].map(([, item]) => item);
     return list(names).map((name, index) => [name.slice(2), list(values)[index]]);
   });
-  assert.equal(colors.length, 12);
+  assert.equal(colors.length, 19);
   for (const [name, value] of colors) assert.equal(tokens.get(name)?.toUpperCase(), value.toUpperCase(), name);
 });

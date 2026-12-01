@@ -4,8 +4,8 @@
   flex: none;
   width: var(--brand-width);
   height: var(--brand-height);
-  fill: var(--ink);
-  stroke: var(--gold);
+  fill: var(--surface);
+  stroke: var(--sea);
   stroke-width: var(--brand-stroke);
   stroke-linecap: round;
 }
@@ -21,6 +21,12 @@
 @media (min-width: 600px) {
   .title--start {
     font-size: var(--text-2xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .title--start {
+    font-size: var(--text-3xl);
   }
 }
 
@@ -60,11 +66,14 @@ legend.legend {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: var(--target);
-  padding: var(--space-2) var(--space-4);
+  min-height: var(--button);
+  padding: var(--space-2) var(--space-5);
   border: var(--border) solid var(--control-line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  border-radius: var(--radius-button);
+  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--ink);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
@@ -73,7 +82,14 @@ legend.legend {
   transition:
     background-color var(--motion-fast) var(--ease),
     border-color var(--motion-fast) var(--ease),
+    box-shadow var(--motion-fast) var(--ease),
     transform var(--motion-fast) var(--ease);
+}
+
+/* Karta jest prawie biała, więc rozmycie nic by nie zmieniło, a przy wielu kartach spowalnia telefon. */
+.card .button {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .button:active,
@@ -81,18 +97,30 @@ legend.legend {
   transform: scale(var(--press));
 }
 
-.button--primary {
+/* Niebieskie szkło jest nieprzezroczyste, żeby biały tekst był czytelny nad każdą treścią. */
+.button--primary,
+.button--ask {
   min-height: var(--target-primary);
-  padding-inline: var(--space-5);
-  border-color: var(--red);
-  background: var(--red);
+  border-color: var(--sea);
+  background: linear-gradient(var(--sea-bright), var(--sea));
+  box-shadow: var(--glass-rim-sea);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: var(--on-dark);
   font-size: var(--text-md);
 }
 
+.button--primary {
+  padding-inline: var(--space-6);
+}
+
+.button--ask {
+  width: 100%;
+}
+
 /* Obok pola przycisk ma jego wysokość. */
 .start-row .button--primary {
-  min-height: var(--target);
+  min-height: var(--button);
 }
 
 .button--primary:focus-visible,
@@ -105,6 +133,9 @@ legend.legend {
   padding-inline: var(--space-2);
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: var(--sea);
   text-decoration-line: underline;
   text-decoration-thickness: var(--underline);
@@ -113,20 +144,20 @@ legend.legend {
 
 @media (hover: hover) {
   .button--secondary:hover,
-  .menu__item:not([aria-current]):hover,
-  .button--plain:hover,
   .toggle:hover {
+    border-color: var(--sea);
+    background: var(--surface);
+  }
+
+  .menu__item:not([aria-current]):hover,
+  .button--plain:hover {
     background: var(--surface-2);
   }
 
-  .button--primary:hover {
-    border-color: var(--red-strong);
-    background: var(--red-strong);
-  }
-
+  .button--primary:hover,
   .button--ask:hover {
-    border-color: var(--ink);
-    background: var(--ink);
+    border-color: var(--sea-strong);
+    background: linear-gradient(var(--sea), var(--sea-strong));
   }
 }
 
@@ -136,13 +167,14 @@ legend.legend {
   background: var(--surface-2);
 }
 
-.button--primary:active {
-  border-color: var(--red-strong);
-  background: var(--red-strong);
+.button--primary:active,
+.button--ask:active {
+  border-color: var(--sea-strong);
+  background: var(--sea-strong);
 }
 
 .button--plain:active {
-  color: var(--red-strong);
+  color: var(--sea-strong);
 }
 
 .button[aria-disabled='true'],
@@ -150,6 +182,7 @@ legend.legend {
   border-style: dashed;
   border-color: var(--control-line);
   background: var(--surface-2);
+  box-shadow: none;
   color: var(--ink-2);
   cursor: progress;
   transform: none;
@@ -162,74 +195,56 @@ legend.legend {
   color: var(--on-dark);
 }
 
-/* Wybór pokazują tło, grubsza ramka i ikona. */
+/* Wybór pokazują tło, wyraźna ramka i ikona. */
 .toggle > .icon:first-child {
   display: none;
 }
 
 .toggle[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--gold);
-  box-shadow: inset 0 0 0 var(--border) var(--ink);
+  border-color: var(--sea);
+  background: var(--aqua);
+  box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
 }
 
 .toggle[aria-pressed='true'] > .icon:first-child {
   display: block;
 }
 
-.toggle--lang {
-  min-width: var(--target);
-  padding-inline: var(--space-2);
-  font-size: var(--text-sm);
-}
-
 /*
- * Języki na ciemnym nagłówku. `:where()` nie zwiększa wagi reguł, więc reguły
- * wymuszonych kolorów na końcu pliku nadal działają.
+ * Przełączniki w jednej szklanej kapsule: tylko wybrana część ma tło i ramkę. `:where()` nie
+ * zwiększa wagi reguł, więc reguły wymuszonych kolorów na końcu pliku nadal działają.
  */
-:where(.header) .toggle--lang {
-  border-color: var(--on-dark);
+:where(.languages, .layout-switch) .toggle {
+  border-color: transparent;
   background: transparent;
-  color: var(--on-dark);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 @media (hover: hover) {
-  :where(.header) .toggle--lang:hover {
-    background: var(--sea);
+  :where(.languages, .layout-switch) .toggle:hover {
+    background: var(--surface-2);
   }
 }
 
-:where(.header) .toggle--lang:active {
-  border-color: var(--on-dark);
-  background: var(--sea);
-}
-
-/* Poza kolorem wybrany język pokazuje też wewnętrzna ramka. */
-:where(.header) .toggle--lang[aria-pressed='true'] {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 var(--border-strong) var(--ink);
-}
-
-.button--ask {
-  width: 100%;
-  min-height: var(--target-primary);
+:where(.languages, .layout-switch) .toggle[aria-pressed='true'] {
   border-color: var(--sea);
-  background: var(--sea);
-  color: var(--on-dark);
-  font-size: var(--text-md);
+  background: var(--aqua);
+  box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
 }
 
-.button--ask:active {
-  border-color: var(--ink);
-  background: var(--ink);
+/* Mniejsze niż inne przyciski, żeby trzy języki mieściły się obok nazwy. */
+.toggle--lang {
+  min-width: var(--target);
+  min-height: var(--target);
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
 }
 
 /* --- Menu i strony w przygotowaniu --- */
 
 .menu__item {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -239,47 +254,53 @@ legend.legend {
   min-height: var(--menu-item);
   padding: var(--space-1) 0;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: transparent;
   color: var(--ink);
-  font-size: var(--text-sm);
+  font-size: var(--text-menu);
   line-height: var(--leading-tight);
   text-align: center;
   cursor: pointer;
-  transition: background-color var(--motion-fast) var(--ease);
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
 }
 
-/* Fokus do środka, bo pozycje stykają się ze sobą i z krawędzią okna. */
+/* Fokus do środka, bo pozycje stykają się ze sobą i z krawędzią panelu. */
 .menu__item:focus-visible {
   outline-offset: calc(-1 * var(--focus-width));
 }
 
 .menu__item:active {
   background: var(--surface-2);
+  transform: scale(var(--press));
 }
 
+/* Pełne niebieskie tło ma kontrast co najmniej 3:1 z panelem, więc wybór widać też bez koloru. */
 .menu__item[aria-current='page'] {
-  background: var(--surface-2);
+  background: linear-gradient(var(--sea-bright), var(--sea));
+  /* Bez cienia na zewnątrz, bo lista menu by go ucięła. */
+  box-shadow: var(--glass-rim-sea-inner);
+  color: var(--on-dark);
 }
 
-/* Poza tłem wybór pokazuje pasek: w poziomym menu u góry, a w bocznym z lewej. */
-.menu__item[aria-current='page']::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: calc(50% - var(--menu-mark-length) / 2);
-  width: var(--menu-mark-length);
-  height: var(--menu-mark);
-  border-radius: var(--radius-full);
-  background: var(--ink);
+.menu__item[aria-current='page']:focus-visible {
+  outline-color: var(--on-dark);
+  outline-offset: calc(-1 * (var(--focus-width) + var(--focus-gap)));
 }
 
 @media (min-width: 1024px) {
-  .menu__item[aria-current='page']::before {
-    top: calc(50% - var(--menu-mark-length) / 2);
-    left: 0;
-    width: var(--menu-mark);
-    height: var(--menu-mark-length);
+  .menu__item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding-inline: var(--space-4) var(--space-2);
+    font-size: var(--text-base);
+    text-align: start;
+  }
+
+  .menu__item[aria-current='page'] {
+    font-weight: var(--weight-semibold);
   }
 }
 
@@ -307,11 +328,12 @@ legend.legend {
 
 .control {
   width: 100%;
-  min-height: var(--target);
-  padding: var(--space-2) var(--space-3);
+  min-height: var(--button);
+  padding: var(--space-2) var(--space-4);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-control);
   background-color: var(--surface);
+  box-shadow: var(--shadow-card);
   color: var(--ink);
   transition: border-color var(--motion-fast) var(--ease);
 }
@@ -337,7 +359,8 @@ legend.legend {
 
 .control--text {
   min-height: var(--textarea-min);
-  padding: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
   line-height: var(--leading-body);
   resize: vertical;
 }
@@ -358,7 +381,7 @@ legend.legend {
 .choice {
   position: relative;
   display: inline-flex;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
 }
 
 .choice__input {
@@ -376,11 +399,14 @@ legend.legend {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--target);
-  padding: var(--space-2) var(--space-4);
+  min-height: var(--button);
+  padding: var(--space-2) var(--space-5);
   border: var(--border) solid var(--control-line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  border-radius: var(--radius-button);
+  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   font-weight: var(--weight-semibold);
   transition: background-color var(--motion-fast) var(--ease);
 }
@@ -391,7 +417,8 @@ legend.legend {
 
 @media (hover: hover) {
   .choice__input:hover + .choice__box {
-    background: var(--surface-2);
+    border-color: var(--sea);
+    background: var(--surface);
   }
 }
 
@@ -400,9 +427,9 @@ legend.legend {
 }
 
 .choice__input:checked + .choice__box {
-  border-color: var(--ink);
-  background: var(--gold);
-  box-shadow: inset 0 0 0 var(--border) var(--ink);
+  border-color: var(--sea);
+  background: var(--aqua);
+  box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
 }
 
 .choice__input:checked + .choice__box > .icon {
@@ -498,16 +525,20 @@ legend.legend {
 }
 
 .layout-switch {
-  gap: var(--space-2);
-  min-height: var(--switch);
-  margin-inline: calc(-1 * var(--gutter));
-  padding: var(--space-3) var(--gutter);
-  border-block: var(--border) solid var(--line);
-  background: var(--bg);
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+  padding: var(--space-1);
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .layout-switch .toggle {
   flex: 1;
+  padding-inline: var(--space-2);
 }
 
 .results__status {
@@ -552,10 +583,11 @@ legend.legend {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border: var(--border) solid var(--line);
+  padding: var(--space-5);
+  border: var(--border) solid var(--glass-edge);
   border-radius: var(--radius-card);
-  background: var(--surface);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
 }
 
 @container (min-width: 32rem) {
@@ -733,7 +765,7 @@ legend.legend {
 }
 
 .details__summary:active {
-  color: var(--red-strong);
+  color: var(--sea-strong);
 }
 
 .details__text {
@@ -834,8 +866,7 @@ legend.legend {
 
 .map-zoom .button {
   justify-content: flex-start;
-  padding-inline: var(--space-3);
-  box-shadow: var(--shadow);
+  padding-inline: var(--space-4);
 }
 
 /* Komunikat jest w DOM-ie po przycisku, a na ekranie nad nim. */
@@ -851,7 +882,6 @@ legend.legend {
 
 .calendar-button > .button {
   flex: none;
-  box-shadow: var(--shadow);
 }
 
 .calendar-note {
@@ -1030,9 +1060,22 @@ legend.legend {
 /* --- Wymuszone kolory systemowe --- */
 
 @media (forced-colors: active) {
+  /* Przezroczyste tło zostaje tu przezroczyste, więc bez tego tekst nakładałby się na treść pod spodem. */
+  .button,
+  .toggle,
+  .choice__box,
+  .menu,
+  .menu__item[aria-current='page'],
+  .languages,
+  .layout-switch,
+  .card,
+  .results__map {
+    background: Canvas;
+  }
+
   .toggle[aria-pressed='true'],
   .choice__input:checked + .choice__box,
-  .card.is-selected,
+  .card.card.is-selected,
   .menu__item[aria-current='page'] {
     border: var(--focus-width) solid Highlight;
   }
@@ -1049,7 +1092,12 @@ legend.legend {
     border: var(--border-strong) solid ButtonText;
   }
 
-  .button--plain {
+  .button--plain,
+  .menu,
+  .languages,
+  .layout-switch,
+  .card,
+  .results__map {
     border: var(--border) solid ButtonText;
   }
 
@@ -1116,7 +1164,7 @@ legend.legend {
 
 .voice-form__row > .control {
   flex: 1 1 12rem;
-  min-height: var(--target);
+  min-height: var(--button);
   padding: 0 var(--space-3);
 }
 
@@ -1135,10 +1183,10 @@ legend.legend {
   max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--space-3) var(--space-4);
-  border: var(--border-strong) solid var(--ink);
+  border: var(--border) solid var(--control-line);
   border-radius: var(--radius-card);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--glass-rim), var(--shadow);
 }
 
 .voice-bar[hidden] {

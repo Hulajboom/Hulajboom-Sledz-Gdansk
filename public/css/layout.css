@@ -14,9 +14,16 @@ body {
   min-width: 0;
 }
 
+/* Pływający szklany panel: na telefonie poziomy, na komputerze boczny. */
 .menu {
-  border-bottom: var(--border) solid var(--line);
-  background: var(--bg);
+  margin-inline: var(--menu-gap);
+  padding: var(--space-1);
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  background: var(--glass);
+  box-shadow: var(--glass-rim), var(--shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .menu__list {
@@ -38,14 +45,7 @@ body {
   justify-content: space-between;
   gap: var(--space-2);
   min-height: var(--header);
-  /* Tło sięga krawędzi ekranu także obok wcięcia. */
-  margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
-  padding-block: var(--space-2);
-  padding-inline: calc(var(--gutter) + var(--safe-left)) calc(var(--gutter) + var(--safe-right));
-  /* Widoczna tylko przy wymuszonych kolorach, gdy znika ciemne tło. */
-  border-bottom: var(--border) solid var(--ink);
-  background: var(--ink);
-  color: var(--on-dark);
+  padding: var(--space-3) var(--gutter);
 }
 
 .brand {
@@ -56,11 +56,18 @@ body {
 
 .brand h1 {
   font-size: var(--text-md);
+  letter-spacing: var(--tracking-title);
 }
 
 .languages {
   display: flex;
-  gap: var(--space-1);
+  padding: var(--space-1);
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .footer {
@@ -70,7 +77,6 @@ body {
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
   padding: var(--space-4) var(--gutter) calc(var(--space-4) + var(--safe-bottom));
-  border-top: var(--border) solid var(--line);
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
@@ -86,25 +92,6 @@ body {
   gap: var(--space-5);
   max-width: calc(var(--form-width) + 2 * var(--gutter));
   margin-inline: auto;
-}
-
-/* Ozdoba nad tytułem. Na wąskim ekranie linia jest ucięta przy krawędzi. */
-.view--form::before {
-  content: '';
-  flex: none;
-  width: min(var(--route-width), 100% + var(--gutter));
-  height: var(--route-height);
-  margin-top: calc(-1 * var(--space-3));
-  background: var(--red);
-  -webkit-mask: var(--route-shape) left center / var(--route-width) var(--route-height) no-repeat;
-  mask: var(--route-shape) left center / var(--route-width) var(--route-height) no-repeat;
-  pointer-events: none;
-}
-
-@media (max-height: 599.98px), (forced-colors: active), print {
-  .view--form::before {
-    display: none;
-  }
 }
 
 .title {
@@ -182,8 +169,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding-top: var(--space-5);
-  border-top: var(--border) solid var(--line);
+  padding-top: var(--space-3);
 }
 
 /* --- Wyniki: najpierw jeden ekran z przełącznikiem Lista/Mapa --- */
@@ -205,10 +191,14 @@ body {
 
 /* Ma własne miejsce pod listą, więc po przewinięciu nie zasłania ostatniej karty. */
 .results__ask {
-  margin: auto calc(-1 * var(--gutter)) 0;
-  padding: var(--space-3) var(--gutter);
-  border-top: var(--border) solid var(--line);
-  background: var(--bg);
+  margin: auto 0 0;
+  padding-block: var(--space-3);
+  /* Obok zaokrąglonego przycisku można kliknąć w kartę pod nim. */
+  pointer-events: none;
+}
+
+.results__ask > * {
+  pointer-events: auto;
 }
 
 .results__head {
@@ -240,8 +230,15 @@ body {
   container-type: inline-size;
 }
 
+/* `isolation` przycina obraz mapy do zaokrąglonych rogów także w Safari. */
 .results__map {
   display: flex;
+  isolation: isolate;
+  overflow: hidden;
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
 }
 
 .cards {
@@ -314,7 +311,6 @@ body {
     height: calc(100vh - var(--switch) - var(--bar-space));
     height: calc(100dvh - var(--switch) - var(--bar-space));
     min-height: var(--map-min);
-    margin-inline: calc(-1 * var(--gutter));
   }
 }
 
@@ -327,14 +323,14 @@ body {
 
   .menu {
     grid-row: 1 / span 2;
-    border-right: var(--border) solid var(--line);
-    border-bottom: 0;
+    align-self: start;
+    margin: var(--space-3) 0 var(--space-3) var(--space-3);
+    padding: var(--space-2);
   }
 
   .menu__list {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
-    padding: var(--space-2);
   }
 
   .layout-switch {
@@ -358,7 +354,6 @@ body {
     height: 100vh;
     height: 100dvh;
     min-height: var(--map-min);
-    border-left: var(--border) solid var(--line);
   }
 
   .after-map {
@@ -391,17 +386,15 @@ body {
   .menu {
     order: 1;
     position: sticky;
-    bottom: 0;
+    bottom: calc(var(--space-2) + var(--safe-bottom));
     z-index: var(--z-header);
-    min-height: var(--bar-space);
-    padding-bottom: var(--safe-bottom);
-    border-top: var(--border) solid var(--line);
-    border-bottom: 0;
+    min-height: var(--bar);
+    margin-bottom: calc(var(--space-2) + var(--safe-bottom));
   }
 
   .layout-switch {
     position: sticky;
-    top: 0;
+    top: var(--space-2);
     z-index: var(--z-sticky);
   }
 }
@@ -411,24 +404,48 @@ body {
     scroll-padding-top: var(--header);
   }
 
+  /* Nagłówek nie ma własnego paska: nazwa i języki są w bocznym panelu. */
   .header {
-    position: sticky;
-    top: 0;
+    display: contents;
+  }
+
+  .brand,
+  .languages {
+    position: fixed;
+    left: calc(var(--safe-left) + var(--space-5));
     z-index: var(--z-header);
   }
 
-  .menu__list {
+  .brand {
+    top: var(--space-3);
+    min-height: var(--rail-brand);
+  }
+
+  .languages {
+    bottom: var(--space-5);
+  }
+
+  .menu {
     position: sticky;
-    top: var(--header);
-    max-height: calc(100vh - var(--header));
-    max-height: calc(100dvh - var(--header));
+    top: var(--space-3);
+    display: flex;
+    height: calc(100vh - 2 * var(--space-3));
+    height: calc(100dvh - 2 * var(--space-3));
+    padding-block: var(--rail-brand) var(--rail-languages);
+  }
+
+  .menu__list {
+    flex: 1;
+    align-content: start;
+    min-width: 0;
     overflow-y: auto;
   }
 
   .results__map {
     position: sticky;
-    top: var(--header);
-    height: calc(100vh - var(--header));
-    height: calc(100dvh - var(--header));
+    top: var(--space-3);
+    height: calc(100vh - 2 * var(--space-3));
+    height: calc(100dvh - 2 * var(--space-3));
+    margin: var(--space-3) var(--space-3) var(--space-3) 0;
   }
 }
