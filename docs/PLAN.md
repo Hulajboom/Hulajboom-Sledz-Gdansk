@@ -12,6 +12,7 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 | 4–7 | Source adapters, równolegle: 4 `ikm`, 5 `nck`, 6 `gak`, 7 `wbpg` (`gak` i `wbpg`: careful, bo cykle, wyjątki i miejsca stałe) | medium / careful | 2, 3 | ◐ |
 | 8 | Source adapter `jzg`: wstrzymane do decyzji zespołu (`docs/sources.md`) | medium | decyzja | ☐ |
 | 8a | Venue coordinates | careful | 4–7 | ☐ |
+| 8b | Core fixes | careful | 7, 10 | ☐ |
 | 9 | Query parser | careful | 3 | ◐ |
 | 10 | Planner and weather | careful | 3 | ◐ |
 | 11 | Frontend and CSS (jeden worker, dwa etapy) | careful | A: pierwszy adapter; B: 9, 10 | ☐ |
@@ -27,6 +28,8 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 **4–8. Source adapters.** Jeden adapter w `server/sources/<id>.js` według SPEC §2 i wpisu w `docs/sources.md`, z testem `test/sources/<id>.test.js` na prawdziwym fixture. Pola, których nie ma w źródle, zostają `null`. Weryfikacja: testy, `npm run scrape -- --source=<id> --dry-run` i porównanie 5 rekordów ze stroną źródła (wyniki w raporcie). Pełny `npm run scrape` uruchamia wyłącznie orkiestrator, po przyjęciu adaptera, żeby geokodowanie szło z jednego procesu.
 
 **8a. Venue coordinates.** `data/venues.json` i `scripts/build-venues.js`: współrzędne miejsc, które naprawdę występują w rekordach adapterów. Jedno zapytanie do Overpass Private.coffee przez `core/http.js`, dopasowanie po nazwie i adresie, `sourceUrl` do obiektu OSM. Niejednoznaczne miejsca zostają bez współrzędnych i trafiają do raportu. Dostępność tylko zgodnie z `docs/sources.md`. Weryfikacja: orkiestrator porównuje próbkę z mapą i sprawdza, ile rekordów ma współrzędne.
+
+**8b. Core fixes.** Błędy wspólnego kodu znalezione przy przeglądzie scraperów. (1) Daty: `2026-12-07 15:00-17:00` i `2026-12-07T10:00-12:00` to przedziały godzin, a nie strefy czasowe; dziś dają zły dzień lub złą godzinę. Samo odrzucenie nieistniejących stref nie wystarczy, bo `-12:00` istnieje. Poprawne zapisy ISO ze strefą mają nadal działać. (2) Święta ustawowe (także ruchome i 24.12): tygodniowe godziny miejsc i wystaw są wtedy nieznane, więc nie trafiają one do planu. (3) Kategorie: wykład o jarmarkach i festiwal koncertów (NCK 7323, 7324) to nie `impreza`, „Baletowe demi-plié” (gimnastyka) to nie `teatr`, a kluby czytelnicze (DKK, Book Club) mają pasującą kategorię; bez wyjątków dla pojedynczych wydarzeń. (4) Strona z kodem 200, którą adapter odrzuca jako błędną, nie może zostać w cache. (5) Zbyt stare godziny miejsc po nieudanych pobraniach są nieznane. Każda poprawka ma test, a wszystkie testy adapterów nadal przechodzą. Weryfikacja: `npm test`, `npm run lint` i porównanie rekordów z próbek przed zmianą i po niej.
 
 **9. Query parser.** `server/core/parseQuery.js` (PL/EN/UK) i trasa `parse` według PROMPT §5 i SPEC §4. Trzeba uwzględnić polską odmianę („na Zaspie”, „z Oruni”, „we Wrzeszczu”), zapis bez polskich znaków oraz sprzeczne lub niepełne zapytania. Testy: 4 pytania person i przykład z regulaminu słowo w słowo, warianty dat z ustalonym `now` (też niedziela i przełom roku), budżety, niezrozumiane fragmenty. Nie edytuje plików zadania 10.
 
