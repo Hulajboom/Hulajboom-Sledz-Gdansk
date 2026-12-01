@@ -14,14 +14,16 @@ export class HttpError extends Error {
   /**
    * @param {string} code
    * @param {string} message
-   * @param {{ upstreamStatus?: number, cause?: unknown }} [details] `upstreamStatus` to kod obcego
-   *   serwera. Nie nazywa się `status`, żeby Express nie odesłał go jako kodu naszej odpowiedzi.
+   * @param {{ upstreamStatus?: number, retryAfterMs?: number, cause?: unknown }} [details]
+   *   `upstreamStatus` to kod obcego serwera. Nie nazywa się `status`, żeby Express nie odesłał go
+   *   jako kodu naszej odpowiedzi. `retryAfterMs` to przerwa z nagłówka `Retry-After` (lub `null`).
    */
-  constructor(code, message, { upstreamStatus = null, cause } = {}) {
+  constructor(code, message, { upstreamStatus = null, retryAfterMs = null, cause } = {}) {
     super(message, cause === undefined ? undefined : { cause });
     this.name = 'HttpError';
     this.code = code;
     this.upstreamStatus = upstreamStatus;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 

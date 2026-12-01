@@ -12,6 +12,8 @@ const POLL_INTERVAL_MS = 10_000;
  * - Co 10 s `reload()` wczytuje nowszy plik zapisany przez CLI.
  * - Równoległe `refresh()` zwracają ten sam przebieg. Żaden błąd nie zatrzymuje procesu,
  *   a timery nie utrzymują go przy życiu.
+ * - `start({ autoRefresh: false })` (ustawienie `AUTO_REFRESH=off`) wyłącza samodzielne
+ *   pobieranie: zostaje tylko wczytywanie plików zapisanych przez `npm run scrape`.
  *
  * @param {object} options
  * @param {() => Promise<{ status: string }>} options.run jeden przebieg pipeline
@@ -71,11 +73,13 @@ export function createScheduler({
 
   return {
     refresh,
-    start() {
+    /** @param {{ autoRefresh?: boolean }} [options] `false`: bez pobierania w tle */
+    start({ autoRefresh = true } = {}) {
       if (stopped || timers.length > 0) return;
-      timers = [setInterval(check, checkMs), setInterval(poll, pollMs)];
+      timers = [setInterval(poll, pollMs)];
+      if (autoRefresh) timers.push(setInterval(check, checkMs));
       for (const timer of timers) timer.unref();
-      check();
+      if (autoRefresh) check();
     },
     /** Zatrzymuje timery. Zwrócona obietnica kończy się razem z trwającym przebiegiem. */
     async stop() {
