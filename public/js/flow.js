@@ -6,9 +6,9 @@ import * as api from './api.js';
 import { resolveDay, todayInWarsaw } from './dates.js';
 import { getPosition, LocationError } from './geo.js';
 import { getLanguage } from './i18n.js';
-import { applyProfile } from './profile.js';
+import { applyProfile, prioritizeForProfile } from './profile.js';
 import {
-  mergeTextWithForm, paramsFromForm, paramsFromShortcut, SHORTCUTS,
+  makeParams, mergeTextWithForm, paramsFromForm, paramsFromShortcut, SHORTCUTS,
 } from './query.js';
 import { goToStart, navigate, openSection } from './router.js';
 import { NO_RESULTS, state, update, updateForm } from './state.js';
@@ -146,6 +146,27 @@ export function runShortcut(id) {
   return begin(paramsFromShortcut(id, state.form, state.today), {}, new Set(Object.keys(SHORTCUTS[id])));
 }
 
+/** Wyszukuje wydarzenia na dziś, uzupełniając kryteria zapisanym profilem. */
+export function searchFromProfile() {
+  if (!state.profile.setupComplete) return null;
+  if (state.profile.otherInterests?.length) {
+    const text = state.profile.otherInterests.join(', ');
+    return api.parseQuestion({ text, lang: getLanguage(), selectedDate: state.today })
+      .then((parsed) => {
+        const form = { ...state.form, text: '', day: 'today', customDate: '', start: null };
+        const merged = mergeTextWithForm(parsed, form, state.today);
+        if (merged.error) return null;
+        const stated = new Set(parsed.understood.map(({ field }) => field));
+        return begin(merged, { notUnderstood: parsed.notUnderstood }, stated);
+      })
+      .catch(() => begin(
+        { params: makeParams({ date: state.today }) },
+        { notUnderstood: [text], unclear: [text] },
+      ));
+  }
+  return begin({ params: makeParams({ date: state.today }) });
+}
+
 /** Pokazuje wyniki, a gdy nie ma punktu startu, najpierw pyta „Skąd ruszasz?”. */
 function begin({ params, error, unclear }, notes = {}, stated = new Set()) {
   cancelQuestion();
@@ -234,7 +255,8 @@ export async function loadResults() {
   const { signal } = resultsRequest;
   update({ results: { ...NO_RESULTS, status: 'loading' } });
   try {
-    const { items, total, params } = await api.getActivities(state.search.params, signal);
+    const { items: fetchedItems, total, params } = await api.getActivities(state.search.params, signal);
+    const items = state.search.base ? prioritizeForProfile(fetchedItems, state.profile) : fetchedItems;
     const isDataMissing = total === 0 && await checkDataMissing(signal);
     signal.throwIfAborted();
     update({ results: { ...NO_RESULTS, status: 'ready', items, total, params, isDataMissing } });

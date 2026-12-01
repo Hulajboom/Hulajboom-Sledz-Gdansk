@@ -25,6 +25,17 @@ body {
   caret-color: var(--sea);
 }
 
+/* Czytelniejsze wartości bazowe dla osób, które wybrały tryb uproszczony w profilu. */
+body[data-simple-mode='true'] {
+  font-size: max(1.25rem, var(--text-body));
+  line-height: 1.6;
+}
+
+body[data-simple-mode='true'] .hint {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
 /* Morze pod całą stroną: miękki gradient i nieruchome bańki. Czytniki ekranu je pomijają. */
 body::before,
 body::after {

@@ -1,7 +1,7 @@
 /** Start aplikacji: język, widoki, historia i zegar. */
 import { todayInWarsaw } from './dates.js';
 import {
-  cancelLocation, cancelQuestion, loadDistricts, loadResults, syncToday,
+  cancelLocation, cancelQuestion, loadDistricts, loadResults, searchFromProfile, syncToday,
 } from './flow.js';
 import { t } from './i18n.js';
 import { onLanguageChange, startLanguage } from './language.js';
@@ -111,6 +111,9 @@ function start() {
   update({ ...saved, today, dayNotice: hasNewDay ? { type: 'rollover' } : null });
 
   loadUserData();
+  const applySimpleMode = () => { document.body.dataset.simpleMode = String(Boolean(state.profile.simpleMode)); };
+  applySimpleMode();
+  subscribe(['profile'], applySimpleMode);
   watchUserData();
   startLanguage();
   bindStaticTexts();
@@ -123,7 +126,9 @@ function start() {
   });
   startSkipLink();
   startRouter();
-  loadDistricts();
+  loadDistricts().then(() => {
+    if (state.profile.setupComplete && !state.search && state.view === 'start') searchFromProfile();
+  });
 
   setInterval(syncToday, CLOCK_INTERVAL_MS);
   document.addEventListener('visibilitychange', () => {

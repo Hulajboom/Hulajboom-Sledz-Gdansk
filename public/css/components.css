@@ -112,6 +112,13 @@ legend.legend {
     transform var(--motion-fast) var(--ease);
 }
 
+body[data-simple-mode='true'] .button,
+body[data-simple-mode='true'] .toggle,
+body[data-simple-mode='true'] .control {
+  min-height: 56px;
+  font-size: max(1.125rem, 1em);
+}
+
 /* Karta jest prawie biała, więc rozmycie nic by nie zmieniło, a przy wielu kartach spowalnia telefon. */
 .card .button {
   -webkit-backdrop-filter: none;
@@ -1205,6 +1212,53 @@ legend.legend {
   flex: 1 1 12rem;
   min-height: var(--button);
   padding: 0 var(--space-3);
+}
+
+.setup-ai {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--prose);
+}
+
+.setup-ai__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.setup-ai__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.setup-ai__row > .control {
+  flex: 1 1 12rem;
+  min-height: var(--button);
+  padding: 0 var(--space-3);
+}
+
+.setup-profile-summary:empty {
+  display: none;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 /* Pasek rozmowy: widoczny na każdej stronie, gdy rozmowa trwa. */

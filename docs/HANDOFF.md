@@ -14,6 +14,7 @@ Stan: 1 grudnia 2026. `main` jest wspólną, kanoniczną wersją. Po zmianie bra
 
 - Wyszukiwanie i propozycje wydarzeń z IKM, NCK i GAK, parser PL/EN/UK, mapa i planer dnia.
 - Profil z dzielnicą startu, budżetem, zainteresowaniami i potrzebami.
+- Asystent AI ma odświeżoną stronę, dyktowanie, potwierdzanie zmiany widoku oraz narzędzia planowania; pojedyncza rozmowa jest ograniczona do 180 sekund (PR #27).
 - Kalendarz zapisanych wydarzeń, usuwanie wpisów i pobieranie pliku `.ics`.
 - Ustawienia języka, czyszczenie lokalnego profilu/kalendarza oraz podgląd źródeł i czasu ostatniego pobrania.
 - Współrzędne miejsc oraz części wydarzeń. Brak punktu w danych nie jest uzupełniany zgadywaniem.
@@ -28,7 +29,7 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 | Wydarzenia bez współrzędnych | 13 z 76 nie ma punktu; nie trafiają do odległości ani planowania | Zachować `null`; uzupełniać wyłącznie na podstawie dozwolonego, sprawdzalnego źródła |
 | Błędy planu i mapy | Siedem zgłoszeń w #25: brak zamiennika/cofnięcia, „Coś bliżej”, plan rodzinny, etykiety, podwójny komunikat pogody, suma kosztów, zakładka telefonu | Mikołaj naprawia po kolei; przed zmianą reguły dla rodzin pokazać plan i uzyskać decyzję |
 | Pogoda i plan B | Kod jest, ale Open-Meteo blokuje pobieranie w `robots.txt`; prognoza jest niedostępna | Jędrek przygotowuje ocenę dozwolonego źródła; bez zapytań API przed wyborem źródła |
-| ElevenLabs | Zespół potwierdził, że warunki zostały sprawdzone i akceptuje użycie integracji. Podstawowa rozmowa działa; narzędzia planu pozostają wyłączone | Jędrek może wykonać uzgodniony krótki test na swoim koncie. `agent:setup` tylko po sprawdzeniu lokalnego `.env`, istniejącego ID agenta i dokładnego zakresu zmian |
+| ElevenLabs | Integracja, przebudowany ekran AI i narzędzia planu są na `main` (PR #27); limit jednej rozmowy wynosi 180 sekund | Jędrek może wykonać uzgodniony test do 3 minut na swoim koncie. `agent:setup` tylko po sprawdzeniu lokalnego `.env`, istniejącego ID agenta i dokładnego zakresu zmian |
 | WBPG | Adapter nie ma potwierdzonego udanego pobrania; źródło odłożone poza v1 po błędach 5xx i nieznanym regulaminie | Wrócić dopiero po uzyskaniu zgody biblioteki i uzgodnieniu limitu; nie ponawiać teraz pobierania |
 | Tryb prosty | Wymagany w PROMPT v1, jeszcze go nie ma | Dodać po poprawkach planu i mapy |
 | Akceptacja na prawdziwym telefonie | Brak wspólnego końcowego przejścia scenariuszy | Po zmianach przejść scenariusze z PROMPT §8 oraz sprawdzić telefon i wydruk |

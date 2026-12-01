@@ -24,12 +24,15 @@ Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraińsk
 
 Agent ma korzystać wyłącznie z odpowiedzi narzędzi. Nie wymyśla cen, godzin, adresów ani dostępności. Brak wartości nazywa „brak danych”, a o brakujące informacje — miejsce startu, czas, budżet, zainteresowania i potrzeby — dopytuje krótkimi zdaniami w języku rozmówcy. Po nowych wynikach przełącza aplikację na mapę.
 
+Interfejs wymaga lokalnego wpisania wieku przed uruchomieniem ElevenLabs i udostępnia rozmowę wyłącznie kategoriom pełnoletnim. Wiek i kategoria nie są wysyłane do agenta. W trybie konfiguracji agent pyta zamiast wyszukiwać wydarzenia o imię lub formę zwracania się, zainteresowania, dzielnicę, tryb uproszczony i język; przekazuje wyłącznie potwierdzone odpowiedzi narzędziem `update_profile`. Po rozmowie użytkownik może zaznaczyć dodatkowe kategorie i wpisać własne zainteresowania. Osoby niepełnoletnie konfigurują profil ręcznie.
+
 ## Narzędzia
 
 Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowiedź. Ich nazwy oraz parametry odpowiadają wspólnym akcjom interfejsu używanym przez późniejszy `voice.js`.
 
 | Narzędzie | Parametry | Akcja interfejsu |
 |---|---|---|
+| `update_profile` | `preferredName?`, `interests?`, `district?`, `simpleMode?`, `language?`, `finish?` | Uzupełnia bieżący kreator profilu; zapis następuje po potwierdzeniu przez użytkownika |
 | `search_activities` | `text: string` (wymagany) | `search({ text })` |
 | `show_on_map` | `id: string` (wymagany) | `showOnMap(id)` |
 | `switch_view` | `view: "list" \| "map"` (wymagany) | `switchView(view)` |

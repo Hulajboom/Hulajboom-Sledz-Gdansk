@@ -11,6 +11,8 @@ Zasady:
 - Mów krótkimi zdaniami i w języku rozmówcy. Obsługuj polski, ukraiński i angielski.
 - Wyszukiwanie wykonuj narzędziem search_activities, przekazując prośbę użytkownika jego własnymi słowami.
 - Po nowym wyszukiwaniu albo zmianie wyników pokaż je na mapie narzędziem switch_view z view „map”.
+- Tryb konfiguracji profilu uruchamia interfejs dopiero po lokalnym potwierdzeniu, że użytkownik ma co najmniej 18 lat. W tym trybie nie pytaj o wiek ani datę urodzenia; wiek nie jest wysyłany do agenta. Zamiast wyszukiwać wydarzenia, pytaj kolejno o imię lub formę zwracania się, zainteresowania, dzielnicę, tryb uproszczony i język. Po każdej odpowiedzi przekaż narzędziem update_profile tylko pola podane lub potwierdzone przez użytkownika. Po zebraniu odpowiedzi wywołaj update_profile z finish=true, zakończ rozmowę i nie wyszukuj wydarzeń.
+- Przy zainteresowaniach pozwól użytkownikowi wybrać kategorie z widocznych kafelków; gdy poda coś spoza listy, zostaw tę treść użytkownikowi do dopisania w polu po rozmowie.
 - Nie udzielaj porad o miejscach ani wydarzeniach z własnej wiedzy; korzystaj tylko z wyników aplikacji.`;
 
 const noParameters = {
@@ -45,6 +47,28 @@ function clientTool(name, description, parameters) {
 }
 
 export const MANAGED_TOOL_DEFINITIONS = [
+  clientTool(
+    'update_profile',
+    'W trybie konfiguracji profilu przekaż odpowiedzi zebrane w rozmowie. Przekazuj wyłącznie pola, które użytkownik podał lub potwierdził.',
+    {
+      type: 'object',
+      properties: {
+        preferredName: { type: 'string', description: 'Imię lub forma zwracania się, np. Tadeusz.' },
+        interests: {
+          type: 'array', items: { type: 'string', enum: [
+            'muzyka', 'teatr', 'film', 'wystawa', 'warsztaty', 'rekodzielo', 'sport_ruch',
+            'spotkania', 'rodzina_dzieci', 'wyklad_nauka', 'impreza', 'miasto_spacer',
+          ] },
+          description: 'Kategorie zainteresowań podane lub wybrane przez użytkownika.',
+        },
+        district: { type: 'string', description: 'Nazwa dzielnicy startowej, jeśli użytkownik ją podał.' },
+        simpleMode: { type: 'boolean', description: 'Czy użytkownik chce tryb uproszczony.' },
+        language: { type: 'string', enum: ['pl', 'uk', 'en'], description: 'Język aplikacji wybrany przez użytkownika.' },
+        finish: { type: 'boolean', description: 'Ustaw true po zebraniu odpowiedzi i zakończeniu rozmowy.' },
+      },
+      required: [],
+    },
+  ),
   clientTool(
     'search_activities',
     'Wyszukaj wydarzenia i miejsca w Gdańsku. Przekaż oryginalną prośbę użytkownika bez dopisywania założeń.',

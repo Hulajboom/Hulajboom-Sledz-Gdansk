@@ -14,6 +14,8 @@ import * as actions from './actions.js';
 import { getAgentToken } from './api.js';
 import { isValidDate, isValidTime } from './dates.js';
 import { getLanguage } from './i18n.js';
+import { chooseLanguage } from './language.js';
+import { canUseElevenLabs, INTERESTS } from './profile.js';
 import { isPoint } from './query.js';
 import { state } from './state.js';
 
@@ -29,7 +31,7 @@ const MAX_TRANSCRIPT = 100;
 const VIEWS = ['list', 'map', 'plan'];
 
 /** @typedef {'idle' | 'connecting' | 'connected' | 'error'} VoiceStatus */
-/** @typedef {'microphone' | 'sdk' | 'connection'} VoiceError */
+/** @typedef {'microphone' | 'sdk' | 'connection' | 'age'} VoiceError */
 
 let sdkPromise = null;
 
@@ -194,15 +196,48 @@ function readObject(value) {
  * Narzędzia agenta. Każde zwraca tekst JSON (tego wymaga biblioteka) i nigdy nie rzuca:
  * błąd jest wynikiem, który agent może opisać.
  *
- * @param {{ actions?: Partial<typeof actions>, getState?: () => typeof state }} [deps]
+ * @param {{ actions?: Partial<typeof actions>, getState?: () => typeof state,
+ *   onProfileUpdate?: (patch: Record<string, unknown>, finished: boolean) => void }} [deps]
  */
-export function createClientTools({ actions: act = actions, getState = () => state } = {}) {
+export function createClientTools({ actions: act = actions, getState = () => state, onProfileUpdate } = {}) {
   const reply = (value) => JSON.stringify(value);
   let planSeq = 0;
   let travelSeq = 0;
   let weatherSeq = 0;
 
   return {
+    /** Przenosi odpowiedzi konfiguracyjne do kreatora profilu, bez zapisywania wieku. */
+    update_profile(input) {
+      const { preferredName, interests, district, simpleMode, language, finish } = readObject(input);
+      if (typeof onProfileUpdate !== 'function') return reply({ status: 'error', reason: 'PROFILE_SETUP_UNAVAILABLE' });
+      const patch = {};
+      if (preferredName !== undefined) {
+        if (typeof preferredName !== 'string' || preferredName.trim().length > 60) return reply({ status: 'error', reason: 'INVALID_NAME' });
+        patch.preferredName = preferredName.trim();
+      }
+      if (interests !== undefined) {
+        if (!Array.isArray(interests) || interests.some((name) => !INTERESTS.includes(name))) return reply({ status: 'error', reason: 'INVALID_INTERESTS' });
+        patch.interests = [...new Set(interests)];
+      }
+      if (district !== undefined) {
+        if (typeof district !== 'string') return reply({ status: 'error', reason: 'INVALID_DISTRICT' });
+        const fold = (value) => String(value).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pl');
+        const found = getState().districts.items.find((item) => fold(item.id) === fold(district) || fold(item.name) === fold(district));
+        if (!found) return reply({ status: 'error', reason: 'UNKNOWN_DISTRICT' });
+        patch.start = { kind: 'district', id: found.id, label: found.name, lat: found.lat, lon: found.lon };
+      }
+      if (simpleMode !== undefined) {
+        if (typeof simpleMode !== 'boolean') return reply({ status: 'error', reason: 'INVALID_SIMPLE_MODE' });
+        patch.simpleMode = simpleMode;
+      }
+      if (language !== undefined) {
+        if (!['pl', 'uk', 'en'].includes(language)) return reply({ status: 'error', reason: 'INVALID_LANGUAGE' });
+        chooseLanguage(language);
+      }
+      onProfileUpdate(patch, finish === true);
+      return reply({ status: 'ok', fields: Object.keys(patch), finished: finish === true });
+    },
+
     /** Prośba użytkownika jego słowami; rozumie ją nasz parser, a nie model językowy. */
     async search_activities(input) {
       const { text } = readObject(input);
@@ -403,10 +438,14 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
   const {
     load = loadSdk,
     getToken = getAgentToken,
-    tools = createClientTools(),
+    tools: suppliedTools,
     language = getLanguage,
     media = () => globalThis.navigator?.mediaDevices,
+    profileMode = false,
+    onProfileUpdate,
+    canStart = () => (profileMode ? false : canUseElevenLabs(state.profile?.ageGroup)),
   } = deps;
+  const tools = suppliedTools ?? createClientTools({ onProfileUpdate });
 
   let conversation = null;
   let attempt = 0;
@@ -440,6 +479,10 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
     /** Prosi o mikrofon (po kliknięciu użytkownika), pobiera token i zaczyna rozmowę. */
     async start() {
       if (conversation || snapshot.status === 'connecting') return;
+      if (!canStart()) {
+        set({ status: 'error', mode: null, error: 'age' });
+        return;
+      }
       const current = ++attempt;
       set({ status: 'connecting', mode: null, error: null });
       try {
@@ -457,6 +500,13 @@ export function createVoiceAssistant({ onChange }, deps = {}) {
           conversationToken,
           connectionType: 'webrtc',
           clientTools: tools,
+          ...(profileMode && { overrides: { agent: {
+            firstMessage: ({
+              pl: 'Cześć! Skonfigurujmy Twój profil. Jak mam się do Ciebie zwracać?',
+              uk: 'Вітаю! Налаштуймо ваш профіль. Як до вас звертатися?',
+              en: 'Hi! Let’s set up your profile. What should I call you?',
+            })[language()] ?? 'Cześć! Skonfigurujmy Twój profil. Jak mam się do Ciebie zwracać?',
+          } } }),
           libsampleratePath: LIBSAMPLERATE_URL,
           onConnect: () => set({ status: 'connected', mode: 'listening' }),
           onDisconnect: () => {
