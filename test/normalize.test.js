@@ -240,9 +240,9 @@ test('kategorie: temat wydarzenia nie wygrywa z jego rodzajem (PLAN 8b)', () => 
     [{ title: 'Actus Humanus Nativitas 2026', tags: ['Festiwal'], description: 'Dziesięć koncertów w pięć dni.' }, 'muzyka'],
     [{ title: 'Festiwal Zimowy', description: 'Koncerty i spektakle.' }, 'impreza'],
     [{ title: 'Festiwal Zimowy' }, 'impreza'],
-    // „Baletowe” zajęcia to nie teatr; opis z gimnastyką i „pedagogiem baletu” jest niejednoznaczny.
-    [{ title: 'Baletowe demi-plié w Bibliotece Ratuszowej', description: 'Gimnastyka z pedagog baletu.' }, 'inne'],
-    [{ title: 'Baletowe demi-plié', description: 'Gimnastyka dla seniorów.' }, 'sport_ruch'],
+    // Zajęcia „baletowe” to ruch (taniec), a balet jako przedstawienie to teatr.
+    [{ title: 'Baletowe demi-plié w Bibliotece Ratuszowej', description: 'Gimnastyka z pedagog baletu.' }, 'sport_ruch'],
+    [{ title: 'Zajęcia baletowe dla dorosłych' }, 'sport_ruch'], [{ title: 'Spektakl baletowy' }, 'teatr'],
     [{ title: 'Balet „Dziadek do orzechów”' }, 'teatr'], [{ title: 'Wieczór baletu' }, 'teatr'],
     // Kluby czytelnicze.
     [{ title: 'Silent Book Club' }, 'spotkania'], [{ title: 'DKK dla dorosłych' }, 'spotkania'],
