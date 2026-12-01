@@ -43,6 +43,7 @@ Od PR #27 `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `true`, a
 ## Na ekranie, bez zmian w agencie
 
 - Napisy agenta nie pokazują znaczników sposobu mówienia (np. „[slow]”), bo `voice.js` czyści je `stripAudioTags`. Czy głos je wykonuje, zależy od modelu głosu agenta (ustawienie konta, niezmieniane w repozytorium).
+- Prompt w `scripts/agent/config.js` opisuje pole `next` i propozycję języka na ekranie; agent na koncie dostanie go dopiero po `agent:setup`.
 - Gdy użytkownik mówi lub pisze po ukraińsku albo angielsku, a aplikacja jest w innym języku, ekran AI pokazuje propozycję zmiany języka w języku rozmówcy. Język zmienia się dopiero po kliknięciu i jest zapamiętany jak w Ustawieniach; „Nie, dziękuję” nie wraca w tej rozmowie. Rozpoznanie: `public/js/speechLanguage.js`.
 
 ## Kanał telefoniczny w przyszłości
