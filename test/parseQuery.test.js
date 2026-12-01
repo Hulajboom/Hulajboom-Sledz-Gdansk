@@ -23,8 +23,8 @@ const MORENA = { label: 'Piecki-Migowo', lat: 54.3578437, lon: 18.5802681 };
 const PRZYMORZE = { label: 'Przymorze', lat: 54.4095245, lon: 18.5982615 };
 
 /** Sprawdza też reguły, które obowiązują dla każdego tekstu. */
-function parse(text, { lang = 'pl', now = TUESDAY, list = districts } = {}) {
-  const result = parseQuery(text, { lang, now, districts: list });
+function parse(text, { lang = 'pl', now = TUESDAY, list = districts, selectedDate } = {}) {
+  const result = parseQuery(text, { lang, now, districts: list, selectedDate });
   assert.deepEqual(Object.keys(result), ['params', 'understood', 'notUnderstood', 'missing'], text);
   assert.deepEqual(Object.keys(result.params).sort(), Object.keys(DEFAULTS).sort(), text);
   assert.deepEqual(validateParams(result.params, { now }), result.params, text);
@@ -526,6 +526,15 @@ test('czas trwania od teraz albo od podanej godziny', () => {
     ['mam 30 godzin', {}, ['30 godzin']],
   ]);
   check('od 17 na 3 godziny', { from: '17:00', to: '20:00' }, { understood: [['from', 'od 17'], ['to', 'na 3 godziny']] });
+  // Bieżąca godzina nic nie mówi o innym dniu, więc nie zgadujemy początku.
+  const other = parse('na 3 godziny', { selectedDate: '2026-12-02' });
+  assert.deepEqual([other.params.date, other.params.from, other.params.to], ['2026-12-02', '09:00', '21:00']);
+  assert.ok(other.missing.includes('time'));
+  assert.ok(other.notUnderstood.join(' ').includes('3 godziny'));
+  const sameDay = parse('na 3 godziny', { selectedDate: '2026-12-01' });
+  assert.deepEqual([sameDay.params.date, sameDay.params.from, sameDay.params.to], ['2026-12-01', '11:00', '14:00']);
+  const stated = parse('od 17 na 3 godziny', { selectedDate: '2026-12-02' });
+  assert.deepEqual([stated.params.date, stated.params.from, stated.params.to], ['2026-12-02', '17:00', '20:00']);
   check('mam 3 godziny', { date: '2026-12-31', from: '23:50', to: '23:59' }, { now: new Date('2026-12-31T22:50:00Z') });
   check('mam 2 godziny', { to: '23:59' }, { now: new Date('2026-12-01T22:59:00Z'), notUnderstood: ['2 godziny'] });
 });
@@ -577,7 +586,7 @@ test('budżet zero i bez limitu', () => {
   ]) check(text, { budget: 0 }, { understood: [['budget', text]], missing });
   check('something free', { budget: 0 }, { understood: [['budget', 'free']], missing });
   check('nie mam dziś kasy', { budget: 0 }, { understood: [['budget', 'nie mam dziś kasy'], ['date', 'dziś']], missing });
-  for (const text of ['bez limitu', 'cena bez znaczenia', 'no limit', 'без ліміту']) {
+  for (const text of ['bez limitu', 'bez limitu pieniędzy', 'cena bez znaczenia', 'no limit', 'без ліміту']) {
     check(text, {}, { understood: [['budget', text]], missing });
   }
 });
@@ -716,6 +725,7 @@ test('wolne tempo, dostępność i odległość', () => {
   const slow = { speedKmh: 3, maxWalkMin: 15 };
   for (const text of [
     'o lasce', 'chodzę o lasce', 'poruszam się o lasce', 'wolno chodzę', 'chodzę wolno', 'wolnym krokiem', 'powoli',
+    'chodzę o lasce i wolno',
     'trudno mi się poruszać', 'with a cane', 'slowly', 'з паличкою', 'повільно ходжу',
   ]) check(text, slow, { understood: [['needs', text]], missing: ['start', 'time', 'budget', 'interests'] });
   check('seniorka, powoli', slow, { notUnderstood: ['seniorka'] });
@@ -768,6 +778,7 @@ test('języki można mieszać', () => {
   for (const lang of ['pl', 'uk', 'en']) {
     check('у суботу wieczorem for free', { date: '2026-12-05', from: '17:00', to: '23:00', budget: 0 }, { lang });
   }
+  check('хочу трохи погуляти', { interests: ['miasto_spacer'] });
 });
 
 test('niezrozumiane fragmenty zachowują pisownię i kolejność', () => {

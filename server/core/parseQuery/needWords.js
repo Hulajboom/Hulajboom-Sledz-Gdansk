@@ -5,6 +5,7 @@ import { createMatcher, wordSet } from './phrases.js';
 export const SLOW_WALK = createMatcher([[true, `
   chodzę|chodzi|chodzimy|poruszam|poruszać się? o lasce|kulach; o lasce; o kulach;
   chodzę|chodzi|poruszam z laską;
+  chodzę o lasce i|oraz bardzo? wolno|powoli;
   bardzo? wolno|powoli chodzę|chodzi|chodzimy|idę|spaceruję; bardzo? wolno się poruszam;
   chodzę|chodzi|chodzimy|idę|spaceruję się? bardzo|dość|raczej? wolno|powoli;
   poruszam|porusza|poruszać się bardzo|dość|raczej? wolno|powoli;

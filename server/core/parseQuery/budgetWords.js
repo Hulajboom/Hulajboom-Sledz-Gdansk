@@ -21,7 +21,7 @@ export const FREE_AROUND_DATE = createMatcher([[true, `
 
 /** `false`: limit nie dotyczy pieniędzy. */
 export const NO_LIMIT = createMatcher([[true, `
-  bez limitu; bez limitu ceny|cenowego|budżetu|kosztów|wydatków;
+  bez limitu; bez limitu pieniędzy|ceny|cenowego|budżetu|kosztów|wydatków;
   bez ograniczeń cenowych|finansowych|budżetowych;
   cena|koszt|koszty bez znaczenia; cena nie ma znaczenia; cena nie gra roli; cena jest? obojętna;
   pieniądze nie grają roli; budżet jest? nieograniczony|dowolny; nieograniczony budżet;

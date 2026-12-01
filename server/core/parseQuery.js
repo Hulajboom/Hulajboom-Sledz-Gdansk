@@ -36,10 +36,10 @@ import { today } from './time.js';
  * do `notUnderstood`.
  *
  * @param {string} text
- * @param {{ lang?: 'pl' | 'uk' | 'en', now: Date, districts: import('./places.js').District[] }} options
+ * @param {{ lang?: 'pl' | 'uk' | 'en', now: Date, districts: import('./places.js').District[], selectedDate?: string }} options
  * @returns {ParsedQuery}
  */
-export function parseQuery(text, { lang = 'pl', now, districts }) {
+export function parseQuery(text, { lang = 'pl', now, districts, selectedDate }) {
   const ctx = createContext(text, lang);
   IGNORED_PHRASES.all(ctx).forEach((phrase) => claim(ctx, phrase));
 
@@ -47,7 +47,11 @@ export function parseQuery(text, { lang = 'pl', now, districts }) {
   const ageStarts = rejectAges(ctx);
   const limits = extractLimits(ctx);
   const { budget, isStated: hasBudget } = extractBudget(ctx);
-  const { date, dateTo, parts } = extractDates(ctx, today(now));
+  const parsedDate = extractDates(ctx, today(now));
+  const hasTextDate = ctx.used.some(({ field }) => field === 'date');
+  const { parts } = parsedDate;
+  const date = hasTextDate || !selectedDate ? parsedDate.date : selectedDate;
+  const dateTo = hasTextDate ? parsedDate.dateTo : null;
   const { from, to, isStated: hasTime } = extractTimes(ctx, { date, dateTo, parts, now });
   const needs = extractNeeds(ctx, limits);
   const interests = extractInterests(ctx, ageStarts);
