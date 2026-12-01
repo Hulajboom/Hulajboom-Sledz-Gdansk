@@ -4,21 +4,24 @@ Wymagania: [PROMPT_v1.md](PROMPT_v1.md). Kontrakty i UI: [SPEC.md](SPEC.md). Sta
 
 Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje orkiestrator po przeglądzie). Edytują tylko pliki swojego zadania. W zadaniach równoległych nie zmieniają `package.json`, `filemap.md` ani `docs/*`, chyba że opis zadania na to pozwala; potrzebne wpisy podają w raporcie. Jeden problem zajmuje maks. ok. 15 minut, potem trzeba go opisać i iść dalej.
 
-| # | Zadanie | Poziom | Po | Status |
+## Stan na 2026-12-01
+
+Tabela pokazuje stan main, nie kod z niepołączonych gałęzi. Gałąź michu/dokonczenie ma 2 własne commity i jest rozbieżna z aktualnym main po późniejszych zmianach dokumentacji; według issue #25 zawiera współrzędne dla 63/76 wydarzeń oraz szkice podstron. Nie ma jeszcze PR-u ani zgody na scalenie.
+
+| # | Zadanie | Poziom | Po | Status na main |
 |---|---|---|---|---|
 | 1 | Scaffold | medium | – | ☑ |
 | 2 | Source recon | heavy | 1 | ☑ |
 | 3 | Data core | careful | 1 | ☑ |
-| 4–7 | Source adapters, równolegle: 4 `ikm`, 5 `nck`, 6 `gak`, 7 `wbpg` (`gak` i `wbpg`: careful, bo cykle, wyjątki i miejsca stałe) | medium / careful | 2, 3 | ◐ |
-| 8 | Source adapter `jzg`: wstrzymane do decyzji zespołu (`docs/sources.md`) | medium | decyzja | ☐ |
-| 8a | Venue coordinates | careful | 4–7 | ☐ |
-| 8b | Core fixes | careful | 7, 10 | ☐ |
-| 9 | Query parser | careful | 3 | ◐ |
-| 10 | Planner and weather | careful | 3 | ◐ |
-| 11 | Frontend and CSS (jeden worker, dwa etapy) | careful | A: pierwszy adapter; B: 9, 10 | ☐ |
-| 12 | Voice assistant | careful | 11 | ☐ |
-| 13 | README and docs | light | 12 | ☐ |
-
+| 4–7 | Source adapters: IKM, NCK, GAK działają; WBPG niezweryfikowane | medium / careful | 2, 3 | ◐ |
+| 8 | Source adapter jzg: wstrzymane do decyzji zespołu (docs/sources.md) | medium | decyzja | ☐ |
+| 8a | Venue coordinates: na main brak; kandydat 63/76 w michu/dokonczenie, czeka na przegląd | careful | 4–7 | ◐ |
+| 8b | Core fixes | careful | 7, 10 | ☑ |
+| 9 | Query parser | careful | 3 | ☑ |
+| 10 | Planner and weather: plan jest; brak źródła prognozy | careful | 3 | ◐ |
+| 11 | Frontend and CSS: wyniki/mapa/plan są; podstrony w gałęzi do przeglądu | careful | A: pierwszy adapter; B: 9, 10 | ◐ |
+| 12 | Voice assistant: etap wyszukiwania jest; plan tools wyłączone, decyzja ElevenLabs otwarta | careful | 11 | ◐ |
+| 13 | README and docs | light | 12 | ◐ |
 **1. Scaffold.** `package.json` (ESM, `engines >= 22`; skrypty `dev`, `start`, `test`, `lint`, `scrape`, `agent:setup`), zależności: express, cheerio, leaflet i font według SPEC §5; ESLint jako devDependency. `createApp()` i nasłuch według SPEC §2, katalogi, `.env.example` (`PORT`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` bez wartości), `.env` wczytywany przez wbudowaną obsługę w Node (brak pliku nie może być błędem). Skrypty, które dopiero powstaną w innych zadaniach, kończą się jasnym komunikatem i kodem ≠ 0. Trasa `GET /api/health`, strona z samą nazwą aplikacji i test dymny. Pliku `index.html` z głównego katalogu nie ruszamy, aplikacja jest w `public/`. Weryfikacja: `npm install`, `npm test`, `npm run lint`, start serwera i `curl /api/health`.
 
 **2. Source recon.** Sprawdź wszystkie 11 źródeł z PROMPT §4.1 w podanej tam kolejności metod, a do tego źródła miejsc stałych z godzinami otwarcia i danymi o dostępności. Najpierw robots.txt i regulamin, potem najwyżej 1 zapytanie na sekundę na host z User-Agentem ze SPEC §2. Nie obchodź żadnych blokad. W `docs/sources.md` zapisz dla każdego źródła: URL, metodę, dokładne endpointy, dostępne pola, stronicowanie, robots i regulamin (z linkiem), liczbę nadchodzących wydarzeń, decyzję i powód. Wybierz 3–5 źródeł i ustal kolejność od najpewniejszego, w tym co najmniej jedno z miejscami stałymi, jeśli to możliwe. Małe, prawdziwe odpowiedzi źródeł zapisz w `test/fixtures/<id>/` wraz z adresem i datą pobrania. Nie pisz adapterów. Weryfikacja: orkiestrator powtarza wybrane zapytania.
