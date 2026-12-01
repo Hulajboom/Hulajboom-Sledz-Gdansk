@@ -1,0 +1,235 @@
+import { hasPoint } from '../facts.js';
+import {
+  selectActivity, showInList, showOnMap, showQuestion, switchLayout,
+} from '../flow.js';
+import { t } from '../i18n.js';
+import { createMapPanel } from '../map.js';
+import { state, subscribe } from '../state.js';
+import { createCard } from './card.js';
+import {
+  announce, bind, button, focusQuietly, h,
+} from './dom.js';
+import { icon } from './icons.js';
+import { createEmpty, createError, createLoading } from './resultStates.js';
+import { createNotices, createSummary } from './summary.js';
+
+/** Ta sama granica co w layout.css. */
+const WIDE_QUERY = '(min-width: 1024px)';
+/** Śródmieście to środek mapy. */
+const CENTRE_DISTRICT = 'srodmiescie';
+
+const countText = () => t('results.count', { count: state.results.total });
+const partialText = () => t('results.partial', { shown: state.results.items.length, total: state.results.total });
+
+function isPartial() {
+  return state.results.total > state.results.items.length;
+}
+
+/**
+ * Ekran wyników: opis pytania, lista kart i mapa.
+ * @returns {{ element: HTMLElement, refresh: () => void }}
+ */
+export function createResultsView() {
+  const wide = matchMedia(WIDE_QUERY);
+  /** @type {Map<string, ReturnType<typeof createCard>>} */
+  let cards = new Map();
+  /** Karta, z której można wrócić do znacznika. */
+  let returnId = null;
+  let shownLayout = 'list';
+  let listScroll = 0;
+
+  const heading = h('h2', { id: 'results-title', class: 'title', tabindex: '-1', text: () => t('results.title') });
+  const summary = h('div');
+  const notices = h('div', { class: 'stack' });
+  const list = h('div', { class: 'results__list' });
+  const afterMap = h('div', { tabindex: '-1', class: 'after-map' });
+  const mapPanel = createMapPanel({
+    isWide: () => wide.matches,
+    onSelect: selectActivity,
+    onShowInList: showInList,
+    onSkip: () => afterMap.focus(),
+  });
+
+  const layoutButtons = {
+    list: layoutButton('list', () => t('results.list')),
+    map: layoutButton('map', () => t('results.map')),
+  };
+  const layoutSwitch = h(
+    'div',
+    { class: 'layout-switch', role: 'group', 'aria-label': () => t('results.layout') },
+    Object.values(layoutButtons),
+  );
+  const jump = h('button', {
+    type: 'button',
+    class: 'skip-link skip-link--map',
+    text: () => t('map.jump'),
+    on: { click: () => mapPanel.focus() },
+  });
+
+  const element = h(
+    'section',
+    { class: 'view view--results', 'aria-labelledby': heading.id },
+    h(
+      'div',
+      { class: 'results__content' },
+      h(
+        'div',
+        { class: 'results__head' },
+        h(
+          'div',
+          { class: 'results__title' },
+          heading,
+          button({ label: () => t('results.change'), icon: 'edit', on: { click: showQuestion } }),
+        ),
+        summary,
+        notices,
+      ),
+      jump,
+      layoutSwitch,
+      list,
+    ),
+    h('div', { class: 'results__map' }, mapPanel.element),
+    afterMap,
+  );
+
+  function layoutButton(layout, label) {
+    return h(
+      'button',
+      { type: 'button', class: 'toggle', on: { click: () => switchLayout(layout) } },
+      icon('check'),
+      icon(layout),
+      h('span', { text: label }),
+    );
+  }
+
+  // --- Wyniki ---
+
+  function renderHead() {
+    const { search, results, today } = state;
+    if (!search) return;
+    const { start } = search.params;
+    const params = results.params ?? search.params;
+    summary.replaceChildren(createSummary(params, start, today));
+    notices.replaceChildren(...createNotices(search, params));
+  }
+
+  function renderList() {
+    const { results, today } = state;
+    cards = new Map();
+    returnId = null;
+    if (results.status === 'loading') list.replaceChildren(...createLoading());
+    else if (results.status === 'error') list.replaceChildren(createError(results.error));
+    else if (results.status === 'ready' && results.items.length === 0) {
+      list.replaceChildren(createEmpty(results, results.params, today));
+    } else if (results.status === 'ready') renderCards();
+    else list.replaceChildren();
+  }
+
+  function renderCards() {
+    const { results, today } = state;
+    const { date, dateTo, start } = results.params;
+    const context = {
+      range: { date, dateTo },
+      today,
+      hasStart: start !== null,
+      onShowOnMap: showOnMap,
+      onBackToMarker: (id) => mapPanel.focusMarker(id),
+    };
+    cards = new Map(results.items.map((item) => [item.id, createCard(item, context)]));
+    list.replaceChildren(
+      h(
+        'p',
+        { class: 'results__status tabular' },
+        h('span', { text: countText }),
+        isPartial() && h('span', { class: 'hint', text: partialText }),
+      ),
+      h('div', { class: 'cards' }, [...cards.values()].map((card) => card.element)),
+    );
+  }
+
+  function announceResults() {
+    const { status, items, error, isDataMissing } = state.results;
+    if (state.view !== 'results') return;
+    if (status === 'error') announce(`${t('error.title')}. ${t(`error.${error}`)}`);
+    if (status !== 'ready') return;
+    if (isDataMissing) announce(t('empty.noDataTitle'));
+    else if (items.length === 0) announce(t('results.none'));
+    else announce(isPartial() ? `${countText()}. ${partialText()}` : countText());
+  }
+
+  function updateMap() {
+    const { results, search, districts } = state;
+    const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
+    mapPanel.setData({
+      viewKey: search?.id ?? null,
+      isReady: districts.status !== 'loading',
+      centre,
+      start: search?.params.start ?? null,
+      items: results.items.filter(hasPoint),
+    });
+  }
+
+  // --- Lista i mapa ---
+
+  /** Bez wyników nie ma czego przełączać, więc zostaje lista. */
+  function renderLayout() {
+    const { results, layout } = state;
+    const canSwitch = results.status === 'loading' || results.items.length > 0;
+    if (!canSwitch && layoutSwitch.contains(document.activeElement)) focusQuietly(heading);
+    layoutSwitch.hidden = !canSwitch;
+
+    const next = canSwitch ? layout : 'list';
+    const changed = next !== shownLayout;
+    if (changed && next === 'map') listScroll = scrollY;
+    shownLayout = next;
+    element.dataset.layout = next;
+    for (const [name, control] of Object.entries(layoutButtons)) {
+      bind(control, 'aria-pressed', String(name === next));
+    }
+    if (changed && !wide.matches) scrollTo({ top: next === 'list' ? listScroll : mapTop(), behavior: 'instant' });
+  }
+
+  /** Przełącznik zostaje na górze okna, a mapa zajmuje resztę. */
+  function mapTop() {
+    return element.querySelector('.results__head').getBoundingClientRect().bottom + scrollY;
+  }
+
+  function renderSelection() {
+    const { selectedId } = state;
+    if (returnId !== selectedId) returnId = null;
+    for (const [id, card] of cards) {
+      card.setSelected(id === selectedId, { canReturn: id === returnId && wide.matches });
+    }
+    mapPanel.select(selectedId);
+  }
+
+  /** Pokazuje wybraną pozycję tam, gdzie poprosił o to użytkownik. */
+  async function reveal() {
+    const { target, id } = state.reveal ?? {};
+    if (target === 'map') {
+      // Na szerokim ekranie lista zostaje widoczna, więc fokus nie musi jej opuszczać.
+      const isShown = await mapPanel.reveal(id, { focus: !wide.matches });
+      if (isShown && wide.matches) announce(t('card.selected'));
+    }
+    const card = target === 'card' ? cards.get(id) : null;
+    if (!card) return;
+    returnId = id;
+    renderSelection();
+    focusQuietly(card.element);
+    // Lista bywa długa, więc płynne przewijanie trwałoby kilka sekund.
+    card.element.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  subscribe(['search', 'results', 'today'], renderHead);
+  subscribe(['results'], () => {
+    renderList();
+    announceResults();
+  });
+  subscribe(['results', 'layout'], renderLayout);
+  subscribe(['results', 'selectedId'], renderSelection);
+  subscribe(['results', 'search', 'districts'], updateMap);
+  subscribe(['reveal'], reveal);
+  wide.addEventListener('change', renderSelection);
+
+  return { element, refresh: () => mapPanel.refresh() };
+}

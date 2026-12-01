@@ -1,0 +1,782 @@
+/**
+ * Wszystkie teksty interfejsu (PL, UK, EN) i formatowanie liczb. Moduł działa też w Node.
+ *
+ * - Parametry mają nazwy: `{name}`. Liczby formatuje `Intl`.
+ * - Liczba mnoga to obiekt z formami `Intl.PluralRules`; formę wybiera parametr `count`.
+ * - Brakujący klucz lub parametr widać jako `⟦nazwa⟧`.
+ */
+
+export const LANGUAGES = ['pl', 'uk', 'en'];
+export const DEFAULT_LANGUAGE = 'pl';
+
+/** Nazwy języków w tych językach, więc ich nie tłumaczymy. */
+export const LANGUAGE_NAMES = {
+  pl: { short: 'PL', full: 'polski' },
+  uk: { short: 'УКР', full: 'українська' },
+  en: { short: 'EN', full: 'English' },
+};
+
+const LOCALES = { pl: 'pl-PL', uk: 'uk-UA', en: 'en-GB' };
+
+export const messages = {
+  pl: {
+    'app.name': 'Gdańsk na dziś',
+    'app.skip': 'Przejdź do treści',
+    'app.newTab': '(otwiera się w nowej karcie)',
+    'lang.label': 'Język',
+    'footer.disclaimer': 'Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska',
+    'footer.map': 'Dane mapy:',
+    'osm.attribution': '© OpenStreetMap contributors',
+
+    'start.title': 'Masz wolny czas? Co dziś robimy?',
+    'start.textLabel': 'Napisz, czego szukasz',
+    'start.placeholder': 'Mieszkam na Zaspie, mam wolne od 12 do 20, chcę wydać maksymalnie 50 zł, lubię muzykę i chcę się trochę poruszyć.',
+    'start.textHelp': 'Możesz podać dzielnicę, godziny, budżet i zainteresowania. Dzień i miejsce z opisu są ważniejsze niż wybrane niżej.',
+    'start.keys': 'Ctrl+Enter wysyła pytanie (na Macu Cmd+Enter).',
+    'start.charsLeft': {
+      one: 'Został {count} znak.',
+      few: 'Zostały {count} znaki.',
+      many: 'Zostało {count} znaków.',
+      other: 'Zostało {count} znaku.',
+    },
+    'start.submit': 'Pokaż propozycje',
+    'start.busy': 'Szukamy…',
+
+    'day.legend': 'Kiedy?',
+    'day.today': 'Dziś',
+    'day.tomorrow': 'Jutro',
+    'day.weekend': 'Weekend',
+    'day.date': 'Data',
+    'day.customLabel': 'Wybierz datę',
+    'day.error.empty': 'Podaj pełną datę.',
+    'day.error.past': 'Ta data już minęła. Wybierz dzisiejszą albo późniejszą.',
+    'day.rollover': 'Zmienił się dzień. „Dziś” to teraz {day}. Sprawdź wybrany dzień przed wyszukiwaniem.',
+    'day.expired': 'Poprzednie wyszukiwanie dotyczyło terminu, który już minął ({days}). Wybierz nowy dzień. Reszta ustawień została zachowana.',
+
+    'place.legend': 'Skąd ruszasz?',
+    'place.district': 'Dzielnica',
+    'place.choose': 'Wybierz dzielnicę',
+    'place.loading': 'Wczytujemy listę dzielnic…',
+    'place.loadError': 'Nie udało się wczytać listy dzielnic. Możesz użyć lokalizacji albo szukać bez punktu startu.',
+    'place.locate': 'Użyj mojej lokalizacji',
+    'place.locating': 'Ustalamy lokalizację…',
+    'place.mine': 'Moja lokalizacja',
+    'place.chosen': 'Wybrano: {place}',
+    'place.clear': 'Usuń lokalizację',
+    'place.privacy': 'Lokalizację wysyłamy tylko do tej aplikacji, żeby obliczyć odległości. Zapisujemy ją tylko w tej karcie przeglądarki.',
+    'place.far': 'Ta lokalizacja jest daleko od Trójmiasta, więc wszystko może być daleko.',
+    'place.error.denied': 'Przeglądarka nie ma zgody na użycie lokalizacji. Wybierz dzielnicę z listy albo włącz zgodę w ustawieniach przeglądarki.',
+    'place.error.unavailable': 'Nie udało się ustalić lokalizacji. Wybierz dzielnicę z listy.',
+    'place.error.timeout': 'Ustalanie lokalizacji trwało zbyt długo. Wybierz dzielnicę z listy albo spróbuj ponownie.',
+    'place.error.unsupported': 'Ta przeglądarka nie obsługuje lokalizacji. Wybierz dzielnicę z listy.',
+    'place.error.insecure': 'Lokalizacja działa tylko przez bezpieczne połączenie (https). Wybierz dzielnicę z listy.',
+
+    'shortcuts.label': 'Albo wybierz gotowe pytanie',
+    'shortcuts.near': 'Blisko domu, po południu',
+    'shortcuts.free': 'Wieczór za 0 zł',
+    'shortcuts.kids': 'Z dziećmi, gdy pada',
+    'shortcuts.people': 'Poznać ludzi w tym tygodniu',
+
+    'where.title': 'Skąd ruszasz?',
+    'where.help': 'Dzięki temu podamy odległość i przybliżony czas dojścia.',
+    'where.next': 'Dalej',
+    'where.skip': 'Pomiń',
+    'where.back': 'Wróć do pytania',
+    'where.error': 'Najpierw wybierz dzielnicę. Możesz też użyć lokalizacji albo pominąć ten krok.',
+
+    'results.title': 'Propozycje',
+    'results.change': 'Zmień pytanie',
+    'results.loading': 'Szukamy propozycji…',
+    'results.count': {
+      one: '{count} propozycja',
+      few: '{count} propozycje',
+      many: '{count} propozycji',
+      other: '{count} propozycji',
+    },
+    'results.partial': 'Pokazujemy {shown} z {total}',
+    'results.none': 'Brak propozycji.',
+    'results.layout': 'Widok wyników',
+    'results.list': 'Lista',
+    'results.map': 'Mapa',
+
+    'summary.label': 'Twoje pytanie',
+    'summary.days': 'Kiedy:',
+    'summary.time': 'Godziny:',
+    'summary.timeFrom': 'od {from}',
+    'summary.timeTo': 'do {to}',
+    'summary.start': 'Start:',
+    'summary.noStart': 'nie podano',
+    'summary.distance': 'Odległość:',
+    'summary.maxKm': 'do {distance} od startu',
+    'summary.budget': 'Budżet:',
+    'summary.maxPrice': 'do {amount}',
+    'summary.freeOnly': 'tylko bezpłatne',
+    'summary.interests': 'Zainteresowania:',
+    'summary.needs': 'Potrzeby:',
+    'summary.indoorOnly': 'pod dachem',
+    'summary.stepFree': 'bez schodów',
+    'summary.slow': 'wolniejsze tempo',
+
+    'notice.notUnderstood': 'Nie zrozumieliśmy:',
+    'notice.unclear': 'Sprawdź, czy wyniki uwzględniają:',
+    'notice.noDetails': 'W opisie nie było szczegółów, np. dnia, godzin ani zainteresowań. Szukamy według wybranego dnia i miejsca.',
+    'notice.noStart': 'Nie znamy punktu startu, więc nie zastosowaliśmy warunku „blisko domu” (do {distance}). Wyniki mogą być daleko.',
+    'notice.walkLimit': {
+      one: 'Ta lista nie uwzględnia limitu dojścia pieszo (do {count} minuty). Sprawdź czas dojścia przy każdej propozycji.',
+      few: 'Ta lista nie uwzględnia limitu dojścia pieszo (do {count} minut). Sprawdź czas dojścia przy każdej propozycji.',
+      many: 'Ta lista nie uwzględnia limitu dojścia pieszo (do {count} minut). Sprawdź czas dojścia przy każdej propozycji.',
+      other: 'Ta lista nie uwzględnia limitu dojścia pieszo (do {count} minuty). Sprawdź czas dojścia przy każdej propozycji.',
+    },
+
+    'empty.title': 'Nie ma propozycji dla tych ustawień',
+    'empty.hint': 'Możesz zmienić jedną rzecz i wyszukać ponownie. Nie wiemy z góry, czy to coś da.',
+    'empty.hintDay': 'Możesz sprawdzić inny dzień.',
+    'empty.endedTitle': 'Wybrane godziny już minęły',
+    'empty.ended': 'Dziś szukaliśmy w godzinach {from}–{to}, a ten czas już się skończył.',
+    'empty.endedHint': 'Możesz sprawdzić resztę dnia albo inny dzień.',
+    'empty.noDataTitle': 'Dane o wydarzeniach nie zostały jeszcze wczytane',
+    'empty.noData': 'To nie wynika z Twojego pytania. Spróbuj ponownie za jakiś czas.',
+    'empty.budget': 'Usuń limit {amount}',
+    'empty.distance': 'Zwiększ odległość do {distance}',
+    'empty.anyDistance': 'Usuń limit odległości',
+    'empty.allDay': 'Szukaj przez cały dzień',
+    'empty.interests': 'Usuń zainteresowania',
+    'empty.indoor': 'Szukaj nie tylko pod dachem',
+    'empty.nextDay': 'Sprawdź: {day}',
+
+    'error.retry': 'Spróbuj ponownie',
+    'error.title': 'Nie udało się wyszukać propozycji',
+    'error.parseTitle': 'Nie udało się odczytać pytania',
+    'error.kept': 'Twoje pytanie i ustawienia są zachowane.',
+    'error.offline': 'Nie ma połączenia z internetem. Sprawdź połączenie i spróbuj ponownie.',
+    'error.network': 'Nie udało się połączyć z aplikacją. Sprawdź połączenie i spróbuj ponownie.',
+    'error.client': 'Aplikacja nie przyjęła tego pytania. Zmień je, na przykład wybierz inny dzień, albo spróbuj ponownie.',
+    'error.server': 'Coś nie działa po naszej stronie. Spróbuj ponownie za chwilę.',
+
+    'fact.when': 'Kiedy',
+    'fact.where': 'Gdzie',
+    'fact.price': 'Cena',
+    'fact.distance': 'Odległość',
+    'fact.indoor': 'Pod dachem',
+    'fact.access': 'Dostępność',
+    'fact.audience': 'Dla kogo',
+    'fact.phone': 'Telefon',
+    'fact.yes': 'tak',
+    'fact.no': 'nie',
+    'fact.noData': 'brak danych',
+
+    'when.startsAt': '{day}, początek {time}',
+    'when.fromTo': 'od: {from}, do: {to}',
+    'when.until': 'do: {day}',
+    'when.noTime': '{days} (godzina: brak danych)',
+    'when.noTimes': '{days} (godziny: brak danych)',
+    'hours.label': 'Godziny otwarcia: {hours}',
+    'hours.nextDay': '{hours} następnego dnia',
+
+    'price.free': 'bezpłatne',
+    'price.from': 'od {amount}',
+    'price.upTo': 'do {amount}',
+    'price.paidUnknown': 'płatne, kwota: brak danych',
+    'price.raw': 'W źródle:',
+
+    'distance.walk': 'ok. {minutes} min pieszo',
+    'distance.noStart': 'wybierz punkt startu',
+    'distance.short': 'mniej niż {distance}',
+
+    'access.stepFree': 'Bez schodów',
+    'access.elevator': 'Winda',
+    'access.accessibleToilet': 'Dostępna toaleta',
+    'access.inductionLoop': 'Pętla indukcyjna',
+    'access.not': '{feature}: nie',
+    'access.rest': 'pozostałe: brak danych',
+    'access.source': 'Źródło danych o dostępności',
+
+    'audience.children': 'dzieci',
+    'audience.youth': 'młodzież',
+    'audience.adults': 'dorośli',
+    'audience.seniors': 'seniorzy',
+    'audience.parents': 'rodzice',
+    'audience.families': 'rodziny',
+
+    'card.details': 'Opis',
+    'card.source': 'Źródło',
+    'card.alsoIn': 'Także w:',
+    'card.showOnMap': 'Pokaż na mapie',
+    'card.noPoint': 'Brak położenia na mapie',
+    'card.selected': 'Wybrane na mapie',
+    'card.backToMarker': 'Wróć do znacznika (Esc)',
+
+    'map.label': 'Mapa propozycji',
+    'map.canvas': 'Mapa. Strzałki przesuwają widok, a plus i minus zmieniają powiększenie.',
+    'map.help': 'Enter lub spacja wybiera znacznik. Esc zamyka okienko, a z karty wraca do znacznika.',
+    'map.skip': 'Pomiń mapę',
+    'map.jump': 'Przejdź do mapy',
+    'map.loading': 'Wczytujemy mapę…',
+    'map.loadError': 'Nie udało się wczytać mapy. Wszystkie informacje są na liście.',
+    'map.tileError': 'Nie udało się wczytać obrazu mapy. Znaczniki i lista nadal działają.',
+    'map.noCentre': 'Nie mamy danych, żeby ustawić mapę. Wszystkie informacje są na liście.',
+    'map.zoomIn': 'Przybliż',
+    'map.zoomOut': 'Oddal',
+    'map.startAt': 'Start: {place}',
+    'map.eventsHere': {
+      one: '{count} wydarzenie tutaj',
+      few: '{count} wydarzenia tutaj',
+      many: '{count} wydarzeń tutaj',
+      other: '{count} wydarzenia tutaj',
+    },
+    'map.itemsHere': {
+      one: '{count} propozycja tutaj',
+      few: '{count} propozycje tutaj',
+      many: '{count} propozycji tutaj',
+      other: '{count} propozycji tutaj',
+    },
+    'map.showInList': 'Pokaż na liście',
+    'map.close': 'Zamknij',
+
+    'category.muzyka': 'Muzyka',
+    'category.teatr': 'Teatr',
+    'category.film': 'Film',
+    'category.wystawa': 'Wystawa',
+    'category.warsztaty': 'Warsztaty',
+    'category.rekodzielo': 'Rękodzieło',
+    'category.sport_ruch': 'Sport i ruch',
+    'category.spotkania': 'Spotkania',
+    'category.rodzina_dzieci': 'Dla dzieci i rodzin',
+    'category.wyklad_nauka': 'Wykłady i nauka',
+    'category.impreza': 'Impreza',
+    'category.miasto_spacer': 'Miasto i spacery',
+    'category.inne': 'Inne',
+  },
+
+  uk: {
+    'app.name': 'Gdańsk na dziś',
+    'app.skip': 'Перейти до вмісту',
+    'app.newTab': '(відкриється в новій вкладці)',
+    'lang.label': 'Мова',
+    'footer.disclaimer': 'Проєкт, створений на гакатоні. Це не офіційний сервіс міста Гданськ',
+    'footer.map': 'Дані мапи:',
+    'osm.attribution': '© OpenStreetMap contributors',
+
+    'start.title': 'Маєте вільний час? Чим займемося сьогодні?',
+    'start.textLabel': 'Напишіть, що ви шукаєте',
+    'start.placeholder': 'Живу на Заспі, маю вільний час з 12 до 20, хочу витратити максимум 50 злотих, люблю музику і хочу порухатися.',
+    'start.textHelp': 'Можна вказати район, години, бюджет та інтереси. День і місце з опису важливіші за вибрані нижче.',
+    'start.keys': 'Ctrl+Enter надсилає запит (на Mac — Cmd+Enter).',
+    'start.charsLeft': {
+      one: 'Залишився {count} символ.',
+      few: 'Залишилося {count} символи.',
+      many: 'Залишилося {count} символів.',
+      other: 'Залишилося {count} символу.',
+    },
+    'start.submit': 'Показати пропозиції',
+    'start.busy': 'Шукаємо…',
+
+    'day.legend': 'Коли?',
+    'day.today': 'Сьогодні',
+    'day.tomorrow': 'Завтра',
+    'day.weekend': 'Вихідні',
+    'day.date': 'Дата',
+    'day.customLabel': 'Виберіть дату',
+    'day.error.empty': 'Вкажіть повну дату.',
+    'day.error.past': 'Ця дата вже минула. Виберіть сьогоднішню або пізнішу.',
+    'day.rollover': 'Настав новий день. «Сьогодні» — це тепер {day}. Перевірте вибраний день перед пошуком.',
+    'day.expired': 'Попередній пошук стосувався часу, який уже минув ({days}). Виберіть новий день. Інші налаштування збережено.',
+
+    'place.legend': 'Звідки вирушаєте?',
+    'place.district': 'Район',
+    'place.choose': 'Виберіть район',
+    'place.loading': 'Завантажуємо список районів…',
+    'place.loadError': 'Не вдалося завантажити список районів. Можна скористатися геолокацією або шукати без початкової точки.',
+    'place.locate': 'Використати моє місцезнаходження',
+    'place.locating': 'Визначаємо місцезнаходження…',
+    'place.mine': 'Моє місцезнаходження',
+    'place.chosen': 'Вибрано: {place}',
+    'place.clear': 'Видалити місцезнаходження',
+    'place.privacy': 'Місцезнаходження надсилаємо лише цьому застосунку, щоб обчислити відстані. Зберігаємо його лише в цій вкладці браузера.',
+    'place.far': 'Це місце далеко від Гданська, Сопота й Гдині, тож усе може бути далеко.',
+    'place.error.denied': 'Браузер не має дозволу на визначення місцезнаходження. Виберіть район зі списку або надайте дозвіл у налаштуваннях браузера.',
+    'place.error.unavailable': 'Не вдалося визначити місцезнаходження. Виберіть район зі списку.',
+    'place.error.timeout': 'Визначення місцезнаходження тривало надто довго. Виберіть район зі списку або спробуйте ще раз.',
+    'place.error.unsupported': 'Цей браузер не підтримує визначення місцезнаходження. Виберіть район зі списку.',
+    'place.error.insecure': 'Визначення місцезнаходження працює лише через безпечне з’єднання (https). Виберіть район зі списку.',
+
+    'shortcuts.label': 'Або виберіть готовий запит',
+    'shortcuts.near': 'Біля дому, після обіду',
+    'shortcuts.free': 'Вечір за 0 злотих',
+    'shortcuts.kids': 'З дітьми, коли дощить',
+    'shortcuts.people': 'Познайомитися з людьми цього тижня',
+
+    'where.title': 'Звідки вирушаєте?',
+    'where.help': 'Так ми зможемо показати відстань і приблизний час пішки.',
+    'where.next': 'Далі',
+    'where.skip': 'Пропустити',
+    'where.back': 'Повернутися до запиту',
+    'where.error': 'Спочатку виберіть район. Також можна скористатися геолокацією або пропустити цей крок.',
+
+    'results.title': 'Пропозиції',
+    'results.change': 'Змінити запит',
+    'results.loading': 'Шукаємо пропозиції…',
+    'results.count': {
+      one: '{count} пропозиція',
+      few: '{count} пропозиції',
+      many: '{count} пропозицій',
+      other: '{count} пропозиції',
+    },
+    'results.partial': 'Показуємо {shown} із {total}',
+    'results.none': 'Пропозицій немає.',
+    'results.layout': 'Вигляд результатів',
+    'results.list': 'Список',
+    'results.map': 'Мапа',
+
+    'summary.label': 'Ваш запит',
+    'summary.days': 'Коли:',
+    'summary.time': 'Години:',
+    'summary.timeFrom': 'з {from}',
+    'summary.timeTo': 'до {to}',
+    'summary.start': 'Початкова точка:',
+    'summary.noStart': 'не вказано',
+    'summary.distance': 'Відстань:',
+    'summary.maxKm': 'до {distance} від початкової точки',
+    'summary.budget': 'Бюджет:',
+    'summary.maxPrice': 'до {amount}',
+    'summary.freeOnly': 'лише безкоштовні',
+    'summary.interests': 'Інтереси:',
+    'summary.needs': 'Потреби:',
+    'summary.indoorOnly': 'у приміщенні',
+    'summary.stepFree': 'без сходів',
+    'summary.slow': 'повільніший темп',
+
+    'notice.notUnderstood': 'Ми не зрозуміли:',
+    'notice.unclear': 'Перевірте, чи враховано в результатах:',
+    'notice.noDetails': 'В описі не було подробиць, наприклад дня, годин чи інтересів. Шукаємо за вибраним днем і місцем.',
+    'notice.noStart': 'Ми не знаємо, звідки ви вирушаєте, тому не застосували умову «біля дому» (до {distance}). Результати можуть бути далеко.',
+    'notice.walkLimit': {
+      one: 'У цьому списку не враховано обмеження часу пішки (до {count} хвилини). Перевіряйте час для кожної пропозиції.',
+      few: 'У цьому списку не враховано обмеження часу пішки (до {count} хвилин). Перевіряйте час для кожної пропозиції.',
+      many: 'У цьому списку не враховано обмеження часу пішки (до {count} хвилин). Перевіряйте час для кожної пропозиції.',
+      other: 'У цьому списку не враховано обмеження часу пішки (до {count} хвилини). Перевіряйте час для кожної пропозиції.',
+    },
+
+    'empty.title': 'За цими налаштуваннями пропозицій немає',
+    'empty.hint': 'Можна змінити щось одне й пошукати знову. Ми не знаємо заздалегідь, чи це допоможе.',
+    'empty.hintDay': 'Можна перевірити інший день.',
+    'empty.endedTitle': 'Вибраний час уже минув',
+    'empty.ended': 'Ми шукали на сьогодні, {from}–{to}, але цей час уже минув.',
+    'empty.endedHint': 'Можна перевірити решту дня або інший день.',
+    'empty.noDataTitle': 'Дані про події ще не завантажено',
+    'empty.noData': 'Річ не у вашому запиті. Спробуйте ще раз трохи пізніше.',
+    'empty.budget': 'Прибрати обмеження {amount}',
+    'empty.distance': 'Збільшити відстань до {distance}',
+    'empty.anyDistance': 'Прибрати обмеження відстані',
+    'empty.allDay': 'Шукати на весь день',
+    'empty.interests': 'Прибрати інтереси',
+    'empty.indoor': 'Шукати не лише в приміщенні',
+    'empty.nextDay': 'Перевірити: {day}',
+
+    'error.retry': 'Спробувати ще раз',
+    'error.title': 'Не вдалося знайти пропозиції',
+    'error.parseTitle': 'Не вдалося опрацювати запит',
+    'error.kept': 'Ваш запит і налаштування збережено.',
+    'error.offline': 'Немає з’єднання з інтернетом. Перевірте з’єднання та спробуйте ще раз.',
+    'error.network': 'Не вдалося з’єднатися із застосунком. Перевірте з’єднання та спробуйте ще раз.',
+    'error.client': 'Застосунок не прийняв цей запит. Змініть його, наприклад виберіть інший день, або спробуйте ще раз.',
+    'error.server': 'Щось не працює з нашого боку. Спробуйте ще раз за хвилину.',
+
+    'fact.when': 'Коли',
+    'fact.where': 'Де',
+    'fact.price': 'Ціна',
+    'fact.distance': 'Відстань',
+    'fact.indoor': 'У приміщенні',
+    'fact.access': 'Доступність',
+    'fact.audience': 'Для кого',
+    'fact.phone': 'Телефон',
+    'fact.yes': 'так',
+    'fact.no': 'ні',
+    'fact.noData': 'немає даних',
+
+    'when.startsAt': '{day}, початок о {time}',
+    'when.fromTo': 'від: {from}, до: {to}',
+    'when.until': 'до: {day}',
+    'when.noTime': '{days} (час: немає даних)',
+    'when.noTimes': '{days} (години: немає даних)',
+    'hours.label': 'Години роботи: {hours}',
+    'hours.nextDay': '{hours} наступного дня',
+
+    'price.free': 'безкоштовно',
+    'price.from': 'від {amount}',
+    'price.upTo': 'до {amount}',
+    'price.paidUnknown': 'платно, сума: немає даних',
+    'price.raw': 'У джерелі:',
+
+    'distance.walk': 'прибл. {minutes} хв пішки',
+    'distance.noStart': 'виберіть початкову точку',
+    'distance.short': 'менше ніж {distance}',
+
+    'access.stepFree': 'Без сходів',
+    'access.elevator': 'Ліфт',
+    'access.accessibleToilet': 'Доступний туалет',
+    'access.inductionLoop': 'Індукційна петля',
+    'access.not': '{feature}: ні',
+    'access.rest': 'інше: немає даних',
+    'access.source': 'Джерело даних про доступність',
+
+    'audience.children': 'діти',
+    'audience.youth': 'молодь',
+    'audience.adults': 'дорослі',
+    'audience.seniors': 'літні люди',
+    'audience.parents': 'батьки',
+    'audience.families': 'родини',
+
+    'card.details': 'Опис',
+    'card.source': 'Джерело',
+    'card.alsoIn': 'Також у:',
+    'card.showOnMap': 'Показати на мапі',
+    'card.noPoint': 'Немає розташування на мапі',
+    'card.selected': 'Вибрано на мапі',
+    'card.backToMarker': 'Повернутися до позначки (Esc)',
+
+    'map.label': 'Мапа пропозицій',
+    'map.canvas': 'Мапа. Стрілки пересувають її, а плюс і мінус змінюють масштаб.',
+    'map.help': 'Enter або пробіл вибирає позначку. Esc закриває віконце, а з картки повертає до позначки.',
+    'map.skip': 'Пропустити мапу',
+    'map.jump': 'Перейти до мапи',
+    'map.loading': 'Завантажуємо мапу…',
+    'map.loadError': 'Не вдалося завантажити мапу. Уся інформація є у списку.',
+    'map.tileError': 'Не вдалося завантажити зображення мапи. Позначки та список працюють.',
+    'map.noCentre': 'Немає даних, щоб показати мапу. Уся інформація є у списку.',
+    'map.zoomIn': 'Наблизити',
+    'map.zoomOut': 'Віддалити',
+    'map.startAt': 'Початкова точка: {place}',
+    'map.eventsHere': {
+      one: '{count} подія тут',
+      few: '{count} події тут',
+      many: '{count} подій тут',
+      other: '{count} події тут',
+    },
+    'map.itemsHere': {
+      one: '{count} пропозиція тут',
+      few: '{count} пропозиції тут',
+      many: '{count} пропозицій тут',
+      other: '{count} пропозиції тут',
+    },
+    'map.showInList': 'Показати у списку',
+    'map.close': 'Закрити',
+
+    'category.muzyka': 'Музика',
+    'category.teatr': 'Театр',
+    'category.film': 'Кіно',
+    'category.wystawa': 'Виставка',
+    'category.warsztaty': 'Майстер-класи',
+    'category.rekodzielo': 'Рукоділля',
+    'category.sport_ruch': 'Спорт і рух',
+    'category.spotkania': 'Зустрічі',
+    'category.rodzina_dzieci': 'Для дітей і родин',
+    'category.wyklad_nauka': 'Лекції та наука',
+    'category.impreza': 'Свята й вечірки',
+    'category.miasto_spacer': 'Місто і прогулянки',
+    'category.inne': 'Інше',
+  },
+
+  en: {
+    'app.name': 'Gdańsk na dziś',
+    'app.skip': 'Skip to content',
+    'app.newTab': '(opens in a new tab)',
+    'lang.label': 'Language',
+    'footer.disclaimer': 'A hackathon project. This is not an official City of Gdańsk service',
+    'footer.map': 'Map data:',
+    'osm.attribution': '© OpenStreetMap contributors',
+
+    'start.title': 'Got some free time? What shall we do today?',
+    'start.textLabel': 'Tell us what you’re looking for',
+    'start.placeholder': 'I live in Zaspa, I’m free from 12 to 20, I want to spend up to 50 zł, I like music and I’d like some exercise.',
+    'start.textHelp': 'You can mention a district, times, a budget and interests. A day or place in your text takes priority over the ones chosen below.',
+    'start.keys': 'Press Ctrl+Enter to search (Cmd+Enter on a Mac).',
+    'start.charsLeft': {
+      one: '{count} character left.',
+      other: '{count} characters left.',
+    },
+    'start.submit': 'Show suggestions',
+    'start.busy': 'Searching…',
+
+    'day.legend': 'When?',
+    'day.today': 'Today',
+    'day.tomorrow': 'Tomorrow',
+    'day.weekend': 'Weekend',
+    'day.date': 'Date',
+    'day.customLabel': 'Choose a date',
+    'day.error.empty': 'Enter a full date.',
+    'day.error.past': 'This date has passed. Choose today or a later date.',
+    'day.rollover': 'It’s a new day. “Today” is now {day}. Check the chosen day before you search.',
+    'day.expired': 'Your last search was for a time that has passed ({days}). Choose a new day. Your other settings have been kept.',
+
+    'place.legend': 'Where are you starting from?',
+    'place.district': 'District',
+    'place.choose': 'Choose a district',
+    'place.loading': 'Loading the list of districts…',
+    'place.loadError': 'We couldn’t load the list of districts. You can use your location or search without a starting point.',
+    'place.locate': 'Use my location',
+    'place.locating': 'Finding your location…',
+    'place.mine': 'My location',
+    'place.chosen': 'Chosen: {place}',
+    'place.clear': 'Remove location',
+    'place.privacy': 'Your location is sent only to this app, to calculate distances. It’s kept only in this browser tab.',
+    'place.far': 'This location is far from the Tricity area, so everything may be far away.',
+    'place.error.denied': 'Your browser doesn’t have permission to use your location. Choose a district from the list or allow access in your browser settings.',
+    'place.error.unavailable': 'We couldn’t find your location. Choose a district from the list.',
+    'place.error.timeout': 'Finding your location took too long. Choose a district from the list or try again.',
+    'place.error.unsupported': 'This browser doesn’t support location. Choose a district from the list.',
+    'place.error.insecure': 'Location works only over a secure connection (https). Choose a district from the list.',
+
+    'shortcuts.label': 'Or choose a ready-made question',
+    'shortcuts.near': 'Close to home, in the afternoon',
+    'shortcuts.free': 'An evening for 0 zł',
+    'shortcuts.kids': 'With children when it rains',
+    'shortcuts.people': 'Meet people this week',
+
+    'where.title': 'Where are you starting from?',
+    'where.help': 'This lets us show distances and approximate walking times.',
+    'where.next': 'Continue',
+    'where.skip': 'Skip',
+    'where.back': 'Back to the question',
+    'where.error': 'Choose a district first. You can also use your location or skip this step.',
+
+    'results.title': 'Suggestions',
+    'results.change': 'Change the question',
+    'results.loading': 'Looking for suggestions…',
+    'results.count': {
+      one: '{count} suggestion',
+      other: '{count} suggestions',
+    },
+    'results.partial': 'Showing {shown} of {total}',
+    'results.none': 'No suggestions.',
+    'results.layout': 'Results view',
+    'results.list': 'List',
+    'results.map': 'Map',
+
+    'summary.label': 'Your question',
+    'summary.days': 'When:',
+    'summary.time': 'Time:',
+    'summary.timeFrom': 'from {from}',
+    'summary.timeTo': 'until {to}',
+    'summary.start': 'Starting point:',
+    'summary.noStart': 'not given',
+    'summary.distance': 'Distance:',
+    'summary.maxKm': 'up to {distance} from the start',
+    'summary.budget': 'Budget:',
+    'summary.maxPrice': 'up to {amount}',
+    'summary.freeOnly': 'free only',
+    'summary.interests': 'Interests:',
+    'summary.needs': 'Needs:',
+    'summary.indoorOnly': 'indoors',
+    'summary.stepFree': 'step-free',
+    'summary.slow': 'slower pace',
+
+    'notice.notUnderstood': 'We didn’t understand:',
+    'notice.unclear': 'Check whether the results take this into account:',
+    'notice.noDetails': 'Your text had no details such as a day, times or interests. We’re using the day and place you chose.',
+    'notice.noStart': 'We don’t know your starting point, so we couldn’t apply “close to home” (up to {distance}). Results may be far away.',
+    'notice.walkLimit': {
+      one: 'This list doesn’t apply your walking limit (up to {count} minute). Check the walking time for each suggestion.',
+      other: 'This list doesn’t apply your walking limit (up to {count} minutes). Check the walking time for each suggestion.',
+    },
+
+    'empty.title': 'No suggestions for these settings',
+    'empty.hint': 'You can change one thing and search again. We can’t tell in advance whether it will help.',
+    'empty.hintDay': 'You can check another day.',
+    'empty.endedTitle': 'The chosen time has passed',
+    'empty.ended': 'We searched today from {from} to {to}, but that time has passed.',
+    'empty.endedHint': 'You can check the rest of the day or another day.',
+    'empty.noDataTitle': 'Event data hasn’t been loaded yet',
+    'empty.noData': 'This isn’t because of your question. Please try again later.',
+    'empty.budget': 'Remove the {amount} limit',
+    'empty.distance': 'Increase the distance to {distance}',
+    'empty.anyDistance': 'Remove the distance limit',
+    'empty.allDay': 'Search the whole day',
+    'empty.interests': 'Remove interests',
+    'empty.indoor': 'Don’t limit to indoor places',
+    'empty.nextDay': 'Check {day}',
+
+    'error.retry': 'Try again',
+    'error.title': 'We couldn’t search for suggestions',
+    'error.parseTitle': 'We couldn’t read your question',
+    'error.kept': 'Your question and settings have been kept.',
+    'error.offline': 'You’re offline. Check your connection and try again.',
+    'error.network': 'We couldn’t connect to the app. Check your connection and try again.',
+    'error.client': 'The app couldn’t accept this question. Change it, for example by choosing another day, or try again.',
+    'error.server': 'Something isn’t working on our side. Try again in a moment.',
+
+    'fact.when': 'When',
+    'fact.where': 'Where',
+    'fact.price': 'Price',
+    'fact.distance': 'Distance',
+    'fact.indoor': 'Indoors',
+    'fact.access': 'Accessibility',
+    'fact.audience': 'For',
+    'fact.phone': 'Phone',
+    'fact.yes': 'yes',
+    'fact.no': 'no',
+    'fact.noData': 'no data',
+
+    'when.startsAt': '{day}, starts at {time}',
+    'when.fromTo': 'from: {from}, until: {to}',
+    'when.until': 'until: {day}',
+    'when.noTime': '{days} (time: no data)',
+    'when.noTimes': '{days} (times: no data)',
+    'hours.label': 'Opening hours: {hours}',
+    'hours.nextDay': '{hours} the next day',
+
+    'price.free': 'free',
+    'price.from': 'from {amount}',
+    'price.upTo': 'up to {amount}',
+    'price.paidUnknown': 'paid, amount: no data',
+    'price.raw': 'In the source:',
+
+    'distance.walk': 'about {minutes} min on foot',
+    'distance.noStart': 'choose a starting point',
+    'distance.short': 'less than {distance}',
+
+    'access.stepFree': 'Step-free',
+    'access.elevator': 'Lift',
+    'access.accessibleToilet': 'Accessible toilet',
+    'access.inductionLoop': 'Induction loop',
+    'access.not': '{feature}: no',
+    'access.rest': 'others: no data',
+    'access.source': 'Source of accessibility data',
+
+    'audience.children': 'children',
+    'audience.youth': 'young people',
+    'audience.adults': 'adults',
+    'audience.seniors': 'older people',
+    'audience.parents': 'parents',
+    'audience.families': 'families',
+
+    'card.details': 'Description',
+    'card.source': 'Source',
+    'card.alsoIn': 'Also in:',
+    'card.showOnMap': 'Show on map',
+    'card.noPoint': 'No map location',
+    'card.selected': 'Selected on the map',
+    'card.backToMarker': 'Back to the marker (Esc)',
+
+    'map.label': 'Map of suggestions',
+    'map.canvas': 'Map. Use the arrow keys to move it, and plus and minus to zoom.',
+    'map.help': 'Enter or Space selects a marker. Esc closes a pop-up, or returns from a card to its marker.',
+    'map.skip': 'Skip the map',
+    'map.jump': 'Go to the map',
+    'map.loading': 'Loading the map…',
+    'map.loadError': 'We couldn’t load the map. All the information is in the list.',
+    'map.tileError': 'We couldn’t load the map images. The markers and the list still work.',
+    'map.noCentre': 'We don’t have the data needed to position the map. All the information is in the list.',
+    'map.zoomIn': 'Zoom in',
+    'map.zoomOut': 'Zoom out',
+    'map.startAt': 'Start: {place}',
+    'map.eventsHere': {
+      one: '{count} event here',
+      other: '{count} events here',
+    },
+    'map.itemsHere': {
+      one: '{count} suggestion here',
+      other: '{count} suggestions here',
+    },
+    'map.showInList': 'Show in list',
+    'map.close': 'Close',
+
+    'category.muzyka': 'Music',
+    'category.teatr': 'Theatre',
+    'category.film': 'Film',
+    'category.wystawa': 'Exhibition',
+    'category.warsztaty': 'Workshops',
+    'category.rekodzielo': 'Crafts',
+    'category.sport_ruch': 'Sport and movement',
+    'category.spotkania': 'Meetups',
+    'category.rodzina_dzieci': 'Children and families',
+    'category.wyklad_nauka': 'Talks and science',
+    'category.impreza': 'Festivities',
+    'category.miasto_spacer': 'City and walks',
+    'category.inne': 'Other',
+  },
+};
+
+/** @param {string} lang @returns {string} pełny kod dla `Intl` */
+export function localeOf(lang) {
+  return LOCALES[lang] ?? LOCALES[DEFAULT_LANGUAGE];
+}
+
+/** @param {number} value @param {string} lang @returns {string} */
+export function formatNumber(value, lang) {
+  return new Intl.NumberFormat(localeOf(lang)).format(value);
+}
+
+/**
+ * Kwota w złotych: „20 zł” po polsku i ukraińsku, „PLN 20” po angielsku. Grosze pokazujemy
+ * tylko wtedy, gdy są.
+ * @param {number} amount @param {string} lang @returns {string}
+ */
+export function formatPrice(amount, lang) {
+  return priceFormat(lang, [amount]).format(amount);
+}
+
+/** Przedział cen, np. „15–22 zł”. @param {number} from @param {number} to @param {string} lang */
+export function formatPriceRange(from, to, lang) {
+  return priceFormat(lang, [from, to]).formatRange(from, to);
+}
+
+function priceFormat(lang, amounts) {
+  return new Intl.NumberFormat(localeOf(lang), {
+    style: 'currency',
+    currency: 'PLN',
+    currencyDisplay: lang === 'en' ? 'symbol' : 'narrowSymbol',
+    minimumFractionDigits: amounts.every(Number.isInteger) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+/**
+ * Odległość z dokładnością do 0,1 km. Mniejszej nie zaokrąglamy do mylącego „0 km”.
+ * @param {number} km @param {string} lang @returns {string}
+ */
+export function formatKm(km, lang) {
+  const format = new Intl.NumberFormat(localeOf(lang), {
+    style: 'unit', unit: 'kilometer', maximumFractionDigits: 1,
+  });
+  return km < 0.1 ? translate(lang, 'distance.short', { distance: format.format(0.1) }) : format.format(km);
+}
+
+/**
+ * Tłumaczy klucz w podanym języku.
+ * @param {string} lang
+ * @param {string} key
+ * @param {Record<string, string | number>} [params]
+ * @returns {string}
+ */
+export function translate(lang, key, params = {}) {
+  const dictionary = messages[lang] ?? messages[DEFAULT_LANGUAGE];
+  const entry = Object.hasOwn(dictionary, key) ? dictionary[key] : undefined;
+  const text = typeof entry === 'object'
+    ? entry[new Intl.PluralRules(localeOf(lang)).select(params.count)]
+    : entry;
+  if (text === undefined) return `⟦${key}⟧`;
+
+  return text.replace(/\{(\w+)\}/g, (_, name) => {
+    if (!Object.hasOwn(params, name)) return `⟦${name}⟧`;
+    const value = params[name];
+    return typeof value === 'number' ? formatNumber(value, lang) : value;
+  });
+}
+
+let currentLanguage = DEFAULT_LANGUAGE;
+
+/** @returns {string} bieżący język interfejsu */
+export function getLanguage() {
+  return currentLanguage;
+}
+
+/** Zmienia tylko język w pamięci. Stronę odświeża `switchLanguage` z `app.js`. @param {string} lang */
+export function setLanguage(lang) {
+  currentLanguage = LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
+}
+
+/** Tłumaczy klucz na bieżący język. @param {string} key @param {Record<string, string | number>} [params] */
+export function t(key, params) {
+  return translate(currentLanguage, key, params);
+}
