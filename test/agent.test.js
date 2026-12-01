@@ -138,3 +138,14 @@ test('klient ElevenLabs: tylko ścieżki /v1/, JSON w treści, limit czasu i bł
   await assert.rejects(client.getConversationToken('zły id'), TypeError);
   assert.throws(() => createElevenLabsClient({ apiKey: ' ' }), TypeError);
 });
+
+test('serwer podaje bibliotekę ElevenLabs i worklet libsamplerate z node_modules', async (t) => {
+  const get = await startApp(t);
+  for (const url of ['/vendor/elevenlabs/client.js', '/vendor/libsamplerate/libsamplerate.worklet.js']) {
+    const res = await get(url);
+    assert.equal(res.status, 200, url);
+    assert.match(res.headers.get('content-type'), /javascript/, url);
+  }
+  const sdk = await (await get('/vendor/elevenlabs/client.js')).text();
+  assert.match(sdk, /^var ElevenLabsClient = /, 'gotowy plik IIFE dla przeglądarki');
+});

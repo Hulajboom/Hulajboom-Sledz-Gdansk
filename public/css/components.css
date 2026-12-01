@@ -997,3 +997,117 @@ legend.legend {
     forced-color-adjust: none;
   }
 }
+
+/* --- Asystent głosowy (ui/pages/aiPage.js) --- */
+
+.voice-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--prose);
+}
+
+.voice-status {
+  font-weight: var(--weight-semibold);
+}
+
+.transcript {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transcript__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.transcript__row--user {
+  background: var(--surface-2);
+}
+
+.transcript__who {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.voice-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.voice-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.voice-form__row > .control {
+  flex: 1 1 12rem;
+  min-height: var(--target);
+  padding: 0 var(--space-3);
+}
+
+/* Pasek rozmowy: widoczny na każdej stronie, gdy rozmowa trwa. */
+.voice-bar {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + var(--bar-space, var(--safe-bottom)));
+  left: var(--space-4);
+  z-index: var(--z-header);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.voice-bar[hidden] {
+  display: none;
+}
+
+.voice-bar__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.voice-bar__status {
+  font-weight: var(--weight-semibold);
+}
+
+.voice-bar__caption {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.voice-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media print {
+  .voice-bar {
+    display: none;
+  }
+}

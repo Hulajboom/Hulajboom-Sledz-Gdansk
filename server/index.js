@@ -8,6 +8,10 @@ import { createDataScheduler, createLiveServices, createServices } from './servi
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LEAFLET_DIR = path.join(ROOT, 'node_modules/leaflet/dist');
 const FONT_DIR = path.join(ROOT, 'node_modules/@fontsource-variable/noto-sans');
+/** Gotowy plik dla przeglądarki (IIFE, globalne `ElevenLabsClient`), więc bez bundlera. */
+const ELEVENLABS_DIR = path.join(ROOT, 'node_modules/@elevenlabs/client/dist');
+/** Biblioteka ElevenLabs pobrałaby ten plik z CDN; podajemy go sami (`libsampleratePath`). */
+const LIBSAMPLERATE_DIR = path.join(ROOT, 'node_modules/@alexanderolsen/libsamplerate-js/dist');
 const DEFAULT_PORT = 3000;
 
 /**
@@ -34,6 +38,10 @@ export async function createApp(services = {}) {
   // Arkusz odwołuje się do ./files/, więc obie ścieżki muszą mieć wspólny prefiks.
   app.get('/vendor/font/wght.css', (req, res) => res.sendFile('wght.css', { root: FONT_DIR }));
   app.use('/vendor/font/files', express.static(path.join(FONT_DIR, 'files')));
+  app.get('/vendor/elevenlabs/client.js', (req, res) => res.sendFile('lib.iife.js', { root: ELEVENLABS_DIR }));
+  app.get('/vendor/libsamplerate/libsamplerate.worklet.js', (req, res) => (
+    res.sendFile('libsamplerate.worklet.js', { root: LIBSAMPLERATE_DIR })
+  ));
   app.use(express.static(path.join(ROOT, 'public')));
 
   app.use(handleError);
