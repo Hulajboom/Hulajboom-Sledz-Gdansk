@@ -142,29 +142,32 @@ Nie używamy herbu, logo ani identyfikacji wizualnej miasta: aplikacja nie może
 
 | Token | Wartość | Użycie |
 |---|---|---|
-| `--bg` | `#E6F4FB` | tło strony (jasny błękit) |
+| `--bg` | `#F2F8FD` | tło strony (prawie biały błękit) |
 | `--surface` | `#FFFFFF` | karty, pola |
-| `--wave` | `#BFE0F0` | ozdobne fale w tle i bąbelki na szerokim ekranie |
-| `--surface-2` | `#D6EBF6` | paski, tło przełączników |
-| `--ink` | `#0B2545` | tekst główny, granat |
-| `--ink-2` | `#36516B` | tekst pomocniczy |
-| `--line` | `#A9CFE2` | dekoracyjne linie podziału |
-| `--control-line` | `#4A6F87` | obramowania pól i kontrolek (≥ 3:1) |
+| `--glow-aqua` / `--glow-blue` / `--glow-mint` | `#BFE9F5` / `#C8DCFF` / `#CDF3EA` | gradient w tle |
+| `--bubble` | `#BCDFF2` | brzeg baniek w tle |
+| `--surface-2` | `#E1EFF8` | paski, tło przełączników |
+| `--ink` | `#0A1F3C` | tekst główny, granat |
+| `--ink-2` | `#3A526E` | tekst pomocniczy |
+| `--line` | `#C3DCEB` | dekoracyjne linie podziału |
+| `--control-line` | `#557790` | obramowania pól i kontrolek (≥ 3:1) |
 | `--red` / `--red-strong` | `#B3202C` / `#8E1520` | błędy, element wybrany na liście i mapie, linia planu / jej hover |
 | `--gold` | `#E8B23A` | tło ostrzeżeń i zaznaczonego tekstu, z tekstem `--ink`; nigdy kolor tekstu |
-| `--aqua` | `#7FD3E6` | tło wybranej opcji z tekstem `--ink` i znak w nagłówku; nigdy kolor tekstu |
-| `--sea` / `--sea-strong` | `#0A5591` / `#083E6B` | główna akcja, linki, odcinki komunikacją, fokus / hover i kliknięcie |
+| `--aqua` | `#9BE1F0` | tło wybranej opcji z tekstem `--ink`; nigdy kolor tekstu |
+| `--sea` / `--sea-bright` / `--sea-strong` | `#0A58A8` / `#1470D6` / `#084482` | główna akcja, linki, odcinki komunikacją, fokus / górna część niebieskiego szkła / hover i kliknięcie |
 | `--ok` | `#1F6B45` | stany pozytywne, zawsze z tekstem |
 
 - Kontrast par kolorów sprawdza test (`test/contrast.test.js`): tekst ≥ 4,5:1, kontrolki, fokus i grafika znacząca ≥ 3:1. Jeśli para nie przechodzi, zmień wartość tokenu, nie próg.
-- Tło: fale przy dole okna (`--wave`) i nieruchome bąbelki, zawsze pod treścią. Na szerokim ekranie bąbelki (`--wave`) są tylko po bokach formularza, na węższym są bledsze (`--surface-2`) i tylko z prawej, a w wynikach ich nie ma. Tekst na tle strony musi mieć wymagany kontrast także na `--wave`. Ozdób nie ma w druku ani przy wymuszonych kolorach.
-- Wysokość: zwykłe przyciski i pola 52 px, główne przyciski 64 px, języki w nagłówku 44 px.
-- Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px. Promienie: pola 14 px, przyciski 32 px, karty 16 px, chipy w pełni zaokrąglone. Jeden miękki cień tylko dla warstw nad treścią; karty mają cienką linię zamiast cienia.
-- Font: rodzina jest jedna. Najpierw sprawdź w metadanych pakietu, czy Atkinson Hyperlegible Next ma cyrylicę. Jeśli nie, użyj Noto Sans (pakiet npm z podzbiorami latin, latin-ext, cyrillic i cyrillic-ext). Fallback `system-ui, sans-serif`. Skala w rem: 0,875 / 1 / 1,125 / 1,375 / 1,75 / 2,25; tekst podstawowy 1,0625 rem, interlinia 1,55. Godziny i ceny: `tabular-nums`.
+- Tło: miękki gradient i nieruchome bańki, zawsze pod treścią. Na szerokim ekranie bańki są po bokach formularza, na węższym bledsze i tylko z prawej, a w wynikach ich nie ma. Tekst na tle strony musi mieć wymagany kontrast także na kolorach `--glow-*` i `--bubble`. Ozdób nie ma w druku ani przy wymuszonych kolorach.
+- Szkło: przyciski, menu i przełączniki są półprzezroczyste, z rozmyciem, jasną krawędzią i miękkim cieniem. Karty są prawie białe i bez rozmycia. Główny przycisk i wybrana pozycja menu to nieprzezroczyste niebieskie szkło. Test sprawdza tekst i fokus na szklanych przyciskach i w menu także nad czarnym i białym tłem. Przy `prefers-reduced-transparency`, `prefers-contrast: more` i bez `backdrop-filter` szkło jest białe i nieprzezroczyste.
+- Układ: nie ma górnego paska. Od 1024 px (i 600 px wysokości) nazwa, menu i języki są w pływającym panelu z lewej. Na węższym ekranie menu to pływający pasek na dole, a nazwa i języki są nad treścią, bez wspólnego tła.
+- Wysokość: zwykłe przyciski i pola 52 px, główne przyciski 64 px, języki 44 px.
+- Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px. Promienie: pola 20 px, przyciski 32 px, karty, panele i pole pytania 28 px, chipy w pełni zaokrąglone. Miękkie cienie: mocniejszy dla warstw nad treścią, delikatny dla kart i pól.
+- Font: rodzina jest jedna. Najpierw sprawdź w metadanych pakietu, czy Atkinson Hyperlegible Next ma cyrylicę. Jeśli nie, użyj Noto Sans (pakiet npm z podzbiorami latin, latin-ext, cyrillic i cyrillic-ext). Fallback `system-ui, sans-serif`. Skala w rem: 0,875 / 1 / 1,125 / 1,375 / 1,75 / 2,25 / 3,25 (tytuł startowy od 1024 px), a podpisy menu mają 0,8125 poniżej 430 px i 0,75 poniżej 380 px; tekst podstawowy 1,0625 rem, interlinia 1,55. Godziny i ceny: `tabular-nums`.
 - Cele dotykowe min. 44 × 44 px (tryb prosty: 56 px). Fokus: 3 px `--sea` z odstępem 2 px; na ciemnym lub czerwonym tle dodatkowa biała obwódka.
 - Zaznaczenie tekstu i `caret-color` z palety. Ruch 150–200 ms i tylko przy zmianie stanu; wyłączony przy `prefers-reduced-motion`.
 - Ikony: własne inline SVG, siatka 24 px, kreska 2 px, zaokrąglone końce, zawsze z tekstem. Bez emoji.
-- Zakazane: tekst nad nagłówkiem (eyebrow), kolorowe boczne krawędzie kart, gradientowy tekst, szkło i rozmycia, karty w kartach, kolor jako jedyny nośnik informacji.
+- Zakazane: tekst nad nagłówkiem (eyebrow), kolorowe boczne krawędzie kart, gradientowy tekst, karty w kartach, kolor jako jedyny nośnik informacji.
 
 ### Ekrany
 

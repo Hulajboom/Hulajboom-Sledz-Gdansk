@@ -25,10 +25,7 @@ body {
   caret-color: var(--sea);
 }
 
-/*
- * Morze pod całą stroną: fale przy dole okna i nieruchome bąbelki. Tekst może nad nimi
- * przechodzić, więc test kontrastu sprawdza go także na --wave.
- */
+/* Morze pod całą stroną: miękki gradient i nieruchome bańki. Czytniki ekranu je pomijają. */
 body::before,
 body::after {
   content: '';
@@ -39,32 +36,29 @@ body::after {
 }
 
 body::before {
-  background: var(--wave);
-  -webkit-mask: var(--waves-shape) left bottom / var(--waves-width) var(--waves-height) repeat-x;
-  mask: var(--waves-shape) left bottom / var(--waves-width) var(--waves-height) repeat-x;
+  background:
+    radial-gradient(60rem 40rem at 100% 0, var(--glow-blue), transparent 70%),
+    radial-gradient(56rem 44rem at 0 100%, var(--glow-aqua), transparent 72%),
+    radial-gradient(40rem 32rem at 70% 100%, var(--glow-mint), transparent 70%);
 }
 
-/* Na węższym ekranie bąbelki mogą być pod tekstem, więc są bledsze i tylko z prawej. */
+/* Na węższym ekranie bańki mogą być pod tekstem, więc są bledsze i tylko z prawej. */
 body::after {
-  background: var(--surface-2);
-  -webkit-mask: var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
-  mask: var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
+  background: var(--bubbles-image) right top / var(--bubbles-width) var(--bubbles-height) no-repeat;
+  opacity: var(--bubbles-faint);
 }
 
-/* Tu obok formularza mieszczą się dwa pasy bąbelków: 82rem to menu, formularz z marginesami i pasy. */
-@media (min-width: 82rem) {
+/* Od tej szerokości dwa pasy baniek mieszczą się po bokach formularza. */
+@media (min-width: 90rem) {
   body::after {
-    background: var(--wave);
-    -webkit-mask:
-      var(--bubbles-shape) left var(--rail) top 0 / var(--bubbles-width) var(--bubbles-height) repeat-y,
-      var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
-    mask:
-      var(--bubbles-shape) left var(--rail) top 0 / var(--bubbles-width) var(--bubbles-height) repeat-y,
-      var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
+    background:
+      var(--bubbles-image) left var(--rail) top 10rem / var(--bubbles-width) var(--bubbles-height) no-repeat,
+      var(--bubbles-image) right top / var(--bubbles-width) var(--bubbles-height) no-repeat;
+    opacity: 1;
   }
 }
 
-/* Lista wyników zajmuje miejsce bąbelków. */
+/* Lista wyników zajmuje miejsce baniek. */
 body[data-view='results']::after {
   display: none;
 }
@@ -142,12 +136,6 @@ summary,
 :focus-visible {
   outline: var(--focus-width) solid var(--sea);
   outline-offset: var(--focus-gap);
-}
-
-/* Nagłówek jest ciemny, więc fokus w nim i na linku nad nim jest biały. */
-.header :focus-visible,
-.skip-link:not(.skip-link--map):focus-visible {
-  outline-color: var(--on-dark);
 }
 
 .main:focus {
