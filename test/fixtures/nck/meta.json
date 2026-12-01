@@ -55,6 +55,16 @@
       "originalBytes": 90870,
       "trimmed": true,
       "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko element article wydarzenia. Imienne adresy e-mail pracowników zastąpiono znacznikiem „[usunięto adres e-mail]” (linki mailto: znakiem #). Numer komórkowy przypisany w deklaracji dostępności do konkretnej osoby zastąpiono znacznikiem „[usunięto numer komórkowy]”. Adresy w linkach mailto: zastąpiono znakiem #."
+    },
+    {
+      "file": "event-7297-wystawa-wernisaz.html",
+      "url": "https://www.nck.org.pl/pl/wydarzenie/7297/auty-biografia-rysunki-kasi-mazur-wystawa",
+      "fetchedAt": "2026-12-01T12:06:09.785Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "originalBytes": 92759,
+      "trimmed": true,
+      "notes": "Czas pobrania to czas zapisania pliku. Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki, ikony SVG i film; HTML zapisany ponownie przez cheerio, wartości zachowanych pól bez zmian. Zachowano tylko element article wydarzenia, bez długiego tekstu o wystawie (treść c-event--full__wizard). Imienne adresy e-mail pracowników zastąpiono znacznikiem „[usunięto adres e-mail]”. Numer komórkowy przypisany w deklaracji dostępności do konkretnej osoby zastąpiono znacznikiem „[usunięto numer komórkowy]”. Adresy w linkach mailto: i tel: zastąpiono znakiem #."
     }
   ]
 }

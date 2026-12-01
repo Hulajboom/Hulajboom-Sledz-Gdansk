@@ -83,7 +83,7 @@ Przykłady z danych są zweryfikowane. Same zalecenia to nasze propozycje; przy 
 
 ## 2. `nck` – Nadbałtyckie Centrum Kultury
 
-- **Lista:** `GET https://www.nck.org.pl/pl/kalendarium` – 15 pozycji, **od najdalszej daty do minionych**. Pierwsza strona kończyła się minionym wydarzeniem (25.11), więc jednorazowo obejmowała wszystkie nadchodzące. Kolejne: `?page=1` … `?page=281`. Pobieraj, aż pojawi się minione wydarzenie, ale z limitem stron. Na stronie głównej są też linki do dnia `?start=DD.MM.RRRR&day=1` (nie testowano). UTF-8.
+- **Lista:** `GET https://www.nck.org.pl/pl/kalendarium` – 15 pozycji, **od najdalszej daty do minionych**. Kolejność zależy od daty **rozpoczęcia**, więc minione wydarzenie nie oznacza, że dalej nie ma trwających. Przykład: wystawa 7297 (19.11.2026–24.01.2027) była na 2. stronie, choć 1. kończyła się wydarzeniem z 25.11, dlatego nie obejmują jej liczby w podsumowaniu. Kolejne: `?page=1` … `?page=281`. Adapter zawsze pobiera 3 pierwsze strony (bez parametru, `?page=1`, `?page=2`), chyba że nawigacja jasno pokazuje, że jest ich mniej. Błąd którejkolwiek przerywa pobieranie. Pomija pozycje z jedną, minioną datą, a o końcu zakresu decyduje strona wydarzenia. Nadal może pominąć trwające wydarzenie, które zaczęło się wcześniej niż ostatnia pozycja na 3. stronie (1.12.2026: 11.10). Na stronie głównej są też linki do dnia `?start=DD.MM.RRRR&day=1` (nie testowano). UTF-8.
 - **Strona wydarzenia:** `https://www.nck.org.pl/pl/wydarzenie/<numer>/<slug>`.
 - **Metody po kolei:** Drupal; linku do API ani RSS nie znaleziono (`/jsonapi` nie testowano) → **iCal jest, ale ma błędne dane** → brak JSON-LD → nie jest to WordPress → sitemapy nie ma w robots → **HTML**.
 
@@ -108,7 +108,7 @@ Przykłady z danych są zweryfikowane. Same zalecenia to nasze propozycje; przy 
 
 **robots.txt:** <https://www.nck.org.pl/robots.txt> – 200, standardowe reguły Drupala (m.in. `/search/`, `/admin/`, `/user/login`); użyte ścieżki dozwolone, brak `Crawl-delay`.
 **Warunki:** <https://www.nck.org.pl/pl/regulamin> – ok. 4 tys. znaków, wygląda na informację o prywatności; szukanych zapisów o automatyzacji lub ponownym wykorzystaniu brak. Na liście nie ma informacji o prawach autorskich. Licencji ani wymogu atrybucji nie znaleziono.
-**Zapytania na pobranie:** 1–2 strony listy + strony nadchodzących wydarzeń w Gdańsku (ok. 12), w cache. **Błędy: 0/9** (z robots.txt).
+**Zapytania na pobranie:** robots.txt, 3 strony listy i strony wydarzeń, których nie wykluczono na podstawie listy, także zakresów dat (1.12.2026: 21); strony wydarzeń w cache na 12 godzin. **Błędy: 0/9** (z robots.txt).
 
 ---
 
