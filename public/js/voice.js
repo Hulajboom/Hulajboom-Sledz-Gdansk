@@ -13,8 +13,9 @@
 import * as actions from './actions.js';
 import { getAgentToken } from './api.js';
 import { isValidDate, isValidTime } from './dates.js';
-import { getLanguage } from './i18n.js';
-import { BUDGETS, EMPTY_PROFILE, INTERESTS, SLOW_SPEED_KMH } from './profile.js';
+import { getLanguage, translate } from './i18n.js';
+import { chooseLanguage } from './language.js';
+import { BUDGETS, canUseElevenLabs, EMPTY_PROFILE, INTERESTS, SLOW_SPEED_KMH } from './profile.js';
 import { isPoint } from './query.js';
 import { state } from './state.js';
 import { saveProfile } from './userData.js';
@@ -35,7 +36,7 @@ const SPEECH_LANGS = { pl: 'pl-PL', uk: 'uk-UA', en: 'en-US' };
 const CLEAR_ACTIVITY_RE = /\b(cokolwiek|obojetn\w*|dowoln\w*|wszystko|bez filtra|inna aktywnosc|anything|any activity)\b/i;
 
 /** @typedef {'idle' | 'connecting' | 'connected' | 'error'} VoiceStatus */
-/** @typedef {'microphone' | 'sdk' | 'connection'} VoiceError */
+/** @typedef {'microphone' | 'sdk' | 'connection' | 'age'} VoiceError */
 
 let sdkPromise = null;
 
@@ -423,7 +424,8 @@ export function formatPreferencesContext(prefs, today = null) {
  * @param {{ actions?: Partial<typeof actions>, getState?: () => typeof state,
  *   confirmView?: ((proposal: { view: 'list' | 'map' | 'plan', id: string | null }) => void) | null,
  *   persistProfile?: ((profile: import('./profile.js').Profile) => boolean) | null,
- *   onPreferencesChange?: ((prefs: ReturnType<typeof extractPreferences>) => void) | null }} [deps]
+ *   onPreferencesChange?: ((prefs: ReturnType<typeof extractPreferences>) => void) | null,
+ *   onProfileUpdate?: (patch: Record<string, unknown>, finished: boolean) => void }} [deps]
  *   `confirmView`: zamiast przełączać widok, narzędzia zgłaszają propozycję, a ekran pyta użytkownika
  */
 export function createClientTools({
@@ -432,6 +434,7 @@ export function createClientTools({
   confirmView = null,
   persistProfile = saveProfile,
   onPreferencesChange = null,
+  onProfileUpdate,
 } = {}) {
   /** Gdy ekran ma pytać o zgodę, narzędzie nie przełącza widoku, tylko zgłasza propozycję. */
   const propose = (proposal) => {
@@ -466,6 +469,38 @@ export function createClientTools({
   let weatherSeq = 0;
 
   return {
+    /** Przenosi odpowiedzi konfiguracyjne do kreatora profilu, bez zapisywania wieku. */
+    update_profile(input) {
+      const { preferredName, interests, district, simpleMode, language, finish } = readObject(input);
+      if (typeof onProfileUpdate !== 'function') return reply({ status: 'error', reason: 'PROFILE_SETUP_UNAVAILABLE' });
+      const patch = {};
+      if (preferredName !== undefined) {
+        if (typeof preferredName !== 'string' || preferredName.trim().length > 60) return reply({ status: 'error', reason: 'INVALID_NAME' });
+        patch.preferredName = preferredName.trim();
+      }
+      if (interests !== undefined) {
+        if (!Array.isArray(interests) || interests.some((name) => !INTERESTS.includes(name))) return reply({ status: 'error', reason: 'INVALID_INTERESTS' });
+        patch.interests = [...new Set(interests)];
+      }
+      if (district !== undefined) {
+        if (typeof district !== 'string') return reply({ status: 'error', reason: 'INVALID_DISTRICT' });
+        const fold = (value) => String(value).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pl');
+        const found = getState().districts.items.find((item) => fold(item.id) === fold(district) || fold(item.name) === fold(district));
+        if (!found) return reply({ status: 'error', reason: 'UNKNOWN_DISTRICT' });
+        patch.start = { kind: 'district', id: found.id, label: found.name, lat: found.lat, lon: found.lon };
+      }
+      if (simpleMode !== undefined) {
+        if (typeof simpleMode !== 'boolean') return reply({ status: 'error', reason: 'INVALID_SIMPLE_MODE' });
+        patch.simpleMode = simpleMode;
+      }
+      if (language !== undefined) {
+        if (!['pl', 'uk', 'en'].includes(language)) return reply({ status: 'error', reason: 'INVALID_LANGUAGE' });
+        chooseLanguage(language);
+      }
+      onProfileUpdate(patch, finish === true);
+      return reply({ status: 'ok', fields: Object.keys(patch), finished: finish === true });
+    },
+
     /** Prośba użytkownika jego słowami; rozumie ją nasz parser, a nie model językowy. */
     async search_activities(input) {
       const { text } = readObject(input);
@@ -710,13 +745,17 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
   const {
     load = loadSdk,
     getToken = getAgentToken,
-    tools = createClientTools(),
+    tools: suppliedTools,
     language = getLanguage,
     media = () => globalThis.navigator?.mediaDevices,
     revealMs = REVEAL_CHAR_MS,
     maxDurationMs = MAX_SESSION_MS,
     timer = { set: (fn, ms) => setTimeout(fn, ms), clear: (id) => clearTimeout(id) },
+    profileMode = false,
+    onProfileUpdate,
+    canStart = () => (profileMode ? false : canUseElevenLabs(state.profile?.ageGroup)),
   } = deps;
+  const tools = suppliedTools ?? createClientTools({ onProfileUpdate });
 
   let conversation = null;
   let attempt = 0;
@@ -912,6 +951,11 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
     /** Prosi o mikrofon (po kliknięciu użytkownika), pobiera token i zaczyna rozmowę. */
     async start({ muted = false } = {}) {
       if (conversation || snapshot.status === 'connecting') return;
+      if (!canStart()) {
+        pendingText = '';
+        set({ status: 'error', mode: null, error: 'age' });
+        return;
+      }
       unlockAudio();
       const current = ++attempt;
       const queued = pendingText;
@@ -934,6 +978,9 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
           conversationToken,
           connectionType: 'webrtc',
           clientTools: tools,
+          ...(profileMode && { overrides: { agent: {
+            firstMessage: translate(language(), 'setup.firstMessage'),
+          } } }),
           libsampleratePath: LIBSAMPLERATE_URL,
           onConnect: () => {
             ensureAudioPlayback(conversation);

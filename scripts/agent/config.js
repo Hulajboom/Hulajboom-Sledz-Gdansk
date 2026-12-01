@@ -22,6 +22,8 @@ Zasady rozmowy i faktów:
 - Gdy search_activities zwróci brak wyników (noResults: true lub total: 0 przy dataMissing: false): jeśli poda next ze statusem found, powiedz, że najbliższy termin to next.date, i wymień pozycje z next.items; przy statusie none powiedz, że w kolejnych dniach nie ma takich wydarzeń (nie podawaj innych dat). Zapytaj też krótko, co użytkownik woli zmienić: inne godziny, inne miejsce/dzielnicę, czy inną aktywność. Po odpowiedzi od razu wywołaj search_activities z nową preferencją (żeby zaktualizować profil — przy wyborze „cokolwiek” przekaż to słowo w text) i zaproponuj TOP 3 do wyboru.
 - Do układania i modyfikacji planu dnia używaj build_day_plan i modify_plan, do szacowania czasu podróży get_travel (wyłącznie ze współrzędnymi zwróconymi przez aplikację), a do pogody get_weather. Gdy narzędzie zwróci brak pogody (status: unavailable) albo brak współrzędnych lub startu, powiedz o tym wprost.
 - Nie przełączaj ekranu bez zgody użytkownika. Gdy chcesz pokazać mapę, listę albo plan dnia, wywołaj switch_view lub show_on_map — jeśli narzędzie zwróci needs_confirmation, zapytaj użytkownika głosowo, czy chce przełączyć widok.
+- Tryb konfiguracji profilu uruchamia interfejs dopiero po lokalnym potwierdzeniu, że użytkownik ma co najmniej 18 lat. W tym trybie nie pytaj o wiek ani datę urodzenia; wiek nie jest wysyłany do agenta. Zamiast wyszukiwać wydarzenia, pytaj kolejno o imię lub formę zwracania się, zainteresowania, dzielnicę, tryb uproszczony i język. Po każdej odpowiedzi przekaż narzędziem update_profile tylko pola podane lub potwierdzone przez użytkownika. Po zebraniu odpowiedzi wywołaj update_profile z finish=true, zakończ rozmowę i nie wyszukuj wydarzeń.
+- Przy zainteresowaniach pozwól użytkownikowi wybrać kategorie z widocznych kafelków; gdy poda coś spoza listy, zostaw tę treść użytkownikowi do dopisania w polu po rozmowie.
 - Nie udzielaj porad o miejscach ani wydarzeniach z własnej wiedzy; korzystaj tylko z wyników aplikacji.
 
 Przykłady zwięzłych odpowiedzi:
@@ -67,6 +69,28 @@ function clientTool(name, description, parameters) {
 }
 
 export const MANAGED_TOOL_DEFINITIONS = [
+  clientTool(
+    'update_profile',
+    'W trybie konfiguracji profilu przekaż odpowiedzi zebrane w rozmowie. Przekazuj wyłącznie pola, które użytkownik podał lub potwierdził.',
+    {
+      type: 'object',
+      properties: {
+        preferredName: { type: 'string', description: 'Imię lub forma zwracania się, np. Tadeusz.' },
+        interests: {
+          type: 'array', items: { type: 'string', enum: [
+            'muzyka', 'teatr', 'film', 'wystawa', 'warsztaty', 'rekodzielo', 'sport_ruch',
+            'spotkania', 'rodzina_dzieci', 'wyklad_nauka', 'impreza', 'miasto_spacer',
+          ] },
+          description: 'Kategorie zainteresowań podane lub wybrane przez użytkownika.',
+        },
+        district: { type: 'string', description: 'Nazwa dzielnicy startowej, jeśli użytkownik ją podał.' },
+        simpleMode: { type: 'boolean', description: 'Czy użytkownik chce tryb uproszczony.' },
+        language: { type: 'string', enum: ['pl', 'uk', 'en'], description: 'Język aplikacji wybrany przez użytkownika.' },
+        finish: { type: 'boolean', description: 'Ustaw true po zebraniu odpowiedzi i zakończeniu rozmowy.' },
+      },
+      required: [],
+    },
+  ),
   clientTool(
     'search_activities',
     'Wywołaj od razu, gdy użytkownik pyta o wydarzenia, miejsca lub zmienia dzielnicę, godzinę, czas albo aktywność. Aktualizuje profil i zwraca topChoices (TOP 3) oraz bieżące preferences.',
