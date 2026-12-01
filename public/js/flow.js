@@ -6,7 +6,10 @@ import * as api from './api.js';
 import { resolveDay, todayInWarsaw } from './dates.js';
 import { getPosition, LocationError } from './geo.js';
 import { getLanguage } from './i18n.js';
-import { mergeTextWithForm, paramsFromForm, paramsFromShortcut } from './query.js';
+import { applyProfile } from './profile.js';
+import {
+  mergeTextWithForm, paramsFromForm, paramsFromShortcut, SHORTCUTS,
+} from './query.js';
 import { goToStart, navigate, openSection } from './router.js';
 import { NO_RESULTS, state, update, updateForm } from './state.js';
 
@@ -18,9 +21,9 @@ let resultsRequest = new AbortController();
 let locationAttempt = 0;
 let queryCount = 0;
 
-function makeQuery(params, { notUnderstood = [], unclear = [], noDetails = false } = {}) {
+function makeQuery(params, { notUnderstood = [], unclear = [], noDetails = false, base = null } = {}) {
   queryCount += 1;
-  return { id: `${Date.now().toString(36)}-${queryCount}`, params, notUnderstood, unclear, noDetails };
+  return { id: `${Date.now().toString(36)}-${queryCount}`, params, notUnderstood, unclear, noDetails, base };
 }
 
 /**
@@ -109,7 +112,7 @@ export async function submitQuestion({ navigate: shouldNavigate = true } = {}) {
   cancelQuestion();
   const { form, today } = state;
   const text = form.text.trim();
-  if (!text) return begin(paramsFromForm(form, today), {}, { navigate: shouldNavigate });
+  if (!text) return begin(paramsFromForm(form, today), {}, new Set(), { navigate: shouldNavigate });
 
   questionRequest = new AbortController();
   const { signal } = questionRequest;
@@ -125,7 +128,13 @@ export async function submitQuestion({ navigate: shouldNavigate = true } = {}) {
     update({ question: { status: 'idle', error: null } });
     const { notUnderstood, understood } = parsed;
     const noDetails = understood.length === 0 && notUnderstood.length === 0;
-    return begin(mergeTextWithForm(parsed, form, today), { notUnderstood, noDetails }, { navigate: shouldNavigate });
+    const stated = new Set(understood.map(({ field }) => field));
+    return begin(
+      mergeTextWithForm(parsed, form, today),
+      { notUnderstood, noDetails },
+      stated,
+      { navigate: shouldNavigate },
+    );
   } catch (err) {
     if (signal.aborted) return null;
     if (!(err instanceof api.RequestError)) throw err;
@@ -140,11 +149,11 @@ export async function submitQuestion({ navigate: shouldNavigate = true } = {}) {
  */
 export function runShortcut(id) {
   if (syncToday()) return null;
-  return begin(paramsFromShortcut(id, state.form, state.today));
+  return begin(paramsFromShortcut(id, state.form, state.today), {}, new Set(Object.keys(SHORTCUTS[id])));
 }
 
 /** Pokazuje wyniki, a gdy nie ma punktu startu, najpierw pyta „Skąd ruszasz?”. */
-function begin({ params, error, unclear }, notes = {}, { navigate: shouldNavigate = true } = {}) {
+function begin({ params, error, unclear }, notes = {}, stated = new Set(), { navigate: shouldNavigate = true } = {}) {
   cancelQuestion();
   update({
     dayError: error ?? null,
@@ -154,8 +163,9 @@ function begin({ params, error, unclear }, notes = {}, { navigate: shouldNavigat
   if (error) return null;
 
   cancelLocation();
-  const query = makeQuery(params, { ...notes, unclear });
-  if (params.start) {
+  const applied = applyProfile(params, state.profile, stated);
+  const query = makeQuery(applied.params, { ...notes, unclear, base: applied.profileUsed ? params : null });
+  if (query.params.start) {
     search(query, { navigate: shouldNavigate });
     return query;
   }
@@ -173,7 +183,8 @@ export function continueWithStart(start) {
   if (!pending) return null;
   if (start) chooseStart(start);
   else cancelLocation();
-  return search({ ...pending, params: { ...pending.params, start } }, { replace: true });
+  const base = pending.base ? { ...pending.base, start } : null;
+  return search({ ...pending, params: { ...pending.params, start }, base }, { replace: true });
 }
 
 /**
@@ -200,8 +211,16 @@ export function search(query, { replace = false, navigate: shouldNavigate = true
 
 /** Powtarza wyszukiwanie z jedną zmianą, np. bez limitu ceny. */
 export function changeSearch(patch) {
-  const { params, ...notes } = state.search;
-  return search(makeQuery({ ...params, ...patch }, notes), { replace: true });
+  const { params, base, ...notes } = state.search;
+  const nextBase = base ? { ...base, ...patch } : null;
+  return search(makeQuery({ ...params, ...patch }, { ...notes, base: nextBase }), { replace: true });
+}
+
+/** Powtarza wyszukiwanie tylko z tym, co było w pytaniu. Zapisany profil się nie zmienia. */
+export function searchWithoutProfile() {
+  if (!state.search?.base) return null;
+  const { base, ...notes } = state.search;
+  return search(makeQuery(base, { ...notes, base: null }), { replace: true });
 }
 
 /** Powtarza to samo wyszukiwanie. */

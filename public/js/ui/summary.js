@@ -1,7 +1,8 @@
 import { formatDays } from '../dates.js';
+import { searchWithoutProfile } from '../flow.js';
 import { formatKm, formatPrice, getLanguage, t } from '../i18n.js';
 import { DAY_END, DAY_START, isAllDay } from '../query.js';
-import { h } from './dom.js';
+import { button, h } from './dom.js';
 import { message, quotes } from './messages.js';
 import { startLabel } from './startPicker.js';
 
@@ -68,9 +69,14 @@ export function createSummary(params, start, today) {
  * @param {import('../state.js').Query} query `maxWalkMin` jest tylko tutaj, bo trasa go nie zna
  * @param {import('../query.js').Params} params
  */
-export function createNotices({ notUnderstood, unclear, noDetails, params: { maxWalkMin } }, params) {
+export function createNotices({ notUnderstood, unclear, noDetails, base, params: { maxWalkMin } }, params) {
   const distance = () => formatKm(params.maxKm, getLanguage());
   return [
+    base && message(
+      'info',
+      h('p', { text: () => t('profile.used') }),
+      button({ label: () => t('profile.skip'), on: { click: searchWithoutProfile } }),
+    ),
     notUnderstood.length > 0
       && message('info', h('p', { text: () => t('notice.notUnderstood') }), quotes(notUnderstood)),
     unclear.length > 0 && message('info', h('p', { text: () => t('notice.unclear') }), quotes(unclear)),

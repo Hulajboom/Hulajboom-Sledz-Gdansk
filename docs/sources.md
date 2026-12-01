@@ -11,7 +11,7 @@ Sprawdzono **1 grudnia 2026 r., 11:17–11:36** (Europe/Warsaw); dotyczy to wszy
 | 1 | Otwarty IKM → kalendarz IKM (`ikm`) | **wybrane** | HTML, 1 strona listy | 15 wierszy, w tym 1 nabór, który nie jest wydarzeniem (7 dni: **5**, wszystkie z godziną i miejscem) | Data, godzina, miejsce i tekst o wstępie są już na liście; bez błędów |
 | 2 | Nadbałtyckie Centrum Kultury (`nck`) | **wybrane** | HTML: lista + strony wydarzeń | 14, z tego 12 w Gdańsku (7 dni: 6, w Gdańsku z godziną i miejscem: **4**) | Stałe etykiety; udogodnienia podane przy wydarzeniach; bez błędów |
 | 3 | Gdański Archipelag Kultury (`gak`) | **wybrane** | HTML: kalendarz + strony wydarzeń | 43 karty na stronie grudnia (7 dni: **12** z jawną datą, godziną i miejscem + 4 terminy wynikające z reguły, np. „w każdą środę”) | Dzieci, rodziny, seniorzy, migranci, dużo bezpłatnych zajęć; bez błędów, ale trudne daty cykli |
-| 4 | Wojewódzka i Miejska Biblioteka Publiczna (`wbpg`) | **wybrane** (wydarzenia i **miejsca stałe**) | HTML: lista, wydarzenia, filie; sitemap filii | 70 pozycji, w tym co najmniej 5 niebędących dostępnymi wydarzeniami (7 dni: 36 pozycji, po odjęciu 3 oczywistych niewydarzeń **33**, w tym 32 z godziną). Miejsca: godziny potwierdzone w **6** filiach | Jedyne zakwalifikowane źródło miejsc z godzinami; **3 z 28 zapytań dały HTTP 500** |
+| 4 | Wojewódzka i Miejska Biblioteka Publiczna (`wbpg`) | **odłożone poza v1** (adapter zostaje w repozytorium) | HTML: lista, wydarzenia, filie; sitemap filii | Rekonesans wykazał 70 pozycji i godziny w 6 filiach; to nie potwierdza stabilnego pobierania | Automatyczne pobrania zwracały 5xx, a regulamin usługi zwraca 404; brak potwierdzonej zgody |
 | 5 | Jestem z Gdańska – Wydarzenia (`jzg`) | **wybrane warunkowo** (decyzja zespołu, niżej) | HTML: lista + linki tagów + strony wydarzeń | strona podaje 470; **zebrano 58** z datą od 1.12 (7 dni: 55, w tym **52** z godziną i miejscem) | Najbardziej różnorodne, m.in. sport i koncerty, część ze współrzędnymi; niejasne warunki, niepełne pokrycie |
 | – | Najbliższe wydarzenia – UG | rezerwa | HTML | 5 (7 dni: 2) | Mało wpisów, głównie akademickie; warunków nie sprawdzono |
 | – | Wydarzenia – Politechnika Gdańska | rezerwa | HTML | 4 (7 dni: 3; miejsc nie ma na liście) | Głównie konferencje i gala; warunków nie sprawdzono |
@@ -24,6 +24,13 @@ Sprawdzono **1 grudnia 2026 r., 11:17–11:36** (Europe/Warsaw); dotyczy to wszy
 Kolejność 1–5 to ocena **niezawodności** (błędy podczas sprawdzania i trudność parsowania). Najwięcej treści dla person dają `gak`, `wbpg` i `jzg`.
 
 Pasujące przykłady z pobranych danych (nie statystyka): muzyka – `nck`, `jzg`; ruch – gimnastyka 50+ (`wbpg`), treningi cyrkowe (`gak`), bieganie (`jzg`); spotkania – `gak`, `wbpg`; dzieci i rodziny – `gak`, `wbpg`, `ikm`; bezpłatne – `gak`, `nck`, `ikm`.
+
+## Współrzędne miejsc
+
+- **Państwowy Rejestr Granic (PRG, GUGiK):** punkty adresowe z oficjalnej usługi WFS. [Geoportal](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/) podaje, że dane są bezpłatne i do dowolnego wykorzystania (sprawdzone 1.12.2026). Przyjmujemy tylko jedyny punkt z dokładną ulicą i numerem w Gdańsku. Z PRG jest 11 z 12 miejsc.
+- **GAK Gama:** nie ma punktu w PRG. Punkt pochodzi z linku „jak dojechać” na [stronie Gamy](https://gak.gda.pl/placowki/gama/).
+- **Typ „dom kultury”:** [GAK](https://gak.gda.pl/kim-jestesmy/) opisuje się jako sieć ośmiu domów kultury i wymienia tam osiem miejsc, w tym siedem z naszej listy (sprawdzone 1.12.2026). Z typu wynika `indoor: true` (PROMPT §4).
+- Współrzędne ma 63 z 76 wydarzeń. Miejsca niejednoznaczne zostają bez nich.
 
 ## Do decyzji zespołu
 
@@ -264,7 +271,7 @@ Operator: Gdańska Organizacja Turystyczna. **Wybrane warunkowo, patrz pkt 1–3
 
 | Źródło | Godziny | Wynik |
 |---|---|---|
-| `wbpg` – filie | tak, tygodniowe | **Wybrane.** Potwierdzono 6 filii. Wyjątki i 25 niepobranych wpisów opisano wyżej |
+| `wbpg` – filie | tak, tygodniowe | W rekonesansie potwierdzono 6 filii; źródło obecnie odłożone poza v1. Wyjątki i 25 niepobranych wpisów opisano wyżej |
 | NCK – Galeria w Ratuszu | „codziennie 9:00–18:00” w [deklaracji dostępności](https://www.nck.org.pl/pl/deklaracja-dostepnosci) | Rezerwa (1 miejsce). To godziny samej galerii, nie całego budynku. Brak osobnej strony miejsca, więc potrzebna decyzja, czy deklaracja może być `source.url` |
 | GAK – domy kultury | nie sprawdzono | `GET https://gak.gda.pl/wp-json/wp/v2/placowki?per_page=100` (200) zwraca 60 wpisów: placówki **i ich podstrony**, bez treści i godzin. Samych stron placówek nie pobierano |
 | Kluby i domy sąsiedzkie | brak w BIP | Odrzucone (powód wyżej) |

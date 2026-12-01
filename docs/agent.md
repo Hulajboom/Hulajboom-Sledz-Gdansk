@@ -1,5 +1,7 @@
 # Asystent głosowy
 
+> **Status 1.12.2026 — decyzja zespołu zatwierdzona:** zespół potwierdził Mikołajowi, że sprawdził warunki i akceptuje użycie integracji ElevenLabs w projekcie, w tym opisane niżej serwerowe wywołania API. Jest to decyzja zespołu projektowego, nie pisemne potwierdzenie od ElevenLabs. Klucz trzymaj wyłącznie w lokalnym, ignorowanym przez Git pliku `.env`; nie umieszczaj go w Issues, repozytorium ani zrzutach ekranu. Nie udostępniaj klucza w czacie ani między osobami — każdy testujący używa danych, do których ma uprawnienie.
+
 ## Konfiguracja
 
 1. W panelu [API Keys ElevenLabs](https://elevenlabs.io/app/api/api-keys) utwórz klucz z zakresem **Agents** i ustaw dla niego limit kredytów. Użyj najmniejszego zakresu i limitu wystarczających do testów.
@@ -8,7 +10,7 @@
 4. Uruchom `npm run agent:setup`. Skrypt utworzy agenta i jego narzędzia. Skopiuj wypisane ID do `.env` jako `ELEVENLABS_AGENT_ID=…`.
 5. Kolejne uruchomienia z `ELEVENLABS_AGENT_ID` aktualizują tego agenta. Bez ID skrypt tworzy nowego agenta. Narzędzia o tej samej nazwie w workspace są ponownie używane tylko wtedy, gdy ich konfiguracja jest zgodna; skrypt nie zmienia narzędzi współdzielonych innych osób.
 
-Rozdaj klucz i ID zespołowi prywatnie, np. przez zatwierdzony menedżer haseł lub sekretów. Każda osoba wpisuje je do własnego `.env`; nie dodawaj wartości do repozytorium ani do GitHuba.
+Po decyzji zespołu każda osoba, która ma uprawnienie do testów, wpisuje swoje zatwierdzone dane do własnego `.env`. Nie kopiuj klucza innej osoby; używaj własnego klucza albo konta/konfiguracji, do których masz uprawnienie. Nigdy nie dodawaj klucza do repozytorium, Issues ani zrzutów ekranu.
 
 ## Dostęp i połączenie z ElevenLabs
 
@@ -36,7 +38,7 @@ Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowie
 | `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })`; obecnie wyłączone |
 | `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; obecnie wyłączone |
 
-Narzędzia planu są zdefiniowane w kodzie, ale `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `false`, dopóki widok planu dnia nie będzie gotowy. Nie włączaj ich wcześniej.
+Narzędzia planu są zdefiniowane w kodzie, ale `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `false`. Widok planu jest w `main`; przed włączeniem narzędzi trzeba dokończyć i sprawdzić działania głosowe oraz poprawki wskazane w [Issue #25](https://github.com/Hulajboom/Aplikacja/issues/25).
 
 ## Kanał telefoniczny w przyszłości
 

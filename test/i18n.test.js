@@ -28,7 +28,6 @@ import {
   canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf, SECTIONS,
 } from '../public/js/sections.js';
 import { parseSaved } from '../public/js/state.js';
-import { addToCalendar } from '../public/js/ui/calendarButton.js';
 import { hasIcon } from '../public/js/ui/icons.js';
 import { PAGES } from '../public/js/ui/pages/registry.js';
 import { CATEGORIES } from '../server/core/classify.js';
@@ -145,7 +144,7 @@ test('tekst z index.html jest taki sam jak w polskim słowniku', () => {
   assert.ok(texts.length >= 3);
   for (const [, key, text] of texts) assert.equal(text, messages.pl[key], key);
   const labels = [...html.matchAll(/aria-label="([^"]+)" data-i18n-label="([^"]+)"/g)];
-  assert.equal(labels.length, 2);
+  assert.equal(labels.length, 1);
   for (const [, text, key] of labels) assert.equal(text, messages.pl[key], key);
 });
 
@@ -162,13 +161,16 @@ test('poza i18n.js nie ma tekstów interfejsu', () => {
   }
 });
 
-test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko OSM', () => {
+test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko OSM i link do opisu PRG', () => {
+  // Ustawienia tylko linkują do źródła współrzędnych. Przeglądarka nic stamtąd nie pobiera.
+  const prg = 'https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/';
   for (const { file, code } of sources) {
     assert.doesNotMatch(code, /\.(?:innerHTML|outerHTML)\b|insertAdjacentHTML|document\.write|createContextualFragment|\beval\(/, file);
     if (file !== 'api.js') assert.doesNotMatch(code, /\bfetch\(/, file);
     for (const [url] of code.matchAll(/https?:\/\/[^\s'"`]+/g)) {
       // Przestrzeń nazw SVG to identyfikator, a nie adres do pobrania.
       if (url === 'http://www.w3.org/2000/svg') continue;
+      if (url === prg && file.endsWith('settingsPage.js')) continue;
       assert.match(url, /^https:\/\/(?:tile|www)\.openstreetmap\.org\//, `${file}: ${url}`);
     }
   }
@@ -618,11 +620,6 @@ test('menu: powrót do ostatniego widoku i bezpieczne „Zmień pytanie”', () 
   assert.equal(chooseSection('ai', ai), null);
   assert.equal(chooseSection('obca', ai), null);
   assert.equal(canGoBackToStart(chooseSection('ai', homeEntry())), false);
-});
-
-test('„Dodaj do kalendarza” niczego nie zapisuje i mówi o tym', () => {
-  assert.deepEqual(addToCalendar(makeActivity()), ['saving.notReady']);
-  assert.deepEqual(addToCalendar(null), ['saving.notReady', 'saving.selectFirst']);
 });
 
 // --- Położenie i zapis w sesji ---

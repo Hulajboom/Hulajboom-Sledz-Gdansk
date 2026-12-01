@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import {
   buildPlan, modifyPlan, search, showOnMap, switchView, travel, weather,
 } from '../public/js/actions.js';
-import { showInList } from '../public/js/flow.js';
+import { runShortcut, searchWithoutProfile, showInList } from '../public/js/flow.js';
+import { EMPTY_PROFILE } from '../public/js/profile.js';
 import { state, update } from '../public/js/state.js';
 import { makeParams } from '../public/js/query.js';
 
@@ -187,4 +188,25 @@ test('karta wybrana na mapie zamyka plan, żeby była widoczna i przyjęła foku
   assert.equal(state.resultsView, 'list');
   assert.equal(state.layout, 'list');
   assert.deepEqual(state.reveal, { target: 'card', id: 'karta' });
+});
+
+test('profil uzupełnia wyszukiwanie, nie zmienia „0 zł” ze skrótu i można go pominąć', async (t) => {
+  setupState(t, { text: '', day: 'today', customDate: '', start: START });
+  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('brak sieci w teście'); });
+  t.after(() => update({ profile: EMPTY_PROFILE }));
+  update({ profile: { ...EMPTY_PROFILE, budget: 50, interests: ['muzyka'], stepFree: true } });
+
+  runShortcut('free');
+  assert.equal(state.search.params.budget, 0);
+  assert.deepEqual(state.search.params.interests, ['muzyka']);
+  assert.equal(state.search.params.stepFree, true);
+  assert.deepEqual(state.search.base.interests, []);
+
+  await searchWithoutProfile();
+  assert.equal(state.search.params.budget, 0);
+  assert.deepEqual(state.search.params.interests, []);
+  assert.equal(state.search.params.stepFree, false);
+  assert.equal(state.search.base, null);
+  assert.equal(state.profile.budget, 50, 'zapisany profil się nie zmienia');
+  assert.equal(searchWithoutProfile(), null);
 });

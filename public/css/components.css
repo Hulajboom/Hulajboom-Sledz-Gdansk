@@ -260,12 +260,17 @@ legend.legend {
   box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
 }
 
-/* Mniejsze niż inne przyciski, żeby trzy języki mieściły się obok nazwy. */
 .toggle--lang {
-  min-width: var(--target);
-  min-height: var(--target);
-  padding-inline: var(--space-2);
-  font-size: var(--text-sm);
+  padding-inline: var(--space-4);
+}
+
+/* Pusty komunikat musi zostać w drzewie dostępności, ale nie może dodawać odstępu. */
+.page-status {
+  font-weight: var(--weight-semibold);
+}
+
+.page-status:empty {
+  position: absolute;
 }
 
 /* --- Menu i strony w przygotowaniu --- */
