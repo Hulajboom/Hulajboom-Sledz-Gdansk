@@ -3,6 +3,7 @@
 - `CLAUDE.md` — zasady i komendy dla każdej sesji
 - `docs/PROMPT_v1.md` — wymagania zespołu (wersja tekstowa `Prompt_v1.docx`)
 - `docs/SPEC.md` — kontrakty modułów i API, reguły danych, projekt UI
+- `docs/HANDOFF.md` — stan prac i zakazy; przeczytaj przed przejeciem pracy
 - `docs/PLAN.md` — zadania, zależności, status
 - `docs/decisions.md` — decyzje; dopisz tu każdą nową
 - `docs/sources.md` — sprawdzone źródła: adresy, selektory, pułapki, robots.txt i warunki; przeczytaj przed zmianą adaptera

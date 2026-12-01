@@ -85,6 +85,116 @@
       "originalBytes": 8842,
       "trimmed": false,
       "notes": "Pełna odpowiedź, bez zmian."
+    },
+    {
+      "file": "place-brzezno.html",
+      "url": "https://wbpg.org.pl/filia/biblioteka-brzezno/",
+      "fetchedAt": "2026-12-01T11:05:44.699Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 917600,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top. Piątek ma literówkę („10.00-.18.00”), a niedziela jest pusta. Usunięto etykiety „Kierownik filii” i „Adres email” razem z wartościami (dane osobowe)."
+    },
+    {
+      "file": "place-dobry-moment.html",
+      "url": "https://wbpg.org.pl/filia/biblioteka-dobry-moment/",
+      "fetchedAt": "2026-12-01T11:04:24.062Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 625232,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top i pierwszą sekcję .events tylko z komunikatem o przerwie, którego nie ma na liście wydarzeń. Usunięto etykiety „Kierownik filii” i „Adres email” razem z wartościami (dane osobowe)."
+    },
+    {
+      "file": "place-na-wyspie.html",
+      "url": "https://wbpg.org.pl/filia/biblioteka-na-wyspie/",
+      "fetchedAt": "2026-12-01T11:05:04.669Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 914632,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top i pierwszy akapit .short-description: komunikat o zamknięciu w środy zapisany ozdobnymi literami Unicode. Adres filii jest tymczasowy. Usunięto etykiety „Kierownik filii” i „Adres email” razem z wartościami (dane osobowe)."
+    },
+    {
+      "file": "place-morenowa.html",
+      "url": "https://wbpg.org.pl/filia/biblioteka-morenowa/",
+      "fetchedAt": "2026-12-01T11:05:39.011Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 945476,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top i .center-block z komunikatem, który się zakończył (20/11). Usunięto etykiety „Kierownik filii” i „Adres email” razem z wartościami (dane osobowe)."
+    },
+    {
+      "file": "place-glowna.html",
+      "url": "https://wbpg.org.pl/filia/biblioteka-glowna/",
+      "fetchedAt": "2026-12-01T11:04:08.841Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 720308,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top. Telefon ma dopisane numery wewnętrzne. Usunięto etykiety „Kierownik filii” i „Adres email” razem z wartościami (dane osobowe)."
+    },
+    {
+      "file": "place-dzial-regionalny.html",
+      "url": "https://wbpg.org.pl/filia/dzial-regionalny/",
+      "fetchedAt": "2026-12-01T11:03:52.991Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 616247,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top. Dział pod adresem Biblioteki Głównej, telefon z numerem wewnętrznym. Usunięto etykiety „Kierownik filii” i „Adres email” razem z wartościami (dane osobowe)."
+    },
+    {
+      "file": "notice-grobla.html",
+      "url": "https://wbpg.org.pl/wydarzenia/skrocone-godziny-dzialania-biblioteki-na-grobli-2/",
+      "fetchedAt": "2026-12-01T11:03:15.561Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 103759,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title. Komunikat bez daty zakończenia."
+    },
+    {
+      "file": "notice-oliwska.html",
+      "url": "https://wbpg.org.pl/wydarzenia/godziny-otwarcia-biblioteki-oliwskiej-w-okresie-swiateczno-noworocznym/",
+      "fetchedAt": "2026-12-01T11:03:49.604Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 104622,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title. Komunikat z listą dni."
+    },
+    {
+      "file": "event-kamishibai.html",
+      "url": "https://wbpg.org.pl/wydarzenia/kamishibai-teatr-ilustracji-dla-dzieci-2/",
+      "fetchedAt": "2026-12-01T11:03:42.334Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 105492,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title. Bez linku do filii; brak miejsc dotyczy innego terminu. Usunięto wiersze z telefonem i adresem e-mail."
+    },
+    {
+      "file": "event-planszowki.html",
+      "url": "https://wbpg.org.pl/wydarzenia/planszowki-w-bibliotece-ratuszowej-4/",
+      "fetchedAt": "2026-12-01T11:03:33.548Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 104240,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title. Jawny zakres godzin."
+    },
+    {
+      "file": "list-last.html",
+      "url": "https://wbpg.org.pl/nadchodzace-wydarzenia/?paged1=5&paged2=1",
+      "fetchedAt": "2026-12-01T11:02:56.056Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 658837,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty (w tym zakodowane adresy e-mail), obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Ostatnia strona listy: zachowano 3 z 11 pozycji (w tym dwa komunikaty o godzinach) i stronicowanie bez linku „dalej”."
     }
   ]
 }
