@@ -8,11 +8,12 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 |---|---|---|---|---|
 | 1 | Scaffold | medium | – | ☑ |
 | 2 | Source recon | heavy | 1 | ☑ |
-| 3 | Data core | careful | 1 | ◐ |
-| 4–7 | Source adapters, równolegle: 4 `ikm`, 5 `nck`, 6 `gak`, 7 `wbpg` (`gak` i `wbpg`: careful, bo cykle, wyjątki i miejsca stałe) | medium / careful | 2, 3 | ☐ |
+| 3 | Data core | careful | 1 | ☑ |
+| 4–7 | Source adapters, równolegle: 4 `ikm`, 5 `nck`, 6 `gak`, 7 `wbpg` (`gak` i `wbpg`: careful, bo cykle, wyjątki i miejsca stałe) | medium / careful | 2, 3 | ◐ |
 | 8 | Source adapter `jzg`: wstrzymane do decyzji zespołu (`docs/sources.md`) | medium | decyzja | ☐ |
-| 9 | Query parser | careful | 3 | ☐ |
-| 10 | Planner and weather | careful | 3 | ☐ |
+| 8a | Venue coordinates | careful | 4–7 | ☐ |
+| 9 | Query parser | careful | 3 | ◐ |
+| 10 | Planner and weather | careful | 3 | ◐ |
 | 11 | Frontend and CSS (jeden worker, dwa etapy) | careful | A: pierwszy adapter; B: 9, 10 | ☐ |
 | 12 | Voice assistant | careful | 11 | ☐ |
 | 13 | README and docs | light | 12 | ☐ |
@@ -24,6 +25,8 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 **3. Data core.** `http`, `normalize`, `time`, `dedupe`, `geo`, `geocode`, `store`, `filter`, `pipeline`, `scheduler`, `scripts/scrape.js`, trasy `sources`, `activities`, `districts` i `geocode` (bez GTFS) oraz `data/districts.json` (35 dzielnic + nazwy potoczne) i `data/venues.json` według SPEC §3. Współrzędne dzielnic pobierz z OSM/Nominatim przez `core/http.js` i zapisz razem z `sourceUrl`; jeśli się nie uda, zostaw `null` i zgłoś to. Sieć w testach zastępuje lokalny serwer lub wstrzyknięty `fetch`. Testy muszą objąć daty i zmianę czasu, ceny (także „wstęp wolny dla dzieci”), robots.txt, limit zapytań, zachowanie ostatnich dobrych danych, deduplikację, budżet 0, `null` i `stepFree`. Weryfikacja: `npm test`, `npm run lint`.
 
 **4–8. Source adapters.** Jeden adapter w `server/sources/<id>.js` według SPEC §2 i wpisu w `docs/sources.md`, z testem `test/sources/<id>.test.js` na prawdziwym fixture. Pola, których nie ma w źródle, zostają `null`. Weryfikacja: testy, `npm run scrape -- --source=<id> --dry-run` i porównanie 5 rekordów ze stroną źródła (wyniki w raporcie). Pełny `npm run scrape` uruchamia wyłącznie orkiestrator, po przyjęciu adaptera, żeby geokodowanie szło z jednego procesu.
+
+**8a. Venue coordinates.** `data/venues.json` i `scripts/build-venues.js`: współrzędne miejsc, które naprawdę występują w rekordach adapterów. Jedno zapytanie do Overpass Private.coffee przez `core/http.js`, dopasowanie po nazwie i adresie, `sourceUrl` do obiektu OSM. Niejednoznaczne miejsca zostają bez współrzędnych i trafiają do raportu. Dostępność tylko zgodnie z `docs/sources.md`. Weryfikacja: orkiestrator porównuje próbkę z mapą i sprawdza, ile rekordów ma współrzędne.
 
 **9. Query parser.** `server/core/parseQuery.js` (PL/EN/UK) i trasa `parse` według PROMPT §5 i SPEC §4. Trzeba uwzględnić polską odmianę („na Zaspie”, „z Oruni”, „we Wrzeszczu”), zapis bez polskich znaków oraz sprzeczne lub niepełne zapytania. Testy: 4 pytania person i przykład z regulaminu słowo w słowo, warianty dat z ustalonym `now` (też niedziela i przełom roku), budżety, niezrozumiane fragmenty. Nie edytuje plików zadania 10.
 

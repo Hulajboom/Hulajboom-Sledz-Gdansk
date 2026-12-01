@@ -13,9 +13,16 @@
 - **Lokalizacja.** Stan zapytania jest w `sessionStorage`, a nie w adresie strony. O lokalizację prosimy dopiero po kliknięciu.
 - **Snapshot w repo.** Commitujemy go, żeby pierwsze uruchomienie pokazało prawdziwe dane. Zakończone wydarzenia są ukrywane, a UI podaje czas pobrania.
 - **Źródła v1.** Budujemy `ikm`, `nck`, `gak` i `wbpg`. `jzg` (zastrzeżone prawa, duża baza) czeka na decyzję zespołu; szczegóły są w `docs/sources.md`. W żadnym z tych źródeł nie znaleźliśmy wyraźnej zgody na pobieranie ani zakazu, więc zapisujemy fakty, krótki opis i link.
-- **Bez Overpass.** Jego robots.txt blokuje `/api/`, więc go nie używamy i nie omijamy tego przez inne serwery.
+- **Geokodowanie.** robots.txt Nominatim zabrania `/search`, a overpass-api.de `/api/`, więc nie wysyłamy tam zapytań. `/api/geocode` znajduje dzielnice, a dla innych adresów zwraca błąd 503. Współrzędne miejsc pochodzą ze źródeł i z `venues.json`.
+- **Dane OSM.** Pobieramy je rzadko, skryptami, z Overpass Private.coffee. To niezależny serwis: jego regulamin (10.04.2026) pozwala używać API w dowolnym projekcie, a robots.txt nie istnieje (404). Zaleca też podanie kontaktu w User-Agent, ale nie wysyłamy danych osobowych. Dane są na licencji ODbL (© autorzy OpenStreetMap).
+- **Współrzędne dzielnic.** Pochodzą z OSM (dane z 24.07.2026). Zaspa, Przymorze i Wrzeszcz używają punktu dzielnicy z większą liczbą mieszkańców (`covers`, `pointFrom`), bo w OSM nie mają własnego.
 - **Wyjątki od godzin bibliotek.** Jeśli aktualny komunikat wskazuje konkretną filię i zmianę godzin, ustawiamy jej `openingHours: null`, więc nie trafi do planu. Wolimy pominąć miejsce, niż wysłać kogoś pod zamknięte drzwi.
 - **Sala niedostępna dla wózków.** Gdy źródło mówi to wprost o sali danego wydarzenia, ustawiamy `stepFree: false` z linkiem. Sprzeczne lub ogólne opisy to `null`.
 - **Tylko Gdańsk.** Adaptery pomijają wydarzenia, przy których źródło podaje inną miejscowość.
+- **Brak roku w dacie.** Wybieramy pierwszą datę, która była najwyżej 60 dni temu i będzie najpóźniej za 310 dni. W zakresie dat tę regułę stosujemy do daty końca.
+- **Koszt 0 bez `free: true`** (np. „od 0 zł”) to cena nieznana, a nie darmowe wydarzenie.
+- **Okno czasu** nie przechodzi przez północ, a 23:59 oznacza koniec dnia. Zakres dat ma najwyżej 31 dni.
+- **Snapshot.** Rekordy każdego źródła zapisujemy przed deduplikacją. Wspólna blokada nie pozwala, żeby serwer i CLI pobierały dane jednocześnie.
+- **Zależności tras.** Trasy czytają je z `req.app.locals.services`. Domyślnie `createApp()` ma puste dane i wyłączoną sieć.
 - **Font Noto Sans.** Pakiet Fontsource z Atkinson Hyperlegible Next (5.3.0) ma tylko latin i latin-ext, bez cyrylicy. Noto Sans ma wszystkie cztery potrzebne podzbiory.
 - **`npm run dev` śledzi tylko importowane moduły.** Dlatego zapis w `data/` nie restartuje serwera, o ile pliki JSON czytamy przez `fs`, a nie przez `import`. Po dodaniu nowego pliku trasy serwer trzeba uruchomić ponownie.

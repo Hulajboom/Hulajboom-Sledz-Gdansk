@@ -13,12 +13,17 @@
 - `.gitattributes` — końce linii LF i pliki binarne
 - `server/index.js` — `createApp()`, pliki statyczne, obsługa błędów, start serwera
 - `server/loadRoutes.js` — automatyczne montowanie tras i opis konwencji
-- `server/routes/` — jeden moduł na trasę; teraz `health.js`
-- `server/core/` — logika domenowa (na razie pusty)
+- `server/services.js` — zależności tras (`req.app.locals.services`)
+- `server/scheduler.js` — odświeżanie danych w tle
+- `server/routes/` — jeden moduł na trasę (`health`, `sources`, `activities`, `districts`, `geocode`)
+- `server/core/` — `http`, `robots`, `hostLimiter` (sieć); `normalize`, `polishDate`, `price`, `classify` (dane źródeł); `filter`, `params`, `geo`, `dedupe` (propozycje); `store`, `pipeline`, `lock`, `jsonFile` (zapis); `geocode`, `geocodeMatch`, `places` (miejsca); `time`, `text`, `values`, `errors` (pomocnicze)
 - `server/sources/` — adaptery źródeł (na razie pusty)
 - `data/cache/` — snapshoty i cache (na razie pusty)
-- `scripts/scrape.js`, `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
+- `data/districts.json`, `data/venues.json` — dzielnice i miejsca ze źródłami
+- `scripts/scrape.js` — pobieranie danych z CLI
+- `scripts/build-districts.js` — budowa `districts.json` z OSM
+- `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
 - `public/index.html` — strona aplikacji (na razie sama nazwa)
 - `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
-- `test/app.test.js` — testy serwera, zasobów i wczytywania tras
+- `test/*.test.js` — testy modułów i API; `test/helpers.js` — wspólne atrapy
 - `index.html`, `testowo`, `testowa2` — wcześniejsze pliki zespołu, niezwiązane z aplikacją; nie zmieniaj

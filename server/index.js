@@ -1,17 +1,26 @@
 import { existsSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import express from 'express';
+import { ApiError } from './core/errors.js';
 import { loadRoutes } from './loadRoutes.js';
+import { createDataScheduler, createLiveServices, createServices } from './services.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LEAFLET_DIR = path.join(ROOT, 'node_modules/leaflet/dist');
 const FONT_DIR = path.join(ROOT, 'node_modules/@fontsource-variable/noto-sans');
 const DEFAULT_PORT = 3000;
 
-/** Buduje aplikację bez nasłuchu. Trasy z `server/routes/` montują się same (patrz loadRoutes.js). */
-export async function createApp() {
+/**
+ * Buduje aplikację bez nasłuchu. Trasy z `server/routes/` montują się same (patrz loadRoutes.js)
+ * i czytają zależności z `req.app.locals.services` (patrz services.js). Domyślnie dane są puste,
+ * sieć jest wyłączona i nic nie jest zapisywane. Prawdziwe zależności podaje tylko `start()`.
+ *
+ * @param {Partial<import('./services.js').Services>} [services]
+ */
+export async function createApp(services = {}) {
   const app = express();
   app.disable('x-powered-by');
+  app.locals.services = await createServices(services);
 
   app.use('/api', express.json({ limit: '32kb' }));
   for (const { path: routePath, router } of await loadRoutes()) {
@@ -45,6 +54,9 @@ function handleError(err, req, res, next) {
   if (err.type === 'entity.too.large') {
     return sendError(res, 413, 'PAYLOAD_TOO_LARGE', 'Treść żądania przekracza limit 32 KB.');
   }
+  if (err instanceof ApiError) {
+    return sendError(res, err.status, err.code, err.message);
+  }
   const status = err.status ?? err.statusCode;
   if (status >= 400 && status < 500) {
     return sendError(res, status, 'BAD_REQUEST', 'Nieprawidłowe żądanie.');
@@ -72,13 +84,30 @@ function readPort() {
   return port;
 }
 
+/** Problem z zapisanymi danymi nie może zatrzymać startu serwera. */
+async function loadSnapshot(store) {
+  try {
+    const { status } = await store.load();
+    if (status === 'missing') console.log('Brak zapisanych danych (activities.json).');
+  } catch (err) {
+    console.error(`Nie udało się wczytać zapisanych danych: ${err.message}`);
+  }
+}
+
 async function start() {
   loadEnv();
   const port = readPort();
-  const app = await createApp();
+  const services = await createLiveServices();
+  for (const { file, message } of services.sources.errors) {
+    console.error(`Niepoprawny adapter ${file}: ${message}`);
+  }
+  await loadSnapshot(services.store);
+
+  const app = await createApp(services);
   app.listen(port, (err) => {
     if (!err) {
       console.log(`Gdańsk na dziś: http://localhost:${port}`);
+      createDataScheduler(services).start();
       return;
     }
     console.error(
