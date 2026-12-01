@@ -251,7 +251,7 @@ function buildUpdatePayload(current, activeToolIds, managedToolIds) {
   }
 
   return {
-    name: 'Gdańsk na dziś',
+    name: 'Śledź Gdańsk',
     conversation_config: {
       ...currentConversation,
       language_presets: languagePresets,
