@@ -1,10 +1,11 @@
 import { planWindow } from './planner/window.js';
-import { addDays, MINUTE_MS, TIME_ZONE, toLocal, today } from './time.js';
+import { addDays, MINUTE_MS, toLocal, today } from './time.js';
 
-/** Od tego prawdopodobieństwa opadu (w %) mówimy o ryzyku deszczu. */
+/** Od tego prawdopodobieństwa opadu (w %) w oknie 6 godzin mówimy o ryzyku deszczu. */
 export const RAIN_PROBABILITY = 50;
-/** Dziś i 15 kolejnych dni, czyli maksimum Open-Meteo. */
-export const FORECAST_DAYS = 16;
+/** Dziś i 8 kolejnych dni: tyle mniej więcej obejmuje prognoza MET Norway. */
+export const FORECAST_DAYS = 9;
+/** Najkrócej trzymamy prognozę; dłużej, jeśli każe nagłówek `Expires` (regulamin MET). */
 export const CACHE_MS = 30 * MINUTE_MS;
 /** Tyle najwyżej plan czeka na pogodę. Zapytanie trwa dalej i jego wynik trafi do cache. */
 export const WAIT_MS = 4000;
@@ -12,48 +13,43 @@ export const WAIT_MS = 4000;
 export const FAILURE_MS = MINUTE_MS;
 
 /**
- * Stały punkt: środek Śródmieścia z `data/districts.json` (OSM node 3009670215).
- * Nie wysyłamy lokalizacji użytkownika.
+ * Stały punkt: środek Śródmieścia z `data/districts.json` (OSM node 3009670215), zaokrąglony
+ * do 4 miejsc po przecinku, jak wymaga regulamin MET. Nie wysyłamy lokalizacji użytkownika.
  */
 export const FORECAST_POINT = { lat: 54.3502045, lon: 18.6543087 };
-/** Dane na licencji CC BY 4.0; bezpłatne API tylko do użytku niekomercyjnego. */
-export const WEATHER_SOURCE = { name: 'Open-Meteo', url: 'https://open-meteo.com/' };
+/** Licencja NLOD 2.0 / CC BY 4.0; wymagana atrybucja „Data from MET Norway”. */
+export const WEATHER_SOURCE = { name: 'MET Norway', url: 'https://api.met.no/doc/License' };
 
 /**
- * Adres jest zawsze taki sam, więc wszystkie pytania korzystają z jednego wpisu w cache.
- * `timeformat=unixtime`, bo godziny lokalne w odpowiedzi nie uwzględniają zmiany czasu
- * w trakcie prognozy (https://open-meteo.com/en/docs).
+ * Locationforecast 2.0, wariant `complete`, bo tylko on ma prawdopodobieństwo opadu
+ * (https://api.met.no/weatherapi/locationforecast/2.0/documentation). Adres jest zawsze taki sam,
+ * więc wszystkie pytania korzystają z jednego wpisu w cache.
  *
- * 1.12.2026 robots.txt tego hosta zabraniał wszystkiego (`User-agent: *`, `Disallow: /`).
- * `http.js` odmawia wtedy pobrania, a my zwracamy `WEATHER_BLOCKED` i nie obchodzimy zakazu.
- * Formatu prawdziwej odpowiedzi nie sprawdziliśmy; parser powstał na podstawie dokumentacji.
+ * Format odpowiedzi opisaliśmy według dokumentacji i rozpoznania z 1.12.2026 (Issue #25);
+ * prawdziwej odpowiedzi jeszcze nie pobraliśmy.
  */
-export const FORECAST_URL = `https://api.open-meteo.com/v1/forecast?${new URLSearchParams({
-  latitude: FORECAST_POINT.lat,
-  longitude: FORECAST_POINT.lon,
-  hourly: 'precipitation_probability,precipitation,temperature_2m,weather_code',
-  timezone: TIME_ZONE,
-  timeformat: 'unixtime',
-  forecast_days: FORECAST_DAYS,
+export const FORECAST_URL = `https://api.met.no/weatherapi/locationforecast/2.0/complete?${new URLSearchParams({
+  lat: FORECAST_POINT.lat.toFixed(4),
+  lon: FORECAST_POINT.lon.toFixed(4),
 })}`;
 
-const HOUR_SECONDS = 3600;
 const HOUR_MS = 60 * MINUTE_MS;
+const BLOCK_MS = 6 * HOUR_MS;
 const MAX_SAMPLES = 1000;
 
-/** Nazwa pola w odpowiedzi i dozwolony zakres. Wartość spoza zakresu traktujemy jak brak. */
-const FIELDS = {
-  temp: ['temperature_2m', -90, 60],
-  precipProb: ['precipitation_probability', 0, 100],
-  precip: ['precipitation', 0, 500],
-  code: ['weather_code', 0, 99],
-};
+/** Wartość liczbową spoza zakresu traktujemy jak brak. */
+const inRange = (value, min, max) => (Number.isFinite(value) && value >= min && value <= max ? value : null);
 
 /**
- * @typedef {{ temp: number | null, precipProb: number | null, precip: number | null, code: number | null }} Sample
+ * @typedef {{ temp: number | null, precip: number | null, code: string | null, prob6: number | null }} Point
+ *   jeden wpis prognozy MET: temperatura chwili, opad i symbol następnej godziny, prawdopodobieństwo
+ *   opadu w następnych 6 godzinach
  *
- * @typedef {object} Forecast `samples`: wartości według chwili z odpowiedzi (ms); `null` po błędzie
- * @property {Map<number, Sample> | null} samples
+ * @typedef {{ temp: number | null, precipProb: number | null, precip: number | null, code: string | null }} Sample
+ *   jedna godzina okna; `precipProb` dotyczy 6-godzinnego okna MET, które obejmuje tę godzinę
+ *
+ * @typedef {object} Forecast `samples`: wpisy według chwili z odpowiedzi (ms, UTC); `null` po błędzie
+ * @property {Map<number, Point> | null} samples
  * @property {'WEATHER_UNAVAILABLE' | 'WEATHER_BLOCKED' | null} error
  *
  * @typedef {object} Weather
@@ -111,7 +107,7 @@ export async function loadForecast({ http, now, date, dateTo = null, waitMs = WA
 
 async function fetchForecast(http) {
   try {
-    const samples = parseForecast(await http.getJson(FORECAST_URL, { ttlMs: CACHE_MS }));
+    const samples = parseForecast(await http.getJson(FORECAST_URL, { ttlMs: CACHE_MS, untilExpires: true }));
     return samples ? { samples, error: null } : failure('WEATHER_UNAVAILABLE');
   } catch (err) {
     return failure(err?.code === 'ROBOTS_DISALLOWED' ? 'WEATHER_BLOCKED' : 'WEATHER_UNAVAILABLE');
@@ -139,31 +135,46 @@ function lastForecastDate(now) {
 }
 
 /**
- * Sprawdza odpowiedź Open-Meteo. Wymaga pełnych, rosnących godzin i tablic równej długości.
+ * Sprawdza odpowiedź MET Norway (`properties.timeseries`). Wymaga rosnących, pełnych godzin UTC.
  * Brakujące i nieprawidłowe wartości zamienia na `null`, nigdy na 0.
  *
  * @param {any} payload
- * @returns {Map<number, Sample> | null} `null`, gdy odpowiedź jest niepoprawna
+ * @returns {Map<number, Point> | null} `null`, gdy odpowiedź jest niepoprawna
  */
 export function parseForecast(payload) {
-  const hourly = payload?.hourly;
-  const times = hourly?.time;
-  if (!Array.isArray(times) || times.length === 0 || times.length > MAX_SAMPLES) return null;
+  const series = payload?.properties?.timeseries;
+  if (!Array.isArray(series) || series.length === 0 || series.length > MAX_SAMPLES) return null;
+  const times = series.map((entry) => (typeof entry?.time === 'string' && entry.time.endsWith('Z') ? Date.parse(entry.time) : NaN));
   const validTimes = times.every((time, index) => (
-    Number.isSafeInteger(time) && time > 0 && time % HOUR_SECONDS === 0 && (index === 0 || time > times[index - 1])
+    Number.isSafeInteger(time) && time % HOUR_MS === 0 && (index === 0 || time > times[index - 1])
   ));
-  const columns = Object.entries(FIELDS).map(([field, [name, min, max]]) => ({ field, values: hourly[name], min, max }));
-  if (!validTimes || !columns.every(({ values }) => Array.isArray(values) && values.length === times.length)) {
-    return null;
-  }
+  if (!validTimes || !series.every((entry) => entry.data && typeof entry.data === 'object')) return null;
 
-  return new Map(times.map((time, index) => [
-    time * 1000,
-    Object.fromEntries(columns.map(({ field, values, min, max }) => {
-      const value = values[index];
-      return [field, Number.isFinite(value) && value >= min && value <= max ? value : null];
-    })),
-  ]));
+  return new Map(series.map(({ data }, index) => {
+    const symbol = data.next_1_hours?.summary?.symbol_code;
+    return [times[index], {
+      temp: inRange(data.instant?.details?.air_temperature, -90, 60),
+      precip: inRange(data.next_1_hours?.details?.precipitation_amount, 0, 500),
+      code: typeof symbol === 'string' && /^[a-z_]{1,40}$/.test(symbol) ? symbol : null,
+      prob6: inRange(data.next_6_hours?.details?.probability_of_precipitation, 0, 100),
+    }];
+  }));
+}
+
+/**
+ * Prawdopodobieństwo opadu dla godziny `hour` (ms, UTC). MET poza krajami nordyckimi podaje je
+ * tylko dla okien 6-godzinnych. Bierzemy okno z bloku 00/06/12/18 UTC, który zawiera tę godzinę:
+ * wpis z początku bloku, a gdy go już nie ma (początek prognozy), najwcześniejszy późniejszy wpis
+ * z tego bloku, nie później niż sama godzina. Takie okno zawsze obejmuje całą godzinę.
+ */
+function probabilityAt(samples, hour) {
+  const blockStart = Math.floor(hour / BLOCK_MS) * BLOCK_MS;
+  if (samples.has(blockStart)) return samples.get(blockStart).prob6;
+  for (let time = blockStart + HOUR_MS; time <= hour; time += HOUR_MS) {
+    const prob = samples.get(time)?.prob6;
+    if (prob !== undefined && prob !== null) return prob;
+  }
+  return null;
 }
 
 /**
@@ -172,11 +183,12 @@ export function parseForecast(payload) {
  * - Bierzemy każdą pełną godzinę zegarową, która choć trochę pokrywa się z oknem (12:30–14:00
  *   to godziny 12 i 13). Dzisiejszych godzin, które już minęły, nie liczymy. Okno do 23:59
  *   obejmuje całą godzinę 23.
- * - W Open-Meteo opad, jego prawdopodobieństwo i kod pogody przy godzinie T dotyczą **poprzedniej**
- *   godziny, a temperatura chwili T. Dlatego dla godziny 12:00–13:00 bierzemy temperaturę
- *   z 12:00, a pozostałe wartości z 13:00.
- * - `rainRisk`: `true`, gdy prawdopodobieństwo wynosi co najmniej 50% w którejkolwiek znanej
- *   godzinie; `false`, gdy znamy wszystkie i każda ma mniej; w pozostałych przypadkach `null`.
+ * - Temperatura to chwila początku godziny, a opad i symbol dotyczą tej godziny (`next_1_hours`).
+ *   Dalej w prognozie MET ma wpisy co 6 godzin, więc tych wartości dla wielu godzin nie ma (`null`).
+ * - `precipProb` to prawdopodobieństwo z 6-godzinnego okna MET, które obejmuje tę godzinę
+ *   (reguła zespołu z 1.12.2026). Okno może sięgać poza godziny wyszukiwania.
+ * - `rainRisk`: `true`, gdy prawdopodobieństwo wynosi co najmniej 50% dla którejkolwiek godziny;
+ *   `false`, gdy znamy je dla wszystkich i każde jest mniejsze; w pozostałych przypadkach `null`.
  * - Przy zmianie czasu brakującej godziny nie ma na liście, a powtórzona jest dwa razy.
  *
  * @param {Forecast} forecast
@@ -198,8 +210,8 @@ export function weatherInWindow(forecast, params, now) {
 
   const hours = [];
   for (let start = Math.floor(window.start / HOUR_MS) * HOUR_MS; start < window.end; start += HOUR_MS) {
-    const { precipProb = null, precip = null, code = null } = forecast.samples.get(start + HOUR_MS) ?? {};
-    const temp = forecast.samples.get(start)?.temp ?? null;
+    const { temp = null, precip = null, code = null } = forecast.samples.get(start) ?? {};
+    const precipProb = probabilityAt(forecast.samples, start);
     hours.push({ time: toLocal(start).time, temp, precipProb, precip, code });
   }
   if (hours.every(({ temp, precipProb, precip, code }) => (temp ?? precipProb ?? precip ?? code) === null)) {

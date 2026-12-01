@@ -6,7 +6,9 @@
 import * as actions from '../../actions.js';
 import { getAgentConfig, parseQuestion } from '../../api.js';
 import { showSection } from '../../flow.js';
-import { formatPrice, getLanguage, t } from '../../i18n.js';
+import { formatPrice, getLanguage, t, translate } from '../../i18n.js';
+import { chooseLanguage } from '../../language.js';
+import { detectSpeechLanguage } from '../../speechLanguage.js';
 import { state, subscribe } from '../../state.js';
 import {
   computeDurationMinutes, createClientTools, createDictation, createVoiceAssistant,
@@ -180,6 +182,10 @@ export function createAiPage() {
   let userScrolledUp = false;
   let hintsDismissed = false;
   let pendingProposal = null;
+  /** Propozycja zmiany języka: najwyżej raz na rozmowę dla danego języka. */
+  let languageOffer = null;
+  const offeredLanguages = new Set();
+  let checkedMessages = 0;
   let dictationState = { active: false, text: '', level: 0, error: null };
 
   const status = h('p', { class: 'voice-status', role: 'status', hidden: true, text: () => statusText(snapshot) });
@@ -230,7 +236,34 @@ export function createAiPage() {
     h('div', { class: 'ai-proposal__actions' }, proposalOpen, proposalStay),
   );
 
-  const chatBox = h('div', { class: 'ai-chat', hidden: true }, scrollHint, transcript, proposalCard);
+  // Tekst propozycji jest w języku rozmówcy, a nie w bieżącym języku aplikacji.
+  const languageMessage = h('p', { class: 'ai-proposal__text' });
+  const languageSwitch = button({
+    label: () => (languageOffer ? translate(languageOffer, 'ai.language.switch') : ''),
+    variant: 'primary',
+    on: {
+      click: () => {
+        const lang = languageOffer;
+        if (!lang) return;
+        clearLanguageOffer();
+        chooseLanguage(lang);
+        assistant.sendContext(`ui_language: ${lang}`);
+      },
+    },
+  });
+  const languageDismiss = button({
+    label: () => (languageOffer ? translate(languageOffer, 'ai.language.dismiss') : ''),
+    variant: 'secondary',
+    on: { click: () => clearLanguageOffer() },
+  });
+  const languageCard = h(
+    'div',
+    { class: 'ai-proposal ai-language', role: 'group', hidden: true },
+    languageMessage,
+    h('div', { class: 'ai-proposal__actions' }, languageSwitch, languageDismiss),
+  );
+
+  const chatBox = h('div', { class: 'ai-chat', hidden: true }, scrollHint, transcript, proposalCard, languageCard);
 
   const hints = h(
     'ul',
@@ -388,7 +421,40 @@ export function createAiPage() {
   function clearProposal() {
     pendingProposal = null;
     proposalCard.hidden = true;
-    chatBox.hidden = transcript.childElementCount === 0;
+    chatBox.hidden = transcript.childElementCount === 0 && !languageOffer;
+  }
+
+  function showLanguageOffer(lang) {
+    languageOffer = lang;
+    const question = translate(lang, 'ai.language.offer');
+    languageCard.lang = lang;
+    languageCard.setAttribute('aria-label', question);
+    bind(languageMessage, 'text', question);
+    bind(languageSwitch.querySelector('span'), 'text', translate(lang, 'ai.language.switch'));
+    bind(languageDismiss.querySelector('span'), 'text', translate(lang, 'ai.language.dismiss'));
+    languageCard.hidden = false;
+    chatBox.hidden = false;
+    announce(question);
+  }
+
+  function clearLanguageOffer() {
+    languageOffer = null;
+    languageCard.hidden = true;
+  }
+
+  /**
+   * Sprawdza nowe wypowiedzi użytkownika. Gdy mówi w innym obsługiwanym języku niż aplikacja,
+   * proponuje zmianę. Język zmienia się dopiero po kliknięciu; „Nie, dziękuję” nie wraca.
+   */
+  function checkSpokenLanguage(messages) {
+    if (messages.length < checkedMessages) checkedMessages = 0;
+    for (const { role, text } of messages.slice(checkedMessages)) {
+      const lang = role === 'user' ? detectSpeechLanguage(text) : null;
+      if (!lang || lang === getLanguage() || offeredLanguages.has(lang)) continue;
+      offeredLanguages.add(lang);
+      showLanguageOffer(lang);
+    }
+    checkedMessages = messages.length;
   }
 
   function syncStatusDisplay() {
@@ -529,6 +595,13 @@ export function createAiPage() {
 
     syncPillVisibility();
     if (!active && pendingProposal) clearProposal();
+    // Nowa rozmowa: propozycje języka mogą się pojawić znowu.
+    if (next.status === 'connecting' && previousStatus !== 'connecting') {
+      offeredLanguages.clear();
+      clearLanguageOffer();
+      checkedMessages = next.transcript.length;
+    }
+    checkSpokenLanguage(next.transcript);
 
     const lastAgentIdx = next.transcript.findLastIndex(({ role }) => role === 'agent');
     const rows = next.transcript.map((item, index) => {
@@ -548,7 +621,7 @@ export function createAiPage() {
     transcript.replaceChildren(...rows);
 
     const hasMessages = rows.length > 0;
-    chatBox.hidden = !hasMessages && !pendingProposal;
+    chatBox.hidden = !hasMessages && !pendingProposal && !languageOffer;
     scrollHint.hidden = rows.length <= 2;
 
     if (hasMessages && !userScrolledUp) {

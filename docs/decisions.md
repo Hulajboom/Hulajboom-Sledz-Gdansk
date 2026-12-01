@@ -34,3 +34,13 @@
 Zespół potwierdził, że sprawdził warunki i akceptuje użycie integracji ElevenLabs w projekcie, w tym serwerowe wywołania oficjalnego API zgodnie z dokumentacją. To decyzja projektowa zespołu, nie pisemne potwierdzenie dostawcy. Wyjątek dotyczy wyłącznie hosta API i ścieżek obsługiwanych przez `server/core/elevenlabs.js`; nie jest zgodą na scraping stron ElevenLabs ani obchodzenie innych reguł `robots.txt`.
 
 Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osobami. Każdy testujący korzysta z klucza/konta, do którego ma uprawnienie. `npm run agent:setup` może modyfikować zdalną konfigurację agenta, więc przed jego uruchomieniem sprawdź bieżący `.env`, identyfikator istniejącego agenta i zakres zmian. Sama zgoda na integrację nie włącza narzędzi planu; ich flaga pozostaje wyłączona do czasu zakończenia i sprawdzenia prac produktowych w [Issue #25](https://github.com/Hulajboom/Aplikacja/issues/25).
+
+## Publikowanie zmian — 2026-12-01
+
+„Wyślij na GitHuba” oznacza commit, push gałęzi i PR; scalenie wymaga osobnej prośby, a zmiana jest wspólna dopiero po scaleniu PR-a. Zasady są w `CLAUDE.md`, a `AGENTS.md` do nich odsyła, żeby Claude i Codex pracowały tak samo.
+
+## Asystent i pogoda (#23, #25) — 2026-12-01
+
+- **Pogoda: MET Norway** zamiast Open-Meteo (robots.txt Open-Meteo zabrania pobierania). Reguła zespołu: ryzyko deszczu, gdy prawdopodobieństwo opadu w 6-godzinnym oknie MET obejmującym godzinę wynosi co najmniej 50%. Okna bierzemy z bloków 00/06/12/18 UTC, więc mogą sięgać poza godziny wyszukiwania. Cache trwa co najmniej 30 min i do nagłówka `Expires`.
+- **Najbliższy termin** liczy serwer (`/api/activities/next`) tymi samymi filtrami co wyszukiwanie; liczą się tylko wydarzenia, nie otwarte miejsca stałe. Narzędzie `search_activities` dokłada `next` przy pustym wyniku, więc agent nie wymaga nowego narzędzia ani `agent:setup`.
+- **Propozycja zmiany języka** powstaje w przeglądarce z ostatecznej transkrypcji wypowiedzi użytkownika (`speechLanguage.js`), bo biblioteka ElevenLabs nie przekazuje wykrytego języka. Przy wątpliwościach (krótkie lub mieszane wypowiedzi, rosyjski) nie proponujemy zmiany.

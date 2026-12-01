@@ -34,22 +34,24 @@ async function startApp(t, { activities = regulationActivities(), ...services } 
   };
 }
 
-/** Klient HTTP ze zmyśloną prognozą: w każdej godzinie to samo prawdopodobieństwo opadu. */
+/** Klient HTTP ze zmyśloną prognozą MET Norway: w każdym oknie to samo prawdopodobieństwo opadu. */
 function forecastHttp(probability) {
   const calls = [];
-  const first = Date.parse('2026-12-01T00:00:00+01:00') / 1000;
-  const column = (value) => Array(384).fill(value);
+  const first = Date.parse('2026-12-01T00:00:00Z');
   return {
     calls,
     getJson: async (url, options) => {
       calls.push([url, options]);
       return {
-        hourly: {
-          time: column(0).map((_, index) => first + index * 3600),
-          temperature_2m: column(2),
-          precipitation_probability: column(probability),
-          precipitation: column(0.4),
-          weather_code: column(61),
+        properties: {
+          timeseries: Array.from({ length: 216 }, (_, index) => ({
+            time: new Date(first + index * 3_600_000).toISOString().replace('.000Z', 'Z'),
+            data: {
+              instant: { details: { air_temperature: 2 } },
+              next_1_hours: { summary: { symbol_code: 'rain' }, details: { precipitation_amount: 0.4 } },
+              next_6_hours: { details: { probability_of_precipitation: probability } },
+            },
+          })),
         },
       };
     },
@@ -81,7 +83,7 @@ test('POST /api/plan zwraca plan z pogodą i planem B, a prognozę pobiera raz, 
   assert.deepEqual([plan.weather.rainRisk, plan.weather.rainFrom, plan.weather.hours.length], [true, '12:00', 8]);
   assert.deepEqual(ids(plan.planB), ['biblioteka', 'warsztaty', 'koncert']);
   assert.deepEqual(plan.params.start, SECRET);
-  assert.deepEqual(http.calls, [[FORECAST_URL, { ttlMs: 30 * 60 * 1000 }]]);
+  assert.deepEqual(http.calls, [[FORECAST_URL, { ttlMs: 30 * 60 * 1000, untilExpires: true }]]);
 
   const excluded = await (await post('/api/plan', { ...regulationParams(), excludeIds: ['koncert'] })).json();
   assert.ok(!ids(excluded).includes('koncert'));
@@ -166,13 +168,13 @@ test('GET /api/weather: kształt, awaria i walidacja', async (t) => {
   const { get } = await startApp(t, { http: forecastHttp(50) });
   const res = await get(`/api/weather?date=${DAY}&from=12:30&to=14:00&lat=54`);
   assert.deepEqual([res.status, res.headers.get('cache-control')], [200, 'no-store']);
-  const hour = { temp: 2, precipProb: 50, precip: 0.4, code: 61 };
+  const hour = { temp: 2, precipProb: 50, precip: 0.4, code: 'rain' };
   assert.deepEqual(await res.json(), {
     date: DAY,
     hours: [{ time: '12:00', ...hour }, { time: '13:00', ...hour }],
     rainRisk: true,
     rainFrom: '12:00',
-    source: { name: 'Open-Meteo', url: 'https://open-meteo.com/' },
+    source: { name: 'MET Norway', url: 'https://api.met.no/doc/License' },
     message: null,
   });
   assert.deepEqual((await (await get('/api/weather')).json()).date, '2026-12-01');

@@ -22,6 +22,8 @@ const MAX_CACHE_BYTES = 50 * MEGABYTE;
  * @property {Record<string, string>} [headers] dodatkowe nagłówki (np. klucz API); nie przechodzą
  *   na inny host przy przekierowaniu i wyłączają cache. User-Agent nie można zmienić.
  * @property {number} [ttlMs] czas życia w cache w pamięci (domyślnie 10 min, 0 = bez cache).
+ * @property {boolean} [untilExpires] trzyma odpowiedź w cache co najmniej do jej nagłówka
+ *   `Expires` (najwyżej `MAX_EXPIRES_MS`), gdy usługa zabrania pytać wcześniej.
  *   Zapytania z danymi użytkownika zawsze wysyłaj z `ttlMs: 0`.
  * @property {number} [maxBytes] limit rozmiaru odpowiedzi po rozpakowaniu (domyślnie 5 MB)
  * @property {(response: HttpResponse) => boolean} [cacheIf] odpowiedź trafia do cache tylko wtedy,
@@ -120,6 +122,7 @@ export function createHttp({
         location: response.headers.get('location'),
         contentType: response.headers.get('content-type'),
         retryAfter: response.headers.get('retry-after'),
+        expires: response.headers.get('expires'),
         body: null,
       };
       if (status >= 200 && status < 300) {
@@ -260,7 +263,8 @@ export function createHttp({
       url: result.url.href, status: result.status, contentType: result.contentType, body: result.body,
     };
     const response = toResponse(entry);
-    if (ttlMs > 0 && isCacheable(response, options.cacheIf)) cache.set(cacheKey, entry, ttlMs);
+    const lifetime = options.untilExpires ? Math.max(ttlMs, expiresIn(result.expires, clock())) : ttlMs;
+    if (lifetime > 0 && isCacheable(response, options.cacheIf)) cache.set(cacheKey, entry, lifetime);
     return response;
   }
 
@@ -278,6 +282,15 @@ export function createHttp({
       }
     },
   };
+}
+
+/** Najdłużej trzymamy odpowiedź według `Expires`, gdyby serwer podał odległą datę. */
+export const MAX_EXPIRES_MS = 6 * 60 * 60 * SECOND;
+
+/** Ile ms zostało do `Expires`; 0 dla braku, błędnej albo minionej daty. */
+export function expiresIn(header, now) {
+  const at = typeof header === 'string' ? Date.parse(header) : NaN;
+  return Number.isFinite(at) ? Math.min(Math.max(at - now, 0), MAX_EXPIRES_MS) : 0;
 }
 
 /** Wspólna instancja dla całego procesu. Samo utworzenie nie łączy się z siecią. */

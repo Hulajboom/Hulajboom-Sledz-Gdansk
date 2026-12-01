@@ -25,7 +25,9 @@ export const messages = {
     'app.newTab': '(otwiera się w nowej karcie)',
     'footer.disclaimer': 'Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska',
     'footer.map': 'Dane mapy:',
+    'footer.weather': 'Pogoda:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Masz wolny czas? Co dziś robimy?',
     'start.textLabel': 'Napisz, czego szukasz',
@@ -142,6 +144,9 @@ export const messages = {
     'empty.interests': 'Usuń zainteresowania',
     'empty.indoor': 'Szukaj nie tylko pod dachem',
     'empty.nextDay': 'Sprawdź: {day}',
+    'empty.findNext': 'Pokaż najbliższy termin',
+    'empty.findNextNone': 'Do {day} nie ma wydarzeń dla tych ustawień.',
+    'empty.findNextFailed': 'Nie udało się sprawdzić kolejnych dni. Spróbuj ponownie.',
 
     'error.retry': 'Spróbuj ponownie',
     'error.title': 'Nie udało się wyszukać propozycji',
@@ -291,6 +296,9 @@ export const messages = {
     'ai.profile.durationMin': '{minutes} min',
     'ai.profile.budget': 'Budżet: {value}',
     'ai.profile.needs': 'Potrzeby: {value}',
+    'ai.language.offer': 'Przełączyć aplikację na polski?',
+    'ai.language.switch': 'Zmień',
+    'ai.language.dismiss': 'Nie, dziękuję',
 
     // Strona profilu: ui/pages/profilePage.js. Tu dodawaj klucze „profile.…”.
     'profile.title': 'Twój profil',
@@ -317,6 +325,8 @@ export const messages = {
     'calendar.empty': 'Nie masz jeszcze zapisanych wydarzeń. Dodasz je przyciskiem na karcie wydarzenia.',
     'calendar.mayChange': 'Zapisano: {date}. Dane mogły się zmienić, więc sprawdź je u źródła.',
     'calendar.past': 'Termin minął',
+    'calendar.details': 'Szczegóły',
+    'calendar.noLink': 'Brak linku do strony wydarzenia',
     'calendar.remove': 'Usuń',
     'calendar.removed': 'Usunięto z kalendarza.',
     'calendar.failed': 'Nie udało się usunąć wydarzenia.',
@@ -401,7 +411,9 @@ export const messages = {
     'app.newTab': '(відкриється в новій вкладці)',
     'footer.disclaimer': 'Проєкт, створений на гакатоні. Це не офіційний сервіс міста Гданськ',
     'footer.map': 'Дані мапи:',
+    'footer.weather': 'Погода:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Маєте вільний час? Чим займемося сьогодні?',
     'start.textLabel': 'Напишіть, що ви шукаєте',
@@ -518,6 +530,9 @@ export const messages = {
     'empty.interests': 'Прибрати інтереси',
     'empty.indoor': 'Шукати не лише в приміщенні',
     'empty.nextDay': 'Перевірити: {day}',
+    'empty.findNext': 'Показати найближчу дату',
+    'empty.findNextNone': 'До {day} немає подій за цими налаштуваннями.',
+    'empty.findNextFailed': 'Не вдалося перевірити наступні дні. Спробуйте ще раз.',
 
     'error.retry': 'Спробувати ще раз',
     'error.title': 'Не вдалося знайти пропозиції',
@@ -667,6 +682,9 @@ export const messages = {
     'ai.profile.durationMin': '{minutes} хв',
     'ai.profile.budget': 'Бюджет: {value}',
     'ai.profile.needs': 'Потреби: {value}',
+    'ai.language.offer': 'Перейти на українську?',
+    'ai.language.switch': 'Змінити',
+    'ai.language.dismiss': 'Ні, дякую',
 
     // Strona profilu: ui/pages/profilePage.js. Tu dodawaj klucze „profile.…”.
     'profile.title': 'Ваш профіль',
@@ -693,6 +711,8 @@ export const messages = {
     'calendar.empty': 'У вас ще немає збережених подій. Додайте їх кнопкою на картці події.',
     'calendar.mayChange': 'Збережено: {date}. Дані могли змінитися, тому перевірте їх у джерелі.',
     'calendar.past': 'Дата минула',
+    'calendar.details': 'Деталі',
+    'calendar.noLink': 'Немає посилання на сторінку події',
     'calendar.remove': 'Видалити',
     'calendar.removed': 'Видалено з календаря.',
     'calendar.failed': 'Не вдалося видалити подію.',
@@ -777,7 +797,9 @@ export const messages = {
     'app.newTab': '(opens in a new tab)',
     'footer.disclaimer': 'A hackathon project. This is not an official City of Gdańsk service',
     'footer.map': 'Map data:',
+    'footer.weather': 'Weather:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Got some free time? What shall we do today?',
     'start.textLabel': 'Tell us what you’re looking for',
@@ -888,6 +910,9 @@ export const messages = {
     'empty.interests': 'Remove interests',
     'empty.indoor': 'Don’t limit to indoor places',
     'empty.nextDay': 'Check {day}',
+    'empty.findNext': 'Show the next date',
+    'empty.findNextNone': 'There are no events for these settings until {day}.',
+    'empty.findNextFailed': 'We couldn’t check the following days. Please try again.',
 
     'error.retry': 'Try again',
     'error.title': 'We couldn’t search for suggestions',
@@ -1033,6 +1058,9 @@ export const messages = {
     'ai.profile.durationMin': '{minutes} min',
     'ai.profile.budget': 'Budget: {value}',
     'ai.profile.needs': 'Needs: {value}',
+    'ai.language.offer': 'Switch to English?',
+    'ai.language.switch': 'Switch',
+    'ai.language.dismiss': 'No, thanks',
 
     // Strona profilu: ui/pages/profilePage.js. Tu dodawaj klucze „profile.…”.
     'profile.title': 'Your profile',
@@ -1059,6 +1087,8 @@ export const messages = {
     'calendar.empty': 'You have no saved events yet. Add them with the button on an event card.',
     'calendar.mayChange': 'Saved: {date}. Details may have changed, so check the source.',
     'calendar.past': 'This date has passed',
+    'calendar.details': 'Details',
+    'calendar.noLink': 'No link to the event page',
     'calendar.remove': 'Remove',
     'calendar.removed': 'Removed from your calendar.',
     'calendar.failed': 'The event could not be removed.',

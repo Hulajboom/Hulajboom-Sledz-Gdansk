@@ -813,6 +813,71 @@ legend.legend {
   border-top: var(--border) solid var(--line);
 }
 
+/* --- Zapisane wydarzenia (Kalendarz) --- */
+
+.saved-event {
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.saved-event__title {
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  text-wrap: pretty;
+}
+
+.saved-event__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  font-weight: var(--weight-semibold);
+}
+
+.saved-event__past {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.saved-event__note {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.saved-event__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--border) solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.saved-event__source {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-event__details {
+  flex: none;
+}
+
+/* Mniejszy niż zwykły przycisk, ale cel dotyku zostaje co najmniej --target. */
+.button--small {
+  min-height: var(--target);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.saved-event__remove {
+  flex: none;
+  margin-inline-start: auto;
+}
+
 .also-in {
   display: flex;
   flex-wrap: wrap;

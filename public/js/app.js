@@ -18,6 +18,9 @@ import { createStartView } from './ui/startView.js';
 import { createWhereView } from './ui/whereView.js';
 import { loadUserData, watchUserData } from './userData.js';
 
+/** Licencja i atrybucja prognozy pogody (server/core/weather.js). */
+const MET_LICENSE_URL = 'https://api.met.no/doc/License';
+
 /** Jak często sprawdzamy, czy w Warszawie minęła północ. */
 const CLOCK_INTERVAL_MS = 30_000;
 
@@ -33,6 +36,12 @@ function bindStaticTexts() {
     OSM_COPYRIGHT_URL,
     {},
     h('span', { lang: 'en', text: () => t('osm.attribution') }),
+  ));
+  // Licencja MET Norway (NLOD 2.0 / CC BY 4.0) wymaga tej atrybucji.
+  document.getElementById('weather-link').append(externalLink(
+    MET_LICENSE_URL,
+    {},
+    h('span', { lang: 'en', text: () => t('weather.attribution') }),
   ));
 }
 

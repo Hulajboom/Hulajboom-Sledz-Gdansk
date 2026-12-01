@@ -156,6 +156,14 @@ export async function travel({ from = state.search?.params.start, to, speedKmh =
   }
 }
 
+/**
+ * Najbliższy termin po bieżącym wyszukiwaniu (te same filtry, kolejne dni). Nie zmienia ekranu.
+ * @param {{ params?: import('./query.js').Params }} [input]
+ */
+export function nextDate({ params } = {}) {
+  return api.getNextDate(currentParams(params));
+}
+
 /** Zaznacza wynik i przełącza na mapę przez istniejącą logikę flow.js. @param {string} id */
 export function showOnMap(id) {
   const item = flow.showOnMap(id);

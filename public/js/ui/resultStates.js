@@ -1,8 +1,9 @@
+import { getNextDate } from '../api.js';
 import { formatDays, toWarsaw } from '../dates.js';
 import { changeSearch, retrySearch } from '../flow.js';
 import { formatKm, formatPrice, getLanguage, t } from '../i18n.js';
 import { DAY_START, hasWindowEnded, lastDay, suggestChanges } from '../query.js';
-import { button, h } from './dom.js';
+import { announce, bind, button, h } from './dom.js';
 import { icon } from './icons.js';
 import { createSkeletonCard } from './card.js';
 
@@ -63,6 +64,43 @@ function changeLabel({ id, value }, today) {
 }
 
 /**
+ * Przycisk „Pokaż najbliższy termin”: pyta serwer o pierwszy kolejny dzień z wydarzeniami przy
+ * tych samych filtrach i wyszukuje ten dzień. Gdy nic nie ma, mówi o tym zamiast zgadywać.
+ * @param {import('../query.js').Params} params
+ */
+function nextDateControl(params) {
+  const note = h('p', { class: 'hint', role: 'status' });
+  const show = (key, values) => {
+    bind(note, 'text', () => t(key, values?.()));
+    announce(t(key, values?.()));
+  };
+  const control = button({
+    label: () => t('empty.findNext'),
+    icon: 'calendar',
+    on: {
+      click: async () => {
+        if (control.getAttribute('aria-disabled') === 'true') return;
+        control.setAttribute('aria-disabled', 'true');
+        try {
+          const next = await getNextDate(params);
+          if (next.date) {
+            changeSearch({ date: next.date, dateTo: null });
+            return;
+          }
+          show('empty.findNextNone', () => ({
+            day: formatDays({ date: next.searchedTo, dateTo: null }, getLanguage(), { today: toWarsaw(new Date()).date }),
+          }));
+        } catch {
+          show('empty.findNextFailed');
+        }
+        control.removeAttribute('aria-disabled');
+      },
+    },
+  });
+  return [control, note];
+}
+
+/**
  * Brak wyników. Gdy godziny już minęły albo serwer nie ma danych, mówi o tym wprost, zamiast
  * sugerować, że winne są filtry.
  *
@@ -101,5 +139,6 @@ export function createEmpty({ isDataMissing }, params, today) {
       label: () => changeLabel(change, today),
       on: { click: () => { changeSearch(change.patch); } },
     }))),
+    ...nextDateControl(params),
   );
 }

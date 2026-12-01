@@ -443,6 +443,24 @@ export function createClientTools({
     return JSON.stringify({ status: 'needs_confirmation', view: proposal.view });
   };
   const reply = (value) => JSON.stringify(value);
+  /**
+   * Przy pustym wyniku: najbliższy dzień z wydarzeniami przy tych samych filtrach. Agent podaje
+   * tylko tę datę i te pozycje; `none` znaczy, że w sprawdzonym okresie nic nie ma.
+   */
+  const findNext = async (params) => {
+    try {
+      const next = await act.nextDate(params ? { params } : {});
+      if (!next?.date) return { status: 'none', searchedTo: next?.searchedTo ?? null };
+      return {
+        status: 'found',
+        date: next.date,
+        total: next.total,
+        items: next.items.slice(0, MAX_TOOL_ITEMS).map(summarizeActivity),
+      };
+    } catch {
+      return { status: 'unavailable' };
+    }
+  };
   let planSeq = 0;
   let travelSeq = 0;
   let weatherSeq = 0;
@@ -493,6 +511,7 @@ export function createClientTools({
           ...(noResults && { askToChange: ['hours', 'district', 'activity'] }),
           notUnderstood: query?.notUnderstood ?? [],
           dataMissing,
+          ...(noResults && { next: await findNext(results.params) }),
         });
       } catch {
         return reply({ status: 'error', reason: 'SEARCH_FAILED' });

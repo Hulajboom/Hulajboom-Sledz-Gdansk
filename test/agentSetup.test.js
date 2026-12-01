@@ -181,6 +181,8 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 nar
   assert.equal(agent.first_message, 'Skąd ruszasz i ile masz wolnego czasu?');
   assert.match(agent.prompt.prompt, /Nie zgaduj położenia ani odległości/);
   assert.match(agent.prompt.prompt, /dataMissing: true/);
+  assert.match(agent.prompt.prompt, /next\.date/);
+  assert.doesNotMatch(agent.prompt.prompt, /w menu/);
   assert.match(agent.prompt.prompt, /needs_confirmation/);
   assert.match(agent.prompt.prompt, /TOP 3/);
   assert.match(agent.prompt.prompt, /noResults: true/);
