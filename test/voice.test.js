@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  createClientTools, createDictation, createVoiceAssistant, MAX_TOOL_ITEMS, summarizeActivity,
+  computeDurationMinutes, createClientTools, createDictation, createVoiceAssistant,
+  extractPreferences, formatPreferencesContext, MAX_TOOL_ITEMS, mergeParsedPreferences,
+  missingPreferences, summarizeActivity, syncProfileFromParams, TOP_CHOICES_COUNT,
 } from '../public/js/voice.js';
 import { makeActivity } from './helpers.js';
 
@@ -831,4 +833,142 @@ test('dyktowanie: wpisuje słowa na bieżąco do pola, zatrzymuje się i obsług
   assert.equal(dictation.active, false);
   assert.equal(stopped, true);
   assert.equal(states.at(-1).text, 'Cześć szukam koncertu wieczorem', 'tekst zostaje w chmurce do zatwierdzenia');
+});
+
+test('preferencje rozmowy: 4 kluczowe pola, automatyczna aktualizacja profilu, TOP 3 i ścieżka braku wyników', async () => {
+  const wrzeszcz = { kind: 'district', id: 'wrzeszcz', label: 'Wrzeszcz', lat: 54.38, lon: 18.61 };
+  const srodmiescie = { kind: 'district', id: 'srodmiescie', label: 'Śródmieście', lat: 54.35, lon: 18.65 };
+
+  assert.equal(computeDurationMinutes('17:00', '19:00'), 120);
+  assert.equal(computeDurationMinutes('00:00', '23:59'), null, 'cały dzień nie jest krótkim czasem trwania');
+
+  const savedProfiles = [];
+  let profile = { start: null, budget: 50, interests: [], slow: true, stepFree: false, indoorOnly: false };
+  const persistProfile = (next) => {
+    profile = next;
+    savedProfiles.push(next);
+    return true;
+  };
+  const prefUpdates = [];
+
+  // 1. Brak wyników dla teatru we Wrzeszczu 19:00-20:00 -> aktualizacja profilu + pytanie co zmienić.
+  const emptyTools = createClientTools({
+    actions: fakeActions({
+      query: {
+        params: { start: wrzeszcz, from: '19:00', to: '20:00', interests: ['teatr'] },
+        notUnderstood: [],
+      },
+      results: { status: 'ready', total: 0, items: [], isDataMissing: false },
+    }),
+    getState: () => ({ view: 'ai', profile, results: { items: [] } }),
+    confirmView: () => {},
+    persistProfile,
+    onPreferencesChange: (prefs) => prefUpdates.push(prefs),
+  });
+
+  const emptyReply = parse(await emptyTools.search_activities({ text: 'Teatr we Wrzeszczu od 19:00 na godzinę' }));
+  assert.equal(emptyReply.status, 'ok');
+  assert.equal(emptyReply.noResults, true);
+  assert.deepEqual(emptyReply.askToChange, ['hours', 'district', 'activity']);
+  assert.deepEqual(emptyReply.topChoices, []);
+  assert.deepEqual(emptyReply.preferences, {
+    district: 'Wrzeszcz',
+    from: '19:00',
+    to: '20:00',
+    durationMinutes: 60,
+    interests: ['teatr'],
+    budget: 50,
+    slow: true,
+    stepFree: false,
+    indoorOnly: false,
+  });
+  assert.deepEqual(emptyReply.missingPreferences, []);
+  assert.equal(savedProfiles.length, 1);
+  assert.equal(profile.start.id, 'wrzeszcz');
+  assert.deepEqual(profile.interests, ['teatr']);
+  assert.equal(profile.budget, 50, 'pozostałe pola profilu zostają bez zmian');
+  assert.equal(profile.slow, true);
+  assert.equal(prefUpdates.length, 1);
+  assert.match(formatPreferencesContext(emptyReply.preferences, '2026-12-01'), /district=Wrzeszcz; hours=19:00-20:00; duration=60 min; activity=teatr/);
+
+  // 2. Użytkownik zmienia dzielnicę na Śródmieście i aktywność na „cokolwiek” -> czyści stare zainteresowanie i daje TOP 3.
+  const fiveItems = Array.from({ length: 5 }, (_, i) => makeActivity({ id: `s${i}`, title: `Propozycja ${i + 1}` }));
+  const updatedTools = createClientTools({
+    actions: fakeActions({
+      query: {
+        params: { start: srodmiescie, from: '19:00', to: '21:00', interests: [] },
+        notUnderstood: [],
+      },
+      results: { status: 'ready', total: 5, items: fiveItems, isDataMissing: false },
+    }),
+    getState: () => ({ view: 'ai', profile, results: { items: fiveItems } }),
+    confirmView: () => {},
+    persistProfile,
+  });
+
+  const topReply = parse(await updatedTools.search_activities({ text: 'To może Śródmieście, w sumie cokolwiek od 19:00 na 2 godziny' }));
+  assert.equal(topReply.noResults, false);
+  assert.equal(topReply.askToChange, undefined);
+  assert.equal(topReply.topChoices.length, TOP_CHOICES_COUNT);
+  assert.deepEqual(topReply.topChoices.map(({ title }) => title), ['Propozycja 1', 'Propozycja 2', 'Propozycja 3']);
+  assert.equal(profile.start.id, 'srodmiescie');
+  assert.deepEqual(profile.interests, []);
+
+  // 3. Brak danych (dataMissing: true) nie udaje „braku dopasowań” i nie pyta o zmianę filtrów.
+  const missingDataTools = createClientTools({
+    actions: fakeActions({
+      query: { params: { start: srodmiescie, from: null, to: null, interests: [] }, notUnderstood: [] },
+      results: { status: 'ready', total: 0, items: [], isDataMissing: true },
+    }),
+    getState: () => ({ view: 'ai', profile, results: { items: [] } }),
+    persistProfile,
+  });
+  const missingReply = parse(await missingDataTools.search_activities({ text: 'Śródmieście' }));
+  assert.equal(missingReply.dataMissing, true);
+  assert.equal(missingReply.noResults, false);
+  assert.equal(missingReply.askToChange, undefined);
+  assert.deepEqual(missingPreferences(extractPreferences(null, { start: null, interests: [] })), ['district', 'hours', 'duration', 'activity']);
+
+  // 4. syncProfileFromParams pomija nieznane kategorie i nie zapisuje bez zmian.
+  const beforeCount = savedProfiles.length;
+  const unchanged = syncProfileFromParams({ start: srodmiescie, interests: ['zmyslona'] }, profile, persistProfile);
+  assert.equal(unchanged.changed, false);
+  assert.equal(savedProfiles.length, beforeCount);
+
+  // 5. mergeParsedPreferences aktualizuje na żywo profil i wszystkie pola z wypowiedzi (dzielnica, godziny, czas, aktywność, budżet, potrzeby).
+  let liveProfile = { start: null, budget: null, interests: [], slow: false, stepFree: false, indoorOnly: false };
+  const persistLive = (next) => { liveProfile = next; return true; };
+  const turn1 = mergeParsedPreferences(
+    { params: { start: wrzeszcz, from: null, to: null, interests: [] }, understood: [{ field: 'start', text: 'Wrzeszcz' }], missing: ['time'] },
+    { currentPrefs: null, currentProfile: liveProfile, text: 'Ruszam z Wrzeszcza', persistProfile: persistLive },
+  );
+  assert.equal(turn1.changed, true);
+  assert.equal(turn1.preferences.district, 'Wrzeszcz');
+  assert.equal(liveProfile.start.id, 'wrzeszcz');
+
+  const turn2 = mergeParsedPreferences(
+    {
+      params: { start: null, from: '17:00', to: '19:00', interests: ['muzyka'], budget: 50, indoorOnly: true },
+      understood: [
+        { field: 'from', text: '17:00' },
+        { field: 'to', text: '19:00' },
+        { field: 'interests', text: 'koncert' },
+        { field: 'budget', text: 'do 50 zł' },
+        { field: 'indoorOnly', text: 'pod dachem' },
+      ],
+      missing: [],
+    },
+    { currentPrefs: turn1.preferences, currentProfile: liveProfile, text: 'Chcę na koncert od 17:00 na 2 godziny do 50 zł pod dachem', persistProfile: persistLive },
+  );
+  assert.equal(turn2.changed, true);
+  assert.equal(turn2.preferences.district, 'Wrzeszcz', 'zachowuje wcześniejszą dzielnicę');
+  assert.equal(turn2.preferences.from, '17:00');
+  assert.equal(turn2.preferences.to, '19:00');
+  assert.equal(turn2.preferences.durationMinutes, 120);
+  assert.deepEqual(turn2.preferences.interests, ['muzyka']);
+  assert.equal(turn2.preferences.budget, 50);
+  assert.equal(turn2.preferences.indoorOnly, true);
+  assert.equal(liveProfile.budget, 50);
+  assert.equal(liveProfile.indoorOnly, true);
+  assert.deepEqual(liveProfile.interests, ['muzyka']);
 });

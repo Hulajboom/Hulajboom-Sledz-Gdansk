@@ -182,6 +182,8 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 nar
   assert.match(agent.prompt.prompt, /Nie zgaduj położenia ani odległości/);
   assert.match(agent.prompt.prompt, /dataMissing: true/);
   assert.match(agent.prompt.prompt, /needs_confirmation/);
+  assert.match(agent.prompt.prompt, /TOP 3/);
+  assert.match(agent.prompt.prompt, /noResults: true/);
   assert.deepEqual(Object.keys(body.conversation_config.language_presets).sort(), ['en', 'uk']);
   // API odrzuca język bez `overrides` (422).
   for (const preset of Object.values(body.conversation_config.language_presets)) {

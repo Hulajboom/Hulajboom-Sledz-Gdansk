@@ -14,20 +14,25 @@ import * as actions from './actions.js';
 import { getAgentToken } from './api.js';
 import { isValidDate, isValidTime } from './dates.js';
 import { getLanguage } from './i18n.js';
+import { BUDGETS, EMPTY_PROFILE, INTERESTS, SLOW_SPEED_KMH } from './profile.js';
 import { isPoint } from './query.js';
 import { state } from './state.js';
+import { saveProfile } from './userData.js';
 
 const SDK_URL = '/vendor/elevenlabs/client.js';
 /** Biblioteka pobrałaby ten plik z CDN, a przeglądarka ma się łączyć tylko z naszym serwerem i ElevenLabs. */
 const LIBSAMPLERATE_URL = '/vendor/libsamplerate/libsamplerate.worklet.js';
 /** Tyle pozycji opisujemy agentowi. Reszta jest na ekranie; dłuższy wynik spowalnia rozmowę. */
 export const MAX_TOOL_ITEMS = 8;
+/** Tyle najlepszych propozycji agent przedstawia od razu do wyboru. */
+export const TOP_CHOICES_COUNT = 3;
 const MAX_TEXT = 500;
 const MAX_COMMAND = 300;
 const MAX_ID = 100;
 const MAX_TRANSCRIPT = 100;
 const VIEWS = ['list', 'map', 'plan'];
 const SPEECH_LANGS = { pl: 'pl-PL', uk: 'uk-UA', en: 'en-US' };
+const CLEAR_ACTIVITY_RE = /\b(cokolwiek|obojetn\w*|dowoln\w*|wszystko|bez filtra|inna aktywnosc|anything|any activity)\b/i;
 
 /** @typedef {'idle' | 'connecting' | 'connected' | 'error'} VoiceStatus */
 /** @typedef {'microphone' | 'sdk' | 'connection'} VoiceError */
@@ -195,15 +200,239 @@ function readObject(value) {
   return value && typeof value === 'object' ? value : {};
 }
 
+function foldAscii(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0141\u0142]/g, 'l');
+}
+
+function isDistrictStart(start) {
+  return isPoint(start)
+    && start.kind === 'district'
+    && typeof start.id === 'string'
+    && typeof start.label === 'string';
+}
+
+function toMinutes(hhmm) {
+  if (!isValidTime(hhmm)) return null;
+  const [hours, minutes] = hhmm.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
+/** Wylicza długość okna czasowego w minutach (tylko gdy okno nie jest całym dniem). */
+export function computeDurationMinutes(from, to) {
+  const start = toMinutes(from);
+  const end = toMinutes(to);
+  if (start === null || end === null || end <= start) return null;
+  const diff = end - start;
+  return diff >= 18 * 60 ? null : diff;
+}
+
+/**
+ * Kluczowe preferencje śledzone podczas rozmowy z asystentem:
+ * dzielnica, godzina, ile czasu chce poświęcić użytkownik, aktywność, budżet i potrzeby.
+ */
+export function extractPreferences(params = null, profile = EMPTY_PROFILE, previous = null) {
+  const interests = Array.isArray(params?.interests) && params.interests.length > 0
+    ? params.interests.filter((name) => INTERESTS.includes(name))
+    : (Array.isArray(profile?.interests) ? profile.interests.filter((name) => INTERESTS.includes(name)) : []);
+  const from = isValidTime(params?.from) ? params.from : (isValidTime(previous?.from) ? previous.from : null);
+  const to = isValidTime(params?.to) ? params.to : (isValidTime(previous?.to) ? previous.to : null);
+  const budget = typeof params?.budget === 'number'
+    ? params.budget
+    : (typeof profile?.budget === 'number'
+      ? profile.budget
+      : (typeof previous?.budget === 'number' ? previous.budget : null));
+  const slow = params?.speedKmh === SLOW_SPEED_KMH || profile?.slow === true || previous?.slow === true;
+  const stepFree = params?.stepFree === true || profile?.stepFree === true || previous?.stepFree === true;
+  const indoorOnly = params?.indoorOnly === true || profile?.indoorOnly === true || previous?.indoorOnly === true;
+  return {
+    district: params?.start?.label ?? profile?.start?.label ?? previous?.district ?? null,
+    from,
+    to,
+    durationMinutes: computeDurationMinutes(from, to),
+    interests,
+    budget,
+    slow,
+    stepFree,
+    indoorOnly,
+  };
+}
+
+/** Zwraca nazwy brakujących pól z 4 kluczowych preferencji rozmowy. */
+export function missingPreferences(prefs) {
+  const missing = [];
+  if (!prefs?.district) missing.push('district');
+  if (!prefs?.from) missing.push('hours');
+  if (!prefs?.durationMinutes) missing.push('duration');
+  if (!Array.isArray(prefs?.interests) || prefs.interests.length === 0) missing.push('activity');
+  return missing;
+}
+
+function sameStart(a, b) {
+  if (!a && !b) return true;
+  if (!a || !b) return false;
+  return a.kind === b.kind && a.id === b.id && a.label === b.label && a.lat === b.lat && a.lon === b.lon;
+}
+
+function sameList(a, b) {
+  return a.length === b.length && a.every((item, index) => item === b[index]);
+}
+
+/**
+ * Automatycznie aktualizuje profil użytkownika na podstawie wyłapanych w rozmowie informacji
+ * (dzielnica `start`, aktywność `interests`, opcjonalnie budżet i potrzeby), zachowując
+ * pozostałe ustawienia profilu i walidację `parseProfile`.
+ */
+export function syncProfileFromParams(
+  params,
+  currentProfile = EMPTY_PROFILE,
+  persistProfile = saveProfile,
+  { clearInterests = false, stated = null } = {},
+) {
+  const base = { ...EMPTY_PROFILE, ...(currentProfile ?? {}) };
+  const next = { ...base };
+  let changed = false;
+
+  if (isDistrictStart(params?.start) && !sameStart(base.start, params.start)) {
+    next.start = params.start;
+    changed = true;
+  }
+
+  const validInterests = Array.isArray(params?.interests)
+    ? [...new Set(params.interests.filter((name) => INTERESTS.includes(name)))]
+    : [];
+  if (clearInterests && base.interests.length > 0) {
+    next.interests = [];
+    changed = true;
+  } else if (validInterests.length > 0 && !sameList(base.interests, validInterests)) {
+    next.interests = validInterests;
+    changed = true;
+  }
+
+  const budgetStated = !stated || stated.has('budget');
+  if (budgetStated && params?.budget !== undefined) {
+    if (params.budget === null && stated?.has('budget') && base.budget !== null) {
+      next.budget = null;
+      changed = true;
+    } else if (BUDGETS.includes(params.budget) && base.budget !== params.budget) {
+      next.budget = params.budget;
+      changed = true;
+    }
+  }
+
+  if (params?.speedKmh === SLOW_SPEED_KMH && !base.slow) {
+    next.slow = true;
+    changed = true;
+  }
+  if (params?.stepFree === true && !base.stepFree) {
+    next.stepFree = true;
+    changed = true;
+  }
+  if (params?.indoorOnly === true && !base.indoorOnly) {
+    next.indoorOnly = true;
+    changed = true;
+  }
+
+  if (changed && typeof persistProfile === 'function') {
+    persistProfile(next);
+  }
+  return { profile: next, changed };
+}
+
+/**
+ * Łączy wynik `/api/parse` dla pojedynczej wypowiedzi użytkownika z bieżącymi preferencjami
+ * rozmowy i od razu zapisuje wyłapane pola profilu (`start`, `interests`, budżet, potrzeby).
+ */
+export function mergeParsedPreferences(
+  parsed,
+  { currentPrefs = null, currentProfile = EMPTY_PROFILE, text = '', persistProfile = saveProfile } = {},
+) {
+  const stated = new Set((parsed?.understood ?? []).map(({ field }) => field));
+  const raw = parsed?.params ?? {};
+  const wantsClearActivity = CLEAR_ACTIVITY_RE.test(foldAscii(text));
+  const hasTime = stated.has('from') || stated.has('to')
+    || (Array.isArray(parsed?.missing) && !parsed.missing.includes('time'));
+
+  const patch = {};
+  if (isDistrictStart(raw.start)) patch.start = raw.start;
+  if (Array.isArray(raw.interests) && raw.interests.length > 0) patch.interests = raw.interests;
+  if (hasTime) {
+    patch.from = isValidTime(raw.from) ? raw.from : null;
+    patch.to = isValidTime(raw.to) ? raw.to : null;
+  }
+  if (stated.has('budget')) patch.budget = raw.budget ?? null;
+  if (raw.speedKmh === SLOW_SPEED_KMH) patch.speedKmh = SLOW_SPEED_KMH;
+  if (raw.stepFree === true) patch.stepFree = true;
+  if (raw.indoorOnly === true) patch.indoorOnly = true;
+
+  const { profile, changed: profileChanged } = syncProfileFromParams(
+    patch,
+    currentProfile,
+    persistProfile,
+    { clearInterests: wantsClearActivity, stated },
+  );
+
+  const prev = currentPrefs ?? extractPreferences(null, currentProfile);
+  const from = hasTime ? patch.from : prev.from;
+  const to = hasTime ? patch.to : prev.to;
+  const budget = stated.has('budget') ? (raw.budget ?? null) : (profile.budget ?? prev.budget ?? null);
+  const preferences = {
+    district: profile.start?.label ?? prev.district ?? null,
+    from,
+    to,
+    durationMinutes: computeDurationMinutes(from, to),
+    interests: wantsClearActivity ? [] : (profile.interests.length > 0 ? [...profile.interests] : []),
+    budget,
+    slow: profile.slow === true || prev.slow === true,
+    stepFree: profile.stepFree === true || prev.stepFree === true,
+    indoorOnly: profile.indoorOnly === true || prev.indoorOnly === true,
+  };
+  const changed = profileChanged || JSON.stringify(preferences) !== JSON.stringify(prev);
+  return { preferences, profile, changed };
+}
+
+/** Formatuje aktualne preferencje rozmowy jako zwięzły kontekst dla agenta ElevenLabs. */
+export function formatPreferencesContext(prefs, today = null) {
+  const hours = prefs?.from ? (prefs.to ? `${prefs.from}-${prefs.to}` : `from ${prefs.from}`) : 'unknown';
+  const duration = prefs?.durationMinutes ? `${prefs.durationMinutes} min` : 'unknown';
+  const activity = prefs?.interests?.length ? prefs.interests.join(', ') : 'any/unknown';
+  const budget = prefs?.budget === 0 ? 'free' : (typeof prefs?.budget === 'number' ? `up_to_${prefs.budget}_PLN` : null);
+  const needs = [
+    prefs?.slow && 'slow_pace',
+    prefs?.stepFree && 'step_free',
+    prefs?.indoorOnly && 'indoor_only',
+  ].filter(Boolean);
+  const parts = [
+    ...(today ? [`today=${today}`] : []),
+    `district=${prefs?.district ?? 'unknown'}`,
+    `hours=${hours}`,
+    `duration=${duration}`,
+    `activity=${activity}`,
+    ...(budget ? [`budget=${budget}`] : []),
+    ...(needs.length > 0 ? [`needs=${needs.join(',')}`] : []),
+  ];
+  return `live_preferences(${parts.join('; ')})`;
+}
+
 /**
  * Narzędzia agenta. Każde zwraca tekst JSON (tego wymaga biblioteka) i nigdy nie rzuca:
  * błąd jest wynikiem, który agent może opisać.
  *
  * @param {{ actions?: Partial<typeof actions>, getState?: () => typeof state,
- *   confirmView?: ((proposal: { view: 'list' | 'map' | 'plan', id: string | null }) => void) | null }} [deps]
+ *   confirmView?: ((proposal: { view: 'list' | 'map' | 'plan', id: string | null }) => void) | null,
+ *   persistProfile?: ((profile: import('./profile.js').Profile) => boolean) | null,
+ *   onPreferencesChange?: ((prefs: ReturnType<typeof extractPreferences>) => void) | null }} [deps]
  *   `confirmView`: zamiast przełączać widok, narzędzia zgłaszają propozycję, a ekran pyta użytkownika
  */
-export function createClientTools({ actions: act = actions, getState = () => state, confirmView = null } = {}) {
+export function createClientTools({
+  actions: act = actions,
+  getState = () => state,
+  confirmView = null,
+  persistProfile = saveProfile,
+  onPreferencesChange = null,
+} = {}) {
   /** Gdy ekran ma pytać o zgodę, narzędzie nie przełącza widoku, tylko zgłasza propozycję. */
   const propose = (proposal) => {
     try {
@@ -225,21 +454,45 @@ export function createClientTools({ actions: act = actions, getState = () => sta
       const question = typeof text === 'string' ? text.trim().slice(0, MAX_TEXT) : '';
       if (!question) return reply({ status: 'error', reason: 'TEXT_REQUIRED' });
       try {
+        const wantsClearActivity = CLEAR_ACTIVITY_RE.test(foldAscii(question));
+        if (wantsClearActivity) {
+          syncProfileFromParams(null, getState().profile, persistProfile, { clearInterests: true });
+        }
         const searchInput = confirmView ? { text: question, navigate: false } : { text: question };
         const found = await act.search(searchInput);
         const current = getState();
+        const activeParams = found?.results?.params ?? found?.query?.params ?? current.pending?.params ?? null;
+        const { profile: updatedProfile } = activeParams
+          ? syncProfileFromParams(activeParams, current.profile, persistProfile)
+          : { profile: current.profile };
+        const preferences = extractPreferences(activeParams, updatedProfile);
+        if (onPreferencesChange) {
+          try {
+            onPreferencesChange(preferences);
+          } catch {
+            // Powiadomienie kontekstowe nie przerywa wyszukiwania.
+          }
+        }
         if (!found?.results) {
           return reply({ status: current.view === 'where' || current.pending ? 'need_start' : 'cancelled' });
         }
         const { results, query } = found;
         if (results.status !== 'ready') return reply({ status: 'error', reason: 'SEARCH_FAILED' });
+        const summarized = results.items.slice(0, MAX_TOOL_ITEMS).map(summarizeActivity);
+        const dataMissing = results.isDataMissing === true;
+        const noResults = results.total === 0 && !dataMissing;
         return reply({
           status: 'ok',
           total: results.total,
-          shown: Math.min(results.items.length, MAX_TOOL_ITEMS),
-          items: results.items.slice(0, MAX_TOOL_ITEMS).map(summarizeActivity),
+          shown: summarized.length,
+          topChoices: summarized.slice(0, TOP_CHOICES_COUNT),
+          items: summarized,
+          preferences,
+          missingPreferences: missingPreferences(preferences),
+          noResults,
+          ...(noResults && { askToChange: ['hours', 'district', 'activity'] }),
           notUnderstood: query?.notUnderstood ?? [],
-          dataMissing: results.isDataMissing === true,
+          dataMissing,
         });
       } catch {
         return reply({ status: 'error', reason: 'SEARCH_FAILED' });
