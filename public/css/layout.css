@@ -95,7 +95,7 @@ body {
   width: min(var(--route-width), 100% + var(--gutter));
   height: var(--route-height);
   margin-top: calc(-1 * var(--space-3));
-  background: var(--red);
+  background: var(--sea);
   -webkit-mask: var(--route-shape) left center / var(--route-width) var(--route-height) no-repeat;
   mask: var(--route-shape) left center / var(--route-width) var(--route-height) no-repeat;
   pointer-events: none;

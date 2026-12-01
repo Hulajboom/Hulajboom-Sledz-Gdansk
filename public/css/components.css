@@ -5,7 +5,7 @@
   width: var(--brand-width);
   height: var(--brand-height);
   fill: var(--ink);
-  stroke: var(--gold);
+  stroke: var(--aqua);
   stroke-width: var(--brand-stroke);
   stroke-linecap: round;
 }
@@ -60,10 +60,10 @@ legend.legend {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: var(--target);
-  padding: var(--space-2) var(--space-4);
+  min-height: var(--button);
+  padding: var(--space-2) var(--space-5);
   border: var(--border) solid var(--control-line);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: var(--surface);
   color: var(--ink);
   font-weight: var(--weight-semibold);
@@ -83,16 +83,16 @@ legend.legend {
 
 .button--primary {
   min-height: var(--target-primary);
-  padding-inline: var(--space-5);
-  border-color: var(--red);
-  background: var(--red);
+  padding-inline: var(--space-6);
+  border-color: var(--sea);
+  background: var(--sea);
   color: var(--on-dark);
   font-size: var(--text-md);
 }
 
 /* Obok pola przycisk ma jego wysokość. */
 .start-row .button--primary {
-  min-height: var(--target);
+  min-height: var(--button);
 }
 
 .button--primary:focus-visible,
@@ -120,8 +120,8 @@ legend.legend {
   }
 
   .button--primary:hover {
-    border-color: var(--red-strong);
-    background: var(--red-strong);
+    border-color: var(--sea-strong);
+    background: var(--sea-strong);
   }
 
   .button--ask:hover {
@@ -137,12 +137,12 @@ legend.legend {
 }
 
 .button--primary:active {
-  border-color: var(--red-strong);
-  background: var(--red-strong);
+  border-color: var(--sea-strong);
+  background: var(--sea-strong);
 }
 
 .button--plain:active {
-  color: var(--red-strong);
+  color: var(--sea-strong);
 }
 
 .button[aria-disabled='true'],
@@ -169,7 +169,7 @@ legend.legend {
 
 .toggle[aria-pressed='true'] {
   border-color: var(--ink);
-  background: var(--gold);
+  background: var(--aqua);
   box-shadow: inset 0 0 0 var(--border) var(--ink);
 }
 
@@ -177,8 +177,10 @@ legend.legend {
   display: block;
 }
 
+/* Mniejsze niż inne przyciski, żeby trzy języki mieściły się obok nazwy. */
 .toggle--lang {
   min-width: var(--target);
+  min-height: var(--target);
   padding-inline: var(--space-2);
   font-size: var(--text-sm);
 }
@@ -206,8 +208,8 @@ legend.legend {
 
 /* Poza kolorem wybrany język pokazuje też wewnętrzna ramka. */
 :where(.header) .toggle--lang[aria-pressed='true'] {
-  border-color: var(--gold);
-  background: var(--gold);
+  border-color: var(--aqua);
+  background: var(--aqua);
   color: var(--ink);
   box-shadow: inset 0 0 0 var(--border-strong) var(--ink);
 }
@@ -307,7 +309,7 @@ legend.legend {
 
 .control {
   width: 100%;
-  min-height: var(--target);
+  min-height: var(--button);
   padding: var(--space-2) var(--space-3);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-control);
@@ -358,7 +360,7 @@ legend.legend {
 .choice {
   position: relative;
   display: inline-flex;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
 }
 
 .choice__input {
@@ -376,10 +378,10 @@ legend.legend {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--target);
-  padding: var(--space-2) var(--space-4);
+  min-height: var(--button);
+  padding: var(--space-2) var(--space-5);
   border: var(--border) solid var(--control-line);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: var(--surface);
   font-weight: var(--weight-semibold);
   transition: background-color var(--motion-fast) var(--ease);
@@ -401,7 +403,7 @@ legend.legend {
 
 .choice__input:checked + .choice__box {
   border-color: var(--ink);
-  background: var(--gold);
+  background: var(--aqua);
   box-shadow: inset 0 0 0 var(--border) var(--ink);
 }
 
@@ -733,7 +735,7 @@ legend.legend {
 }
 
 .details__summary:active {
-  color: var(--red-strong);
+  color: var(--sea-strong);
 }
 
 .details__text {
@@ -1116,7 +1118,7 @@ legend.legend {
 
 .voice-form__row > .control {
   flex: 1 1 12rem;
-  min-height: var(--target);
+  min-height: var(--button);
   padding: 0 var(--space-3);
 }
 

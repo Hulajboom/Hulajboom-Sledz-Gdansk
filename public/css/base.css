@@ -21,8 +21,59 @@ body {
   font-size: var(--text-body);
   line-height: var(--leading-body);
   overflow-wrap: anywhere;
-  accent-color: var(--red);
-  caret-color: var(--red);
+  accent-color: var(--sea);
+  caret-color: var(--sea);
+}
+
+/*
+ * Morze pod całą stroną: fale przy dole okna i nieruchome bąbelki. Tekst może nad nimi
+ * przechodzić, więc test kontrastu sprawdza go także na --wave.
+ */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-back);
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--wave);
+  -webkit-mask: var(--waves-shape) left bottom / var(--waves-width) var(--waves-height) repeat-x;
+  mask: var(--waves-shape) left bottom / var(--waves-width) var(--waves-height) repeat-x;
+}
+
+/* Na węższym ekranie bąbelki mogą być pod tekstem, więc są bledsze i tylko z prawej. */
+body::after {
+  background: var(--surface-2);
+  -webkit-mask: var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
+  mask: var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
+}
+
+/* Tu obok formularza mieszczą się dwa pasy bąbelków: 82rem to menu, formularz z marginesami i pasy. */
+@media (min-width: 82rem) {
+  body::after {
+    background: var(--wave);
+    -webkit-mask:
+      var(--bubbles-shape) left var(--rail) top 0 / var(--bubbles-width) var(--bubbles-height) repeat-y,
+      var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
+    mask:
+      var(--bubbles-shape) left var(--rail) top 0 / var(--bubbles-width) var(--bubbles-height) repeat-y,
+      var(--bubbles-shape) right top / var(--bubbles-width) var(--bubbles-height) repeat-y;
+  }
+}
+
+/* Lista wyników zajmuje miejsce bąbelków. */
+body[data-view='results']::after {
+  display: none;
+}
+
+@media (forced-colors: active), print {
+  body::before,
+  body::after {
+    display: none;
+  }
 }
 
 h1,
@@ -140,7 +191,7 @@ summary,
 }
 
 .link:active {
-  color: var(--red-strong);
+  color: var(--sea-strong);
 }
 
 .visually-hidden {

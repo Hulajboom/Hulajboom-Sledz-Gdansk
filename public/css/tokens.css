@@ -6,17 +6,20 @@
   color-scheme: light;
 
   /* Kolory */
-  --bg: #FBF7F0;
+  --bg: #E6F4FB;
   --surface: #FFFFFF;
-  --surface-2: #F3ECE0;
-  --ink: #12263F;
-  --ink-2: #45566B;
-  --line: #D9CFBF;
-  --control-line: #7A7468;
+  --surface-2: #D6EBF6;
+  --wave: #BFE0F0;
+  --ink: #0B2545;
+  --ink-2: #36516B;
+  --line: #A9CFE2;
+  --control-line: #4A6F87;
   --red: #B3202C;
   --red-strong: #8E1520;
   --gold: #E8B23A;
-  --sea: #1B4B7A;
+  --aqua: #7FD3E6;
+  --sea: #0A5591;
+  --sea-strong: #083E6B;
   --ok: #1F6B45;
   /* Tekst i fokus na ciemnym tle oraz obwódka znaczników. */
   --on-dark: #FFFFFF;
@@ -32,7 +35,9 @@
   --space-8: 4rem;
 
   /* Promienie */
-  --radius-control: 10px;
+  --radius-control: 14px;
+  /* Połowa wysokości głównego przycisku: jeden wiersz jest w pełni zaokrąglony. */
+  --radius-button: 2rem;
   --radius-card: 16px;
   --radius-full: 999px;
 
@@ -68,19 +73,21 @@
   --icon-stroke: 2px;
 
   /* Układ */
+  /* --target to najmniejszy cel dotykowy, a --button to wysokość zwykłych przycisków i pól. */
   --target: 2.75rem;
-  --target-primary: 3.25rem;
+  --button: 3.25rem;
+  --target-primary: 4rem;
   --gutter: var(--space-4);
   --header: 4rem;
-  --switch: 4.25rem;
+  --switch: 4.875rem;
   --rail: 6rem;
   --menu-item: 4rem;
   --bar: 4.25rem;
   /* Miejsce zajęte na dole okna przez menu; 0, gdy menu nie jest tam przyklejone. */
   --bar-space: 0px;
-  --ask: 5.25rem;
+  --ask: 5.75rem;
   --note-width: 20rem;
-  --zoom-space: 7.5rem;
+  --zoom-space: 8.5rem;
   /* Marginesy telefonów z wcięciem w ekranie. */
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
@@ -103,6 +110,14 @@
   --route-height: 2.5rem;
   --route-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M14 30h140M166 30h60c20 0 24-20 44-20h70M352 10h170M534 10h40c20 0 24 20 44 20h88'/%3E%3Ccircle cx='8' cy='30' r='6'/%3E%3Ccircle cx='160' cy='30' r='6'/%3E%3Ccircle cx='346' cy='10' r='6'/%3E%3Ccircle cx='528' cy='10' r='6'/%3E%3Ccircle cx='712' cy='30' r='6'/%3E%3C/svg%3E");
 
+  /* Ozdobne tło. To tylko kształty masek, kolor nadaje tło elementu. */
+  --bubbles-width: 14rem;
+  --bubbles-height: 30rem;
+  --bubbles-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 480' width='224' height='480'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='60' cy='70' r='24'/%3E%3Cpath d='M46.8 67.6a13.2 13.2 0 0 1 10.8 -10.8'/%3E%3Ccircle cx='150' cy='140' r='10'/%3E%3Ccircle cx='112' cy='232' r='32'/%3E%3Cpath d='M94.4 228.8a17.6 17.6 0 0 1 14.4 -14.4'/%3E%3Ccircle cx='194' cy='305' r='9'/%3E%3Ccircle cx='48' cy='345' r='14'/%3E%3Cpath d='M40.3 343.6a7.7 7.7 0 0 1 6.3 -6.3'/%3E%3Ccircle cx='150' cy='405' r='18'/%3E%3Cpath d='M140.1 403.2a9.9 9.9 0 0 1 8.1 -8.1'/%3E%3Ccircle cx='88' cy='450' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  --waves-width: 30rem;
+  --waves-height: 7.5rem;
+  --waves-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120'%3E%3Cpath d='M0 40c80-40 160-40 240 0s160 40 240 0v80H0z'/%3E%3C/svg%3E");
+
   /* Mapa */
   --marker: 1.125rem;
   --marker-selected-scale: 1.35;
@@ -110,7 +125,7 @@
   --marker-ring: 3px;
 
   /* Cień tylko dla warstw nad treścią */
-  --shadow: 0 4px 16px rgb(18 38 63 / 0.18);
+  --shadow: 0 4px 16px rgb(11 37 69 / 0.18);
 
   /* Ruch tylko przy zmianie stanu */
   --motion-fast: 150ms;
@@ -119,6 +134,7 @@
   --press: 0.97;
 
   /* Warstwy */
+  --z-back: -1;
   --z-map: 0;
   --z-choice: 1;
   --z-corner: 1;

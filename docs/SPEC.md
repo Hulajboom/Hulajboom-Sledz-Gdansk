@@ -142,20 +142,24 @@ Nie używamy herbu, logo ani identyfikacji wizualnej miasta: aplikacja nie może
 
 | Token | Wartość | Użycie |
 |---|---|---|
-| `--bg` | `#FBF7F0` | tło strony (ciepła biel) |
+| `--bg` | `#E6F4FB` | tło strony (jasny błękit) |
 | `--surface` | `#FFFFFF` | karty, pola |
-| `--surface-2` | `#F3ECE0` | paski, tło przełączników |
-| `--ink` | `#12263F` | tekst główny, granat |
-| `--ink-2` | `#45566B` | tekst pomocniczy |
-| `--line` | `#D9CFBF` | dekoracyjne linie podziału |
-| `--control-line` | `#7A7468` | obramowania pól i kontrolek (≥ 3:1) |
-| `--red` / `--red-strong` | `#B3202C` / `#8E1520` | główna akcja, linia planu / hover |
-| `--gold` | `#E8B23A` | tło wybranego elementu i ostrzeżeń z tekstem `--ink`; nigdy kolor tekstu |
-| `--sea` | `#1B4B7A` | linki, odcinki komunikacją, fokus |
+| `--wave` | `#BFE0F0` | ozdobne fale w tle i bąbelki na szerokim ekranie |
+| `--surface-2` | `#D6EBF6` | paski, tło przełączników |
+| `--ink` | `#0B2545` | tekst główny, granat |
+| `--ink-2` | `#36516B` | tekst pomocniczy |
+| `--line` | `#A9CFE2` | dekoracyjne linie podziału |
+| `--control-line` | `#4A6F87` | obramowania pól i kontrolek (≥ 3:1) |
+| `--red` / `--red-strong` | `#B3202C` / `#8E1520` | błędy, element wybrany na liście i mapie, linia planu / jej hover |
+| `--gold` | `#E8B23A` | tło ostrzeżeń i zaznaczonego tekstu, z tekstem `--ink`; nigdy kolor tekstu |
+| `--aqua` | `#7FD3E6` | tło wybranej opcji z tekstem `--ink` i znak w nagłówku; nigdy kolor tekstu |
+| `--sea` / `--sea-strong` | `#0A5591` / `#083E6B` | główna akcja, linki, odcinki komunikacją, fokus / hover i kliknięcie |
 | `--ok` | `#1F6B45` | stany pozytywne, zawsze z tekstem |
 
 - Kontrast par kolorów sprawdza test (`test/contrast.test.js`): tekst ≥ 4,5:1, kontrolki, fokus i grafika znacząca ≥ 3:1. Jeśli para nie przechodzi, zmień wartość tokenu, nie próg.
-- Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px. Promienie: kontrolki 10 px, karty 16 px, chipy w pełni zaokrąglone. Jeden miękki cień tylko dla warstw nad treścią; karty mają cienką linię zamiast cienia.
+- Tło: fale przy dole okna (`--wave`) i nieruchome bąbelki, zawsze pod treścią. Na szerokim ekranie bąbelki (`--wave`) są tylko po bokach formularza, na węższym są bledsze (`--surface-2`) i tylko z prawej, a w wynikach ich nie ma. Tekst na tle strony musi mieć wymagany kontrast także na `--wave`. Ozdób nie ma w druku ani przy wymuszonych kolorach.
+- Wysokość: zwykłe przyciski i pola 52 px, główne przyciski 64 px, języki w nagłówku 44 px.
+- Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px. Promienie: pola 14 px, przyciski 32 px, karty 16 px, chipy w pełni zaokrąglone. Jeden miękki cień tylko dla warstw nad treścią; karty mają cienką linię zamiast cienia.
 - Font: rodzina jest jedna. Najpierw sprawdź w metadanych pakietu, czy Atkinson Hyperlegible Next ma cyrylicę. Jeśli nie, użyj Noto Sans (pakiet npm z podzbiorami latin, latin-ext, cyrillic i cyrillic-ext). Fallback `system-ui, sans-serif`. Skala w rem: 0,875 / 1 / 1,125 / 1,375 / 1,75 / 2,25; tekst podstawowy 1,0625 rem, interlinia 1,55. Godziny i ceny: `tabular-nums`.
 - Cele dotykowe min. 44 × 44 px (tryb prosty: 56 px). Fokus: 3 px `--sea` z odstępem 2 px; na ciemnym lub czerwonym tle dodatkowa biała obwódka.
 - Zaznaczenie tekstu i `caret-color` z palety. Ruch 150–200 ms i tylko przy zmianie stanu; wyłączony przy `prefers-reduced-motion`.
@@ -164,7 +168,7 @@ Nie używamy herbu, logo ani identyfikacji wizualnej miasta: aplikacja nie może
 
 ### Ekrany
 
-1. **Start** (jedna kolumna, maks. 720 px). Nagłówek: nazwa, przełącznik języka (PL / УКР / EN), „Tryb prosty”. Pod nim H1 „Masz wolny czas? Co dziś robimy?”, duże pole tekstowe z widoczną etykietą i przykładem, wybór dnia (dziś / jutro / weekend / data), wybór startu: lista dzielnic albo „Użyj mojej lokalizacji”, a niżej czerwony przycisk „Pokaż propozycje”. Pod przyciskiem 4 skróty jako zwykłe przyciski z ikoną i tekstem, a nie siatka kart. Skrót od razu pokazuje wyniki. Jeśli nie ma punktu startu, najpierw pojawia się tylko pytanie „Skąd ruszasz?” z dzielnicami, lokalizacją i opcją „Pomiń”. Tekst wpisany w polu ma pierwszeństwo przed kontrolkami, a wynik widać w chipach.
+1. **Start** (jedna kolumna, maks. 720 px). Nagłówek: nazwa, przełącznik języka (PL / УКР / EN), „Tryb prosty”. Pod nim H1 „Masz wolny czas? Co dziś robimy?”, duże pole tekstowe z widoczną etykietą i przykładem, wybór dnia (dziś / jutro / weekend / data), wybór startu: lista dzielnic albo „Użyj mojej lokalizacji”, a niżej niebieski przycisk „Pokaż propozycje”. Pod przyciskiem 4 skróty jako zwykłe przyciski z ikoną i tekstem, a nie siatka kart. Skrót od razu pokazuje wyniki. Jeśli nie ma punktu startu, najpierw pojawia się tylko pytanie „Skąd ruszasz?” z dzielnicami, lokalizacją i opcją „Pomiń”. Tekst wpisany w polu ma pierwszeństwo przed kontrolkami, a wynik widać w chipach.
 2. **Wyniki.** Od góry: skrócone pole wyszukiwania, chipy, pasek pogody (z banerem planu B), zakładki „Plan dnia” i „Propozycje”. Od 1024 px dwie kolumny: treść (min. 480 px) i przyklejona mapa na wysokość okna. Na węższych ekranach przełącznik Lista/Mapa; mapa wypełnia dostępną przestrzeń.
    - Chip to przycisk „etykieta: wartość”. Otwiera edytor w miejscu (popover lub panel pod chipem, nie modal). Enter zatwierdza, Esc zamyka i fokus wraca na chip. Niezrozumiane fragmenty: „Nie zrozumieliśmy: …”.
    - Nad osią planu: suma, np. „Razem: 40 zł + 1 pozycja bez podanej ceny”, przyciski zmian i „Drukuj plan”. Po zmianie pojawia się krótki opis, co się zmieniło (`aria-live="polite"`) i przycisk „Cofnij”.
