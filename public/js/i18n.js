@@ -207,7 +207,7 @@ export const messages = {
     'card.backToMarker': 'Wróć do znacznika (Esc)',
 
     'map.label': 'Mapa propozycji',
-    'map.canvas': 'Mapa. Strzałki przesuwają widok, a plus i minus zmieniają powięienie.' === '' ? '' : 'Mapa. Strzałki przesuwają widok, a plus i minus zmieniają powiększenie.',
+    'map.canvas': 'Mapa. Strzałki przesuwają widok, a plus i minus zmieniają powiększenie.',
     'map.help': 'Enter lub spacja wybiera znacznik. Esc zamyka okienko, a z karty wraca do znacznika.',
     'map.skip': 'Pomiń mapę',
     'map.jump': 'Przejdź do mapy',
