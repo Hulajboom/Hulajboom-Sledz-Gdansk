@@ -7,9 +7,10 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 | # | Zadanie | Poziom | Po | Status |
 |---|---|---|---|---|
 | 1 | Scaffold | medium | – | ☑ |
-| 2 | Source recon | heavy | 1 | ◐ |
+| 2 | Source recon | heavy | 1 | ☑ |
 | 3 | Data core | careful | 1 | ◐ |
-| 4–8 | Source adapters (po jednym na wybrane źródło, 3–5, równolegle) | medium | 2, 3 | ☐ |
+| 4–7 | Source adapters, równolegle: 4 `ikm`, 5 `nck`, 6 `gak`, 7 `wbpg` (`gak` i `wbpg`: careful, bo cykle, wyjątki i miejsca stałe) | medium / careful | 2, 3 | ☐ |
+| 8 | Source adapter `jzg`: wstrzymane do decyzji zespołu (`docs/sources.md`) | medium | decyzja | ☐ |
 | 9 | Query parser | careful | 3 | ☐ |
 | 10 | Planner and weather | careful | 3 | ☐ |
 | 11 | Frontend and CSS (jeden worker, dwa etapy) | careful | A: pierwszy adapter; B: 9, 10 | ☐ |

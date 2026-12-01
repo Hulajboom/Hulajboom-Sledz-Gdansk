@@ -12,5 +12,10 @@
 - **User-Agent.** `HackathonCityGuide/0.1`, bez danych osobowych i kontaktowych.
 - **Lokalizacja.** Stan zapytania jest w `sessionStorage`, a nie w adresie strony. O lokalizację prosimy dopiero po kliknięciu.
 - **Snapshot w repo.** Commitujemy go, żeby pierwsze uruchomienie pokazało prawdziwe dane. Zakończone wydarzenia są ukrywane, a UI podaje czas pobrania.
+- **Źródła v1.** Budujemy `ikm`, `nck`, `gak` i `wbpg`. `jzg` (zastrzeżone prawa, duża baza) czeka na decyzję zespołu; szczegóły są w `docs/sources.md`. W żadnym z tych źródeł nie znaleźliśmy wyraźnej zgody na pobieranie ani zakazu, więc zapisujemy fakty, krótki opis i link.
+- **Bez Overpass.** Jego robots.txt blokuje `/api/`, więc go nie używamy i nie omijamy tego przez inne serwery.
+- **Wyjątki od godzin bibliotek.** Jeśli aktualny komunikat wskazuje konkretną filię i zmianę godzin, ustawiamy jej `openingHours: null`, więc nie trafi do planu. Wolimy pominąć miejsce, niż wysłać kogoś pod zamknięte drzwi.
+- **Sala niedostępna dla wózków.** Gdy źródło mówi to wprost o sali danego wydarzenia, ustawiamy `stepFree: false` z linkiem. Sprzeczne lub ogólne opisy to `null`.
+- **Tylko Gdańsk.** Adaptery pomijają wydarzenia, przy których źródło podaje inną miejscowość.
 - **Font Noto Sans.** Pakiet Fontsource z Atkinson Hyperlegible Next (5.3.0) ma tylko latin i latin-ext, bez cyrylicy. Noto Sans ma wszystkie cztery potrzebne podzbiory.
 - **`npm run dev` śledzi tylko importowane moduły.** Dlatego zapis w `data/` nie restartuje serwera, o ile pliki JSON czytamy przez `fs`, a nie przez `import`. Po dodaniu nowego pliku trasy serwer trzeba uruchomić ponownie.

@@ -1,0 +1,50 @@
+{
+  "url": "https://ikm.gda.pl/kalendarium/",
+  "fetchedAt": "2026-12-01T10:20:20.521Z",
+  "httpStatus": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "trimmed": true,
+  "notes": "Pola na tym poziomie opisują list.html; pozostałe pliki są opisane w „files”. Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano wspólny kontener wszystkich 15 wierszy kalendarza razem z nagłówkami miesięcy (z nich wynika rok); żadnego rekordu nie usunięto.",
+  "files": [
+    {
+      "file": "list.html",
+      "url": "https://ikm.gda.pl/kalendarium/",
+      "fetchedAt": "2026-12-01T10:20:20.521Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 114446,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano wspólny kontener wszystkich 15 wierszy kalendarza razem z nagłówkami miesięcy (z nich wynika rok); żadnego rekordu nie usunięto."
+    },
+    {
+      "file": "event-pjm-wstep-wolny.html",
+      "url": "https://ikm.gda.pl/wydarzenie/podsumowanie-programu-oddolna-kultura-2026-prezentacja-projektow-z-dyskusja/",
+      "fetchedAt": "2026-12-01T10:24:26.434Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 110688,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko blok .eventcontent."
+    },
+    {
+      "file": "event-mikolajki-kilka-seansow.html",
+      "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
+      "fetchedAt": "2026-12-01T10:24:27.627Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 106583,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko blok .eventcontent."
+    },
+    {
+      "file": "event-wstep-wolny.html",
+      "url": "https://ikm.gda.pl/wydarzenie/elektromagnetyzm-miasta-i-inne-eseje-spotkanie-z-marcinem-dymiterem/",
+      "fetchedAt": "2026-12-01T10:28:57.296Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 110988,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko blok .eventcontent."
+    }
+  ]
+}

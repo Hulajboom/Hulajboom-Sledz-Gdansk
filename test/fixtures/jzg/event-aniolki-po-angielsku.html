@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Aniołki po Angielsku</title>
+</head>
+<body>
+<main>
+    <div id="position">
+        <div class="container">
+            <ul>
+                <li><a href="/pl/home">Home</a>
+                </li>
+                <li><a href="/pl/wydarzenia">Wydarzenia</a>
+                </li>
+                <li>Aniołki po Angielsku</li>
+            </ul>
+        </div>
+    </div>
+    <!-- End Position -->
+    <div class="container mt-30">
+    <div class="row">
+        <div class="col-lg-8">
+            <article class="postbox__item format-image mb-30 transition-3">
+                <div class="postbox__thumb m-img">
+                </div>
+                <div class="postbox__content">
+                    <div class="postbox__meta no-padding row">
+                        <div class="col-6">
+                        </div>
+                        <div class="col-6">
+                            <div class="float-end">
+                                <span>
+                                    <a aria-label="udostępnij na Facebook" title="Udostępnij na FB" href="javascript:void(0)" class="tooltip_flip tooltip-effect-1" id="adresFB" target="_blank">
+                                        <span class="fa-brands fa-facebook-f"></span>
+                                    </a>
+                                </span>
+                                <a aria-label="polub wydarzenie Aniołki po Angielsku" title="polub wydarzenie Aniołki po Angielsku" href="javascript:void(0)" class="ulubione-div tooltip_flip tooltip-effect-1">
+                                    <span id="ulubione-div-content-168216170" class="fa-heart fa-regular"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="postbox__title mt-15">
+                        Aniołki po Angielsku
+                    </h3>
+                    <div class="postbox__text">
+                        <p>Rada Dzielnicy Aniołki zaprasza seniorów na jesienną edycję spotkań w języku angielskim!</p>
+<p>Zajęcia to okazja do wspólnego spędzenia czasu i podszlifowania umiejętności językowych.</p>
+<p>Spotykamy się we wtorki i czwartki w godz. 18:00-19:30:</p>
+<p>3 listopada, 5 listopada, 17 listopada, 19 listopada, 24 listopada, 26 listopada, 1 grudnia, 3 grudnia 2026 r.&nbsp;<br>
+siedziba Rady Dzielnicy Aniołki,&nbsp;<br>
+Al. Zwycięstwa 43/43A (wejście od podwórza).</p>
+<p>Zabierzcie ze sobą sąsiadów i zacznijcie rozmawiać po angielsku!</p>
+<p><strong>Zajęcia są nieodpłatne.</strong></p>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <aside class="col-lg-4">
+            <div class="sidebar__wrapper wow fadeInUp">
+                <div class="sidebar__widget mb-30">
+                    <h3 class="sidebar__widget-title" style="margin: 0">Wstęp Bezpłatny</h3>
+                    <div class="sidebar__widget-content">
+                        <div class="sidebar__widget-content mt-20 wow fadeInUp">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__wrapper wow fadeInUp">
+                <div class="sidebar__widget mb-30">
+                    <h3 class="sidebar__widget-title">Data wydarzenia</h3>
+                    <div class="sidebar__widget-content pl-15">
+                        <p>
+                            <span class="fa-solid fa-calendar-days"></span>
+                                    1 grudnia 2026
+                                <br>
+                                <i class="fa-solid fa-timer"></i> Godzina:
+                                18:00 do 19:30
+                        </p>
+                    </div>
+                        <hr>
+                        <h3 class="sidebar__widget-title">Następne wydarzenia:</h3>
+                        <div class="sidebar__widget-content pl-15">
+                            <ul id="listaDat">
+                                    <li style="display: none"><h6>2026-12-03 18:00</h6></li>
+                            </ul>
+                            <a class="linkZwykly" id="dajWiecej" href="javascript:void(0)">więcej...</a>
+                        </div>
+                </div>
+            </div>
+            <div class="sidebar__wrapper wow fadeInUp">
+                <div class="sidebar__widget mb-30 mt-30">
+                    <div class="sidebar__widget-content pl-15">
+                            <p>
+                                Organizator:<br>
+                                    <a class="linkZwykly" href="http://gdansk-aniolki.pl">
+                                         Rada Dzielnicy Aniołki
+                                    </a>
+                            </p>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__wrapper wow fadeInUp">
+                <div class="sidebar__widget mb-30 mt-30">
+                    <h3 class="sidebar__widget-title">Lokalizacja</h3>
+                    <div class="sidebar__widget-content pl-15 pb-20">
+                            <p>
+                                <a class="linkZwykly" target="_blank" href="https://www.google.pl/maps/search/Al.%20Zwyci%C4%99stwa%2043%2F43a">
+                                    <span class="fa-solid fa-location-dot ikona-kontaktu"></span> Al. Zwycięstwa 43/43a
+                                    <br>
+                                </a>
+                            </p>
+                                <a id="pokazMape_168&nbsp;216&nbsp;170" href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#mapa_168&nbsp;216&nbsp;170" class="d-none d-lg-inline-block bd-border-btn btn-kontra mt-10">
+                                    <span class="fas fa-map"></span> Zobacz na mapie
+                                </a>
+                                <script>
+                                    $('#pokazMape_168 216 170').click(function () {
+                                        if (googlemap) {
+                                            googlemap = null;
+                                        }
+                                        googleMapsInit({
+                                            containerId: 'map_168 216 170',
+                                            dodajMarkery: true,
+                                            directionsRendererPanelId: 'map-directions-panel',
+                                            lokalizacjaLat: 54.36831249,
+                                            lokalizacjaLng: 18.63051344
+                                        });
+                                    });
+                                    // Listen for Bootstrap modal events to properly resize map when modal becomes visible
+                                    $('#mapa_168 216 170').on('shown.bs.modal', function () {
+                                        // Invalidate map size after modal animation is complete
+                                        if (typeof invalidateMapSize === 'function') {
+                                            invalidateMapSize();
+                                        }
+                                    });
+                                </script>
+                                <div class="modal fade" id="mapa_168&nbsp;216&nbsp;170" tabindex="-1" aria-labelledby="mapa_168&nbsp;216&nbsp;170_label" aria-hidden="true">
+                                    <div class="modal-dialog" style="margin-top: 100px;max-width: 80%;margin-left: 10%;">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 id="mapa_168&nbsp;216&nbsp;170_label" class="modal-title">Aniołki po Angielsku</h5>
+                                            </div>
+                                            <div class="modal-body" id="mapa_168&nbsp;216&nbsp;170_wrapper">
+                                                <div style="height: 500px;" id="map_168&nbsp;216&nbsp;170" class="map"></div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Zamknij</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="gadres" data-id="168216170">
+                                <a href="javascript:void(0)" style="text-align: left;padding-left: 20px;" class="google-go bd-border-btn mt-10" title="Nawiguj z Google">
+                                    <span class="fas fa-directions"></span> Nawiguj z Google
+                                </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar__wrapper wow fadeInUp">
+                <div class="sidebar__widget mb-30 mt-30">
+                    <div class="sidebar__widget-content pl-15">
+                        <p style="line-height: 50px;">
+                                <span style="font-size: 30px;" class="fa-solid fa-home fa-fw"></span>
+                                Dostępne zadaszenie
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+</main>
+</body>
+</html>

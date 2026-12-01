@@ -1,0 +1,90 @@
+{
+  "url": "https://wbpg.org.pl/nadchodzace-wydarzenia/",
+  "fetchedAt": "2026-12-01T10:25:23.002Z",
+  "httpStatus": 200,
+  "contentType": "text/html; charset=UTF-8",
+  "trimmed": true,
+  "notes": "Pola na tym poziomie opisują list.html; pozostałe pliki są opisane w „files”. Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano 8 z 15 pozycji strony 1 (w tym ankietę i komunikat o godzinach, które nie są wydarzeniami); usunięto całe pozostałe pozycje. Pierwsza próba pobrania tej strony dała HTTP 500, zapisana odpowiedź 200 pochodzi z jednego ponowienia.",
+  "files": [
+    {
+      "file": "list.html",
+      "url": "https://wbpg.org.pl/nadchodzace-wydarzenia/",
+      "fetchedAt": "2026-12-01T10:25:23.002Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 676969,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano 8 z 15 pozycji strony 1 (w tym ankietę i komunikat o godzinach, które nie są wydarzeniami); usunięto całe pozostałe pozycje. Pierwsza próba pobrania tej strony dała HTTP 500, zapisana odpowiedź 200 pochodzi z jednego ponowienia."
+    },
+    {
+      "file": "event-odwolane.html",
+      "url": "https://wbpg.org.pl/wydarzenia/wydarzenie-odwolane-spotkanie-autorskie-wokol-ksiazki-wielki-grecki-przekret-czyli-dlaczego-nie-warto-udawac-greka-z-zuzanna-i-adamem-stokowiec/",
+      "fetchedAt": "2026-12-01T10:26:45.437Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 106742,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title."
+    },
+    {
+      "file": "event-konwersacje.html",
+      "url": "https://wbpg.org.pl/wydarzenia/lets-talk-konwersacje-po-angielsku/",
+      "fetchedAt": "2026-12-01T10:26:47.876Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 109352,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title."
+    },
+    {
+      "file": "event-gimnastyka.html",
+      "url": "https://wbpg.org.pl/wydarzenia/baletowe-demi-plie-w-bibliotece-ratuszowej-3/",
+      "fetchedAt": "2026-12-01T10:26:50.135Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 103650,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko kontener .cont-x z nagłówkiem h1.post-title."
+    },
+    {
+      "file": "place-ratuszowa.html",
+      "url": "https://wbpg.org.pl/filia/biblioteka-ratuszowa/",
+      "fetchedAt": "2026-12-01T10:21:09.250Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 990239,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top (nazwa, kontakt, adres, godziny) i listę udogodnień .equipments; usunięto opis filii i listę jej wydarzeń. Usunięto etykietę „Kierownik filii” razem z jej wartością (dane osobowe). Usunięto etykietę „Adres email” razem z jej wartością (dane osobowe)."
+    },
+    {
+      "file": "place-american-corner.html",
+      "url": "https://wbpg.org.pl/filia/american-corner-gdansk/",
+      "fetchedAt": "2026-12-01T10:29:18.315Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 712711,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top (nazwa, kontakt, adres, godziny) i listę udogodnień .equipments; usunięto opis filii i listę jej wydarzeń. Usunięto etykietę „Kierownik filii” razem z jej wartością (dane osobowe). Usunięto etykietę „Adres email” razem z jej wartością (dane osobowe)."
+    },
+    {
+      "file": "place-filia-naukowa.html",
+      "url": "https://wbpg.org.pl/filia/filia-naukowa/",
+      "fetchedAt": "2026-12-01T10:29:23.639Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "originalBytes": 673785,
+      "trimmed": true,
+      "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano blok .single-brach-top (nazwa, kontakt, adres, godziny) i listę udogodnień .equipments; usunięto opis filii i listę jej wydarzeń. Usunięto etykietę „Kierownik filii” razem z jej wartością (dane osobowe). Usunięto etykietę „Adres email” razem z jej wartością (dane osobowe)."
+    },
+    {
+      "file": "filia-sitemap.xml",
+      "url": "https://wbpg.org.pl/filia-sitemap.xml",
+      "fetchedAt": "2026-12-01T10:24:33.756Z",
+      "httpStatus": 200,
+      "contentType": "text/xml; charset=UTF-8",
+      "originalBytes": 8842,
+      "trimmed": false,
+      "notes": "Pełna odpowiedź, bez zmian."
+    }
+  ]
+}

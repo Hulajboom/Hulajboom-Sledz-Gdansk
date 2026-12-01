@@ -5,6 +5,8 @@
 - `docs/SPEC.md` — kontrakty modułów i API, reguły danych, projekt UI
 - `docs/PLAN.md` — zadania, zależności, status
 - `docs/decisions.md` — decyzje; dopisz tu każdą nową
+- `docs/sources.md` — sprawdzone źródła: adresy, selektory, pułapki, robots.txt i warunki; przeczytaj przed zmianą adaptera
+- `test/fixtures/<id>/` — prawdziwe, skrócone odpowiedzi źródeł do testów; opis w `meta.json`
 - `package.json` — zależności i komendy npm
 - `.env.example` — nazwy zmiennych środowiskowych
 - `eslint.config.js` — reguły lintera (Node i przeglądarka)
