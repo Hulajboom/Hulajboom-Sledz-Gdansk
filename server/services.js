@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { createAgentService, readAgentConfig } from './core/elevenlabs.js';
 import { createActivityGeocoder, createUserGeocoder } from './core/geocode.js';
 import { createOfflineHttp, http as sharedHttp } from './core/http.js';
 import { discoverSources, runPipeline } from './core/pipeline.js';
@@ -22,6 +23,7 @@ export const LOCK_FILE = path.join(CACHE_DIR, 'activities.lock.tmp');
  * @property {import('./core/places.js').District[]} districts
  * @property {ReturnType<typeof createUserGeocoder>} userGeocoder
  * @property {() => Date} now
+ * @property {ReturnType<typeof createAgentService>} agent asystent głosowy (domyślnie wyłączony)
  */
 
 /**
@@ -38,6 +40,7 @@ export async function createServices(overrides = {}) {
     store: createStore(),
     userGeocoder: createUserGeocoder({ http, districts }),
     now: () => new Date(),
+    agent: createAgentService(null),
     ...overrides,
     http,
     districts,
@@ -59,6 +62,7 @@ export async function createLiveServices() {
     http: sharedHttp,
     districts,
     store: createStore({ file: SNAPSHOT_FILE }),
+    agent: createAgentService(readAgentConfigSafely(process.env)),
   });
   const geocoder = createActivityGeocoder({
     http: sharedHttp, venues, districts, cacheFile: GEOCODE_CACHE_FILE,
@@ -66,6 +70,16 @@ export async function createLiveServices() {
   const { store, http } = services;
   const run = (options = {}) => runPipeline({ store, http, geocoder, sources, lockFile: LOCK_FILE, ...options });
   return { ...services, sources, run };
+}
+
+/** Błędne ustawienia asystenta wyłączają tylko asystenta, a nie cały serwer. */
+function readAgentConfigSafely(env) {
+  try {
+    return readAgentConfig(env);
+  } catch (err) {
+    console.error(`${err.message} Asystent głosowy jest wyłączony.`);
+    return null;
+  }
 }
 
 /**
