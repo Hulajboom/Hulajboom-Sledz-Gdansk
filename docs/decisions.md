@@ -26,3 +26,4 @@
 - **Zależności tras.** Trasy czytają je z `req.app.locals.services`. Domyślnie `createApp()` ma puste dane i wyłączoną sieć.
 - **Font Noto Sans.** Pakiet Fontsource z Atkinson Hyperlegible Next (5.3.0) ma tylko latin i latin-ext, bez cyrylicy. Noto Sans ma wszystkie cztery potrzebne podzbiory.
 - **`npm run dev` śledzi tylko importowane moduły.** Dlatego zapis w `data/` nie restartuje serwera, o ile pliki JSON czytamy przez `fs`, a nie przez `import`. Po dodaniu nowego pliku trasy serwer trzeba uruchomić ponownie.
+- **Snapshot danych z 01.12.2026:** `ikm`, `nck`, `gak`; biblioteka odłożona (#4).
