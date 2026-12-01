@@ -38,7 +38,7 @@ Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowie
 | `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })`; obecnie wyłączone |
 | `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; obecnie wyłączone |
 
-Narzędzia planu są zdefiniowane w kodzie, ale `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `false`, dopóki widok planu dnia nie będzie gotowy. Nie włączaj ich wcześniej.
+Narzędzia planu są zdefiniowane w kodzie, ale `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `false`. Widok planu jest w `main`; przed włączeniem narzędzi trzeba dokończyć i sprawdzić działania głosowe oraz poprawki wskazane w [Issue #25](https://github.com/Hulajboom/Aplikacja/issues/25).
 
 ## Kanał telefoniczny w przyszłości
 

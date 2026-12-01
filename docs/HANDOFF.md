@@ -29,7 +29,7 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 | Błędy planu i mapy | Siedem zgłoszeń w #25: brak zamiennika/cofnięcia, „Coś bliżej”, plan rodzinny, etykiety, podwójny komunikat pogody, suma kosztów, zakładka telefonu | Mikołaj naprawia po kolei; przed zmianą reguły dla rodzin pokazać plan i uzyskać decyzję |
 | Pogoda i plan B | Kod jest, ale Open-Meteo blokuje pobieranie w `robots.txt`; prognoza jest niedostępna | Jędrek przygotowuje ocenę dozwolonego źródła; bez zapytań API przed wyborem źródła |
 | ElevenLabs | Zespół potwierdził, że warunki zostały sprawdzone i akceptuje użycie integracji. Podstawowa rozmowa działa; narzędzia planu pozostają wyłączone | Jędrek może wykonać uzgodniony krótki test na swoim koncie. `agent:setup` tylko po sprawdzeniu lokalnego `.env`, istniejącego ID agenta i dokładnego zakresu zmian |
-| WBPG | Adapter nie ma potwierdzonego udanego pobrania | Jędrek sprawdza stronę i warunki. Jedna kolejna próba dopiero po jawnej zgodzie Mikołaja w #4 |
+| WBPG | Adapter nie ma potwierdzonego udanego pobrania; źródło odłożone poza v1 po błędach 5xx i nieznanym regulaminie | Wrócić dopiero po uzyskaniu zgody biblioteki i uzgodnieniu limitu; nie ponawiać teraz pobierania |
 | Tryb prosty | Wymagany w PROMPT v1, jeszcze go nie ma | Dodać po poprawkach planu i mapy |
 | Akceptacja na prawdziwym telefonie | Brak wspólnego końcowego przejścia scenariuszy | Po zmianach przejść scenariusze z PROMPT §8 oraz sprawdzić telefon i wydruk |
 

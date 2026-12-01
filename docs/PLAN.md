@@ -6,21 +6,21 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 
 ## Stan na 2026-12-01
 
-Po włączeniu pracy z `michu/dokonczenie` do `main` wspólna gałąź zawiera współrzędne miejsc, profil, kalendarz i ustawienia. W audycie 26 gałęzi tylko `michu/dokonczenie` miała commity spoza wcześniejszego `main`; pozostałe gałęzie wskazywały na starsze commity, które są już w historii `main`. Przed kolejnym zadaniem pobierz `main` i utwórz od niego nowy branch. Nie usuwaj starych branchy automatycznie.
+Po włączeniu pracy z `michu/dokonczenie` do `main` wspólna gałąź zawiera współrzędne miejsc, profil, kalendarz i ustawienia. W audycie 26 gałęzi tylko `michu/dokonczenie` miała commity spoza wcześniejszego `main`; pozostałe gałęzie wskazywały na starsze commity, które są już w historii `main`. Następnie wszystkie 26 zdalnych gałęzi wyrównano do wspólnego commita `bd88766` (1.12.2026). Przed kolejnym zadaniem pobierz `main` i utwórz od niego nowy branch. Nie usuwaj starych branchy automatycznie.
 
 | # | Zadanie | Poziom | Po | Status na main |
 |---|---|---|---|---|
 | 1 | Scaffold | medium | – | ☑ |
 | 2 | Source recon | heavy | 1 | ☑ |
 | 3 | Data core | careful | 1 | ☑ |
-| 4–7 | Source adapters: IKM, NCK, GAK działają; WBPG niezweryfikowane | medium / careful | 2, 3 | ◐ |
+| 4–7 | Source adapters: IKM, NCK, GAK działają; WBPG niezweryfikowane i odłożone poza v1 | medium / careful | 2, 3 | ◐ |
 | 8 | Source adapter jzg: wstrzymane do decyzji zespołu (docs/sources.md) | medium | decyzja | ☐ |
 | 8a | Venue coordinates: 12/12 miejsc i 63/76 wydarzeń ma współrzędne; 13 wydarzeń bez punktu | careful | 4–7 | ◐ |
 | 8b | Core fixes | careful | 7, 10 | ☑ |
 | 9 | Query parser | careful | 3 | ☑ |
 | 10 | Planner and weather: plan jest; prognoza niedostępna z powodu robots.txt źródła | careful | 3 | ◐ |
 | 11 | Frontend and CSS: wyszukiwanie, mapa, plan, profil, kalendarz i ustawienia; brak trybu prostego | careful | A: pierwszy adapter; B: 9, 10 | ◐ |
-| 12 | Voice assistant: etap wyszukiwania jest; plan tools wyłączone, decyzja ElevenLabs otwarta | careful | 11 | ◐ |
+| 12 | Voice assistant: etap wyszukiwania jest; zespół zaakceptował integrację, plan tools pozostają wyłączone do sprawdzenia funkcji | careful | 11 | ◐ |
 | 13 | README and docs | light | 12 | ☑ |
 **1. Scaffold.** `package.json` (ESM, `engines >= 22`; skrypty `dev`, `start`, `test`, `lint`, `scrape`, `agent:setup`), zależności: express, cheerio, leaflet i font według SPEC §5; ESLint jako devDependency. `createApp()` i nasłuch według SPEC §2, katalogi, `.env.example` (`PORT`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` bez wartości), `.env` wczytywany przez wbudowaną obsługę w Node (brak pliku nie może być błędem). Skrypty, które dopiero powstaną w innych zadaniach, kończą się jasnym komunikatem i kodem ≠ 0. Trasa `GET /api/health`, strona z samą nazwą aplikacji i test dymny. Pliku `index.html` z głównego katalogu nie ruszamy, aplikacja jest w `public/`. Weryfikacja: `npm install`, `npm test`, `npm run lint`, start serwera i `curl /api/health`.
 

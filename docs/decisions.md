@@ -12,7 +12,7 @@
 - **User-Agent.** `HackathonCityGuide/0.1`, bez danych osobowych i kontaktowych.
 - **Lokalizacja.** Stan zapytania jest w `sessionStorage`, a nie w adresie strony. O lokalizację prosimy dopiero po kliknięciu.
 - **Snapshot w repo.** Commitujemy go, żeby pierwsze uruchomienie pokazało prawdziwe dane. Zakończone wydarzenia są ukrywane, a UI podaje czas pobrania.
-- **Źródła v1.** Budujemy `ikm`, `nck`, `gak` i `wbpg`. `jzg` (zastrzeżone prawa, duża baza) czeka na decyzję zespołu; szczegóły są w `docs/sources.md`. W żadnym z tych źródeł nie znaleźliśmy wyraźnej zgody na pobieranie ani zakazu, więc zapisujemy fakty, krótki opis i link.
+- **Źródła v1.** Używamy `ikm`, `nck` i `gak`. Adapter `wbpg` pozostaje w kodzie, ale źródło jest odłożone poza v1 do czasu wyjaśnienia regulaminu i stabilności pobierania (#4). `jzg` (zastrzeżone prawa, duża baza) czeka na decyzję zespołu; szczegóły są w `docs/sources.md`.
 - **Geokodowanie.** robots.txt Nominatim zabrania `/search`, a overpass-api.de `/api/`, więc nie wysyłamy tam zapytań. `/api/geocode` znajduje dzielnice, a dla innych adresów zwraca błąd 503. Współrzędne miejsc pochodzą ze źródeł i z `venues.json`.
 - **Dane OSM.** Pobieramy je rzadko, skryptami, z Overpass Private.coffee. To niezależny serwis: jego regulamin (10.04.2026) pozwala używać API w dowolnym projekcie, a robots.txt nie istnieje (404). Zaleca też podanie kontaktu w User-Agent, ale nie wysyłamy danych osobowych. Dane są na licencji ODbL (© autorzy OpenStreetMap).
 - **Współrzędne dzielnic.** Pochodzą z OSM (dane z 24.07.2026). Zaspa, Przymorze i Wrzeszcz używają punktu dzielnicy z większą liczbą mieszkańców (`covers`, `pointFrom`), bo w OSM nie mają własnego.
