@@ -238,6 +238,19 @@ test('pełny przebieg z geokoderem zapisuje tylko snapshot i cache geokodowania'
 
 const tick = (ms = 20) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
+/**
+ * Czeka na warunek, a nie przez stały czas. Ile razy timer zadziała w danym czasie, zależy
+ * od systemu: na Windows timery mają rozdzielczość ok. 15,6 ms, więc timer „co 5 ms” w 20 ms
+ * może zadziałać tylko raz. Limit 5 s wykrywa tylko zawieszenie.
+ */
+async function waitFor(condition, message) {
+  const deadline = Date.now() + 5000;
+  while (!condition()) {
+    assert.ok(Date.now() < deadline, message);
+    await tick(5);
+  }
+}
+
 function setupScheduler(t, options = {}) {
   const logger = makeLogger();
   const state = { runs: 0, reloads: 0, stale: true, ...options.state };
@@ -292,14 +305,19 @@ test('scheduler: łączy równoległe przebiegi w jeden', async (t) => {
 });
 
 test('scheduler: błędy nie zatrzymują procesu ani kolejnych prób, a po busy próbuje wcześniej', async (t) => {
+  // Zegar liczy sprawdzenia: każde sprawdzenie bez trwającego przebiegu odczytuje czas.
+  let clockReads = 0;
   const failing = setupScheduler(t, {
-    run: () => { throw new Error('awaria przebiegu'); }, reload: async () => { throw new Error('awaria odczytu'); },
+    run: () => { throw new Error('awaria przebiegu'); },
+    reload: async () => { throw new Error('awaria odczytu'); },
+    clock: () => { clockReads += 1; return Date.now(); },
   });
+  const count = (pattern) => failing.logger.messages.filter((message) => pattern.test(message)).length;
   failing.scheduler.start();
   assert.equal(await failing.scheduler.refresh(), null);
-  await tick();
-  assert.equal(failing.logger.messages.filter((message) => /awaria przebiegu/.test(message)).length, 1);
-  assert.ok(failing.logger.messages.filter((message) => /awaria odczytu/.test(message)).length > 1);
+  // Start to 2 odczyty czasu (sprawdzenie i przebieg), więc > 5 oznacza co najmniej 4 kolejne sprawdzenia.
+  await waitFor(() => count(/awaria odczytu/) > 1 && clockReads > 5, 'po błędzie odczytu nie było kolejnych prób');
+  assert.equal(count(/awaria przebiegu/), 1, 'nieudany przebieg nie może być powtarzany częściej niż co 3 h');
 
   const broken = setupScheduler(t, { isStale: () => { throw new Error('awaria sprawdzania'); } });
   broken.scheduler.start();
@@ -308,8 +326,7 @@ test('scheduler: błędy nie zatrzymują procesu ani kolejnych prób, a po busy 
   let runs = 0;
   const busy = setupScheduler(t, { run: async () => { runs += 1; return { status: 'busy' }; } });
   busy.scheduler.start();
-  await tick(50);
-  assert.ok(runs > 1);
+  await waitFor(() => runs > 1, 'po wyniku busy nie było kolejnej próby');
 });
 
 test('scheduler: stop() zatrzymuje timery i czeka na trwający przebieg', async (t) => {
