@@ -1,6 +1,7 @@
 # Filemap
 
-- `CLAUDE.md` — zasady i komendy dla każdej sesji
+- `CLAUDE.md` — zasady i komendy dla każdej sesji, w tym start i koniec pracy
+- `AGENTS.md` — wejście dla Codexa i innych agentów; odsyła do `CLAUDE.md`
 - `docs/PROMPT_v1.md` — wymagania zespołu (wersja tekstowa `Prompt_v1.docx`)
 - `docs/SPEC.md` — kontrakty modułów i API, reguły danych, projekt UI
 - `docs/HANDOFF.md` — stan prac i zakazy; przeczytaj przed przejeciem pracy
