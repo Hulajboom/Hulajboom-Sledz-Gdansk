@@ -123,6 +123,8 @@ export function createPlanView() {
     previous = null;
     liveMessage = { key: 'plan.undone', params: {} };
     render();
+    // „Cofnij” właśnie zniknęło.
+    controls.querySelector('button')?.focus();
   } } });
   const controls = h('div', { class: 'plan__controls' },
     ...COMMANDS.map(([, key, commandKey]) => button({
@@ -185,6 +187,9 @@ export function createPlanView() {
       retryAction = null;
       if (state.planBVisible) update({ planBVisible: false });
     }
+    // Funkcja w `text` odświeża się tylko przy zmianie języka, a komunikat zmienia się też po każdej akcji.
+    const liveText = liveMessage ? t(liveMessage.key, liveMessage.params) : '';
+    if (live.textContent !== liveText) live.textContent = liveText;
     const { plan } = state;
     const isReady = plan.status === 'ready' && Boolean(plan.data);
     controls.hidden = !isReady;
