@@ -8,7 +8,7 @@ Stan sprawdzony: 1 grudnia 2026. Źródłem prawdy jest gałąź main.
 - Podczas przeglądu nie było otwartych PR-ów.
 - Otwarte Issues: [#4](https://github.com/Hulajboom/Aplikacja/issues/4) (WBPG/współrzędne), [#23](https://github.com/Hulajboom/Aplikacja/issues/23) (asystent), [#25](https://github.com/Hulajboom/Aplikacja/issues/25) (plan, mapa i przegląd gałęzi Michała). [#12](https://github.com/Hulajboom/Aplikacja/issues/12) jest zamknięte jako archiwalny notatnik; jego aktywne tematy są przeniesione do tych zgłoszeń.
 - Kod planu dnia jest w main, ale dane miejsc na main nie mają współrzędnych: data/venues.json jest puste. Z tego powodu planu z prawdziwymi danymi nie da się obecnie zweryfikować w UI.
-- Michał zgłosił w #25 gałąź michu/dokonczenie: porównanie GitHuba pokazuje 2 commity przed main, 0 za main i 30 zmienionych plików. W gałęzi jest 12/12 miejsc z punktami i źródłami oraz 63/76 rekordów wydarzeń ze współrzędnymi; 13 rekordów nadal ich nie ma. Gałąź zawiera też szkice Profilu, Kalendarza i Ustawień. Michał raportuje 555/555 testów i czysty lint; w tej sesji nie było niezależnego statusu CI. To nie jest część main i nie ma dla tego otwartego PR-u; wymaga przeglądu oraz decyzji Michała o scaleniu.
+- Michał zgłosił w #25 gałąź michu/dokonczenie: porównanie GitHuba pokazuje 2 commity do przodu, 10 za main i 30 zmienionych plików. W gałęzi jest 12/12 miejsc z punktami i źródłami oraz 63/76 rekordów wydarzeń ze współrzędnymi; 13 rekordów nadal ich nie ma. Gałąź zawiera też szkice Profilu, Kalendarza i Ustawień. Michał raportuje 555/555 testów i czysty lint; w tej sesji nie było niezależnego statusu CI. To nie jest część main i nie ma dla tego otwartego PR-u; wymaga przeglądu oraz decyzji Michała o scaleniu.
 
 ## Co działa na main
 
