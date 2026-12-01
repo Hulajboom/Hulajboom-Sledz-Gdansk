@@ -334,3 +334,101 @@ test('klient bez sieci odrzuca każde zapytanie', async () => {
     await assert.rejects(http[method](PAGE), hasCode('NETWORK'));
   }
 });
+
+test('minIntervalMs wydłuża odstęp dla robots.txt, ponowień i przekierowań w obrębie hosta', async () => {
+  const other = 'https://b.example/cel';
+  const { http, calls } = setup({
+    [PAGE]: [status(503), redirect('/dalej')], [`${HOST}/dalej`]: redirect(other), [other]: text('ok'),
+    [`${HOST}/inna`]: text('inna'),
+  });
+  assert.equal(await http.getText(PAGE, { minIntervalMs: 3000 }), 'ok');
+  const own = calls.filter(({ url }) => url.startsWith(HOST));
+  assert.deepEqual(own.map(({ url }) => url), [ROBOTS, PAGE, PAGE, `${HOST}/dalej`]);
+  assertGaps(own, 3000);
+  // Inny host ma zwykły odstęp: jego robots.txt i strona idą co sekundę.
+  const foreign = calls.filter(({ url }) => url.startsWith('https://b.example'));
+  assert.equal(foreign[1].at - foreign[0].at, 1000);
+
+  // Kolejne zapytanie bez opcji znów czeka tylko zwykły odstęp.
+  await http.get(`${HOST}/inna`);
+  assert.ok(calls.at(-1).at - own.at(-1).at < 3000);
+});
+
+test('minIntervalMs nie skraca odstępu ani Crawl-delay', async () => {
+  const { http, calls } = setup({ [PAGE]: text('1'), [`${HOST}/2`]: text('2') });
+  await http.get(PAGE, { minIntervalMs: 10 });
+  await http.get(`${HOST}/2`, { minIntervalMs: 0 });
+  assertGaps(calls, 1000);
+
+  const slow = setup({ [ROBOTS]: text('User-agent: *\nCrawl-delay: 5'), [PAGE]: text('1') });
+  await slow.http.get(PAGE, { minIntervalMs: 2000 });
+  assertGaps(slow.calls, 5000);
+});
+
+test('maxRetries może tylko zmniejszyć liczbę ponowień, także dla robots.txt', async () => {
+  for (const [maxRetries, attempts] of [[0, 1], [1, 2], [2, 3], [5, 3]]) {
+    const { http, urls } = setup({ [PAGE]: status(500) });
+    await assert.rejects(http.get(PAGE, { maxRetries }), hasCode('HTTP_STATUS'));
+    assert.equal(urls().filter((url) => url === PAGE).length, attempts, String(maxRetries));
+  }
+  const robots = setup({ [ROBOTS]: status(503), [PAGE]: text('ok') });
+  await assert.rejects(robots.http.get(PAGE, { maxRetries: 1 }), hasCode('ROBOTS_UNAVAILABLE'));
+  assert.deepEqual(robots.urls(), [ROBOTS, ROBOTS]);
+});
+
+test('retryRateLimited: false kończy od razu po 429 lub Retry-After, a przerwa dla hosta zostaje', async () => {
+  const limited = setup({ [PAGE]: [status(429), text('ok')] });
+  await assert.rejects(limited.http.get(PAGE, { retryRateLimited: false }), (err) => (
+    hasCode('HTTP_STATUS')(err) && err.upstreamStatus === 429 && err.retryAfterMs === null
+  ));
+  assert.deepEqual(limited.urls(), [ROBOTS, PAGE]);
+
+  const { http, calls, urls } = setup({
+    [PAGE]: [status(503, { 'retry-after': '30' }), text('ok')], [`${HOST}/inna`]: text('inna'),
+  });
+  await assert.rejects(http.get(PAGE, { retryRateLimited: false }), (err) => (
+    err.upstreamStatus === 503 && err.retryAfterMs === 30_000
+  ));
+  assert.deepEqual(urls(), [ROBOTS, PAGE]);
+  await http.get(`${HOST}/inna`);
+  assert.ok(calls.at(-1).at - calls.at(-2).at >= 30_000);
+
+  // Zwykły 5xx bez Retry-After nadal jest ponawiany.
+  const plain = setup({ [PAGE]: [status(500), text('ok')] });
+  assert.equal(await plain.http.getText(PAGE, { retryRateLimited: false }), 'ok');
+});
+
+test('onAttempt zgłasza każde wysłane zapytanie, ale nie odpowiedź z cache', async () => {
+  const networkError = () => { throw new TypeError('fetch failed'); };
+  const { http } = setup({ [`${PAGE}?q=sekret`]: [status(502), networkError, text('ok')] });
+  const attempts = [];
+  const onAttempt = (attempt) => attempts.push(attempt);
+  await http.get(`${PAGE}?q=sekret`, { onAttempt, ttlMs: 60_000 });
+  assert.deepEqual(attempts, [
+    { address: 'a.example/robots.txt', status: 404, error: null },
+    { address: 'a.example/strona', status: 502, error: null },
+    { address: 'a.example/strona', status: null, error: 'NETWORK' },
+    { address: 'a.example/strona', status: 200, error: null },
+  ]);
+  await http.get(`${PAGE}?q=sekret`, { onAttempt });
+  assert.equal(attempts.length, 4);
+});
+
+test('wyjątek z onAttempt kończy wywołanie bez kolejnych prób', async () => {
+  const { http, urls } = setup({ [PAGE]: [status(500), text('ok')] });
+  const stop = new Error('stop');
+  const onAttempt = ({ status: code }) => { if (code >= 500) throw stop; };
+  await assert.rejects(http.get(PAGE, { onAttempt }), stop);
+  assert.deepEqual(urls(), [ROBOTS, PAGE]);
+});
+
+test('błędne ustawienia wywołania są błędem programu, bez zapytań', async () => {
+  const { http, calls } = setup({ [PAGE]: text('ok') });
+  for (const options of [
+    { minIntervalMs: -1 }, { minIntervalMs: Number.NaN }, { maxRetries: 1.5 }, { maxRetries: -1 },
+    { onAttempt: 'tak' },
+  ]) {
+    await assert.rejects(http.get(PAGE, options), TypeError, JSON.stringify(options));
+  }
+  assert.equal(calls.length, 0);
+});

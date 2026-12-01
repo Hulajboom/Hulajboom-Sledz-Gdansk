@@ -1,5 +1,6 @@
 import { addDays, today } from '../core/time.js';
 import { branchToPlace, isVisitable, makeBranch } from './wbpg/branches.js';
+import { createClient } from './wbpg/client.js';
 import { exclusionReason, makeEvent } from './wbpg/events.js';
 import { findNotices, makeHoursCheck, noticeUrls } from './wbpg/notices.js';
 import {
@@ -37,8 +38,8 @@ function isPageError(err) {
 }
 
 /** Pobiera stronę i sprawdza, czy przekierowanie nie doprowadziło do innej. */
-async function getPage(http, url, ttlMs, readUrl = (address) => address) {
-  const response = await http.get(url, { ttlMs });
+async function getPage(get, url, ttlMs, readUrl = (address) => address) {
+  const response = await get(url, ttlMs);
   if (readUrl(response.url) !== url) throw new LayoutError(`nieoczekiwane przekierowanie z ${new URL(url).pathname}`);
   return response.text;
 }
@@ -51,12 +52,12 @@ function checkFailures(kind, failed, total) {
 }
 
 /** Pobiera strony po kolei. `null` oznacza stronę, której nie udało się pobrać lub odczytać. */
-async function getPages(http, urls, { kind, ttlMs, readUrl, read }) {
+async function getPages(get, urls, { kind, ttlMs, readUrl, read }) {
   const htmlByUrl = {};
   let failed = 0;
   for (const url of urls) {
     try {
-      const html = await getPage(http, url, ttlMs, readUrl);
+      const html = await getPage(get, url, ttlMs, readUrl);
       read(html);
       htmlByUrl[url] = html;
     } catch (err) {
@@ -102,12 +103,12 @@ function readBoxes(listPages) {
   return [...new Map(boxes.map((box) => [box.url, box])).values()];
 }
 
-async function getListPages(http) {
+async function getListPages(get) {
   const pages = [];
   // `parseListPage` wymaga, żeby każda następna strona miała numer o 1 większy, więc nie ma pętli.
   for (let url = LIST_URL; url; url = parseListPage(pages.at(-1).html, url).next) {
     if (pages.length === MAX_LIST_PAGES) throw new LayoutError(`lista wydarzeń ma więcej niż ${MAX_LIST_PAGES} stron`);
-    pages.push({ url, html: await getPage(http, url, 0) });
+    pages.push({ url, html: await getPage(get, url, 0) });
   }
   return pages;
 }
@@ -126,6 +127,7 @@ function soonUrls(boxes, now) {
  *
  * - Lista, sitemapa i ich struktura muszą się udać w całości. Pojedyncze strony filii
  *   i wydarzeń mogą się nie udać (`FAILURE_LIMITS`). Ponowienia robi tylko `core/http.js`.
+ * - Odstępy, ponowienia i przerwanie przy problemach serwera: `wbpg/client.js`.
  * - Filie pobieramy przed wydarzeniami, bo na ich stronach są komunikaty, których nie ma na liście.
  * - Komunikat może ukryć godziny filii, ale nie wydarzenia, które mają własną stronę.
  */
@@ -134,12 +136,14 @@ export default {
   name: 'Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku',
   homepage: `${HOST}/`,
 
+  /** @param {{ http: import('../core/http.js').Http, now: Date, clock?: () => number }} ctx */
   async fetch(ctx) {
-    const { http, now } = ctx;
-    const listPages = await getListPages(http);
+    const { now } = ctx;
+    const get = createClient(ctx.http, ctx.clock);
+    const listPages = await getListPages(get);
     const boxes = readBoxes(listPages);
-    const sitemap = await getPage(http, SITEMAP_URL, BRANCH_TTL_MS);
-    const branchHtml = await getPages(http, parseSitemap(sitemap), {
+    const sitemap = await getPage(get, SITEMAP_URL, BRANCH_TTL_MS);
+    const branchHtml = await getPages(get, parseSitemap(sitemap), {
       kind: 'filii', ttlMs: BRANCH_TTL_MS, readUrl: branchUrl, read: parseBranchPage,
     });
 
@@ -147,7 +151,7 @@ export default {
     const notices = noticeUrls({ boxes, branchPages, now });
     if (notices.length > MAX_NOTICE_PAGES) throw new LayoutError(`zbyt wiele komunikatów (${notices.length})`);
     const urls = [...new Set([...notices, ...soonUrls(boxes, now)])];
-    const eventHtml = await getPages(http, urls, {
+    const eventHtml = await getPages(get, urls, {
       kind: 'wydarzeń', ttlMs: EVENT_TTL_MS, readUrl: eventUrl, read: parseEventPage,
     });
     return this.parse({ listPages, sitemap, branchPages: branchHtml, eventPages: eventHtml }, ctx);
