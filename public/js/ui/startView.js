@@ -1,11 +1,13 @@
 import { formatDays } from '../dates.js';
 import { runShortcut, search } from '../actions.js';
+import { searchFromProfile } from '../flow.js';
 import { getLanguage, t } from '../i18n.js';
 import { MAX_TEXT_LENGTH, SHORTCUTS } from '../query.js';
 import { state, subscribe, updateForm } from '../state.js';
 import { dayPicker } from './dayPicker.js';
 import { announce, bind, button, h } from './dom.js';
 import { message } from './messages.js';
+import { createProfileSetup } from './profileSetup.js';
 import { startPicker } from './startPicker.js';
 
 /** Licznik znaków pokazujemy dopiero wtedy, gdy zbliża się limit. */
@@ -114,28 +116,38 @@ function dayNotice() {
 /** Ekran startowy. @returns {HTMLElement} */
 export function createStartView() {
   const submit = submitButton();
-  return h(
-    'section',
-    { class: 'view view--form', 'aria-labelledby': 'start-title' },
-    h('h2', { id: 'start-title', class: 'title title--start', tabindex: '-1', text: () => t('start.title') }),
-    dayNotice(),
-    h(
-      'form',
-      {
-        class: 'form',
-        novalidate: true,
-        on: {
-          submit: (event) => {
-            event.preventDefault();
-            search();
-          },
+  let editing = false;
+  const greeting = h('p', { class: 'home-greeting' });
+  const home = h('div', { class: 'stack home-start', hidden: true },
+    h('h2', { class: 'title title--start', tabindex: '-1', text: () => t('home.title') }),
+    greeting,
+    h('p', { class: 'hint', text: () => t('home.profileHelp') }),
+    h('div', { class: 'button-row' },
+      button({ label: () => t('home.show'), variant: 'primary', on: { click: searchFromProfile } }),
+      button({ label: () => t('home.edit'), on: { click: () => {
+        editing = true;
+        if (!state.form.start && state.profile.start) updateForm({ start: state.profile.start });
+        render();
+        document.getElementById('question')?.focus();
+      } } })),
+  );
+
+  const form = h(
+    'form',
+    {
+      class: 'form',
+      novalidate: true,
+      on: {
+        submit: (event) => {
+          event.preventDefault();
+          search();
         },
       },
-      questionField(),
-      dayPicker(),
-      startPicker(),
-      h('div', { class: 'stack' }, submit, questionError(submit)),
-    ),
+    },
+    questionField(),
+    dayPicker(),
+    startPicker(),
+    h('div', { class: 'stack' }, submit, questionError(submit)),
     h(
       'div',
       { class: 'shortcuts', role: 'group', 'aria-labelledby': 'shortcuts-label' },
@@ -146,5 +158,37 @@ export function createStartView() {
         on: { click: () => runShortcut(id) },
       }))),
     ),
+    h('div', { class: 'button-row' }, button({
+      label: () => t('home.back'),
+      on: { click: () => { editing = false; render(); } },
+    })),
   );
+  const details = h('div', { class: 'stack', hidden: true },
+    h('h2', { class: 'title title--start', tabindex: '-1', text: () => t('start.title') }),
+    h('p', { class: 'hint', text: () => t('home.profileHelp') }),
+    form,
+  );
+  const root = h('section', { class: 'view view--form' },
+    dayNotice(),
+    createProfileSetup(() => {
+      editing = false;
+      render();
+      searchFromProfile();
+    }),
+    home,
+    details,
+  );
+
+  function render() {
+    const isSetup = !state.profile.setupComplete;
+    const name = state.profile.preferredName;
+    bind(greeting, 'text', () => (name ? t('home.greeting', { name }) : t('home.genericGreeting')));
+    const setup = root.querySelector('.setup');
+    setup.hidden = !isSetup;
+    home.hidden = isSetup || editing;
+    details.hidden = isSetup || !editing;
+  }
+  subscribe(['profile'], render);
+  render();
+  return root;
 }

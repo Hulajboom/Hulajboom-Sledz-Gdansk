@@ -27,6 +27,7 @@ import {
 import {
   canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf, SECTIONS,
 } from '../public/js/sections.js';
+import { AGE_GROUPS } from '../public/js/profile.js';
 import { parseSaved } from '../public/js/state.js';
 import { hasIcon } from '../public/js/ui/icons.js';
 import { PAGES } from '../public/js/ui/pages/registry.js';
@@ -124,6 +125,7 @@ test('każdy użyty klucz istnieje, a każdy istniejący jest użyty', () => {
     category: CATEGORIES,
     access: ACCESS_FIELDS,
     audience: Object.values(AUDIENCES),
+    'profile.age': AGE_GROUPS,
     'day.error': ['empty', 'past'],
     'place.error': ['denied', 'unavailable', 'timeout', 'unsupported', 'insecure'],
     error: ['offline', 'network', 'client', 'server'],
