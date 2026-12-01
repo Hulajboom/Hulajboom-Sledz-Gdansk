@@ -155,9 +155,11 @@ export function buildAgentPayload(toolIds) {
           },
         },
       },
+      // API wymaga `overrides` w każdym języku (422 bez tego pola). Pierwsza wiadomość w języku
+      // rozmówcy: https://elevenlabs.io/docs/eleven-agents/customization/voice/customization/language
       language_presets: {
-        uk: {},
-        en: {},
+        uk: { overrides: { agent: { first_message: 'Звідки ви вирушаєте і скільки маєте вільного часу?' } } },
+        en: { overrides: { agent: { first_message: 'Where are you starting from and how much free time do you have?' } } },
       },
     },
     platform_settings: {
