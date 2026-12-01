@@ -45,6 +45,16 @@
       "originalBytes": 110988,
       "trimmed": true,
       "notes": "Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko blok .eventcontent."
+    },
+    {
+      "file": "event-bezplatne-zapisy.html",
+      "url": "https://ikm.gda.pl/wydarzenie/wyklad-otwarty-dr-hab-jacek-friedrich-cykl-spotkan-remodernizacje/",
+      "fetchedAt": "2026-12-01T11:02:19.404Z",
+      "httpStatus": 200,
+      "contentType": null,
+      "originalBytes": 104148,
+      "trimmed": true,
+      "notes": "Nagłówka Content-Type nie zapisano (stąd null), a originalBytes to rozmiar odkodowanego tekstu w UTF-8. Usunięto nagłówek, menu, stopkę, style, skrypty, obrazki i ikony SVG; HTML zapisany ponownie przez cheerio, wartości pól bez zmian. Zachowano tylko blok .eventcontent. Lista podaje tu tylko bezpłatne zapisy, a wstęp wolny jest na stronie wydarzenia."
     }
   ]
 }
