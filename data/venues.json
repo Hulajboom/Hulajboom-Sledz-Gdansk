@@ -1,1 +1,240 @@
-[]
+[
+  {
+    "id": "ikm-targ-rakowy",
+    "name": "Instytut Kultury Miejskiej",
+    "aliases": [],
+    "address": "Targ Rakowy 11, Gdańsk",
+    "lat": 54.35079197,
+    "lon": 18.64453088,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_5b2cae48-2dc2-4222-a4e1-4ee084c27592_2026-11-25T17:23:56+02:00"
+  },
+  {
+    "id": "nck-ratusz-staromiejski",
+    "name": "NCK – Ratusz Staromiejski",
+    "aliases": [
+      "NCK – Ratusz Staromiejski, Sala Mieszczańska"
+    ],
+    "address": "ul. Korzenna 33/35, Gdańsk",
+    "addressUrl": "https://www.nck.org.pl/pl/kontakt",
+    "lat": 54.3539906,
+    "lon": 18.64816037,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_04a2c928-c9fa-4417-83b7-67d9abb37695_2026-11-25T17:44:04+02:00"
+  },
+  {
+    "id": "nck-centrum-sw-jana",
+    "name": "NCK – Centrum św. Jana",
+    "aliases": [],
+    "address": "ul. Świętojańska 50, Gdańsk",
+    "addressUrl": "https://www.nck.org.pl/pl/kontakt",
+    "lat": 54.35190208,
+    "lon": 18.65702661,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_f5bfd5c1-e20c-4263-a309-260025227288_2026-11-25T17:08:48+02:00"
+  },
+  {
+    "id": "gak-plama",
+    "name": "GAK Plama",
+    "aliases": [],
+    "address": "ul. Pilotów 11, Gdańsk",
+    "lat": 54.3922986,
+    "lon": 18.59149652,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/plama/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_4f794974-7118-4b8e-a89d-bd9b2549805e_2026-11-25T17:45:42+02:00"
+  },
+  {
+    "id": "gak-stacja-orunia",
+    "name": "GAK Stacja Orunia",
+    "aliases": [],
+    "address": "ul. Dworcowa 9, Gdańsk",
+    "lat": 54.3254309,
+    "lon": 18.63412395,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/stacja-orunia/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_ffd9ccce-58e2-410e-af66-71f4938948aa_2026-11-25T17:14:22+02:00"
+  },
+  {
+    "id": "gak-scena-muzyczna",
+    "name": "GAK Scena Muzyczna",
+    "aliases": [],
+    "address": "ul. Nowiny 2B, Gdańsk",
+    "lat": 54.32169618,
+    "lon": 18.62800236,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/scena-muzyczna/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_5fc3bd19-0ff9-4a09-9c83-3edd7e9790d8_2026-11-25T17:18:50+02:00"
+  },
+  {
+    "id": "gak-gama",
+    "name": "GAK Gama",
+    "aliases": [],
+    "address": "ul. Starowiejska 15/16, Gdańsk",
+    "lat": 54.389482,
+    "lon": 18.649194,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/gama/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://gak.gda.pl/placowki/gama/"
+  },
+  {
+    "id": "gak-winda",
+    "name": "GAK Winda",
+    "aliases": [],
+    "address": "ul. Racławicka 17, Gdańsk",
+    "lat": 54.38613785,
+    "lon": 18.62892487,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/winda/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_9ed74f96-0a07-4a2a-8340-6fb135be38a7_2026-11-25T17:51:40+02:00"
+  },
+  {
+    "id": "gak-dom-sztuki",
+    "name": "GAK Dom Sztuki",
+    "aliases": [],
+    "address": "ul. Stryjewskiego 25, Gdańsk",
+    "lat": 54.3607236,
+    "lon": 18.7109203,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/dom-sztuki/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_d8a911fc-5083-4cdf-a3b4-e7d904400000_2026-11-25T17:12:13+02:00"
+  },
+  {
+    "id": "gak-projektornia",
+    "name": "GAK Projektornia",
+    "aliases": [],
+    "address": "ul. Dworska 29A, Gdańsk",
+    "lat": 54.40413903,
+    "lon": 18.63055719,
+    "type": "dom kultury",
+    "typeUrl": "https://gak.gda.pl/placowki/projektornia/",
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_9817018b-0ccd-434d-82ed-653bb69cda7f_2026-11-25T17:49:57+02:00"
+  },
+  {
+    "id": "dom-literatury",
+    "name": "Dom Literatury",
+    "aliases": [],
+    "address": "ul. Długa 35, Gdańsk",
+    "lat": 54.34879728,
+    "lon": 18.65185629,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_4a575b7f-b07a-4e4a-be62-32f52b239508_2026-11-25T17:20:34+02:00"
+  },
+  {
+    "id": "kurort-stara-wedzarnia",
+    "name": "Kurort Stara Wędzarnia",
+    "aliases": [],
+    "address": "ul. Nadwiślańska 79, Gdańsk",
+    "lat": 54.34847888,
+    "lon": 18.80122716,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_fd70d5c9-616e-4089-b137-e6cb67c72fae_2026-11-25T17:13:07+02:00"
+  }
+]
