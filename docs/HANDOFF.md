@@ -36,7 +36,7 @@ PR #24 podaje 541/541 testów i czysty lint. To raport z tego PR-u, nie wynik po
 
 - Mikołaj: gałąź mikolaj/podstrony nie istnieje obecnie na GitHubie. Po jej przygotowaniu i wysłaniu naprawić punkty 1–7 z #25. Nie zmieniać reguły odległości ani logiki planera dla dzieci bez pokazania planu i uzyskania decyzji.
 - Maks: gałąź maks/localhost nie istnieje obecnie na GitHubie; ograniczyć serwer do localhost. Po podstronach i poprawkach planu dokończyć narzędzia głosowe.
-- Jędrek: uzyskać odpowiedź ElevenLabs w sprawie klucza i zasad; dalsze testy dopiero po decyzji właściciela integracji.
+- Jędrek: uzyskać odpowiedź ElevenLabs w sprawie klucza i zasad oraz przekazać ją Mikołajowi; dalsze testy dopiero po decyzji Mikołaja jako osoby upoważnionej przez zespół.
 - Michał: sprawdzić michu/dokonczenie, współrzędne i widoki; dopiero po przeglądzie zdecydować o PR/scaleniu.
 - Bez właściciela: dozwolone źródło pogody, wbpg, „najbliższe wydarzenie”, propozycja zmiany języka, testy na prawdziwym telefonie i finalny scenariusz demo.
 
