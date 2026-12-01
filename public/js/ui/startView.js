@@ -1,5 +1,5 @@
 import { formatDays } from '../dates.js';
-import { runShortcut, submitQuestion } from '../flow.js';
+import { runShortcut, search } from '../actions.js';
 import { getLanguage, t } from '../i18n.js';
 import { MAX_TEXT_LENGTH, SHORTCUTS } from '../query.js';
 import { state, subscribe, updateForm } from '../state.js';
@@ -33,7 +33,7 @@ function questionField() {
         const isSubmit = event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing;
         if (!isSubmit) return;
         event.preventDefault();
-        if (!event.repeat) submitQuestion();
+        if (!event.repeat) search();
       },
     },
   });
@@ -88,7 +88,7 @@ function questionError(submit) {
         on: {
           click: () => {
             submit.focus();
-            submitQuestion();
+            search();
           },
         },
       }),
@@ -127,7 +127,7 @@ export function createStartView() {
         on: {
           submit: (event) => {
             event.preventDefault();
-            submitQuestion();
+            search();
           },
         },
       },

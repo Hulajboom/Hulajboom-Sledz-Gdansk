@@ -3,7 +3,7 @@
  * Przyciski wywołują te same funkcje, których w etapie B użyje `actions.js` (SPEC §6).
  */
 import * as api from './api.js';
-import { todayInWarsaw } from './dates.js';
+import { resolveDay, todayInWarsaw } from './dates.js';
 import { getPosition, LocationError } from './geo.js';
 import { getLanguage } from './i18n.js';
 import { mergeTextWithForm, paramsFromForm, paramsFromShortcut } from './query.js';
@@ -114,7 +114,12 @@ export async function submitQuestion() {
   const { signal } = questionRequest;
   update({ question: { status: 'busy', error: null }, dayError: null });
   try {
-    const parsed = await api.parseQuestion({ text, lang: getLanguage() }, signal);
+    const selected = resolveDay(form, today);
+    const parsed = await api.parseQuestion({
+      text,
+      lang: getLanguage(),
+      ...(selected.error ? {} : { selectedDate: selected.date }),
+    }, signal);
     signal.throwIfAborted();
     update({ question: { status: 'idle', error: null } });
     const { notUnderstood, understood } = parsed;
@@ -176,7 +181,17 @@ export function continueWithStart(start) {
  * @param {{ replace?: boolean }} [options] `replace` nie dodaje wpisu historii
  */
 export function search(query, { replace = false } = {}) {
-  update({ search: query, pending: null, selectedId: null, reveal: null, layout: 'list' });
+  update({
+    search: query,
+    pending: null,
+    selectedId: null,
+    reveal: null,
+    layout: 'list',
+    resultsView: 'list',
+    plan: { status: 'idle', data: null, error: null },
+    weather: { status: 'idle', data: null, error: null },
+    travel: { status: 'idle', data: null, error: null },
+  });
   const loading = loadResults();
   navigate('results', { id: query.id, replace });
   return loading;
@@ -219,8 +234,13 @@ export async function loadResults() {
 
 async function checkDataMissing(signal) {
   const status = api.getSources(signal).then(({ lastUpdated }) => lastUpdated === null).catch(() => false);
-  const timeout = new Promise((resolve) => { setTimeout(resolve, SOURCES_WAIT_MS, false); });
-  return Promise.race([status, timeout]);
+  let timer;
+  const timeout = new Promise((resolve) => { timer = setTimeout(resolve, SOURCES_WAIT_MS, false); });
+  try {
+    return await Promise.race([status, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /** Wraca do pytania z zachowaniem ustawień. */
@@ -236,7 +256,7 @@ export function showSection(section) {
 
 /** @param {'list' | 'map'} layout */
 export function switchLayout(layout) {
-  update({ layout });
+  update({ layout, resultsView: layout === 'map' ? 'map' : 'list' });
   return layout;
 }
 
@@ -252,7 +272,7 @@ export function selectActivity(id) {
 
 /** Zaznacza pozycję i pokazuje ją na mapie. @param {string} id */
 export function showOnMap(id) {
-  update({ selectedId: id, layout: 'map', reveal: { target: 'map', id } });
+  update({ selectedId: id, layout: 'map', resultsView: 'map', reveal: { target: 'map', id } });
   return findActivity(id);
 }
 

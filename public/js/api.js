@@ -67,13 +67,14 @@ export async function getDistricts(signal) {
  * @param {{ text: string, lang: string }} question
  * @param {AbortSignal} [signal]
  */
-export function parseQuestion({ text, lang }, signal) {
+export function parseQuestion({ text, lang, selectedDate }, signal) {
   return request('/api/parse', {
     signal,
-    body: { text, lang },
+    body: { text, lang, ...(selectedDate && { selectedDate }) },
     isValid: (data) => isParams(data?.params)
       && Array.isArray(data.understood) && data.understood.every((item) => typeof item?.text === 'string')
-      && Array.isArray(data.notUnderstood) && data.notUnderstood.every((item) => typeof item === 'string'),
+      && Array.isArray(data.notUnderstood) && data.notUnderstood.every((item) => typeof item === 'string')
+      && Array.isArray(data.missing) && data.missing.every((item) => typeof item === 'string'),
   });
 }
 
@@ -99,5 +100,59 @@ export function getSources(signal) {
   return request('/api/sources', {
     signal,
     isValid: (data) => data?.lastUpdated === null || typeof data?.lastUpdated === 'string',
+  });
+}
+
+const isWarning = (item) => typeof item?.code === 'string' && item.data !== undefined;
+const isWeather = (value) => value === null || (typeof value === 'object'
+  && (typeof value.rainRisk === 'boolean' || value.rainRisk === null));
+const isPlanB = (value) => value === null || (typeof value === 'object'
+  && Array.isArray(value.items) && typeof value.totalKnownCost === 'number'
+  && Number.isInteger(value.unknownCostCount) && Array.isArray(value.warnings)
+  && value.warnings.every(isWarning));
+const isPlan = (data) => Array.isArray(data?.items) && typeof data.totalKnownCost === 'number'
+  && Number.isInteger(data.unknownCostCount) && Array.isArray(data.warnings)
+  && data.warnings.every(isWarning) && isWeather(data.weather) && isParams(data.params)
+  && isPlanB(data.planB);
+
+/** @param {import('./query.js').Params} params @param {AbortSignal} [signal] */
+export function buildDayPlan(params, signal) {
+  return request('/api/plan', { signal, body: params, isValid: isPlan });
+}
+
+/** @param {{ params: import('./query.js').Params, command: string, itemId?: string | null,
+ * currentItemIds?: string[], excludeIds?: string[] }} input @param {AbortSignal} [signal] */
+export function modifyDayPlan(input, signal) {
+  return request('/api/plan/modify', {
+    signal,
+    body: input,
+    isValid: (data) => isPlan(data) && Array.isArray(data.changes)
+      && data.changes.every(isWarning) && typeof data.understood === 'boolean'
+      && Array.isArray(data.excludeIds) && data.excludeIds.every((id) => typeof id === 'string'),
+  });
+}
+
+/** @param {{ date: string, from?: string | null, to?: string | null }} params @param {AbortSignal} [signal] */
+export function getWeather(params, signal) {
+  const query = new URLSearchParams({ date: params.date });
+  if (params.from) query.set('from', params.from);
+  if (params.to) query.set('to', params.to);
+  return request(`/api/weather?${query}`, {
+    signal,
+    isValid: (data) => typeof data?.date === 'string' && Array.isArray(data.hours)
+      && (typeof data.rainRisk === 'boolean' || data.rainRisk === null),
+  });
+}
+
+/** @param {{ lat: number, lon: number }} from @param {{ lat: number, lon: number }} to
+ * @param {number | null} [speedKmh] @param {AbortSignal} [signal] */
+export function getTravel(from, to, speedKmh, signal) {
+  const query = new URLSearchParams({ from: `${from.lat},${from.lon}`, to: `${to.lat},${to.lon}` });
+  if (speedKmh !== null && speedKmh !== undefined) query.set('speed', String(speedKmh));
+  return request(`/api/travel?${query}`, {
+    signal,
+    isValid: (data) => ['walk', 'transit'].includes(data?.mode)
+      && Number.isInteger(data.minutes) && data.estimated === true
+      && typeof data.distanceKm === 'number' && (data.transitUrl === null || typeof data.transitUrl === 'string'),
   });
 }
