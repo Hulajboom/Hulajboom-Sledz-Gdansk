@@ -191,15 +191,17 @@ export function createResultsView() {
     const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
     const activePlan = state.planBVisible ? state.plan.data?.planB : state.plan.data;
     const planItems = activePlan?.items ?? [];
-    mapPlanNote.hidden = state.resultsView !== 'plan' || !planItems.some(({ type }) => type === 'activity');
+    const planSegments = planMapSegments(planItems);
+    // Linie są na mapie także wtedy, gdy plan jest ukryty, np. na telefonie.
+    mapPlanNote.hidden = planSegments.length === 0;
     mapPanel.setData({
       viewKey: search?.id ?? null,
       isReady: districts.status !== 'loading',
       centre,
       start: search?.params.start ?? null,
       items: results.items.filter(hasPoint),
-      planNumbers: planStopNumbers(state.planBVisible ? state.plan.data?.planB?.items : state.plan.data?.items),
-      planSegments: planMapSegments(planItems),
+      planNumbers: planStopNumbers(planItems),
+      planSegments,
     });
   }
 
@@ -220,7 +222,8 @@ export function createResultsView() {
     element.dataset.layout = next;
     const showPlan = state.resultsView === 'plan';
     plan.hidden = !showPlan;
-    list.hidden = showPlan || next === 'map';
+    // Na wąskim ekranie listę ukrywa CSS, a na szerokim ma być widoczna obok mapy.
+    list.hidden = showPlan;
     planTab.setAttribute('aria-pressed', String(showPlan));
     listTab.setAttribute('aria-pressed', String(!showPlan));
     for (const [name, control] of Object.entries(layoutButtons)) {

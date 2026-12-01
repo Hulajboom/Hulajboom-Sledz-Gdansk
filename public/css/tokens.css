@@ -28,6 +28,8 @@
   --ok: #1F6B45;
   /* Tekst i fokus na ciemnym tle oraz obwódka znaczników. */
   --on-dark: #FFFFFF;
+  /* Tylko ryba w logo. */
+  --fish: #7FD3E6;
 
   /*
    * Szkło. Test kontrastu sprawdza tekst na --glass i --glass-clear oraz fokus na --glass nad dowolnym tłem,
@@ -70,6 +72,8 @@
   --font: 'Noto Sans Variable', system-ui, sans-serif;
   --text-sm: 0.875rem;
   --text-menu: var(--text-sm);
+  --text-marker: 0.75rem;
+  --text-print: 16pt;
   --text-base: 1rem;
   --text-body: 1.0625rem;
   --text-md: 1.125rem;
@@ -127,9 +131,8 @@
   --date-width: 14rem;
   --map-min: 28rem;
   --textarea-min: 9.5rem;
-  --brand-width: 2.5rem;
-  --brand-height: 1.25rem;
-  --brand-stroke: 3px;
+  --brand-width: 3.375rem;
+  --brand-height: 2.875rem;
   /* Miejsce w bocznym panelu na nazwę u góry i języki na dole. */
   --rail-brand: 5rem;
   --rail-languages: 4.75rem;

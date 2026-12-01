@@ -136,6 +136,7 @@ export function createPlanView() {
     if (state.plan.status === 'loading' || !state.plan.data) return;
     const before = state.plan.data;
     const version = ++changeVersion;
+    const hadFocus = element.contains(document.activeElement);
     retryAction = { command, itemId };
     try {
       const result = await modifyPlan({ command, itemId });
@@ -150,6 +151,11 @@ export function createPlanView() {
       if (version === changeVersion) liveMessage = { key: 'plan.error', params: {} };
     }
     render();
+    // Kliknięty przycisk był wyłączony albo zniknął. Fokus oddajemy tylko, gdy nikt go nie przeniósł.
+    if (hadFocus && document.activeElement === document.body) {
+      const next = state.plan.status === 'error' ? content.querySelector('button') : undo;
+      next?.focus();
+    }
   }
 
   function renderWeather(forecast, hasBackup) {
@@ -212,11 +218,12 @@ export function createPlanView() {
     const nodes = [
       h('h2', { id: 'plan-heading', class: 'plan__heading', text: () => t('plan.title') }),
       h('p', { class: 'plan__date', text: () => `${t('plan.date')}: ${formattedDate(data.params?.date)}` }),
-      h('p', { class: 'plan__total', text: () => t('plan.totalWithUnknown', {
+      // Suma pustego planu wyglądałaby jak darmowy plan.
+      activePlan.items.length > 0 && h('p', { class: 'plan__total', text: () => t('plan.totalWithUnknown', {
         amount: formatPrice(activePlan.totalKnownCost, getLanguage()), count: activePlan.unknownCostCount,
       }) }),
       renderWeather(data.weather, hasBackup),
-    ];
+    ].filter(Boolean);
 
     const warnings = state.planBVisible && hasBackup
       ? [...(data.warnings ?? []), ...(activePlan.warnings ?? [])]
@@ -257,7 +264,7 @@ export function createPlanView() {
           h('p', { class: 'plan__stop-label visually-hidden', text: () => t('plan.stopNumber', { number: stopNumber }) }),
           h('time', { class: 'tabular', datetime: item.start ?? null, text: range }),
           item.flexible && h('p', { class: 'hint', text: () => t('plan.flexibleTime') }),
-          h('h3', { text: title }),
+          h('h3', { lang: activity.title ? 'pl' : null, text: title }),
           h('p', { class: 'plan__location', text: location }),
           h('p', { class: 'plan__price', text: () => priceText(activity.price ?? {}, getLanguage()) }),
           source,
@@ -291,6 +298,6 @@ export function createPlanView() {
 
   subscribe(['plan', 'weather', 'planBVisible', 'resultsView', 'results', 'search', 'today'], render);
   render();
-  const element = h('section', { class: 'plan', 'aria-labelledby': 'plan-heading' }, controls, undo, live, content);
+  const element = h('section', { class: 'plan', 'aria-label': () => t('plan.title') }, controls, undo, live, content);
   return { element, refresh: render };
 }

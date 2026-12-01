@@ -44,7 +44,7 @@ const PAIRS = [
   ['linki i przyciski bez tła, także po najechaniu', 'sea', ['bg', ...GLOWS, 'surface', 'surface-2'], TEXT],
   ['link i przycisk bez tła w chwili kliknięcia', 'sea-strong', ['bg', ...GLOWS, 'surface', 'surface-2'], TEXT],
   ['nazwa i języki', 'ink', ['bg', ...GLOWS, 'surface-2', 'aqua'], TEXT],
-  ['znak w nagłówku', 'sea', ['bg', ...GLOWS, 'surface'], GRAPHICS],
+  ['numer przystanku na mapie i w planie', 'on-dark', ['sea', 'red'], TEXT],
   ['ikona strony', 'sea', ['bg', ...GLOWS], GRAPHICS],
   ['menu: tekst pozycji po najechaniu', 'ink', ['surface-2'], TEXT],
   ['menu: wybrana pozycja', 'on-dark', ['sea-bright', 'sea'], TEXT],
@@ -155,13 +155,16 @@ test('każdy kolor tekstu, obramowania i tła z CSS jest w tabeli par', () => {
   const backgrounds = new Set(PAIRS.flatMap(([, , names]) => names));
   for (const [, , layers] of GLASS_PAIRS) layers.forEach((name) => backgrounds.add(name));
   const DECORATIVE = new Set(['line', 'glass-edge', 'gloss', 'bubbles-image']);
+  // WCAG nie wymaga kontrastu od logo. Złoty obrys może mieć tylko lupa w logo.
+  const goldStrokes = otherCss.flatMap(({ css }) => css.match(/[^{}]+\{[^{}]*stroke:\s*var\(--gold\)[^{}]*\}/g) ?? []);
+  assert.deepEqual(goldStrokes.map((rule) => rule.split('{')[0].trim()), ['.fish-rim']);
 
   for (const name of usedColors('color')) {
     assert.ok(foregrounds.has(name), `color: var(--${name}) nie ma swojej pary`);
   }
   for (const property of ['border-color', 'stroke']) {
     for (const name of usedColors(property)) {
-      assert.ok(foregrounds.has(name) || DECORATIVE.has(name), `${property}: var(--${name}) nie ma swojej pary`);
+      assert.ok(foregrounds.has(name) || DECORATIVE.has(name) || (property === 'stroke' && name === 'gold'), `${property}: var(--${name}) nie ma swojej pary`);
     }
   }
   for (const property of ['background', 'background-color']) {

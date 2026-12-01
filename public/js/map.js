@@ -246,7 +246,7 @@ export function createMapPanel({
       icon: new L.DivIcon({
         className: 'marker',
         iconSize: null,
-      html: h(
+        html: h(
           'span',
           { class: 'marker__body' },
           h('span', { class: 'marker__dot', text: () => group.items.map(({ id }) => data.planNumbers?.[id]).filter(Boolean).join(', ') || '' }),

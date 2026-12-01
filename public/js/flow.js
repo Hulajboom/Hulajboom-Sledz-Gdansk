@@ -278,6 +278,7 @@ export function showOnMap(id) {
 
 /** Zaznacza pozycję, przewija do jej karty i przenosi na nią fokus. @param {string} id */
 export function showInList(id) {
-  update({ selectedId: id, layout: 'list', reveal: { target: 'card', id } });
+  // Przy otwartym planie karta jest ukryta i nie przyjęłaby fokusu.
+  update({ selectedId: id, layout: 'list', resultsView: 'list', reveal: { target: 'card', id } });
   return findActivity(id);
 }

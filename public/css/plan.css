@@ -9,13 +9,13 @@
 .plan__weather p { margin-block: 0 var(--space-2); }
 .plan__forecast { margin-block: var(--space-3); }
 .plan__forecast-summary { color: var(--ink-2); }
-.plan__hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.plan__hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--select-min)), 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .plan__hours li { padding: var(--space-2); border-bottom: var(--border) solid var(--line); font-variant-numeric: tabular-nums; }
 .plan__notices { padding-inline-start: var(--space-5); }
 .plan__notices li + li { margin-block-start: var(--space-1); }
 .plan__timeline { list-style: none; margin: var(--space-4) 0 0; padding: 0 0 0 var(--space-5); border-left: var(--border-strong) solid var(--red); }
 .plan__stop, .plan__segment { position: relative; display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-4); }
-.plan__number { position: absolute; left: calc(-1 * var(--space-5) - 0.75rem); top: var(--space-3); width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--on-dark); font-weight: var(--weight-bold); }
+.plan__number { position: absolute; left: calc(-1 * var(--space-5) - var(--space-3)); top: var(--space-3); width: var(--space-5); height: var(--space-5); display: grid; place-items: center; border-radius: var(--radius-full); background: var(--red); color: var(--on-dark); font-weight: var(--weight-bold); }
 .plan__stop-label { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
 .plan__stop h3 { margin: 0; font-size: var(--text-md); }
 .plan__stop p { margin: 0; }
@@ -25,18 +25,19 @@
 .plan__segment--break { border-left-color: var(--ink-2); color: var(--ink-2); }
 .plan__segment--meal { font-weight: var(--weight-semibold); }
 .plan__live { min-height: 1.5em; }
-.plan-map-note { position: absolute; z-index: var(--z-corner); margin: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font-size: var(--text-sm); }
-.results__map { position: relative; }
-.plan-map-line { stroke: var(--red); stroke-width: 4; opacity: 0.9; }
+.plan-map-note { max-width: none; padding: var(--space-2) var(--space-4); background: var(--surface); color: var(--ink); font-size: var(--text-sm); }
+.plan-map-line { stroke: var(--red); stroke-width: var(--marker-outline); opacity: 0.9; }
 .plan-map-line--walk { stroke-dasharray: 6 8; }
 .plan-map-line--transit { stroke: var(--sea); }
 
 @media print {
   body * { visibility: hidden !important; }
   .plan, .plan * { visibility: visible !important; }
-  .plan { position: absolute; inset: 0; width: 100%; padding: 0; color: var(--ink); background: var(--surface); font-size: 16pt; }
+  .plan { position: absolute; inset: 0; width: 100%; padding: 0; color: var(--ink); background: var(--surface); font-size: var(--text-print); }
   .plan__controls, .plan__live, .plan__weather button, .plan__stop button { display: none !important; }
   .plan__stop, .plan__segment { break-inside: avoid; }
   .plan__source, .plan__route { overflow-wrap: anywhere; }
+  .plan__source::after { content: attr(href); }
+  .plan > .button { display: none !important; }
   .plan__hours { display: none; }
 }

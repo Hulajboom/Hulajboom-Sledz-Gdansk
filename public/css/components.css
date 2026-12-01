@@ -4,14 +4,40 @@
   flex: none;
   width: var(--brand-width);
   height: var(--brand-height);
-  fill: var(--surface);
-  stroke: var(--sea);
-  stroke-width: var(--brand-stroke);
+  fill: none;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.brand__mark path {
-  fill: none;
+/* Śledź detektyw. Nazwa jest obok, więc czytniki ekranu pomijają logo. */
+.fish {
+  fill: var(--fish);
+}
+
+.fish-light {
+  fill: var(--surface);
+}
+
+.fish-hat {
+  fill: var(--gold);
+}
+
+.fish-eye {
+  fill: var(--ink);
+}
+
+.fish-line,
+.fish--outlined,
+.fish-light--outlined {
+  stroke: var(--ink);
+}
+
+.fish-detail {
+  stroke: var(--sea);
+}
+
+.fish-rim {
+  stroke: var(--gold);
 }
 
 .title--start {
@@ -931,15 +957,23 @@ legend.legend {
   height: 100%;
 }
 
+/* W planie jest tu numer przystanku. Kilka numerów rozszerza znacznik. */
 .marker__dot {
   flex: none;
-  width: var(--marker);
+  display: grid;
+  place-items: center;
+  min-width: var(--marker);
   height: var(--marker);
   border: var(--marker-outline) solid var(--on-dark);
   border-radius: var(--radius-full);
   background: var(--sea);
   box-shadow: 0 0 0 var(--border) var(--sea);
   box-sizing: content-box;
+  color: var(--on-dark);
+  font-size: var(--text-marker);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  white-space: nowrap;
   transition: transform var(--motion-fast) var(--ease);
 }
 
