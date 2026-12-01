@@ -15,6 +15,8 @@
     "agent:setup": "node scripts/agent-setup.js"
   },
   "dependencies": {
+    "@alexanderolsen/libsamplerate-js": "2.1.2",
+    "@elevenlabs/client": "1.38.0",
     "@fontsource-variable/noto-sans": "^5.3.0",
     "cheerio": "^1.2.0",
     "express": "^5.3.0",

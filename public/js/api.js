@@ -103,6 +103,28 @@ export function getSources(signal) {
   });
 }
 
+/**
+ * Czy serwer ma ustawionego asystenta głosowego (klucz i ID agenta).
+ * @param {AbortSignal} [signal]
+ * @returns {Promise<{ enabled: boolean }>}
+ */
+export function getAgentConfig(signal) {
+  return request('/api/agent/config', { signal, isValid: (data) => typeof data?.enabled === 'boolean' });
+}
+
+/**
+ * Jednorazowy token rozmowy z asystentem. Klucz API zostaje na serwerze.
+ * @param {AbortSignal} [signal]
+ * @returns {Promise<string>}
+ */
+export async function getAgentToken(signal) {
+  const { token } = await request('/api/agent/token', {
+    signal,
+    isValid: (data) => typeof data?.token === 'string' && data.token !== '',
+  });
+  return token;
+}
+
 const isWarning = (item) => typeof item?.code === 'string' && item.data !== undefined;
 const isWeather = (value) => value === null || (typeof value === 'object'
   && (typeof value.rainRisk === 'boolean' || value.rainRisk === null));
