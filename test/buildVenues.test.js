@@ -21,13 +21,17 @@ test('lista miejsc: unikalne id, bez miejsc, których nie wolno dopasować', () 
   }
 });
 
-test('jedno zapytanie obejmuje adres i nazwę każdego miejsca', () => {
+test('jedno zapytanie: dokładny adres albo, bez adresu, dokładna nazwa każdego miejsca', () => {
   const query = buildQuery();
   assert.match(query, /^\[out:json\]\[timeout:25\]\[bbox:[\d.,]+\];/);
   assert.match(query, /out tags center;$/);
+  assert.doesNotMatch(query, /~/, 'bez wzorców, tylko dokładne wartości');
   for (const { osmAddress, osmNames } of VENUES) {
-    if (osmAddress) assert.ok(query.includes(`"addr:street"~"${osmAddress.street}$"`), osmAddress.street);
-    for (const name of osmNames) assert.ok(query.includes(name.replace('.', '\\\\.')), name);
+    if (osmAddress) {
+      assert.ok(query.includes(`["addr:street"="${osmAddress.street}"]["addr:housenumber"="${osmAddress.housenumber}"]`));
+    } else {
+      for (const name of osmNames) assert.ok(query.includes(`["name"="${name}"]`), name);
+    }
   }
 });
 

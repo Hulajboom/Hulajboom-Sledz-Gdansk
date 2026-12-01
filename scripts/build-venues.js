@@ -101,19 +101,19 @@ export const VENUES = [
 ];
 
 const escape = (text) => text.replace(/[\\"]/g, '\\$&');
-const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Jedno zapytanie: obiekty pod adresami z listy i obiekty o pasujących nazwach. */
+/**
+ * Jedno zapytanie z dokładnymi wartościami tagów (bez wzorców), więc Overpass korzysta z indeksu.
+ * Miejsca z adresem szukamy pod tym adresem, a bez adresu (NCK) po dokładnej nazwie.
+ * Obiekt z inaczej zapisaną ulicą w OSM nie zostanie znaleziony i trafi do raportu.
+ */
 export function buildQuery(venues = VENUES) {
-  const byAddress = venues.filter(({ osmAddress }) => osmAddress).map(({ osmAddress: { street, housenumber } }) => (
-    `  nwr["addr:street"~"${escape(escapeRegex(street))}$"]["addr:housenumber"~"^${escape(escapeRegex(housenumber))}$",i];`
-  ));
-  const names = venues.flatMap(({ osmNames }) => osmNames.map(escapeRegex)).join('|');
+  const lines = venues.flatMap(({ osmAddress, osmNames }) => (osmAddress
+    ? [`  nwr["addr:street"="${escape(osmAddress.street)}"]["addr:housenumber"="${escape(osmAddress.housenumber)}"];`]
+    : osmNames.map((name) => `  nwr["name"="${escape(name)}"];`)));
   return `[out:json][timeout:25][bbox:${BBOX}];
 (
-${byAddress.join('\n')}
-  nwr["amenity"]["name"~"${escape(names)}"];
-  nwr["building"]["name"~"${escape(names)}"];
+${lines.join('\n')}
 );
 out tags center;`;
 }
