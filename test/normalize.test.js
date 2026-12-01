@@ -230,6 +230,28 @@ test('kategorie: granice słów, odmiana i kolejność', () => {
   assert.equal(categorize({}), 'inne');
 });
 
+test('kategorie: temat wydarzenia nie wygrywa z jego rodzajem (PLAN 8b)', () => {
+  const cases = [
+    // „Jarmark” to temat wykładu (NCK 7323), a „impreza” przegrywa z każdą inną kategorią.
+    [{ title: 'Jarmarki świąteczne w dawnym Gdańsku | wykład z cyklu „Historia mieści się...”' }, 'wyklad_nauka'],
+    [{ title: 'Kiermasz świąteczny i warsztaty' }, 'warsztaty'],
+    [{ title: 'Jarmark bożonarodzeniowy' }, 'impreza'],
+    // Sam festiwal nie mówi o rodzaju: decyduje opis (NCK 7324), a bez niego `impreza`.
+    [{ title: 'Actus Humanus Nativitas 2026', tags: ['Festiwal'], description: 'Dziesięć koncertów w pięć dni.' }, 'muzyka'],
+    [{ title: 'Festiwal Zimowy', description: 'Koncerty i spektakle.' }, 'impreza'],
+    [{ title: 'Festiwal Zimowy' }, 'impreza'],
+    // „Baletowe” zajęcia to nie teatr; opis z gimnastyką i „pedagogiem baletu” jest niejednoznaczny.
+    [{ title: 'Baletowe demi-plié w Bibliotece Ratuszowej', description: 'Gimnastyka z pedagog baletu.' }, 'inne'],
+    [{ title: 'Baletowe demi-plié', description: 'Gimnastyka dla seniorów.' }, 'sport_ruch'],
+    [{ title: 'Balet „Dziadek do orzechów”' }, 'teatr'], [{ title: 'Wieczór baletu' }, 'teatr'],
+    // Kluby czytelnicze.
+    [{ title: 'Silent Book Club' }, 'spotkania'], [{ title: 'DKK dla dorosłych' }, 'spotkania'],
+    [{ title: 'Dyskusyjny Klub Książki' }, 'spotkania'], [{ title: 'Klub czytelniczy dla seniorów' }, 'spotkania'],
+    [{ title: 'Bookclub po angielsku' }, 'spotkania'],
+  ];
+  for (const [activity, category] of cases) assert.equal(categorize(activity), category, activity.title);
+});
+
 test('pod dachem: tylko z jednoznacznych wskazówek, a sprzeczne dają null', () => {
   for (const [expected, signals] of [
     [true, { venueName: 'Biblioteka Oliwska' }], [true, { venueType: 'dom kultury' }], [true, { venueName: 'Kino Przykład' }],

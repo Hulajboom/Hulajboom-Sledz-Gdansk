@@ -18,7 +18,7 @@ const PRIORITY_RULES = [
 /** Wygrywa kategoria, której słowo występuje w tekście najwcześniej („Film o sporcie” to film). */
 const RULES = [
   ['muzyka', words('muzyk(?:a|i|e|ow)|muzyczn\\w+|koncert\\w*|recital\\w*|jazz\\w*|rock|rocka|rockow\\w+|hip ?-?hop\\w*|orkiestr\\w*|filharmoni\\w*|symfoniczn\\w+|chor|choru|choraln\\w+|organow\\w+|oper(?:a|y|e|ze|owy|owa|owe)|operetk\\w+|spiew(?:anie|ania|u)?')],
-  ['teatr', words('teatr|teatru|teatrze|teatrem|teatry|teatraln\\w+|spektakl\\w*|monodram\\w*|kabaret\\w*|stand-?up\\w*|musical\\w*|balet\\w*|pantomim\\w*')],
+  ['teatr', words('teatr|teatru|teatrze|teatrem|teatry|teatraln\\w+|spektakl\\w*|monodram\\w*|kabaret\\w*|stand-?up\\w*|musical\\w*|balet|baletu|balety|baletem|balecie|baletow|pantomim\\w*')],
   ['film', words('film|filmu|filmy|filmow|filmow(?:y|a|e|ego|ej|ych)|kino|kina|kinie|kinow\\w+|seans\\w*|dkf')],
   ['wystawa', words('wystaw(?:a|y|ie|e|o|om|ami|ach)?|wernisaz\\w*|finisaz\\w*|ekspozycj\\w+')],
   ['warsztaty', words('warsztat\\w*|kurs|kursu|kursy|kursow|masterclass')],
@@ -26,12 +26,20 @@ const RULES = [
   ['miasto_spacer', words('spacer|spaceru|spacery|spacerem|spacerow\\w*|wycieczk\\w+|zwiedzani(?:e|a)|oprowadzani(?:e|a)|questing\\w*')],
   ['wyklad_nauka', words('wyklad|wykladu|wyklady|wykladow|prelekcj\\w+|nauk(?:a|i) (?:dla|w|i)|naukow\\w+|popularnonaukow\\w+|konferencj\\w+|seminari\\w+|webinar\\w*|debat(?:a|y|e)|sympozj\\w+|odczyt|odczytu|astronomi\\w+|eksperyment\\w*')],
   ['impreza', words('imprez(?:a|y|e)|festyn\\w*|jarmark\\w*|kiermasz\\w*|piknik\\w*|potancowk\\w+|dyskotek\\w+|bal|balu|bale|sylwestr\\w*|karnawal\\w*|karaoke|party')],
-  ['spotkania', words('spotkani(?:e|a|u|em)|spotkajmy|dyskusj\\w+|dyskusyjn\\w+|integracj\\w+|integracyjn\\w+|planszowk\\w+|gry planszowe|gier planszowych|rozmow(?:a|y|e)|konwersacj\\w+|sasiedzk\\w+')],
+  ['spotkania', words('spotkani(?:e|a|u|em)|spotkajmy|dyskusj\\w+|dyskusyjn\\w+|integracj\\w+|integracyjn\\w+|planszowk\\w+|gry planszowe|gier planszowych|rozmow(?:a|y|e)|konwersacj\\w+|sasiedzk\\w+|dkk|book ?club\\w*|klub\\w* (?:ksiazki|ksiazkow\\w+|czytelnicz\\w+|dyskusyjn\\w+)')],
 ];
 /** Sam festiwal nie mówi, jakiego rodzaju jest wydarzenie, więc sprawdzamy go na końcu. */
 const FESTIVAL = words('festiwal\\w*');
+/**
+ * „Jarmark”, „kiermasz” czy „festyn” często są tematem („wykład o jarmarkach”), a nie rodzajem
+ * wydarzenia, więc `impreza` przegrywa z każdą inną kategorią z tego samego tekstu.
+ */
+const WEAK = new Set(['impreza']);
 
-/** Wszystkie kategorie pasujące do tekstu, od najważniejszej. */
+/**
+ * Wszystkie kategorie pasujące do tekstu, od najważniejszej, oraz informacja, czy tekst mówi
+ * tylko o festiwalu.
+ */
 function matchCategories(text) {
   const folded = fold(text);
   const priority = PRIORITY_RULES.filter(([, pattern]) => pattern.test(folded)).map(([name]) => name);
@@ -41,7 +49,9 @@ function matchCategories(text) {
     .sort((a, b) => a.index - b.index)
     .map(({ name }) => name);
   const found = [...priority, ...others];
-  return found.length === 0 && FESTIVAL.test(folded) ? ['impreza'] : found;
+  const strong = found.filter((name) => !WEAK.has(name));
+  const categories = strong.length > 0 ? [...strong, ...found.filter((name) => WEAK.has(name))] : found;
+  return { categories, festival: found.length === 0 && FESTIVAL.test(folded) };
 }
 
 /**
@@ -53,12 +63,18 @@ function matchCategories(text) {
  */
 export function categorize({ category, title, tags = [], description } = {}) {
   if (CATEGORIES.includes(category)) return category;
+  let festival = false;
   for (const text of [category, title, tags.join(', ')]) {
-    const [first] = text ? matchCategories(text) : [];
-    if (first) return first;
+    const found = text ? matchCategories(text) : { categories: [], festival: false };
+    if (found.categories.length > 0) return found.categories[0];
+    festival ||= found.festival;
   }
-  const fromDescription = description ? matchCategories(description) : [];
-  return fromDescription.length === 1 ? fromDescription[0] : 'inne';
+  // Festiwal bez rodzaju (np. festiwal koncertów): rodzaj z opisu, a bez niego `impreza`.
+  const { categories } = description ? matchCategories(description) : { categories: [] };
+  const strong = categories.filter((name) => !WEAK.has(name));
+  if (strong.length === 1) return strong[0];
+  if (festival) return 'impreza';
+  return categories.length === 1 ? categories[0] : 'inne';
 }
 
 const INDOOR_PLACE = words('bibliotek(?:a|i|e|ce)|muzeum|teatr|teatru|teatrze|kino|kina|kinie|dom(?:u|em)? kultury');
