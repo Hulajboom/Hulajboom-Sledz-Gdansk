@@ -33,7 +33,7 @@ const START_Z_OFFSET = -10_000;
  * @property {import('./query.js').Start | null} start
  * @property {import('./facts.js').Activity[]} items tylko pozycje ze współrzędnymi
  * @property {Record<string, number>} [planNumbers] numer przystanku w planie
- * @property {[number, number][]} [planPoints] punkty orientacyjnej linii planu
+ * @property {{ mode: 'walk' | 'transit', points: [number, number][] }[]} [planSegments] orientacyjne odcinki planu
  *
  * @typedef {{ key: string, items: import('./facts.js').Activity[], marker: any }} Group
  */
@@ -225,9 +225,14 @@ export function createMapPanel({
   function drawMarkers() {
     map.closePopup();
     markers.clearLayers();
-    if (data.planPoints?.length > 1) {
-      new L.Polyline(data.planPoints, { className: 'plan-map-line', interactive: false }).addTo(markers);
-    }
+    data.planSegments?.forEach(({ mode, points }) => {
+      if (points.length > 1) {
+        new L.Polyline(points, {
+          className: `plan-map-line plan-map-line--${mode}`,
+          interactive: false,
+        }).addTo(markers);
+      }
+    });
     groups = groupByPlace(data.items);
     groups.forEach(addMarker);
     if (data.start) addStartMarker(data.start);

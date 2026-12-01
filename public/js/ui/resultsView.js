@@ -13,7 +13,7 @@ import { icon } from './icons.js';
 import { createEmpty, createError, createLoading } from './resultStates.js';
 import { createNotices, createSummary } from './summary.js';
 import { createPlanView } from './planView.js';
-import { planStopNumbers } from './planHelpers.js';
+import { planMapSegments, planStopNumbers } from './planHelpers.js';
 
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
@@ -199,8 +199,7 @@ export function createResultsView() {
       start: search?.params.start ?? null,
       items: results.items.filter(hasPoint),
       planNumbers: planStopNumbers(state.planBVisible ? state.plan.data?.planB?.items : state.plan.data?.items),
-      planPoints: planItems.filter((item) => item.type === 'activity' && hasPoint(item.activity))
-        .map(({ activity }) => [activity.lat, activity.lon]),
+      planSegments: planMapSegments(planItems),
     });
   }
 

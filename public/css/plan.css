@@ -1,24 +1,42 @@
 .plan { padding-block: var(--space-3) var(--space-5); }
 .plan__tabs, .plan__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-2); }
+.plan__controls .button { min-height: var(--target); }
 .plan__content { padding-block: var(--space-3); }
+.plan__heading { margin-block: 0 var(--space-2); font-size: var(--text-lg); }
+.plan__date { color: var(--ink-2); }
 .plan__total { font-size: var(--text-md); font-weight: var(--weight-bold); }
 .plan__weather { padding: var(--space-3); border: var(--border) solid var(--control-line); border-radius: var(--radius-card); background: var(--gold); color: var(--ink); }
-.plan__timeline { list-style: none; margin: 0; padding: 0 0 0 var(--space-5); border-left: var(--border-strong) solid var(--red); }
-.plan__stop, .plan__segment { position: relative; padding: var(--space-3) var(--space-3) var(--space-4); }
+.plan__weather p { margin-block: 0 var(--space-2); }
+.plan__forecast { margin-block: var(--space-3); }
+.plan__forecast-summary { color: var(--ink-2); }
+.plan__hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.plan__hours li { padding: var(--space-2); border-bottom: var(--border) solid var(--line); font-variant-numeric: tabular-nums; }
+.plan__notices { padding-inline-start: var(--space-5); }
+.plan__notices li + li { margin-block-start: var(--space-1); }
+.plan__timeline { list-style: none; margin: var(--space-4) 0 0; padding: 0 0 0 var(--space-5); border-left: var(--border-strong) solid var(--red); }
+.plan__stop, .plan__segment { position: relative; display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-4); }
 .plan__number { position: absolute; left: calc(-1 * var(--space-5) - 0.75rem); top: var(--space-3); width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: var(--on-dark); font-weight: var(--weight-bold); }
-.plan__segment { margin-left: var(--space-2); border-left: var(--border-strong) dashed var(--sea); color: var(--sea); }
-.plan__segment--break { border-left-style: dotted; color: var(--ink-2); }
+.plan__stop-label { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.plan__stop h3 { margin: 0; font-size: var(--text-md); }
+.plan__stop p { margin: 0; }
+.plan__price { font-weight: var(--weight-bold); }
+.plan__segment { margin-left: var(--space-2); border-left: var(--border-strong) dotted var(--sea); color: var(--sea); }
+.plan__segment--transit { border-left-style: solid; }
+.plan__segment--break { border-left-color: var(--ink-2); color: var(--ink-2); }
+.plan__segment--meal { font-weight: var(--weight-semibold); }
 .plan__live { min-height: 1.5em; }
-.plan__stop h3 { margin-block: var(--space-2); }
-.plan__stop p { margin-block: var(--space-1); }
-.plan__source::after { content: ' ↗'; }
 .plan-map-note { position: absolute; z-index: var(--z-corner); margin: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); background: var(--surface); color: var(--ink); font-size: var(--text-sm); }
 .results__map { position: relative; }
-.plan-map-line { stroke: var(--red); stroke-width: 4; stroke-dasharray: 6 8; opacity: 0.85; }
+.plan-map-line { stroke: var(--red); stroke-width: 4; opacity: 0.9; }
+.plan-map-line--walk { stroke-dasharray: 6 8; }
+.plan-map-line--transit { stroke: var(--sea); }
+
 @media print {
   body * { visibility: hidden !important; }
   .plan, .plan * { visibility: visible !important; }
   .plan { position: absolute; inset: 0; width: 100%; padding: 0; color: var(--ink); background: var(--surface); font-size: 16pt; }
-  .plan__tabs, .plan__controls, .plan__live, .plan__weather button { display: none !important; }
-  .plan__stop { break-inside: avoid; }
+  .plan__controls, .plan__live, .plan__weather button, .plan__stop button { display: none !important; }
+  .plan__stop, .plan__segment { break-inside: avoid; }
+  .plan__source, .plan__route { overflow-wrap: anywhere; }
+  .plan__hours { display: none; }
 }

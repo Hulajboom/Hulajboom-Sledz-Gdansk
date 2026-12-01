@@ -1,105 +1,296 @@
-import { buildPlan, modifyPlan, weather } from '../actions.js';
-import { getLanguage, formatPrice, t } from '../i18n.js';
+import { modifyPlan, buildPlan } from '../actions.js';
+import { hasPoint, priceText } from '../facts.js';
+import { formatDays, formatTime, parseInstant } from '../dates.js';
+import { formatPrice, getLanguage, t } from '../i18n.js';
 import { state, subscribe, update } from '../state.js';
 import { externalLink, h, button } from './dom.js';
+import { planNotice } from './planHelpers.js';
 
 const COMMANDS = [
-  ['closer', 'plan.action.closer', [98, 108, 105, 380, 101, 106]],
-  ['noEvening', 'plan.action.noEvening', ['bez wieczoru']],
-  ['cheaper', 'plan.action.cheaper', ['taniej']],
-  ['indoors', 'plan.action.indoors', ['tylko pod dachem']],
+  ['closer', 'plan.action.closer', 'plan.command.closer'],
+  ['noEvening', 'plan.action.noEvening', 'plan.command.noEvening'],
+  ['cheaper', 'plan.action.cheaper', 'plan.command.cheaper'],
+  ['indoors', 'plan.action.indoors', 'plan.command.indoor'],
 ];
-const WARNING_KEYS = {
-  NO_START: 'plan.warning.noStart', DAY_CHOSEN: 'plan.warning.dayChosen',
-  NO_INTEREST_MATCH: 'plan.warning.interests', OTHER_INTERESTS_ADDED: 'plan.warning.otherInterests',
-  UNKNOWN_PRICE: 'plan.warning.price', STEP_FREE_UNCONFIRMED: 'plan.warning.access',
-  WEATHER_UNKNOWN: 'plan.warning.weather', ALREADY_INDOOR: 'plan.warning.indoor',
-  NO_INDOOR_ALTERNATIVE: 'plan.warning.noIndoor', OUTDOOR_TRAVEL: 'plan.warning.outdoorTravel',
-  EMPTY_PLAN: 'plan.warning.empty',
+
+const FIELD_KEYS = {
+  date: 'plan.field.date', dateTo: 'plan.field.dateTo', from: 'plan.field.from', to: 'plan.field.to',
+  budget: 'plan.field.budget', interests: 'plan.field.interests', maxKm: 'plan.field.maxKm',
+  indoorOnly: 'plan.field.indoor', start: 'plan.field.start', speedKmh: 'plan.field.speed',
+  maxWalkMin: 'plan.field.walk', stepFree: 'plan.field.access',
 };
-const CHANGE_KEYS = {
-  UNKNOWN_COMMAND: 'plan.change.unknown', NEGATED: 'plan.change.negated', CONFLICT: 'plan.change.conflict',
-  COMMAND_SKIPPED: 'plan.change.skipped', PARAM_CHANGED: 'plan.change.parameter', ALREADY_SET: 'plan.change.alreadySet',
-  LIMIT_REACHED: 'plan.change.limit', NEEDS_START: 'plan.change.needsStart', WINDOW_IN_EVENING: 'plan.change.evening',
-  ALREADY_FREE: 'plan.change.alreadyFree', CANNOT_BE_CHEAPER: 'plan.change.cannotCheaper', ITEM_REQUIRED: 'plan.change.itemRequired',
-  ITEM_NOT_FOUND: 'plan.change.notFound', ITEM_UNAVAILABLE: 'plan.change.unavailable', ITEM_REPLACED: 'plan.change.replaced',
-  NO_REPLACEMENT: 'plan.change.noReplacement', ITEM_REMOVED: 'plan.change.removed', ITEM_ADDED: 'plan.change.added',
-  ITEM_TIME_CHANGED: 'plan.change.time', PLAN_UNCHANGED: 'plan.change.unchanged',
+const COMMAND_KEYS = {
+  closer: 'plan.command.closer', noEvening: 'plan.command.noEvening', cheaper: 'plan.command.cheaper',
+  indoor: 'plan.command.indoor', longer: 'plan.command.longer', shorter: 'plan.command.shorter', swap: 'plan.command.swap',
 };
+const SUGGESTION_KEYS = {
+  INCREASE_MAX_KM: 'plan.suggestion.INCREASE_MAX_KM', REMOVE_BUDGET: 'plan.suggestion.REMOVE_BUDGET',
+  ALLOW_OUTDOOR: 'plan.suggestion.ALLOW_OUTDOOR', LONGER_WINDOW: 'plan.suggestion.LONGER_WINDOW',
+  OTHER_DAY: 'plan.suggestion.OTHER_DAY', RESTORE_EXCLUDED: 'plan.suggestion.RESTORE_EXCLUDED',
+};
+
+function safeTitle(value) {
+  return typeof value === 'string' && value.trim() ? value : t('fact.noData');
+}
+
+function formattedDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return t('fact.noData');
+  return formatDays({ date: value, dateTo: null }, getLanguage(), { today: state.today, weekday: 'long' });
+}
+
+function formattedTime(value) {
+  const instant = parseInstant(value);
+  if (instant !== null) return formatTime(instant, getLanguage());
+  return typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : t('fact.noData');
+}
+
+function formattedParam(field, value) {
+  if (value === null || value === undefined) {
+    if (field === 'dateTo') return t('plan.value.singleDay');
+    return ['budget', 'maxKm', 'maxWalkMin'].includes(field) ? t('plan.value.noLimit') : t('fact.noData');
+  }
+  if (field === 'date' || field === 'dateTo') return formattedDate(value);
+  if (field === 'from' || field === 'to') return formattedTime(value);
+  if (field === 'budget' && Number.isFinite(value)) return formatPrice(value, getLanguage());
+  if (field === 'maxKm' && Number.isFinite(value)) return t('plan.value.distance', { value });
+  if (field === 'maxWalkMin' && Number.isFinite(value)) return t('plan.value.minutes', { value });
+  if (field === 'speedKmh' && Number.isFinite(value)) return t('plan.value.speed', { value });
+  if (field === 'interests' && Array.isArray(value)) {
+    return value.length ? value.map((interest) => t(`category.${interest}`)).join(', ') : t('plan.value.none');
+  }
+  if (['indoorOnly', 'stepFree'].includes(field) && typeof value === 'boolean') {
+    return t(value ? 'plan.value.yes' : 'plan.value.no');
+  }
+  return t('fact.noData');
+}
+
+function noticeText(notice, kind) {
+  const { key, params } = planNotice(notice, kind);
+  const translated = { ...params };
+  if (Array.isArray(params.interests)) {
+    translated.interests = params.interests.map((interest) => t(`category.${interest}`)).join(', ');
+  }
+  if (Array.isArray(params.suggestions)) {
+    translated.suggestions = params.suggestions.map((suggestion) => t(SUGGESTION_KEYS[suggestion] ?? 'plan.warning.generic')).join(', ');
+  }
+  if (Array.isArray(params.commands)) {
+    translated.commands = params.commands.map((command) => t(COMMAND_KEYS[command] ?? 'plan.change.unknown')).join(', ');
+  }
+  if ('date' in params) translated.date = formattedDate(params.date);
+  if ('title' in params) translated.title = safeTitle(params.title);
+  if ('removed' in params) translated.removed = safeTitle(params.removed);
+  if ('added' in params) translated.added = safeTitle(params.added);
+  if (notice?.code === 'ITEM_TIME_CHANGED') {
+    translated.before = formattedTime(params.before);
+    translated.after = formattedTime(params.after);
+  }
+  if ('from' in params) translated.from = formattedTime(params.from);
+  if ('field' in params) {
+    translated.field = t(FIELD_KEYS[params.field] ?? 'plan.field.generic');
+    if ('before' in params) translated.before = formattedParam(params.field, params.before);
+    if ('after' in params) translated.after = formattedParam(params.field, params.after);
+    if ('value' in params) translated.value = formattedParam(params.field, params.value);
+  }
+  if ('cost' in params) translated.cost = params.cost === null ? t('fact.noData') : formatPrice(params.cost, getLanguage());
+  if (kind === 'warning' && notice?.code === 'NO_START') {
+      translated.messageKey = params.maxKmIgnored ? 'plan.warning.noStartDistance' : 'plan.warning.noStart';
+  }
+  return t(translated.messageKey ?? key, translated);
+}
+
+function hourText(hour) {
+  const time = typeof hour?.time === 'string' ? hour.time : t('fact.noData');
+  const temperature = Number.isFinite(hour?.temp) ? t('plan.temperature', { value: hour.temp }) : t('fact.noData');
+  const probability = Number.isFinite(hour?.precipProb) ? t('plan.probability', { value: hour.precipProb }) : t('fact.noData');
+  return t('plan.forecastHour', { time, temperature, probability });
+}
 
 export function createPlanView() {
   let previous = null;
-  const live = h('p', { class: 'plan__live', 'aria-live': 'polite' });
+  let previousSearchId = state.search?.id ?? null;
+  let changeVersion = 0;
+  let retryAction = null;
+  let liveMessage = null;
+  const live = h('p', {
+    class: 'plan__live',
+    'aria-live': 'polite',
+    text: () => liveMessage ? t(liveMessage.key, liveMessage.params) : '',
+  });
   const content = h('div', { class: 'plan__content' });
-  const controls = h('div', { class: 'plan__controls' },
-    ...COMMANDS.map(([, key, words]) => button({ label: () => t(key), on: { click: () => change(Array.isArray(words) && typeof words[0] === 'number' ? String.fromCodePoint(...words) : words.join('')) } })),
-    button({ label: () => t('plan.print'), on: { click: () => window.print() } }),
-  );
   const undo = button({ label: () => t('plan.undo'), on: { click: () => {
     if (!previous) return;
-    update({ plan: { status: 'ready', data: previous, error: null } });
-    previous = null; live.textContent = t('plan.undone'); render();
+    update({ plan: { status: 'ready', data: previous, error: null }, planBVisible: false });
+    previous = null;
+    liveMessage = { key: 'plan.undone', params: {} };
+    render();
   } } });
+  const controls = h('div', { class: 'plan__controls' },
+    ...COMMANDS.map(([, key, commandKey]) => button({
+      label: () => t(key),
+      on: { click: () => change(t(commandKey)) },
+    })),
+    button({ label: () => t('plan.print'), on: { click: () => window.print() } }),
+  );
+
   async function change(command, itemId = null) {
-    previous = state.plan.data;
-    try { await modifyPlan({ command, itemId }); live.textContent = t('plan.changed'); }
-    catch { live.textContent = t('plan.error'); }
+    if (state.plan.status === 'loading' || !state.plan.data) return;
+    const before = state.plan.data;
+    const version = ++changeVersion;
+    retryAction = { command, itemId };
+    try {
+      const result = await modifyPlan({ command, itemId });
+      if (version !== changeVersion || result === null) return;
+      previous = before;
+      retryAction = null;
+      const messages = result.changes ?? [];
+      liveMessage = messages.length
+        ? { key: 'plan.liveChange', params: { message: noticeText(messages[0], 'change') } }
+        : { key: 'plan.changed', params: {} };
+    } catch {
+      if (version === changeVersion) liveMessage = { key: 'plan.error', params: {} };
+    }
     render();
   }
+
+  function renderWeather(forecast, hasBackup) {
+    if (!forecast || forecast.rainRisk === null || !Array.isArray(forecast.hours) || forecast.hours.length === 0) {
+      return h('p', { class: 'plan__weather-empty hint', text: () => t('plan.weatherUnknown') });
+    }
+    const rainFrom = typeof forecast.rainFrom === 'string' ? forecast.rainFrom : t('fact.noData');
+    const banner = forecast.rainRisk === true
+      ? h('aside', { class: 'plan__weather', role: 'status' },
+        h('p', { text: () => t(hasBackup ? 'plan.rain' : 'plan.rainNoBackup', { time: rainFrom }) }),
+        hasBackup && button({ label: () => t(state.planBVisible ? 'plan.mainPlan' : 'plan.toggleB'), on: {
+          click: () => update({ planBVisible: !state.planBVisible }),
+        } }),
+        hasBackup && state.planBVisible && h('p', { text: () => t('plan.planB') }))
+      : h('p', { class: 'plan__forecast-summary', text: () => t('plan.weatherSummary', { count: forecast.hours.length }) });
+    return h('section', { class: 'plan__forecast', 'aria-label': () => t('plan.forecastLabel') },
+      banner,
+      h('ol', { class: 'plan__hours' }, forecast.hours.map((hour) => h('li', { text: () => hourText(hour) }))),
+    );
+  }
+
   function render() {
+    if (previousSearchId !== (state.search?.id ?? null)) {
+      previousSearchId = state.search?.id ?? null;
+      previous = null;
+      liveMessage = null;
+      retryAction = null;
+      if (state.planBVisible) update({ planBVisible: false });
+    }
+    const { plan } = state;
+    const isReady = plan.status === 'ready' && Boolean(plan.data);
+    controls.hidden = !isReady;
     undo.hidden = previous === null;
-    const { plan, weather: forecast } = state;
+    for (const control of controls.querySelectorAll('button')) control.disabled = plan.status === 'loading';
+    undo.disabled = plan.status === 'loading';
+
     if (!state.search || state.results.status !== 'ready') { content.replaceChildren(); return; }
     if (plan.status === 'idle') {
-      content.replaceChildren(h('p', { text: () => t('plan.empty') }), button({ label: () => t('plan.build'), on: { click: async () => {
-        try { const result = await buildPlan(); if (result?.weather) update({ weather: { status: 'ready', data: result.weather, error: null } });
-          if (result?.params?.date) await weather({ params: result.params }).catch(() => {});
-        } catch { /* render shows the retry state */ }
-      } } })); return;
+      content.replaceChildren(
+        h('p', { text: () => t('plan.empty') }),
+        button({ label: () => t('plan.build'), on: { click: () => buildPlan().catch(() => {}) } }),
+      );
+      return;
     }
-    if (plan.status === 'loading') { content.replaceChildren(h('p', { text: () => t('plan.loading') })); return; }
-    if (plan.status === 'error') { content.replaceChildren(h('p', { role: 'alert', text: () => t('plan.error') }), button({ label: () => t('plan.retry'), on: { click: () => buildPlan().catch(() => {}) } })); return; }
+    if (plan.status === 'loading') { content.replaceChildren(h('p', { role: 'status', text: () => t('plan.loading') })); return; }
+    if (plan.status === 'error') {
+      content.replaceChildren(
+        h('p', { role: 'alert', text: () => t('plan.error') }),
+        button({ label: () => t('plan.retry'), on: { click: () => (retryAction
+          ? change(retryAction.command, retryAction.itemId)
+          : buildPlan().catch(() => {})) } }),
+      );
+      return;
+    }
+
     const data = plan.data;
     if (!data) { content.replaceChildren(h('p', { text: () => t('plan.empty') })); return; }
-    const activePlan = state.planBVisible && data.planB ? data.planB : data;
-    const noItems = activePlan.items.length === 0;
-    const nodes = [h('p', { class: 'plan__date', text: () => `${t('plan.date')}: ${new Intl.DateTimeFormat(getLanguage() === 'pl' ? 'pl-PL' : getLanguage() === 'uk' ? 'uk-UA' : 'en-GB', { dateStyle: 'long', timeZone: 'Europe/Warsaw' }).format(new Date(`${data.params.date}T12:00:00Z`))}` }),
-      h('p', { class: 'plan__total', text: () => `${t('plan.total')} ${formatPrice(activePlan.totalKnownCost, getLanguage())} + ${activePlan.unknownCostCount} ${t('plan.unknown')}` })];
-    if (forecast.data?.rainRisk === true && data.planB) nodes.push(h('aside', { class: 'plan__weather' }, h('p', { text: () => t('plan.rain', { time: forecast.data.rainFrom ?? t('fact.noData') }) }), button({ label: () => t(state.planBVisible ? 'plan.mainPlan' : 'plan.toggleB'), on: { click: () => update({ planBVisible: !state.planBVisible }) } }), state.planBVisible && h('p', { text: () => t('plan.planB') })));
-    else if (!forecast.data || forecast.data.rainRisk === null) nodes.push(h('p', { class: 'hint', text: () => t('plan.weatherUnknown') }));
-    else if (forecast.data.rainRisk === true) nodes.push(h('p', { class: 'plan__weather', text: () => t('plan.rainNoBackup', { time: forecast.data.rainFrom ?? t('fact.noData') }) }));
-    else nodes.push(h('p', { class: 'plan__forecast', text: () => t('plan.weatherSummary', { count: forecast.data.hours?.length ?? 0 }) }));
-    const warnings = activePlan.warnings ?? [];
-    if (warnings.length) nodes.push(h('ul', { class: 'plan__notices' }, warnings.map((notice) => h('li', { text: () => t(WARNING_KEYS[notice.code] ?? 'plan.warning.generic') }))));
-    if (data.changes?.length) nodes.push(h('ul', { class: 'plan__notices', 'aria-label': () => t('plan.changes') }, data.changes.map((notice) => h('li', { text: () => t(CHANGE_KEYS[notice.code] ?? 'plan.change.generic') }))));
-    if (noItems) nodes.push(h('p', { text: () => t('plan.emptyHint') }));
+    const hasBackup = Array.isArray(data.planB?.items);
+    const activePlan = state.planBVisible && hasBackup ? data.planB : data;
+    const nodes = [
+      h('h2', { id: 'plan-heading', class: 'plan__heading', text: () => t('plan.title') }),
+      h('p', { class: 'plan__date', text: () => `${t('plan.date')}: ${formattedDate(data.params?.date)}` }),
+      h('p', { class: 'plan__total', text: () => t('plan.totalWithUnknown', {
+        amount: formatPrice(activePlan.totalKnownCost, getLanguage()), count: activePlan.unknownCostCount,
+      }) }),
+      renderWeather(data.weather, hasBackup),
+    ];
+
+    const warnings = state.planBVisible && hasBackup
+      ? [...(data.warnings ?? []), ...(activePlan.warnings ?? [])]
+      : (activePlan.warnings ?? []);
+    if (warnings.length) nodes.push(h('ul', { class: 'plan__notices', 'aria-label': () => t('plan.warnings') },
+      warnings.map((notice) => h('li', { text: () => noticeText(notice, 'warning') }))));
+    if (data.changes?.length) nodes.push(h('ul', { class: 'plan__notices', 'aria-label': () => t('plan.changes') },
+      data.changes.map((notice) => h('li', { text: () => noticeText(notice, 'change') }))));
+
+    if (activePlan.items.length === 0) {
+      const hasVisibleResults = state.results.items.length > 0;
+      const hasAnyCoordinates = state.results.items.some(hasPoint);
+      nodes.push(h('p', { class: 'plan__empty', role: 'status', text: () => t('plan.emptyHint') }));
+      if (hasVisibleResults && !hasAnyCoordinates) {
+        nodes.push(h('p', { class: 'plan__no-coordinates', text: () => t('plan.noCoordinates') }));
+      }
+    }
+
     const timeline = h('ol', { class: 'plan__timeline' });
     let stopNumber = 0;
-    activePlan.items.forEach((item) => {
+    for (const item of activePlan.items) {
       if (item.type === 'activity') {
         stopNumber += 1;
         const activity = item.activity ?? {};
-        const source = activity.source?.url && externalLink(activity.source.url, { class: 'plan__source' }, t('plan.source'));
-        timeline.append(h('li', { class: 'plan__stop' }, h('span', { class: 'plan__number', text: String(stopNumber) }),
-          h('time', { class: 'tabular', text: () => `${item.start?.slice(11, 16) ?? t('fact.noData')}${item.end ? `–${item.end.slice(11, 16)}${item.endEstimated ? ` (${t('plan.estimated')})` : ''}` : ''}` }),
-          h('h3', { text: activity.title ?? t('fact.noData') }),
-          h('p', { text: activity.venueName ?? activity.address ?? t('fact.noData') }),
-          h('p', { text: activity.price?.free === true ? t('price.free') : item.cost === null ? t('fact.noData') : formatPrice(item.cost, getLanguage()) }),
-          source, button({ label: () => t('plan.replace'), on: { click: () => change(String.fromCodePoint(122, 97, 109, 105, 101, 324), item.id) } })));
+        const title = safeTitle(activity.title);
+        const location = activity.venueName ?? activity.address ?? t('fact.noData');
+        const source = activity.source?.url
+          ? externalLink(activity.source.url, { class: 'link plan__source' }, h('span', { text: () => t('plan.source') }))
+          : null;
+        const range = () => {
+          const start = formattedTime(item.start);
+          const end = item.end ? formattedTime(item.end) : null;
+          return end ? `${start}–${end}${item.endEstimated ? ` (${t('plan.estimated')})` : ''}` : start;
+        };
+        const replaceButton = button({ label: () => t('plan.replace'), on: { click: () => change(t('plan.command.swap'), item.id) } });
+        timeline.append(h('li', { class: 'plan__stop', 'data-plan-id': item.id },
+          h('span', { class: 'plan__number', 'aria-hidden': 'true', text: String(stopNumber) }),
+          h('p', { class: 'plan__stop-label visually-hidden', text: () => t('plan.stopNumber', { number: stopNumber }) }),
+          h('time', { class: 'tabular', datetime: item.start ?? null, text: range }),
+          item.flexible && h('p', { class: 'hint', text: () => t('plan.flexibleTime') }),
+          h('h3', { text: title }),
+          h('p', { class: 'plan__location', text: location }),
+          h('p', { class: 'plan__price', text: () => priceText(activity.price ?? {}, getLanguage()) }),
+          source,
+          replaceButton,
+        ));
       } else {
-        const segment = item.type === 'travel'
-          ? `${item.start?.slice(11, 16) ?? ''}${item.start ? ' · ' : ''}${item.mode === 'walk' ? t('plan.walk') : t('plan.transit')} · ${t('plan.segmentTime', { minutes: item.minutes })}`
-          : `${item.start?.slice(11, 16) ?? ''}${item.start ? ' · ' : ''}${t('plan.break')}`;
-        const route = item.type === 'travel' && item.transitUrl
-          ? externalLink(item.transitUrl, {}, t('plan.route')) : null;
-        timeline.append(h('li', { class: `plan__segment plan__segment--${item.type}` }, h('span', { text: segment }), route));
+        const isTravel = item.type === 'travel';
+        const mode = isTravel ? item.mode : null;
+        const segmentKey = isTravel
+          ? (mode === 'walk' ? 'plan.walk' : 'plan.transit')
+          : item.kind === 'meal' ? 'plan.mealBreak' : 'plan.break';
+        const segmentText = () => isTravel
+          ? t('plan.segment', { mode: t(segmentKey), minutes: item.minutes })
+          : t(segmentKey);
+        const route = isTravel && item.transitUrl
+          ? externalLink(item.transitUrl, { class: 'link plan__route' }, h('span', { text: () => t('plan.route') }))
+          : null;
+        const segmentClass = isTravel
+          ? `plan__segment--travel plan__segment--${mode}`
+          : `plan__segment--break plan__segment--${item.kind ?? 'buffer'}`;
+        timeline.append(h('li', { class: `plan__segment ${segmentClass}` },
+          h('time', { class: 'tabular', datetime: item.start ?? null, text: () => item.start ? formattedTime(item.start) : '' }),
+          h('span', { text: segmentText }),
+          route,
+        ));
       }
-    });
-    nodes.push(timeline);
+    }
+    if (activePlan.items.length > 0) nodes.push(timeline);
     content.replaceChildren(...nodes);
   }
-  subscribe(['plan', 'weather', 'planBVisible', 'resultsView', 'results', 'search'], render);
+
+  subscribe(['plan', 'weather', 'planBVisible', 'resultsView', 'results', 'search', 'today'], render);
   render();
-  const element = h('section', { class: 'plan' }, controls, undo, live, content);
+  const element = h('section', { class: 'plan', 'aria-labelledby': 'plan-heading' }, controls, undo, live, content);
   return { element, refresh: render };
 }
