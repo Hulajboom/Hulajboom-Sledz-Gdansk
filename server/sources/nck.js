@@ -526,9 +526,14 @@ async function fetchLists({ http }) {
 
 /** @returns {Promise<string | null | undefined>} jak wartości `Payload.details` */
 async function fetchDetail(http, url) {
-  const response = await http.get(url, { accept: 'text/html', ttlMs: DETAIL_TTL_MS });
-  const finalUrl = eventUrl(response.url);
-  return finalUrl && eventNumber(finalUrl) === eventNumber(url) ? response.text : undefined;
+  const isSameEvent = (address) => {
+    const finalUrl = eventUrl(address);
+    return Boolean(finalUrl) && eventNumber(finalUrl) === eventNumber(url);
+  };
+  // Strona, którą odrzucamy (inne wydarzenie, nieznany układ), nie może zostać w cache.
+  const cacheIf = (response) => isSameEvent(response.url) && parseDetail(response.text, { url }) !== null;
+  const response = await http.get(url, { accept: 'text/html', ttlMs: DETAIL_TTL_MS, cacheIf });
+  return isSameEvent(response.url) ? response.text : undefined;
 }
 
 /**

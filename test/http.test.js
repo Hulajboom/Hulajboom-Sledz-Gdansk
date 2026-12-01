@@ -432,3 +432,22 @@ test('błędne ustawienia wywołania są błędem programu, bez zapytań', async
   }
   assert.equal(calls.length, 0);
 });
+
+test('cacheIf: odrzucona strona z kodem 200 nie trafia do cache, przyjęta trafia', async () => {
+  const { http, urls } = setup({ [PAGE]: [text('błąd krytyczny'), text('dobra strona'), text('nowsza')] });
+  const isGood = ({ text: body }) => body.startsWith('dobra');
+  const count = () => urls().filter((url) => url === PAGE).length;
+
+  assert.equal((await http.get(PAGE, { ttlMs: 60_000, cacheIf: isGood })).text, 'błąd krytyczny');
+  assert.equal((await http.get(PAGE, { ttlMs: 60_000, cacheIf: isGood })).text, 'dobra strona');
+  assert.equal(count(), 2, 'odrzucona strona nie wróciła z cache');
+  assert.equal((await http.get(PAGE, { ttlMs: 60_000, cacheIf: isGood })).text, 'dobra strona');
+  assert.equal(count(), 2, 'przyjęta strona jest w cache');
+
+  const throwing = setup({ [PAGE]: text('x') });
+  const thrower = () => { throw new Error('zły układ'); };
+  assert.equal((await throwing.http.get(PAGE, { ttlMs: 60_000, cacheIf: thrower })).text, 'x');
+  await throwing.http.get(PAGE, { ttlMs: 60_000 });
+  assert.equal(throwing.urls().filter((url) => url === PAGE).length, 2, 'wyjątek liczy się jak odrzucenie');
+  await assert.rejects(throwing.http.get(PAGE, { cacheIf: 'tak' }), TypeError);
+});

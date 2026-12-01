@@ -188,6 +188,30 @@ test('openIntervals: noc z poprzedniego dnia, północ i niepoprawne dane', () =
   assert.deepEqual(openIntervals([{ day: 6, open: '10:00', close: '10:00' }, { day: 6, open: 'x', close: '12:00' }], DAY), []);
 });
 
+test('święta ustawowe: tygodniowe godziny miejsc i wystaw są nieznane', () => {
+  const everyDay = [0, 1, 2, 3, 4, 5, 6].map((day) => ({ day, open: '10:00', close: '18:00' }));
+  // Wigilia, Boże Narodzenie, Nowy Rok, Wielkanoc i Poniedziałek Wielkanocny, Boże Ciało 2027.
+  for (const date of ['2026-12-24', '2026-12-25', '2026-12-26', '2027-01-01', '2027-03-28', '2027-03-29', '2027-05-27']) {
+    assert.deepEqual(openIntervals(everyDay, date), [], date);
+  }
+  assert.deepEqual(openIntervals(everyDay, '2026-12-23'), [{ start: 600, end: 1080 }]);
+  assert.deepEqual(openIntervals(everyDay, '2027-03-30'), [{ start: 600, end: 1080 }]);
+  // Nocne godziny ze święta nie przechodzą na następny dzień.
+  const night = [{ day: 4, open: '20:00', close: '02:00' }, { day: 5, open: '20:00', close: '02:00' }];
+  assert.deepEqual(openIntervals(night, '2026-12-25'), []);
+  assert.deepEqual(openIntervals(night, '2026-12-26'), []);
+  assert.deepEqual(openIntervals(night, '2026-12-19'), [{ start: 0, end: 120 }]);
+
+  const params = { date: '2026-12-24', from: '10:00', to: '18:00' };
+  const place = makeActivity({ kind: 'place', dateStart: null, openingHours: everyDay });
+  const exhibition = makeActivity({ dateStart: '2026-12-01', dateEnd: '2027-01-31', openingHours: everyDay });
+  const concert = makeTimed('2026-12-24T16:00:00+01:00');
+  assert.equal(isIncluded(place, params), false);
+  assert.equal(isIncluded(exhibition, params), false);
+  assert.equal(isIncluded(concert, params), true, 'wydarzenie z własną godziną nadal się odbywa');
+  assert.equal(isIncluded(place, { ...params, date: '2026-12-23' }), true);
+});
+
 test('okno działa w dniach zmiany czasu', () => {
   const spring = new Date('2026-03-20T10:00:00Z');
   const run = (event, params, when) => (

@@ -718,3 +718,13 @@ test('zmieniony układ kalendarza to błąd, a nie pusty wynik', () => {
   assert.equal(parse(calendar, emptyNext)().length, 27);
   assert.throws(parse(calendar, '<main></main>'), { code: 'INVALID_RESULT' });
 });
+
+test('fetch: do cache trafia tylko odczytana strona z tego serwisu (PLAN 8b)', async () => {
+  const http = fakeHttp();
+  await run(http);
+  const { url, options } = http.calls.find((call) => call.url === SLAM);
+  const { html } = pageOf('slam-plama');
+  assert.equal(options.cacheIf({ url, text: html }), true);
+  assert.equal(options.cacheIf({ url, text: '<!doctype html><html><body><p>Wystąpił krytyczny błąd.</p></body></html>' }), false);
+  assert.equal(options.cacheIf({ url: 'https://example.com/slam/', text: html }), false);
+});

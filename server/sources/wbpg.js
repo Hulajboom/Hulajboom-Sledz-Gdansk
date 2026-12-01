@@ -37,9 +37,17 @@ function isPageError(err) {
     || (err?.code === 'HTTP_STATUS' && !REFUSALS.has(err.upstreamStatus));
 }
 
-/** Pobiera stronę i sprawdza, czy przekierowanie nie doprowadziło do innej. */
-async function getPage(get, url, ttlMs, readUrl = (address) => address) {
-  const response = await get(url, ttlMs);
+/**
+ * Pobiera stronę i sprawdza, czy przekierowanie nie doprowadziło do innej. Do cache trafia tylko
+ * strona, którą `read` odczytuje bez błędu (np. bez komunikatu o błędzie krytycznym WordPressa).
+ */
+async function getPage(get, url, ttlMs, readUrl = (address) => address, read = () => {}) {
+  const isUsable = (response) => {
+    if (readUrl(response.url) !== url) return false;
+    read(response.text);
+    return true;
+  };
+  const response = await get(url, ttlMs, isUsable);
   if (readUrl(response.url) !== url) throw new LayoutError(`nieoczekiwane przekierowanie z ${new URL(url).pathname}`);
   return response.text;
 }
@@ -57,7 +65,7 @@ async function getPages(get, urls, { kind, ttlMs, readUrl, read }) {
   let failed = 0;
   for (const url of urls) {
     try {
-      const html = await getPage(get, url, ttlMs, readUrl);
+      const html = await getPage(get, url, ttlMs, readUrl, read);
       read(html);
       htmlByUrl[url] = html;
     } catch (err) {
@@ -142,7 +150,7 @@ export default {
     const get = createClient(ctx.http, ctx.clock);
     const listPages = await getListPages(get);
     const boxes = readBoxes(listPages);
-    const sitemap = await getPage(get, SITEMAP_URL, BRANCH_TTL_MS);
+    const sitemap = await getPage(get, SITEMAP_URL, BRANCH_TTL_MS, undefined, parseSitemap);
     const branchHtml = await getPages(get, parseSitemap(sitemap), {
       kind: 'filii', ttlMs: BRANCH_TTL_MS, readUrl: branchUrl, read: parseBranchPage,
     });

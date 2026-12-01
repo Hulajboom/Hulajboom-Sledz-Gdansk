@@ -185,8 +185,11 @@ async function getCalendar(http, url, month) {
 
 async function getPage(http, url) {
   try {
-    const response = await http.get(url, { accept: 'text/html', ttlMs: DETAIL_TTL_MS });
-    const sameHost = new URL(response.url).host === HOST;
+    const isSameHost = (address) => new URL(address).host === HOST;
+    // Strona, której nie umiemy odczytać, nie może wrócić z cache przy następnym pobraniu.
+    const cacheIf = (response) => isSameHost(response.url) && readPage(response.text, url) !== null;
+    const response = await http.get(url, { accept: 'text/html', ttlMs: DETAIL_TTL_MS, cacheIf });
+    const sameHost = isSameHost(response.url);
     return { url, html: sameHost ? response.text : null, temporary: false };
   } catch (err) {
     if (!PAGE_ERRORS.has(err?.code) || REFUSALS.has(err.upstreamStatus)) throw err;

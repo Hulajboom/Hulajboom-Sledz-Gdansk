@@ -3,9 +3,10 @@ import { execFile } from 'node:child_process';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
 import {
-  addDays, addMinutes, diffDays, isValidDate, isValidTime, localToMs, makeDate, minutesToTime, msToIso,
+  addDays, addMinutes, diffDays, isoTimeRange, isValidDate, isValidTime, localToMs, makeDate, minutesToTime, msToIso,
   parseIso, timeToMinutes, toIso, toLocal, today, weekday,
 } from '../server/core/time.js';
+import { machineRange, parsePolishDateTime } from '../server/core/polishDate.js';
 
 test('czas lokalny dostaje przesunięcie zimowe lub letnie', () => {
   assert.equal(toIso('2026-12-01', '18:00'), '2026-12-01T18:00:00+01:00');
@@ -59,6 +60,36 @@ test('parseIso czyta przesunięcia, a czas bez przesunięcia traktuje jako warsz
   for (const value of ['2026-12-01', '2026-02-31T10:00:00Z', '2026-12-01T25:00', '2026-03-29T02:30', '1 grudnia', null]) {
     assert.equal(parseIso(value), null, String(value));
   }
+});
+
+test('data z przedziałem godzin to nie strefa czasowa (także -12:00, która istnieje)', () => {
+  const now = new Date('2026-12-01T10:00:00Z');
+  const day = (start, end, dateEnd = '2026-12-07') => ({
+    start: `2026-12-07T${start}:00+01:00`, end: end && `${dateEnd}T${end}:00+01:00`, dateStart: '2026-12-07', dateEnd,
+  });
+  for (const [text, expected] of [
+    ['2026-12-07 15:00-17:00', day('15:00', '17:00')],
+    ['2026-12-07T10:00-12:00', day('10:00', '12:00')],
+    ['2026-12-07T10:00 - 12:00', day('10:00', '12:00')],
+    ['2026-12-07T22:00-01:00', { ...day('22:00', null), end: '2026-12-08T01:00:00+01:00', dateEnd: '2026-12-08' }],
+  ]) {
+    assert.deepEqual(parsePolishDateTime(text, { now }), expected, text);
+    assert.deepEqual(machineRange(text, null), expected, `machineRange ${text}`);
+    assert.equal(parseIso(text), null, `parseIso ${text}`);
+  }
+  assert.deepEqual(isoTimeRange('2026-12-07T10:00-12:00'), { date: '2026-12-07', from: '10:00', to: '12:00' });
+  for (const value of ['2026-02-30 10:00-12:00', '2026-12-07 25:00-26:00', '2026-12-07T10:00:00-05:00', null]) {
+    assert.equal(isoTimeRange(value), null, String(value));
+  }
+  // Niejasny zapis: ani strefa, ani przedział.
+  assert.deepEqual(parsePolishDateTime('2026-12-07T10:00-0500', { now }), {
+    start: null, end: null, dateStart: null, dateEnd: null,
+  });
+  // Poprawne zapisy ISO ze strefą działają jak dotąd.
+  for (const [text, start] of [
+    ['2026-12-07T10:00:00-05:00', '2026-12-07T16:00:00+01:00'], ['2026-12-07T10:00+01:00', '2026-12-07T10:00:00+01:00'],
+    ['2026-12-07T10:00:00Z', '2026-12-07T11:00:00+01:00'], ['2026-12-07 15:00', '2026-12-07T15:00:00+01:00'],
+  ]) assert.equal(parsePolishDateTime(text, { now }).start, start, text);
 });
 
 test('daty i godziny: dzień tygodnia, dodawanie, różnice', () => {

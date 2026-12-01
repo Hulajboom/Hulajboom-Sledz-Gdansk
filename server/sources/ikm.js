@@ -99,10 +99,14 @@ export default {
    */
   async fetch({ http, now }) {
     const list = await http.getText(LIST_URL);
+    const rows = parseList(list);
     const details = {};
-    for (const url of detailUrls(parseList(list), now)) {
+    for (const url of detailUrls(rows, now)) {
+      const { title } = rows.find((row) => row.url === url);
+      // Strona, której nie umiemy odczytać, nie może wrócić z cache przy następnym pobraniu.
+      const cacheIf = ({ text }) => parseDetail(text, { url, title, now }) !== null;
       try {
-        details[url] = await http.getText(url, { ttlMs: DETAIL_TTL_MS });
+        details[url] = await http.getText(url, { ttlMs: DETAIL_TTL_MS, cacheIf });
       } catch (err) {
         // Pipeline przerwał już to źródło, więc nie ma sensu go kończyć.
         if (err?.code === 'SOURCE_TIMEOUT') throw err;

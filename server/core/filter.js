@@ -1,7 +1,7 @@
 import { haversineKm, walkMinutes } from './geo.js';
 import { compareText, fold } from './text.js';
 import {
-  addDays, localToMs, MINUTE_MS, minutesToTime, parseIso, timeToMinutes, toLocal, today, weekday,
+  addDays, isPublicHoliday, localToMs, MINUTE_MS, minutesToTime, parseIso, timeToMinutes, toLocal, today, weekday,
 } from './time.js';
 
 /** Tylko do ukrywania wydarzeń bez godziny końca. Nigdy nie zapisujemy tego w danych. */
@@ -44,6 +44,8 @@ export function isFinished({ kind, start, end, dateStart, dateEnd }, now) {
 /**
  * Godziny otwarcia danego dnia w minutach od jego północy, razem z nocnymi godzinami
  * z poprzedniego dnia (piątek 20:00–02:00 daje w sobotę 0–120). Koniec może przekraczać 1440.
+ * W święto ustawowe (także ruchome i 24.12) tygodniowe godziny nie obowiązują, więc są
+ * nieznane: wynik jest pusty, a nocne godziny ze święta nie przechodzą na następny dzień.
  *
  * @param {import('./normalize.js').OpeningHours[] | null} openingHours
  * @param {string} date
@@ -51,8 +53,9 @@ export function isFinished({ kind, start, end, dateStart, dateEnd }, now) {
  */
 export function openIntervals(openingHours, date) {
   const day = weekday(date);
-  if (!openingHours || day === null) return [];
+  if (!openingHours || day === null || isPublicHoliday(date)) return [];
   const previousDay = (day + 6) % 7;
+  const previousIsHoliday = isPublicHoliday(addDays(date, -1));
 
   return openingHours.flatMap((hours) => {
     const start = timeToMinutes(hours.open);
@@ -61,7 +64,7 @@ export function openIntervals(openingHours, date) {
     const end = close < start ? close + DAY_MINUTES : close;
     if (hours.day === day) return [{ start, end }];
     const spill = end - DAY_MINUTES;
-    return hours.day === previousDay && spill > 0 ? [{ start: 0, end: spill }] : [];
+    return hours.day === previousDay && spill > 0 && !previousIsHoliday ? [{ start: 0, end: spill }] : [];
   }).sort((a, b) => a.start - b.start || a.end - b.end);
 }
 

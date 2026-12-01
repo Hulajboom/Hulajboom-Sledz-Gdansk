@@ -1,5 +1,7 @@
 import { fold } from './text.js';
-import { addDays, diffDays, makeDate, minutesToTime, msToIso, parseIso, toIso, toLocal, today, weekday } from './time.js';
+import {
+  addDays, diffDays, isoTimeRange, makeDate, minutesToTime, msToIso, parseIso, toIso, toLocal, today, weekday,
+} from './time.js';
 
 /** Data bez roku, która minęła więcej dni temu, oznacza przyszły rok. */
 const RECENT_PAST_DAYS = 60;
@@ -75,6 +77,11 @@ const empty = () => ({ start: null, end: null, dateStart: null, dateEnd: null })
  */
 export function parsePolishDateTime(text, { now } = {}) {
   if (typeof text !== 'string' || !text.trim() || text.length > 500) return empty();
+  // „2026-12-07 15:00-17:00” to data i przedział godzin, a nie godzina ze strefą -17:00.
+  const range = isoTimeRange(text);
+  if (range) return parsePolishDateTime(`${range.date}, ${range.from}-${range.to}`);
+  // Ujemna strefa bez dwukropka i sekund („10:00-0500”) nie jest ani chwilą, ani przedziałem.
+  if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}-\d{4}$/i.test(text.trim())) return empty();
   const isoMs = parseIso(text);
   if (isoMs !== null) return machineRange(text, null);
 
@@ -100,6 +107,10 @@ export function parsePolishDateTime(text, { now } = {}) {
  * @param {unknown} endValue
  */
 export function machineRange(startValue, endValue) {
+  const range = isoTimeRange(startValue);
+  if (range && (endValue === null || endValue === undefined)) {
+    return parsePolishDateTime(`${range.date}, ${range.from}-${range.to}`);
+  }
   const start = machineValue(startValue);
   const end = machineValue(endValue);
   if (!start) return empty();

@@ -55,7 +55,8 @@ function isSlowDown(err) {
 /**
  * @param {import('../../core/http.js').Http} http
  * @param {() => number} [clock] milisekundy; domyślnie zegar monotoniczny
- * @returns {(url: string, ttlMs: number) => Promise<import('../../core/http.js').HttpResponse>}
+ * @returns {(url: string, ttlMs: number, cacheIf?: (response: import('../../core/http.js').HttpResponse) => boolean)
+ *   => Promise<import('../../core/http.js').HttpResponse>} `cacheIf` jak w `core/http.js`
  */
 export function createClient(http, clock = () => performance.now()) {
   const startedAt = clock();
@@ -69,7 +70,7 @@ export function createClient(http, clock = () => performance.now()) {
     return stopped;
   };
 
-  return async function get(url, ttlMs) {
+  return async function get(url, ttlMs, cacheIf) {
     if (stopped) throw stopped;
     if (clock() - startedAt >= TIME_BUDGET_MS) {
       throw stop(`bo minęło ${TIME_BUDGET_MS / 60_000} min, a strona odpowiada zbyt wolno`);
@@ -84,7 +85,7 @@ export function createClient(http, clock = () => performance.now()) {
     };
 
     try {
-      const response = await http.get(url, { ttlMs, ...REQUEST_OPTIONS, onAttempt });
+      const response = await http.get(url, { ttlMs, ...REQUEST_OPTIONS, onAttempt, ...(cacheIf && { cacheIf }) });
       if (sent > 0) failedInRow = 0;
       return response;
     } catch (err) {

@@ -101,6 +101,33 @@ test('zakończone wydarzenia znikają przy odczycie, ale zostają w pliku', asyn
   assert.match(await readFile(file, 'utf8'), /"id": "1"/);
 });
 
+test('godziny otwarcia starsze niż 3 dni są przy odczycie nieznane, ale zostają w pliku (PLAN 8b)', async (t) => {
+  const { file, store } = await setup(t);
+  const hours = [{ day: 1, open: '10:00', close: '18:00' }];
+  const place = activityOf('filia', { kind: 'place', dateStart: null, openingHours: hours });
+  const exhibition = activityOf('wystawa', { dateStart: '2026-12-01', dateEnd: '2027-01-31', openingHours: hours });
+  // Źródło pobrało się 1.12 o 10:00 UTC (fetchedAt z makeActivity), a potem tylko błędy.
+  await store.applyResults([success('a', [place, exhibition])], { now });
+  await store.applyResults([failure('a')], { now: later });
+
+  const hoursAt = (when) => Object.fromEntries(store.getActivities(when).map(({ id, openingHours }) => [id, openingHours]));
+  const threeDays = new Date(now.getTime() + 3 * 24 * 3600_000);
+  assert.deepEqual(hoursAt(threeDays), { filia: hours, wystawa: hours }, 'dokładnie 3 dni to jeszcze aktualne');
+  assert.deepEqual(hoursAt(new Date(threeDays.getTime() + 1)), { filia: null, wystawa: null });
+  assert.equal((await readJson(file)).data.sources.a.activities[0].openingHours.length, 1, 'plik się nie zmienia');
+
+  // Nowe udane pobranie przywraca godziny.
+  const fresh = (record) => ({ ...record, source: { ...record.source, fetchedAt: '2026-12-05T11:00:00+01:00' } });
+  await store.applyResults([success('a', [fresh(place), fresh(exhibition)])], { now: new Date('2026-12-05T10:00:00Z') });
+  assert.deepEqual(hoursAt(new Date('2026-12-05T12:00:00Z')), { filia: hours, wystawa: hours });
+
+  // Bez daty pobrania nie wiadomo, czy godziny są aktualne.
+  const unknown = createStore({ logger: silentLogger });
+  const noDate = { ...place, source: { ...place.source, fetchedAt: null } };
+  await unknown.applyResults([success('b', [noDate])], { now });
+  assert.equal(unknown.getActivities(now)[0].openingHours, null);
+});
+
 test('uszkodzonego albo nieobsługiwanego pliku nie wczytuje i nie nadpisuje pustymi danymi', async (t) => {
   const { dir, file } = await setup(t);
   const valid = {
