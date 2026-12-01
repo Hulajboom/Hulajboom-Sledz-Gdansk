@@ -20,7 +20,7 @@ const LOCALES = { pl: 'pl-PL', uk: 'uk-UA', en: 'en-GB' };
 
 export const messages = {
   pl: {
-    'app.name': 'Gdańsk na dziś',
+    'app.name': 'Śledź Gdańsk',
     'app.skip': 'Przejdź do treści',
     'app.newTab': '(otwiera się w nowej karcie)',
     'lang.label': 'Język',
@@ -321,7 +321,7 @@ export const messages = {
   },
 
   uk: {
-    'app.name': 'Gdańsk na dziś',
+    'app.name': 'Śledź Gdańsk',
     'app.skip': 'Перейти до вмісту',
     'app.newTab': '(відкриється в новій вкладці)',
     'lang.label': 'Мова',
@@ -622,7 +622,7 @@ export const messages = {
   },
 
   en: {
-    'app.name': 'Gdańsk na dziś',
+    'app.name': 'Śledź Gdańsk',
     'app.skip': 'Skip to content',
     'app.newTab': '(opens in a new tab)',
     'lang.label': 'Language',

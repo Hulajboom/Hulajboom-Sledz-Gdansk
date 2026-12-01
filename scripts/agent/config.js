@@ -1,6 +1,6 @@
 export const ENABLE_PLAN_TOOLS = false;
 
-const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Gdańsk na dziś”. Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku.
+const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Śledź Gdańsk”. Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku.
 
 Zasady:
 - Podawaj wyłącznie fakty zwrócone przez narzędzia. Nie wymyślaj cen, godzin, adresów, dostępności ani innych informacji.
@@ -136,7 +136,7 @@ export function getEnabledToolDefinitions() {
 /** Payload zgodny z polami Create agent i Update agent z API ElevenLabs. */
 export function buildAgentPayload(toolIds) {
   return {
-    name: 'Gdańsk na dziś',
+    name: 'Śledź Gdańsk',
     conversation_config: {
       agent: {
         language: 'pl',
@@ -155,9 +155,11 @@ export function buildAgentPayload(toolIds) {
           },
         },
       },
+      // API wymaga `overrides` w każdym języku (422 bez tego pola). Pierwsza wiadomość w języku
+      // rozmówcy: https://elevenlabs.io/docs/eleven-agents/customization/voice/customization/language
       language_presets: {
-        uk: {},
-        en: {},
+        uk: { overrides: { agent: { first_message: 'Звідки ви вирушаєте і скільки маєте вільного часу?' } } },
+        en: { overrides: { agent: { first_message: 'Where are you starting from and how much free time do you have?' } } },
       },
     },
     platform_settings: {

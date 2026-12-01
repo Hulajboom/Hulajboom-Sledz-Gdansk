@@ -1,0 +1,3550 @@
+{
+  "schemaVersion": 1,
+  "savedAt": "2026-12-01T18:23:08+01:00",
+  "sources": {
+    "gak": {
+      "status": {
+        "id": "gak",
+        "name": "Gdański Archipelag Kultury",
+        "homepage": "https://gak.gda.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-01T18:23:08+01:00",
+        "lastAttempt": "2026-12-01T18:23:08+01:00",
+        "count": 45,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "0c22b86ce22453c0d29b",
+          "kind": "event",
+          "title": "Otwarte Spotkania Cyrkowe 2026",
+          "description": "Jak oni to robią, że piłki same wpadają im do rąk? Dlaczego tańczą z piłkami w skarpetkach? Czy te ażurowe krążki, które wyglądają jak czakramy księżnej Xeny, naprawdę są rekwizytami cyrkowymi? Jak klauni potrafią tak błyskawicznie zmieniać mimikę?",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-02T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-02",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "ul. Dworska 29a, Brzeźno",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e083c818da1232acc544",
+          "kind": "event",
+          "title": "Otwarte Spotkania Cyrkowe 2026",
+          "description": "Jak oni to robią, że piłki same wpadają im do rąk? Dlaczego tańczą z piłkami w skarpetkach? Czy te ażurowe krążki, które wyglądają jak czakramy księżnej Xeny, naprawdę są rekwizytami cyrkowymi? Jak klauni potrafią tak błyskawicznie zmieniać mimikę?",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-09T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "ul. Dworska 29a, Brzeźno",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "405a9edbdb71cb041cfc",
+          "kind": "event",
+          "title": "Otwarte Spotkania Cyrkowe 2026",
+          "description": "Jak oni to robią, że piłki same wpadają im do rąk? Dlaczego tańczą z piłkami w skarpetkach? Czy te ażurowe krążki, które wyglądają jak czakramy księżnej Xeny, naprawdę są rekwizytami cyrkowymi? Jak klauni potrafią tak błyskawicznie zmieniać mimikę?",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-16T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "ul. Dworska 29a, Brzeźno",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e54ca519e90ffd395f57",
+          "kind": "event",
+          "title": "Seniorki, seniorzy do dzieła!",
+          "description": "Droga Seniorko i drogi Seniorze, spotkajmy się na warsztatach i wydarzeniach – wygodnie, blisko domu, wśród innych pełnych pasji rówieśniczek i rówieśników. Proponujemy udział w bezpłatnych warsztatach kreatywnych, które odbywają się w naszych 7 domach kultury w 6 dzielnicach Gdańska.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-15T12:00:00+01:00",
+          "end": "2026-12-15T14:00:00+01:00",
+          "dateStart": "2026-12-15",
+          "dateEnd": "2026-12-15",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/seniorki-seniory-do-dziela/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "92d172b1aa21e1d5fc47",
+          "kind": "event",
+          "title": "Mistrzowie ilustracji na Oruni | spotkania, warsztaty, wystawy",
+          "description": "Ilustracje, które znamy z dzieciństwa, zostają z nami na długo. To one nadawały kształt ulubionym bohaterom, otwierały drzwi do niezwykłych światów i sprawiały, że do niektórych książek chcieliśmy wracać bez końca.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie",
+            "warsztat",
+            "wystawa"
+          ],
+          "start": "2026-12-12T11:00:00+01:00",
+          "end": "2026-12-12T12:00:00+01:00",
+          "dateStart": "2026-12-12",
+          "dateEnd": "2026-12-12",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "Park Oruński, Nowiny 2B",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f5be6d7b77078d0437f0",
+          "kind": "event",
+          "title": "Mistrzowie ilustracji na Oruni | spotkania, warsztaty, wystawy",
+          "description": "Ilustracje, które znamy z dzieciństwa, zostają z nami na długo. To one nadawały kształt ulubionym bohaterom, otwierały drzwi do niezwykłych światów i sprawiały, że do niektórych książek chcieliśmy wracać bez końca.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie",
+            "warsztat",
+            "wystawa"
+          ],
+          "start": "2026-12-12T12:30:00+01:00",
+          "end": "2026-12-12T14:00:00+01:00",
+          "dateStart": "2026-12-12",
+          "dateEnd": "2026-12-12",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "Park Oruński, Nowiny 2B",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b1a14731eea95c46025b",
+          "kind": "event",
+          "title": "Tuwim. Zróbmy razem bajkę | warsztaty familijne",
+          "description": "Przyjdź na warsztaty i zrób go razem z nami. Sięgniemy po znane wiersze Juliana Tuwima dla dzieci i sprawdzimy, co się wydarzy, kiedy zamienimy je w teatralną zabawę. Zróbmy razem bajkę.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-01T17:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-01",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "Zaspa Młyniec, ul. Pilotów 11",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ebb50853381b9ccd84e7",
+          "kind": "event",
+          "title": "Tuwim. Zróbmy razem bajkę | warsztaty familijne",
+          "description": "Przyjdź na warsztaty i zrób go razem z nami. Sięgniemy po znane wiersze Juliana Tuwima dla dzieci i sprawdzimy, co się wydarzy, kiedy zamienimy je w teatralną zabawę. Zróbmy razem bajkę.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-08T17:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": "Zaspa Młyniec, ul. Pilotów 11",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "0df3da28faa2f6431081",
+          "kind": "event",
+          "title": "Kultura Łączy | warsztaty i spotkania dla osób z doświadczeniem migracji",
+          "description": "Kultura Łączy to cykl bezpłatnych warsztatów i spotkań dla osób z doświadczeniem migracji, które mieszkają w Gdańsku i chcą lepiej poznać miasto, język polski oraz innych mieszkańców i mieszkanki. Program kierujemy zarówno do osób dorosłych, jak i do młodzieży.",
+          "category": "warsztaty",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-05T10:00:00+01:00",
+          "end": "2026-12-05T13:00:00+01:00",
+          "dateStart": "2026-12-05",
+          "dateEnd": "2026-12-05",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "a88e307a6cbfd9f65ec5",
+          "kind": "event",
+          "title": "Kultura Łączy | warsztaty i spotkania dla osób z doświadczeniem migracji",
+          "description": "Kultura Łączy to cykl bezpłatnych warsztatów i spotkań dla osób z doświadczeniem migracji, które mieszkają w Gdańsku i chcą lepiej poznać miasto, język polski oraz innych mieszkańców i mieszkanki. Program kierujemy zarówno do osób dorosłych, jak i do młodzieży.",
+          "category": "warsztaty",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-06T10:00:00+01:00",
+          "end": "2026-12-06T13:00:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Gama",
+          "address": "ul. Uczniowska 10, Gdańsk Letnica",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "947d57c6f39a5ee47b48",
+          "kind": "event",
+          "title": "Kultura Łączy | warsztaty i spotkania dla osób z doświadczeniem migracji",
+          "description": "Kultura Łączy to cykl bezpłatnych warsztatów i spotkań dla osób z doświadczeniem migracji, które mieszkają w Gdańsku i chcą lepiej poznać miasto, język polski oraz innych mieszkańców i mieszkanki. Program kierujemy zarówno do osób dorosłych, jak i do młodzieży.",
+          "category": "warsztaty",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-06T13:00:00+01:00",
+          "end": "2026-12-06T15:00:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Gama",
+          "address": "ul. Uczniowska 10, Gdańsk Letnica",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "8fa7bd924e642e3f3646",
+          "kind": "event",
+          "title": "Obecność miejsca: Orunia. Między wspomnieniem a przyszłością | wystawa fotografii Wojciecha Szulca",
+          "description": "Jak wygląda Orunia oczami osób, które mieszkają tu od lat? Co zmienia się w dzielnicy? Jakie historie warto zachować, zanim znikną miejsca, z którymi są związane?",
+          "category": "wystawa",
+          "tags": [
+            "wystawa"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-11-24",
+          "dateEnd": "2027-01-29",
+          "openingHours": [
+            {
+              "day": 1,
+              "open": "12:00",
+              "close": "20:00"
+            },
+            {
+              "day": 2,
+              "open": "12:00",
+              "close": "20:00"
+            },
+            {
+              "day": 3,
+              "open": "12:00",
+              "close": "20:00"
+            },
+            {
+              "day": 4,
+              "open": "12:00",
+              "close": "20:00"
+            },
+            {
+              "day": 5,
+              "open": "12:00",
+              "close": "20:00"
+            }
+          ],
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "ul. Dworcowa 9, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, bez zapisów"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": false,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/obecnosc-miejsca-orunia-miedzy-wspomnieniem-a-przyszloscia-wystawa-fotografii-wojciecha-szulca/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/obecnosc-miejsca-orunia-miedzy-wspomnieniem-a-przyszloscia-wystawa-fotografii-wojciecha-szulca/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f0973a30cb653a6f8a7c",
+          "kind": "event",
+          "title": "Łąka siedmiu kolorów | 50 lat haftem malowane",
+          "description": "Siedem kolorów, bogactwo wzorów i pięćdziesiąt lat wspólnej pasji do haftowania. Wystawa „Łąka siedmiu kolorów” przybliża różnorodność haftu kaszubskiego i kociewskiego oraz twórczość kobiet, które od pół wieku pielęgnują i rozwijają tradycję regionalnego rękodzieła.",
+          "category": "wystawa",
+          "tags": [
+            "wystawa"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-11-26",
+          "dateEnd": "2027-02-28",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "ul. Dworcowa 9, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, bez zapisów"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/laka-siedmiu-kolorow-50-lat-haftem-malowane/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "78f3497269500999c7b4",
+          "kind": "event",
+          "title": "„Bursztyn przynosi szczęście, ale…” – spektakl familijny | Archipelag Młodego Widza",
+          "description": "Tym razem Archipelag Młodego Widza zabiera nas w świat lokalnych opowieści, tradycji i pomorskiego dziedzictwa.",
+          "category": "teatr",
+          "tags": [
+            "teatr"
+          ],
+          "start": "2026-12-01T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-01",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "Orunia, Dworcowa 9",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 10,
+            "max": 10,
+            "currency": "PLN",
+            "raw": "wstęp: bilety 10 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/bursztyn-przynosi-szczescie-ale-spektakl-familijny-archipelag-mlodego-widza-3/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "af9c808e2f36cac824b2",
+          "kind": "event",
+          "title": "grupa TworzyMy | grudniowe spotkania",
+          "description": "Lubisz rękodzieło i wspólne tworzenie? Dołącz do grupy TworzyMY, która spotyka się we wtorki w Gamie GAK.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-08T12:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Gama",
+          "address": "ul. Starowiejska 15/16, Gdańsk Letnica",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "52ef3e50c6f6ddd2e949",
+          "kind": "event",
+          "title": "grupa TworzyMy | grudniowe spotkania",
+          "description": "Lubisz rękodzieło i wspólne tworzenie? Dołącz do grupy TworzyMY, która spotyka się we wtorki w Gamie GAK.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-15T12:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Gama",
+          "address": "ul. Starowiejska 15/16, Gdańsk Letnica",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "6b77b0a8427379b4483d",
+          "kind": "event",
+          "title": "Gwiazda betlejemska z krepiny | warsztaty rękodzieła",
+          "description": "Gwiazda betlejemska z krepiny? Czemu nie! Tym razem zamiast kupować świąteczne dekoracje, zrobimy je sami. Podczas warsztatów rękodzieła w Scenie Muzycznej GAK stworzymy kolorowe kwiaty, które mogą ozdobić dom lub stać się prezentem dla bliskiej osoby.",
+          "category": "rekodzielo",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-02T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-02",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Scena Muzyczna",
+          "address": "ul. Nowiny 2B, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, bez zapisów"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/gwiazda-betlejemska-z-krepiny-warsztaty-rekodziela/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/gwiazda-betlejemska-z-krepiny-warsztaty-rekodziela/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d1005b70a7ed62628926",
+          "kind": "event",
+          "title": "Spotkania komiksowe w Gamie",
+          "description": "Czy komiks to tylko prosta rozrywka, czy może pełnoprawna sztuka łącząca literaturę z obrazem?",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-04T18:00:00+01:00",
+          "end": "2026-12-04T20:00:00+01:00",
+          "dateStart": "2026-12-04",
+          "dateEnd": "2026-12-04",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Gama",
+          "address": "ul. Starowiejska 15/16, Gdańsk Letnica",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/spotkania-komiksowe-w-gamie/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/spotkania-komiksowe-w-gamie/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "7a609d31140a7a3024fe",
+          "kind": "event",
+          "title": "Weekend Mikołajkowy w Windzie",
+          "description": "W programie znajdą się pokazy filmów dla najmłodszych, familijny spektakl „Danka złodziejka świąt” Teatru Barnaby oraz wspólne dekorowanie pierników.",
+          "category": "film",
+          "tags": [
+            "kino"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-04",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Winda",
+          "address": "ul. Racławicka 17, Gdańsk Wrzeszcz Dolny",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": 0,
+            "max": 15,
+            "currency": "PLN",
+            "raw": "wstęp: 0–15 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodziny",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/weekend-mikolajkowy-w-windzie/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b024ef2b2a70ec2ffb55",
+          "kind": "event",
+          "title": "Piątki z Klasyką | cykl koncertów",
+          "description": "Do projektu „Muzyka niejedno ma imię” dołącza nowy cykl koncertów – „Piątki z Klasyką”.",
+          "category": "muzyka",
+          "tags": [
+            "muzyka"
+          ],
+          "start": "2026-12-04T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-04",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Scena Muzyczna",
+          "address": "ul. Nowiny 2b, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": false,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/piatki-z-klasyka-cykl-koncertow/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/piatki-z-klasyka-cykl-koncertow/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "bdce5534457542291bb6",
+          "kind": "event",
+          "title": "Slam w Blokowisku | Koniec!",
+          "description": "Ostatni w tym roku Slam w Blokowisku odbędzie się pod hasłem „koniec”. Koniec czego? A może kogo? O tym zdecydują osoby, które staną do poetyckiego pojedynku. Do wygrania jest 500 zł!",
+          "category": "inne",
+          "tags": [
+            "literatura"
+          ],
+          "start": "2026-12-05T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/slam-w-blokowisku-koniec/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/slam-w-blokowisku-koniec/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "117d07aa606f52a3f525",
+          "kind": "event",
+          "title": "„Danka złodziejka świąt” | Teatr Barnaby | spektakl familijny",
+          "description": "Kto odpowiada za brak śniegu zimą albo za pochmurne i deszczowe lato? Odpowiedź poznacie podczas spektaklu „Danka złodziejka świąt” Teatru Barnaby!",
+          "category": "teatr",
+          "tags": [
+            "teatr"
+          ],
+          "start": "2026-12-06T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Winda",
+          "address": "ul. Racławicka 17, Wrzeszcz Dolny",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 10,
+            "max": 10,
+            "currency": "PLN",
+            "raw": "wstęp: bilety 10 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "58c284d6f4d2546cba80",
+          "kind": "event",
+          "title": "„Danka złodziejka świąt” | Teatr Barnaby | spektakl familijny",
+          "description": "Kto odpowiada za brak śniegu zimą albo za pochmurne i deszczowe lato? Odpowiedź poznacie podczas spektaklu „Danka złodziejka świąt” Teatru Barnaby!",
+          "category": "teatr",
+          "tags": [
+            "teatr"
+          ],
+          "start": "2026-12-06T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Dom Sztuki",
+          "address": "ul. Stryjewskiego 25, Stogi",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 10,
+            "max": 10,
+            "currency": "PLN",
+            "raw": "wstęp: bilety 10 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny-2/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "738e1d83a5995ce70eae",
+          "kind": "event",
+          "title": "Twórczy stół | spotkania dla dzieci z Ukrainy i Białorusi",
+          "description": "Twórczy stół to sąsiedzkie spotkania dla dzieci z Ukrainy i Białorusi, które mieszkają we Wrzeszczu Dolnym.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-07T15:00:00+01:00",
+          "end": "2026-12-07T17:00:00+01:00",
+          "dateStart": "2026-12-07",
+          "dateEnd": "2026-12-07",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Winda",
+          "address": "ul. Racławicka 17, Gdańsk-Wrzeszcz",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "5d8ed7d7f5f7c27c325d",
+          "kind": "event",
+          "title": "Twórczy stół | spotkania dla dzieci z Ukrainy i Białorusi",
+          "description": "Twórczy stół to sąsiedzkie spotkania dla dzieci z Ukrainy i Białorusi, które mieszkają we Wrzeszczu Dolnym.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-14T15:00:00+01:00",
+          "end": "2026-12-14T17:00:00+01:00",
+          "dateStart": "2026-12-14",
+          "dateEnd": "2026-12-14",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Winda",
+          "address": "ul. Racławicka 17, Gdańsk-Wrzeszcz",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "78e78f50df2ea5e9cd5b",
+          "kind": "event",
+          "title": "Teatr w Blokowisku | wspólnotowe czytanie Harry’ego Pottera w grudniu",
+          "description": "Kontynuujemy wspólne czytanie pierwszego tomu przygód Harry’ego Pottera autorstwa J.K. Rowling. Podczas spotkań w Plamie GAK wspólnie czytamy książkę „Harry Potter i Kamień Filozoficzny”. Nie trzeba znać tej historii ani brać udziału w poprzednich spotkaniach.",
+          "category": "teatr",
+          "tags": [
+            "literatura"
+          ],
+          "start": "2026-12-07T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9b71ed6865c4d3b42979",
+          "kind": "event",
+          "title": "Teatr w Blokowisku | wspólnotowe czytanie Harry’ego Pottera w grudniu",
+          "description": "Kontynuujemy wspólne czytanie pierwszego tomu przygód Harry’ego Pottera autorstwa J.K. Rowling. Podczas spotkań w Plamie GAK wspólnie czytamy książkę „Harry Potter i Kamień Filozoficzny”. Nie trzeba znać tej historii ani brać udziału w poprzednich spotkaniach.",
+          "category": "teatr",
+          "tags": [
+            "literatura"
+          ],
+          "start": "2026-12-21T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-21",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "65316dc94d343ce98a42",
+          "kind": "event",
+          "title": "Malowanie bombek | warsztaty familijne",
+          "description": "Zapraszamy na rodzinne warsztaty świąteczne w GAK Scenie Muzycznej. Podczas spotkania wspólnie pomalujemy bombki, które ozdobią choinkę lub staną się wyjątkowym prezentem.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-07T17:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Scena Muzyczna",
+          "address": "ul. Nowiny 2B, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/malowanie-bombek-warsztaty-familijne/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/malowanie-bombek-warsztaty-familijne/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "80762938d1211c7f2ca9",
+          "kind": "event",
+          "title": "Spotkania Wileńskie | rozmowa z Akviliną Cicėnaitė",
+          "description": "Emigracja, tęsknota za domem i życie między dwiema kulturami to główne tematy powieści „Słownik języka angielskiego” Akviliny Cicėnaitė. Rozmową o książce litewskiej pisarki w Domu Literatury rozpoczynamy nowy cykl „Spotkania Wileńskie”.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-08T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Dom Literatury",
+          "address": "ul. Długa 35, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": false,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/spotkania-wilenskie-rozmowa-z-akvilina-cicenaite/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/spotkania-wilenskie-rozmowa-z-akvilina-cicenaite/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9dcd6ad30675f747ee55",
+          "kind": "event",
+          "title": "Peligro mortal | wystawa Mileny Krasnopiórko",
+          "description": "Poczucie niebezpieczeństwa często pojawia się wcześniej niż pewność, że naprawdę coś nam grozi. Rodzi się wtedy napięcie między tym, co już się dzieje, a tym, co dopiero może się wydarzyć. Instynkt podpowiada ostrożność, ale ciekawość często okazuje się silniejsza.",
+          "category": "wystawa",
+          "tags": [
+            "wystawa"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-10",
+          "dateEnd": "2027-02-26",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/peligro-mortal-wystawa-mileny-krasnopiorko/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/peligro-mortal-wystawa-mileny-krasnopiorko/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9822fbc4084dad970a2c",
+          "kind": "event",
+          "title": "Czuli na przyrodę | sąsiedzka grupa ekologiczna",
+          "description": "„Czuli na przyrodę” to sąsiedzka grupa ekologiczna działająca w Plamie GAK. Podczas spotkań rozmawiamy o przyrodzie Zaspy, dzielimy się wiedzą i wspólnie planujemy działania, które pomagają dbać o lokalną florę i faunę.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-10T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-10",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/czuli-na-przyrode-sasiedzka-grupa-ekologiczna-6/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/czuli-na-przyrode-sasiedzka-grupa-ekologiczna-6/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f576678189951858efc2",
+          "kind": "event",
+          "title": "Klub Filmowy Kosmos | jesień 2026",
+          "description": "Klub Filmowy Kosmos to cykl seansów z długą tradycją, nawiązujący do słynnego kina Kosmos, które działało kiedyś na Oruni.",
+          "category": "film",
+          "tags": [
+            "kino"
+          ],
+          "start": "2026-12-11T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Scena Muzyczna",
+          "address": "ul. Nowiny 2B, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 10,
+            "max": 10,
+            "currency": "PLN",
+            "raw": "wstęp: 10 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": false,
+            "elevator": false,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/klub-filmowy-kosmos-jesien-2026/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/klub-filmowy-kosmos-jesien-2026/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "8228a8fff595c2d13843",
+          "kind": "event",
+          "title": "Dekorowanie pierników | świąteczne spotkanie w Stacji Orunia",
+          "description": "Pierniki najlepiej smakują w dobrym towarzystwie! A zanim je zjemy, możemy je wspólnie udekorować.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-11T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "ul. Dworcowa 9, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/dekorowanie-piernikow-swiateczne-spotkanie-w-stacji-orunia/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "c8bd751ccec8070b883c",
+          "kind": "event",
+          "title": "Taniec Country | potańcówka w klimacie świątecznym",
+          "description": "Taniec liniowy, czyli line dance, to styl tańca, w którym osoby ustawione w rzędach wykonują ten sam układ kroków w rytm muzyki. Nie trzeba mieć partnera ani partnerki. Choć taniec liniowy kojarzy się przede wszystkim z muzyką country, można go tańczyć również do innych gatunków muzycznych.",
+          "category": "sport_ruch",
+          "tags": [
+            "taniec"
+          ],
+          "start": "2026-12-11T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "ul. Dworcowa 9, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, bez zapisów"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/taniec-country-potancowka-w-klimacie-swiatecznym/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "bf934708908db5becd72",
+          "kind": "event",
+          "title": "Mafia w Plamie | wieczór dedukcji i podejrzeń",
+          "description": "Lubisz gry towarzyskie, w których liczy się przebiegłość, uważność i umiejętność czytania innych? Zapraszamy na ponowne spotkanie z kultową grą „Mafia” – emocjonującą rozgrywką opartą na dedukcji i obserwowaniu innych osób.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-11T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/mafia-w-plamie-wieczor-dedukcji-i-podejrzen-5/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/mafia-w-plamie-wieczor-dedukcji-i-podejrzen-5/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "63485a06302cab517204",
+          "kind": "event",
+          "title": "Dziecięcy Archipelag Dźwięków | cykl koncertów rodzinnych",
+          "description": "Dziecięcy Archipelag Dźwięków to koncerty dla dzieci w wieku 4–8 lat i ich opiekunów. Każde spotkanie otwiera inny muzyczny świat: raz będą to piosenki z polskich bajek, innym razem dźwięki z różnych stron świata, jazz albo melodie świąteczne.",
+          "category": "muzyka",
+          "tags": [
+            "muzyka"
+          ],
+          "start": "2026-12-12T12:00:00+01:00",
+          "end": "2026-12-12T13:00:00+01:00",
+          "dateStart": "2026-12-12",
+          "dateEnd": "2026-12-12",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Projektornia",
+          "address": "ul. Dworska 29A, Gdańsk-Brzeźno",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 30,
+            "max": 30,
+            "currency": "PLN",
+            "raw": "wstęp: 30 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/dzieciecy-archipelag-dzwiekow-cykl-koncertow-rodzinnych/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9b18dde8740ae621ab52",
+          "kind": "event",
+          "title": "Rozświetl święta | warsztaty kreatywne z Evioont",
+          "description": "Zapraszamy na świąteczne warsztaty tworzenia świec sojowych i dekoracji, które poprowadzi Ewa Brzeska-Winkel z marki Evioont. Podczas warsztatów wykonacie własną świecę sojową. Wybierzecie zapach i ozdobicie ją według własnego pomysłu. W drugiej części pomalujecie świąteczne odlewy gipsowe.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-13T12:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Kurort Stara Wędzarnia",
+          "address": "ul. Nadwiślańska 79, Wyspa Sobieszewska",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": true,
+            "elevator": null,
+            "accessibleToilet": false,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/rozswietl-swieta-warsztaty-kreatywne-z-evioont/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/rozswietl-swieta-warsztaty-kreatywne-z-evioont/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "88e4f6140e9a87007ef1",
+          "kind": "event",
+          "title": "Gry w Plamie | wieczory z planszówkami",
+          "description": "Możesz przyjść samodzielnie, z rodziną albo ze znajomymi. Zasady tłumaczymy na miejscu.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-14T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-14",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "rodziny",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "3023840d2a7552296fdf",
+          "kind": "event",
+          "title": "Gry w Plamie | wieczory z planszówkami",
+          "description": "Możesz przyjść samodzielnie, z rodziną albo ze znajomymi. Zasady tłumaczymy na miejscu.",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie",
+            "warsztat"
+          ],
+          "start": "2026-12-28T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-28",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "rodziny",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "4f4bc3988426c5f68588",
+          "kind": "event",
+          "title": "Kartki świąteczne | warsztaty dla każdego",
+          "description": "Własnoręcznie przygotowana kartka to miły sposób na przekazanie świątecznych życzeń. Zapraszamy na warsztaty, podczas których stworzymy kartki dla bliskich.",
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-14T17:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-14",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Scena Muzyczna",
+          "address": "ul. Nowiny 2B, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, bez zapisów"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "rodziny",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/kartki-swiateczne-warsztaty-familijne/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/kartki-swiateczne-warsztaty-familijne/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d7b4714da043e922ee43",
+          "kind": "event",
+          "title": "Meksyk i Kostaryka: od Día de los Muertos po tropikalną dżunglę | spotkanie podróżnicze",
+          "description": "Jak zaplanować podróż do Ameryki Środkowej na własną rękę? Co warto zobaczyć, czego spróbować i jak przygotować się do wyprawy?",
+          "category": "spotkania",
+          "tags": [
+            "spotkanie"
+          ],
+          "start": "2026-12-15T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "ul. Pilotów 11, Gdańsk Zaspa",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/meksyk-i-kostaryka-od-dia-de-los-muertos-po-tropikalna-dzungle-spotkanie-podroznicze/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/meksyk-i-kostaryka-od-dia-de-los-muertos-po-tropikalna-dzungle-spotkanie-podroznicze/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "99b360e0cf7e95906b8e",
+          "kind": "event",
+          "title": "Choinkowe zawieszki | warsztat rękodzieła",
+          "description": "Zapraszamy na świąteczne warsztaty rękodzieła w GAK Scenie Muzycznej. Podczas spotkania wykonacie własne zawieszki na choinkę z cienkiej blaszki aluminiowej.",
+          "category": "rekodzielo",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-16T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Scena Muzyczna",
+          "address": "ul. Nowiny 2B, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "dzieci",
+            "rodziny",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/choinkowe-zawieszki-warsztat-rekodziela/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/choinkowe-zawieszki-warsztat-rekodziela/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "28965d795bed83408eb4",
+          "kind": "event",
+          "title": "Haft na drewnie | zabawka na choinkę",
+          "description": "A gdyby tak wyhaftować własną ozdobę choinkową? Zamiast tradycyjnej tkaniny wykorzystamy drewnianą bazę, na której za pomocą nici stworzymy świąteczny wzór.",
+          "category": "rekodzielo",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-18T17:30:00+01:00",
+          "end": "2026-12-18T19:00:00+01:00",
+          "dateStart": "2026-12-18",
+          "dateEnd": "2026-12-18",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "ul. Dworcowa 9, Gdańsk Orunia",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp: bezpłatny, zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorośli",
+            "młodzież",
+            "seniorzy"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/haft-na-drewnie-zabawka-na-choinke/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "01b4041226ac56a825c3",
+          "kind": "event",
+          "title": "„Skorupka” – spektakl dla dzieci | Archipelag Młodego Widza",
+          "description": "Tym razem Archipelag Młodego Widza pokazuje, że prawdziwa siła rodzi się z akceptacji siebie i swoich różnic.",
+          "category": "teatr",
+          "tags": [
+            "teatr"
+          ],
+          "start": "2026-12-19T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-19",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Stacja Orunia",
+          "address": "Orunia, Dworcowa 9",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 10,
+            "max": 10,
+            "currency": "PLN",
+            "raw": "wstęp: bilety 10 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/czuly-domek-spektakl-dla-dzieci-archipelag-mlodego-widza-3/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "68d536ceb7e7dda10cf9",
+          "kind": "event",
+          "title": "„Skorupka” – spektakl dla dzieci | Archipelag Młodego Widza",
+          "description": "Tym razem Archipelag Młodego Widza pokazuje, że prawdziwa siła rodzi się z akceptacji siebie i swoich różnic.",
+          "category": "teatr",
+          "tags": [
+            "teatr"
+          ],
+          "start": "2026-12-20T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "GAK Plama",
+          "address": "Zaspa Młyniec, ul. Pilotów 11",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 10,
+            "max": 10,
+            "currency": "PLN",
+            "raw": "wstęp: bilety 10 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": true,
+            "inductionLoop": null,
+            "sourceUrl": "https://gak.gda.pl/skorupka-spektakl-dla-dzieci-archipelag-mlodego-widza/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/skorupka-spektakl-dla-dzieci-archipelag-mlodego-widza/",
+            "fetchedAt": "2026-12-01T18:22:22+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
+    "ikm": {
+      "status": {
+        "id": "ikm",
+        "name": "Instytut Kultury Miejskiej",
+        "homepage": "https://ikm.gda.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-01T18:21:40+01:00",
+        "lastAttempt": "2026-12-01T18:21:40+01:00",
+        "count": 18,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "76b39e1fcd1e8026f535",
+          "kind": "event",
+          "title": "GFF x Kino IKM: Bogdan Borusewicz. Droga do wolności | pokaz i spotkanie z twórcami",
+          "description": "Pokaz specjalny filmu „Bogdan Borusewicz. Droga do wolności” – opowieści o człowieku, który nie godził się na życie w świecie kłamstwa, strachu i zniewolenia. Po projekcji zapraszamy na spotkanie z Bogdanem Borusewiczem i reżyserem Andrzejem Mańkowskim.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-01T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-01",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "na zaproszenia; specjalna pula biletów zostanie uruchomiona 24 listopada"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/gff-x-kino-ikm-bogdan-borusewicz-droga-do-wolnosci-pokaz-i-spotkanie-z-tworcami/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9edc002d15c352bb28f3",
+          "kind": "event",
+          "title": "KINO IKM: Klub filmowy Widzialnych – Palestine 36. Pokaz z dyskusją",
+          "description": "W ramach cyklu filmowego Widzialnych, zapraszamy was na kolejne wydarzenie, które będzie miało miejsce w Instytucie Kultury Miejskiej w Gdańsku. Tym razem obejrzymy film „Palestine 36” w reżyserii Annemarie Jacir.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-02T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-02",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 15,
+            "max": 22,
+            "currency": "PLN",
+            "raw": "Bilety 15/22 zł do kupienia; Bilety w cenie 15/22 zł (ulgowy/normalny) do kupienia"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/kino-ikm-klub-filmowy-widzialnych-palestine-86-pokaz-z-dyskusja/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "49237060404f01464bed",
+          "kind": "event",
+          "title": "KINO IKM x GFF: Pokaz filmu „Ryjówka przeznaczenia” i spotkanie z twórcami",
+          "description": "Dzień przed Mikołajkami zapraszamy najmłodszych widzów na wyjątkową filmową przygodę! Wybierzemy się do świata małych, ale niezwykle odważnych mieszkańców lasu, którzy staną przed wielkim wyzwaniem. Czy dzielnym ryjówkom uda się odnaleźć Ryjówkę Przeznaczenia i ocalić swój dom?",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-05T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 15,
+            "max": 15,
+            "currency": "PLN",
+            "raw": "15 zł; sprzedaż zostanie uruchomiona 24 listopada"
+          },
+          "indoor": null,
+          "audience": [
+            "6+"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/43089/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ff7d4e5e331565e3fcf9",
+          "kind": "event",
+          "title": "KINO IKM: „Przez ścianę”. Pokaz przedpremierowy i rozmowa po filmie",
+          "description": "Przedpremierowy pokaz filmu „Przez ścianę” w reżyserii Macieja Sobieszczańskiego, który dostał Złote Lwy na 51 Festiwalu Filmów Fabularnych w Gdyni oraz Nagrodę Miedzynarodowego Stowarzyszenia Krytyków Filmowych. Mroczne czasy stalinowskiego terroru w Polsce.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-05T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "obowiązują zaproszenia; specjalna pula biletów zostanie uruchomiona 27 listopada 2026 o 12.00"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/kino-ikm-przez-sciane-pokaz-przedpremierowy-i-rozmowa-po-filmie/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b69e09a5681b794bc5f4",
+          "kind": "event",
+          "title": "Mikołajki w Kinie IKM: Kicia Kocia pod choinkę",
+          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-06T10:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 15,
+            "max": 15,
+            "currency": "PLN",
+            "raw": "15 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodzice",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2d5a0c7f1795ea2946ff",
+          "kind": "event",
+          "title": "Mikołajki w Kinie IKM: Pikkuli i świąteczny renifer",
+          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-06T12:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 15,
+            "max": 15,
+            "currency": "PLN",
+            "raw": "15 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodzice",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "0d3a801656f7700694ba",
+          "kind": "event",
+          "title": "Mikołajki w Kinie IKM: Święta z Astrid Lindgren",
+          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-06T14:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 15,
+            "max": 15,
+            "currency": "PLN",
+            "raw": "15 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodzice",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "172f66d2d3b1ea3ebda9",
+          "kind": "event",
+          "title": "Mikołajki w Kinie IKM: Magiczne święta Kacpra i Emmy",
+          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-06T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 15,
+            "max": 15,
+            "currency": "PLN",
+            "raw": "15 zł"
+          },
+          "indoor": null,
+          "audience": [
+            "dzieci",
+            "rodzice",
+            "rodziny"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "4c273c5a139bf4c8a42a",
+          "kind": "event",
+          "title": "Podsumowanie Programu Oddolna Kultura 2026 – prezentacja projektów z dyskusją",
+          "description": "Co sprawia, że mieszkańcy nawiązują relacje, angażują się w życie swoich dzielnic i wspólnie tworzą lokalne społeczności? Czy mogą w tym pomóc pchle targi, pracownie ceramiczne albo osiedlowe przestrzenie gier i zabaw? Zapraszamy na spotkanie podsumowujące tegoroczną edycję Programu Oddolna Kultura.",
+          "category": "spotkania",
+          "tags": [],
+          "start": "2026-12-08T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/podsumowanie-programu-oddolna-kultura-2026-prezentacja-projektow-z-dyskusja/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "3486ed26c36a942d29d7",
+          "kind": "event",
+          "title": "Wykład otwarty dr hab. Jacek Friedrich – cykl spotkań „(Re)Modernizacje",
+          "description": "Wydział Architektury Politechniki Gdańskiej oraz Koło Naukowe M jak Modernity zapraszają na cykl spotkań „(Re)Modernizacje – rozmowy o dziedzictwie i przyszłości miasta”",
+          "category": "wyklad_nauka",
+          "tags": [],
+          "start": "2026-12-09T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy 11",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp wolny | Liczba miejsc ograniczona | Obowiązują bezpłatne zapisy pod linkiem"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/wyklad-otwarty-dr-hab-jacek-friedrich-cykl-spotkan-remodernizacje/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "85d069defdd95355299c",
+          "kind": "event",
+          "title": "Elektromagnetyzm miasta i inne eseje – spotkanie z Marcinem Dymiterem",
+          "description": "Co możemy usłyszeć w mieście, jeśli na chwilę przestaniemy słuchać tego, co oczywiste? Zapraszamy na spotkanie z Marcinem Dymiterem – muzykiem, autorem nagrań terenowych i esejów poświęconych szeroko rozumianej kulturze dźwięku.",
+          "category": "spotkania",
+          "tags": [],
+          "start": "2026-12-10T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-10",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/elektromagnetyzm-miasta-i-inne-eseje-spotkanie-z-marcinem-dymiterem/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "61520e2a0e581b3c61e4",
+          "kind": "event",
+          "title": "„Bye, Bye Butterfly. Favola in musica”. Głucha Orkiestra Perkusyjna / Hubert Zemler / Robert Piotrowicz – widowisko muzyczno-wizualne",
+          "description": "Koncert inscenizowany z oprawą video z udziałem Głuchej Orkiestry Perkusyjnej pod dyrekcją Huberta Zemlera. Tytuł utworu ukradliśmy słynnej amerykańskiej kompozytorce Pauline Oliveros (wraz z całą jej refleksją na temat głębokiego słuchania).",
+          "category": "muzyka",
+          "tags": [],
+          "start": "2026-12-12T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 25,
+            "max": 59,
+            "currency": "PLN",
+            "raw": "49 zł normalny do 11 grudnia, 59 zł normalny w dniu koncertu, 25 zł dla studentów Akademii Muzycznej do kupienia"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/bye-bye-butterfly-favola-in-musica-glucha-orkiestra-perkusyjna-hubert-zemler-robert-piotrowicz-widowisko-muzyczno-wizualne/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "4805f050ed34166ec5ab",
+          "kind": "event",
+          "title": "Spektakl „fotoalbum”",
+          "description": "Do ciemni nie wchodzi się więc bez ryzyka. Potrzeba chwili, aby oczy przyzwyczaiły się do nowych warunków, wzrok szuka jeszcze punktów odniesienia, jakie przyniósł ze sobą ze światła.",
+          "category": "teatr",
+          "tags": [],
+          "start": "2026-12-13T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 30,
+            "max": 30,
+            "currency": "PLN",
+            "raw": "30 zł do kupienia Ciemnia fotograficzna to miejsce, w którym ze spotkania negatywu i papieru powstają obrazy. Biała kartka nagle ożywa i z niebytu pojawia się obraz, który być może zostanie już na zawsze. Nieodzownym warunkiem dla tego procesu jest ciemność, a ta może budzić niepewność, strach a nawet gwałtowne rozszerzenie naczyń krwionośnych i spowolnienie akcji serca, skutkujące stanem przedomdleniowym"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/spektakl-fotoalbum/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e29e64b79f81bd552666",
+          "kind": "event",
+          "title": "Warsztaty tworzenia świątecznych kolaży",
+          "description": "Koniec roku to dobry moment na małe porządki, wielkie podsumowania i… drugie życie rzeczy, które od dawna zalegają na półkach! Zapraszamy na świąteczne warsztaty dla dorosłych tworzenia upcyklingowych kolaży.",
+          "category": "warsztaty",
+          "tags": [],
+          "start": "2026-12-14T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-14",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy 11",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Bezpłatne zapisy; Wstęp bezpłatny! Obowiązują zapisy 🙂"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/warsztaty-tworzenia-swiatecznych-kolazy/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "eba871889c65e0c6295d",
+          "kind": "event",
+          "title": "Wielka mistyfikacja. Literackie światy Jerzego Limona. Premiera powieści „Wieloryb. Wypisy źródłowe”",
+          "description": null,
+          "category": "inne",
+          "tags": [],
+          "start": "2026-12-16T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/wielka-mistyfikacja-literackie-swiaty-jerzego-limona-premiera-powiesci-wieloryb-wypisy-zrodlowe/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e27ae2187565ba0885c4",
+          "kind": "event",
+          "title": "Czereśnie wśród zwierząt – koncert premierowy",
+          "description": null,
+          "category": "muzyka",
+          "tags": [],
+          "start": "2027-01-24T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-24",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy 11, Gdańsk",
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/czeresnie-wsrod-zwierzat-koncert-premierowy/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b050995004b744e26d5f",
+          "kind": "event",
+          "title": "III Forum Narodowego Obserwatorium Kultury",
+          "description": null,
+          "category": "inne",
+          "tags": [],
+          "start": null,
+          "end": null,
+          "dateStart": "2027-04-22",
+          "dateEnd": "2027-04-23",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": null,
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/iii-forum-narodowego-obserwatorium-kultury/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b71aa99f77881f0168f7",
+          "kind": "event",
+          "title": "NARRACJE#18: Konsorcjum Centaurów",
+          "description": null,
+          "category": "inne",
+          "tags": [],
+          "start": null,
+          "end": null,
+          "dateStart": "2027-10-22",
+          "dateEnd": "2027-10-23",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Stary Chełm",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/narracje18-konsorcjum-centaurow/",
+            "fetchedAt": "2026-12-01T18:21:27+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
+    "nck": {
+      "status": {
+        "id": "nck",
+        "name": "Nadbałtyckie Centrum Kultury",
+        "homepage": "https://www.nck.org.pl/pl",
+        "ok": true,
+        "lastSuccess": "2026-12-01T18:22:13+01:00",
+        "lastAttempt": "2026-12-01T18:22:13+01:00",
+        "count": 13,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "cea364abb2cf151d2752",
+          "kind": "event",
+          "title": "Wojtek Mazolewski „Solo” | Pomorski Jazz",
+          "description": "Kontrabas w roli głównego narratora — subtelny, melodyjny, odsłaniający bogactwo swojego brzmienia. 29 grudnia w NCK - Centrum św. Jana wystąpi Wojtek Mazolewski z projektem „Solo”. Koncert odbędzie się w ramach cyklu Pomorski Jazz.",
+          "category": "muzyka",
+          "tags": [
+            "Koncerty"
+          ],
+          "start": "2026-12-29T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-29",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Centrum św. Jana",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 80,
+            "max": 100,
+            "currency": "PLN",
+            "raw": "Wstęp: bilety 80/100 zł do nabycia online"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7301/wojtek-mazolewski-solo-pomorski-jazz",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ab2bb1183fb2f9f675b8",
+          "kind": "event",
+          "title": "263. Krakowski Salon Poezji w Gdańsku | „Kiedy ucho robi oko”",
+          "description": "Grudniowy Krakowski Salon Poezji w Gdańsku poświęcimy twórczości Stanisława Barańczaka — jego poezji, przekładom i wierszowanym żartom. W programie „Kiedy ucho robi oko” usłyszymy teksty w interpretacji Doroty Lulki i Piotra Michalskiego. Muzykę zapewni Zbigniew Kosmalski.",
+          "category": "spotkania",
+          "tags": [
+            "Spotkania"
+          ],
+          "start": "2026-12-20T11:00:00+01:00",
+          "end": "2026-12-20T12:30:00+01:00",
+          "dateStart": "2026-12-20",
+          "dateEnd": "2026-12-20",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski, Sala Mieszczańska",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7302/263-krakowski-salon-poezji-w-gdansku-kiedy-ucho-robi-oko"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7302/263-krakowski-salon-poezji-w-gdansku-kiedy-ucho-robi-oko",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "569fc80cce6c74af1c02",
+          "kind": "event",
+          "title": "panel \"Maskowanie na pełen etat. O spektrum autyzmu\"",
+          "description": "Kolejnym, a zarazem ostatnim w tym roku wydarzeniem do wystawy \"Auty-Biografia. Rysunki Katarzyny Mazur\" będzie panel dyskusyjny z udziałem ekspertek — Idy Tyminy i Małgorzata Lipowska.",
+          "category": "spotkania",
+          "tags": [
+            "Spotkania",
+            "Edukacja"
+          ],
+          "start": "2026-12-18T18:00:00+01:00",
+          "end": "2026-12-18T20:00:00+01:00",
+          "dateStart": "2026-12-18",
+          "dateEnd": "2026-12-18",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7321/panel-maskowanie-na-pelen-etat-o-spektrum-autyzmu"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7321/panel-maskowanie-na-pelen-etat-o-spektrum-autyzmu",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "922bb1ac5f68eafff5ee",
+          "kind": "event",
+          "title": "Jarmarki świąteczne w dawnym Gdańsku | wykład z cyklu „Historia mieści się...”",
+          "description": "Grudniowy Gdańsk kojarzy się dziś z jarmarkiem bożonarodzeniowym na Targu Węglowym: iluminacjami, karuzelą, grzańcem i straganami pełnymi ozdób.",
+          "category": "wyklad_nauka",
+          "tags": [
+            "Dziedzictwo kulturowe"
+          ],
+          "start": "2026-12-16T18:00:00+01:00",
+          "end": "2026-12-16T19:00:00+01:00",
+          "dateStart": "2026-12-16",
+          "dateEnd": "2026-12-16",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski, Sala Mieszczańska",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7323/jarmarki-swiateczne-w-dawnym-gdansku-wyklad-z-cyklu-historia-miesci-sie"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7323/jarmarki-swiateczne-w-dawnym-gdansku-wyklad-z-cyklu-historia-miesci-sie",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "fa799b997312b458b58b",
+          "kind": "event",
+          "title": "Historia Dotyku | koncert dyplomowy Anny Wiosny Rogowskiej",
+          "description": "Magisterski koncert dyplomowy Anny Wiosny Rogowskiej z klasy Agnieszki Wilczyńskiej to improwizowane widowisko łączące muzykę z opowieścią o różnych kolorach miłości i dotyku.",
+          "category": "muzyka",
+          "tags": [
+            "Koncerty"
+          ],
+          "start": "2026-12-12T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Centrum św. Jana",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7327/historia-dotyku-koncert-dyplomowy-anny-wiosny-rogowskiej"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7327/historia-dotyku-koncert-dyplomowy-anny-wiosny-rogowskiej",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "04dfac48a711caa5e660",
+          "kind": "event",
+          "title": "Podwieczorek noblowski z Anne Carson",
+          "description": "NCK Gdańsk i Części Proste, gdański wydawca Anne Carson, zapraszają na wspólne fetowanie tegorocznej laureatki Nagrody Nobla w dziedzinie literatury. Włączymy transmisję live ze Sztokholmu. Przeczytamy niejeden wiersz. Przy herbacie i słodkościach porozmawiamy o literaturze.",
+          "category": "spotkania",
+          "tags": [
+            "Literatura",
+            "Spotkania"
+          ],
+          "start": "2026-12-10T16:00:00+01:00",
+          "end": "2026-12-10T18:00:00+01:00",
+          "dateStart": "2026-12-10",
+          "dateEnd": "2026-12-10",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7329/podwieczorek-noblowski-z-anne-carson",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "0935989a5b4c60c93832",
+          "kind": "event",
+          "title": "Actus Humanus Nativitas 2026",
+          "description": "Grudniowa edycja Actus Humanus Nativitas 2026 obejmuje dziesięć koncertów w pięć dni: codziennie popołudniowy występ o 17:30 oraz wieczorny o 20:00. Festiwal wykorzystuje historyczne wnętrza Gdańska, w tym Dwór Artusa, NCK - Ratusz Staromiejski, Ratusz Głównego Miasta i NCK - Centrum św. Jana.",
+          "category": "muzyka",
+          "tags": [
+            "Festiwal"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-09",
+          "dateEnd": "2026-12-13",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski i NCK – Centrum św. Jana",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "Wstęp: bilety www.actushumanus.com"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7324/actus-humanus-nativitas-2026"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7324/actus-humanus-nativitas-2026",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "4e8f87417a4d986135f4",
+          "kind": "event",
+          "title": "Prawo w kulturze - nie musisz być prawnikiem | Umowy, wizerunek, RODO i odpowiedzialność organizatora | 2. spotkanie cyklu pn. Kultura: instrukacja obsługi",
+          "description": "Prawne ABC pracy w kulturze: jak podejmować bezpieczne decyzje, przygotowywać dokumenty i rozpoznawać sytuacje, w których warto skonsultować się ze specjalistą?",
+          "category": "spotkania",
+          "tags": [],
+          "start": "2026-12-08T11:00:00+01:00",
+          "end": "2026-12-08T14:00:00+01:00",
+          "dateStart": "2026-12-08",
+          "dateEnd": "2026-12-08",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny. Obowiązują zapisy"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7313/prawo-w-kulturze-nie-musisz-byc-prawnikiem-umowy-wizerunek-rodo-i-odpowiedzialnosc",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d255f1db63a38b46940d",
+          "kind": "event",
+          "title": "bešeda | koncert z dźwiękami jedzenia | Bałtyckie Rewizje Soniczne",
+          "description": "bešeda to koncert z dźwiękami jedzenia: field recording, zamplifikowane dźwięki produktów i gotowania, głosy, historie, wróżby i zabawy. Wydarzenie zamyka pierwszą edycję Bałtyckich Rewizji Sonicznych. Wystąpią Agata Dyczko i Krzysztof Topolski. Koncert z dźwiękami jedzenia.",
+          "category": "muzyka",
+          "tags": [
+            "Bałtyk"
+          ],
+          "start": "2026-12-06T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7328/beseda-koncert-z-dzwiekami-jedzenia-baltyckie-rewizje-soniczne"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7328/beseda-koncert-z-dzwiekami-jedzenia-baltyckie-rewizje-soniczne",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e6c416116257497c4019",
+          "kind": "event",
+          "title": "Finał 35. Międzynarodowego Festiwalu Filmowego EUROSHORTS Młodzi Filmowcy 2026",
+          "description": "Festiwal EUROSHORTS od 1992 roku promuje młodych filmowców i robi to z właściwą sobie energią.",
+          "category": "film",
+          "tags": [],
+          "start": "2026-12-05T18:00:00+01:00",
+          "end": "2026-12-05T20:00:00+01:00",
+          "dateStart": "2026-12-05",
+          "dateEnd": "2026-12-05",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7331/final-35-miedzynarodowego-festiwalu-filmowego-euroshorts-mlodzi-filmowcy-2026"
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7331/final-35-miedzynarodowego-festiwalu-filmowego-euroshorts-mlodzi-filmowcy-2026",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f15449e7b9ad7181b237",
+          "kind": "event",
+          "title": "Gala Wolontariatu „Aktywni w Mieście”",
+          "description": "Gdańsk ma tysiąc powodów, by docenić ludzi, którzy każdego dnia współtworzą wolontariat. Okazją do wyrażenia wdzięczności będzie gala „Aktywni w Mieście”, która odbędzie się w piątek, 4 grudnia, w NCK - Centrum św. Jana, w ramach Gdańskiego Tygodnia Wolontariatu.",
+          "category": "inne",
+          "tags": [],
+          "start": "2026-12-04T18:00:00+01:00",
+          "end": "2026-12-04T20:00:00+01:00",
+          "dateStart": "2026-12-04",
+          "dateEnd": "2026-12-04",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Centrum św. Jana",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "Wstęp: zapisy online"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7322/gala-wolontariatu-aktywni-w-miescie",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e136f8987df4a9fc7f1f",
+          "kind": "event",
+          "title": "Kultura tworzona wspólnie. Spotkanie o potrzebach osób z niepełnosprawnościami",
+          "description": "Jakie wydarzenia chcielibyście znaleźć w programie NCK Gdańsk? Co ułatwia Wam udział w kulturze, a co stanowi przeszkodę? Jak możemy lepiej odpowiadać na Wasze potrzeby?",
+          "category": "spotkania",
+          "tags": [],
+          "start": "2026-12-03T12:00:00+01:00",
+          "end": "2026-12-03T15:00:00+01:00",
+          "dateStart": "2026-12-03",
+          "dateEnd": "2026-12-03",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny, obowiązują zapisy"
+          },
+          "indoor": null,
+          "audience": [
+            "dorosłe osoby z niepełnosprawnościami",
+            "samorzeczniczki i samorzecznicy",
+            "osoby wspierające oraz osoby pracujące w fundacjach i placówkach opiekuńczych"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7303/kultura-tworzona-wspolnie-spotkanie-o-potrzebach-osob-z-niepelnosprawnosciami",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "071acc439fb84b44ec89",
+          "kind": "event",
+          "title": "AUTY-BIOGRAFIA. Rysunki Kasi Mazur | Wystawa",
+          "description": null,
+          "category": "wystawa",
+          "tags": [],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-11-20",
+          "dateEnd": "2027-01-24",
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "NCK – Ratusz Staromiejski",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Wstęp: wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Nadbałtyckie Centrum Kultury",
+            "url": "https://www.nck.org.pl/pl/wydarzenie/7297/auty-biografia-rysunki-kasi-mazur-wystawa",
+            "fetchedAt": "2026-12-01T18:21:49+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    }
+  }
+}

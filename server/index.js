@@ -129,7 +129,7 @@ async function start() {
   const app = await createApp(services);
   app.listen(port, (err) => {
     if (!err) {
-      console.log(`Gdańsk na dziś: http://localhost:${port}`);
+      console.log(`Śledź Gdańsk: http://localhost:${port}`);
       if (!autoRefresh) console.log('AUTO_REFRESH=off: serwer nie pobiera danych w tle.');
       createDataScheduler(services).start({ autoRefresh });
       return;

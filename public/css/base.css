@@ -93,6 +93,12 @@ summary,
   outline-offset: var(--focus-gap);
 }
 
+/* Nagłówek jest ciemny, więc fokus w nim i na linku nad nim jest biały. */
+.header :focus-visible,
+.skip-link:not(.skip-link--map):focus-visible {
+  outline-color: var(--on-dark);
+}
+
 .main:focus {
   outline: none;
 }

@@ -1,4 +1,4 @@
-# Gdańsk na dziś
+# Śledź Gdańsk
 
 Node 22+ (ESM, JS + JSDoc), Express 5, frontend bez frameworka i bundlera, dane w plikach JSON. Z zespołem rozmawiamy po polsku.
 
