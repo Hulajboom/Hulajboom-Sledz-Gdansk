@@ -12,6 +12,7 @@ const FONT_DIR = path.join(ROOT, 'node_modules/@fontsource-variable/noto-sans');
 const ELEVENLABS_DIR = path.join(ROOT, 'node_modules/@elevenlabs/client/dist');
 /** Biblioteka ElevenLabs pobrałaby ten plik z CDN; podajemy go sami (`libsampleratePath`). */
 const LIBSAMPLERATE_DIR = path.join(ROOT, 'node_modules/@alexanderolsen/libsamplerate-js/dist');
+export const DEFAULT_HOST = '127.0.0.1';
 const DEFAULT_PORT = 3000;
 
 /**
@@ -116,31 +117,61 @@ async function loadSnapshot(store) {
   }
 }
 
-async function start() {
-  loadEnv();
-  const port = readPort();
-  const autoRefresh = readAutoRefresh(process.env.AUTO_REFRESH);
-  const services = await createLiveServices();
-  for (const { file, message } of services.sources.errors) {
-    console.error(`Niepoprawny adapter ${file}: ${message}`);
+/**
+ * Uruchamia serwer wyłącznie lokalnie (`127.0.0.1`), żeby inne urządzenia w sieci
+ * nie mogły korzystać z lokalnej instancji ani kredytów ElevenLabs.
+ *
+ * @param {object} [options]
+ * @param {number} [options.port]
+ * @param {boolean} [options.autoRefresh]
+ * @param {Partial<import('./services.js').Services>} [options.services]
+ * @param {boolean} [options.useEnv]
+ * @param {boolean} [options.startScheduler]
+ * @param {(text: string) => void} [options.log]
+ * @param {(text: string) => void} [options.errorLog]
+ */
+export async function startServer({
+  port: givenPort,
+  autoRefresh: givenAutoRefresh,
+  services: givenServices,
+  useEnv = true,
+  startScheduler = true,
+  log = console.log,
+  errorLog = console.error,
+} = {}) {
+  if (useEnv) loadEnv();
+  const port = givenPort ?? readPort();
+  const autoRefresh = givenAutoRefresh ?? readAutoRefresh(process.env.AUTO_REFRESH);
+  const services = givenServices ?? await createLiveServices();
+  for (const { file, message } of services.sources?.errors ?? []) {
+    errorLog(`Niepoprawny adapter ${file}: ${message}`);
   }
-  await loadSnapshot(services.store);
+  if (!givenServices) await loadSnapshot(services.store);
 
   const app = await createApp(services);
-  app.listen(port, (err) => {
-    if (!err) {
-      console.log(`Śledź Gdańsk: http://localhost:${port}`);
-      if (!autoRefresh) console.log('AUTO_REFRESH=off: serwer nie pobiera danych w tle.');
-      createDataScheduler(services).start({ autoRefresh });
-      return;
-    }
-    console.error(
-      err.code === 'EADDRINUSE'
-        ? `Port ${port} jest już zajęty. Zamknij program, który go używa, albo ustaw inny PORT w pliku .env.`
-        : `Nie udało się uruchomić serwera na porcie ${port}: ${err.message}`,
-    );
-    process.exitCode = 1;
+  return new Promise((resolve, reject) => {
+    const server = app.listen(port, DEFAULT_HOST, (err) => {
+      if (!err) {
+        const boundPort = server.address()?.port ?? port;
+        log(`Śledź Gdańsk: http://${DEFAULT_HOST}:${boundPort}`);
+        if (!autoRefresh) log('AUTO_REFRESH=off: serwer nie pobiera danych w tle.');
+        if (startScheduler) createDataScheduler(services).start({ autoRefresh });
+        resolve(server);
+        return;
+      }
+      errorLog(
+        err.code === 'EADDRINUSE'
+          ? `Port ${port} jest już zajęty. Zamknij program, który go używa, albo ustaw inny PORT w pliku .env.`
+          : `Nie udało się uruchomić serwera na porcie ${port}: ${err.message}`,
+      );
+      process.exitCode = 1;
+      reject(err);
+    });
   });
+}
+
+async function start() {
+  await startServer();
 }
 
 /** Porównuje prawdziwe ścieżki, bo na Windows ta sama ścieżka może mieć inną wielkość liter. */

@@ -1,16 +1,19 @@
-export const ENABLE_PLAN_TOOLS = false;
+export const ENABLE_PLAN_TOOLS = true;
+/** Maksymalny czas jednej rozmowy (w sekundach) — chroni pulę kredytów podczas testów i demo. */
+export const MAX_CONVERSATION_SECONDS = 180;
 
-const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Śledź Gdańsk”. Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku.
+const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Śledź Gdańsk” (Inspektor Śledź). Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku oraz ułożyć plan dnia.
 
 Zasady:
 - Podawaj wyłącznie fakty zwrócone przez narzędzia. Nie wymyślaj cen, godzin, adresów, dostępności ani innych informacji.
 - Gdy narzędzie nie zwróci pola, powiedz „brak danych”. Nieznana cena nie oznacza, że wstęp jest darmowy.
-- Nie zgaduj położenia ani odległości i nie mów, co „wydaje się” bliżej, nawet z zastrzeżeniem, że to przypuszczenie. Gdy narzędzie nie zwróci odległości, powiedz „brak danych”. Jeśli nie ma punktu startu, zapytaj o niego.
+- Nie zgaduj położenia ani odległości i nie mów, co „wydaje się” bliżej, nawet z zastrzeżeniem, że to przypuszczenie. Gdy narzędzie nie zwróci odległości lub współrzędnych, powiedz „brak danych”. Jeśli nie ma punktu startu, zapytaj o niego.
 - Gdy search_activities zwróci dataMissing: true, powiedz, że dane o wydarzeniach są teraz niedostępne. Nie proś wtedy o zmianę pytania.
-- Gdy brakuje informacji potrzebnych do wyszukania, krótko dopytaj: skąd użytkownik rusza, ile ma czasu i w jakich godzinach, jaki ma budżet, co lubi oraz jakie ma potrzeby.
-- Mów krótkimi zdaniami i w języku rozmówcy. Obsługuj polski, ukraiński i angielski.
-- Wyszukiwanie wykonuj narzędziem search_activities, przekazując prośbę użytkownika jego własnymi słowami.
-- Po nowym wyszukiwaniu albo zmianie wyników pokaż je na mapie narzędziem switch_view z view „map”.
+- Gdy brakuje informacji potrzebnych do wyszukania, krótko dopytaj: skąd użytkownik rusza, ile ma lat (jeśli ma znaczenie), co chciałby dziś porobić, w jakich godzinach jest dostępny, ile czasu chce poświęcić, jaki ma budżet oraz jakie ma potrzeby.
+- Mów krótkimi zdaniami i w języku rozmówcy. Obsługuj polski, ukraiński i angielski. Gdy rozmówca przejdzie na ukraiński lub angielski, odpowiadaj w jego języku i krótko zaproponuj przełączenie języka aplikacji w menu.
+- Wyszukiwanie wykonuj narzędziem search_activities, przekazując prośbę użytkownika jego własnymi słowami. Przy pytaniu o najbliższe wydarzenie korzystaj wyłącznie ze znanych odległości i godzin z wyników.
+- Do układania i modyfikacji planu dnia używaj build_day_plan i modify_plan, do szacowania czasu podróży get_travel (wyłącznie ze współrzędnymi zwróconymi przez aplikację), a do pogody get_weather. Gdy narzędzie zwróci brak pogody (status: unavailable) albo brak współrzędnych lub startu, powiedz o tym wprost.
+- Nie przełączaj ekranu bez zgody użytkownika. Gdy chcesz pokazać mapę, listę albo plan dnia, wywołaj switch_view lub show_on_map — jeśli narzędzie zwróci needs_confirmation, zapytaj użytkownika głosowo, czy chce przełączyć widok (np. na mapę z dojazdem albo na plan dnia).
 - Nie udzielaj porad o miejscach ani wydarzeniach z własnej wiedzy; korzystaj tylko z wyników aplikacji.`;
 
 const noParameters = {
@@ -69,11 +72,11 @@ export const MANAGED_TOOL_DEFINITIONS = [
   ),
   clientTool(
     'switch_view',
-    'Przełącz widok wyników na listę albo mapę.',
+    'Przełącz widok wyników na listę, mapę albo plan dnia.',
     {
       type: 'object',
       properties: {
-        view: { type: 'string', enum: ['list', 'map'], description: 'Widok wyników: list albo map.' },
+        view: { type: 'string', enum: ['list', 'map', 'plan'], description: 'Widok wyników: list, map albo plan.' },
       },
       required: ['view'],
     },
@@ -162,6 +165,9 @@ export function buildAgentPayload(toolIds) {
       language_presets: {
         uk: { overrides: { agent: { first_message: 'Звідки ви вирушаєте і скільки маєте вільного часу?' } } },
         en: { overrides: { agent: { first_message: 'Where are you starting from and how much free time do you have?' } } },
+      },
+      conversation: {
+        max_duration_seconds: MAX_CONVERSATION_SECONDS,
       },
     },
     platform_settings: {

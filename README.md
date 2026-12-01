@@ -49,6 +49,12 @@ Po starcie otwórz adres wypisany przez serwer (domyślnie `http://localhost:300
 
 Sekretów nie dodawaj do repozytorium, Issues ani zrzutów ekranu. `.env.example` zawiera wyłącznie nazwy zmiennych.
 
+> **Konfiguracja asystenta ElevenLabs (skrót z [docs/agent.md](docs/agent.md)):**
+> 1. W panelu ElevenLabs utwórz klucz API z zakresem **Agents** (z limitem kredytów) i wpisz go wyłącznie do lokalnego `.env` jako `ELEVENLABS_API_KEY`.
+> 2. Sprawdź konfigurację bez wysyłania żądań: `npm run agent:setup -- --dry-run`.
+> 3. Utwórz lub zaktualizuj agenta: `npm run agent:setup`, a wypisane ID zapisz w lokalnym `.env` jako `ELEVENLABS_AGENT_ID`.
+> 4. Na tej gałęzi w `scripts/agent/config.js` włączono `ENABLE_PLAN_TOOLS = true`, widok `plan` w `switch_view` oraz limit czasu rozmowy `MAX_CONVERSATION_SECONDS = 180` (do wgrania w ElevenLabs dopiero po uruchomieniu `npm run agent:setup`).
+
 ## Architektura i polecenia
 
 Node.js 22+, Express i JavaScript ES modules obsługują API oraz statyczny frontend bez frameworka. Dane źródłowe są normalizowane do wspólnego schematu i zapisywane w `data/cache/activities.json`. Aplikacja używa Leaflet i kafelków OpenStreetMap z atrybucją.

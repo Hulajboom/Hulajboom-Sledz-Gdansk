@@ -1,7 +1,9 @@
 /** Rekordy, tokeny i biblioteka ElevenLabs w tym pliku są zmyślone; testy nie łączą się z siecią. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createClientTools, createVoiceAssistant, MAX_TOOL_ITEMS, summarizeActivity } from '../public/js/voice.js';
+import {
+  createClientTools, createDictation, createVoiceAssistant, MAX_TOOL_ITEMS, summarizeActivity,
+} from '../public/js/voice.js';
 import { makeActivity } from './helpers.js';
 
 const parse = (text) => JSON.parse(text);
@@ -507,4 +509,326 @@ test('rozmowa: „Zakończ” w trakcie łączenia zamyka spóźnioną sesję', 
   await starting;
   assert.equal(assistant.snapshot.status, 'idle');
   assert.equal(session.ended, false, 'sesja nie została nawet otwarta');
+});
+
+test('rozmowa: transkrypcja na bieżąco, korekta po przerwaniu, lokalny kontekst i start z tekstu', async () => {
+  const updates = [];
+  const messages = [];
+  let options;
+  const assistant = createVoiceAssistant(
+    { onChange() {}, context: () => 'Persona: Inspektor Śledź' },
+    {
+      load: async () => ({
+        stripAudioTags: (text) => text.replace(/\s*\[[a-z]+\]/g, '').trim(),
+        Conversation: {
+          async startSession(given) {
+            options = given;
+            given.onConnect({ conversationId: 'conv_live' });
+            return {
+              sendContextualUpdate(text) { updates.push(text); },
+              sendUserMessage(text) { messages.push(text); },
+              async endSession() {},
+            };
+          },
+        },
+      }),
+      getToken: async () => 'tok_live',
+      tools: {},
+      language: () => 'pl',
+      media: () => ({ getUserMedia: async () => ({ getTracks: () => [] }) }),
+    },
+  );
+
+  assert.equal(await assistant.startWithText('   '), false);
+  assert.equal(await assistant.startWithText('  Mam 25 lat, szukam koncertu wieczorem  '), true);
+  assert.deepEqual(updates, ['ui_language: pl', 'Persona: Inspektor Śledź']);
+  assert.deepEqual(messages, ['Mam 25 lat, szukam koncertu wieczorem']);
+  assert.deepEqual(assistant.snapshot.transcript, [
+    { role: 'user', text: 'Mam 25 lat, szukam koncertu wieczorem' },
+  ]);
+
+  options.onAgentChatResponsePart({ type: 'start', text: 'Cześć! [happy] ' });
+  assert.equal(assistant.snapshot.liveAgent, 'Cześć!');
+  options.onAgentChatResponsePart({ type: 'delta', text: 'Już szukam koncertów.' });
+  assert.equal(assistant.snapshot.liveAgent, 'Cześć! Już szukam koncertów.');
+
+  options.onDebug({ type: 'tentative_agent_response', response: 'Już sprawdzam koncerty na wieczór.' });
+  assert.equal(assistant.snapshot.liveAgent, 'Już sprawdzam koncerty na wieczór.');
+
+  options.onMessage({ role: 'agent', message: 'Już sprawdzam koncerty na wieczór.' });
+  assert.equal(assistant.snapshot.liveAgent, '');
+  assert.deepEqual(assistant.snapshot.transcript, [
+    { role: 'user', text: 'Mam 25 lat, szukam koncertu wieczorem' },
+    { role: 'agent', text: 'Już sprawdzam koncerty na wieczór.' },
+  ]);
+
+  options.onAgentResponseCorrection({ corrected_agent_response: 'Już sprawdzam…' });
+  assert.deepEqual(assistant.snapshot.transcript[1], { role: 'agent', text: 'Już sprawdzam…' });
+
+  assert.equal(await assistant.startWithText('Na Zaspie'), true);
+  assert.deepEqual(messages, ['Mam 25 lat, szukam koncertu wieczorem', 'Na Zaspie']);
+});
+
+test('narzędzia w trybie confirmView nie przełączają sekcji i zgłaszają propozycję', async () => {
+  const proposals = [];
+  const actions = fakeActions({
+    query: { notUnderstood: [] },
+    results: { status: 'ready', total: 1, items: [makeActivity({ id: 'a1', title: 'Koncert' })], isDataMissing: false },
+  });
+  const tools = createClientTools({
+    actions,
+    getState: () => ({ results: { items: [makeActivity({ id: 'a1', title: 'Koncert' })] } }),
+    confirmView: (proposal) => proposals.push(proposal),
+  });
+
+  const found = parse(await tools.search_activities({ text: 'koncert we Wrzeszczu' }));
+  assert.equal(found.status, 'ok');
+  assert.deepEqual(actions.calls, [['search', { text: 'koncert we Wrzeszczu', navigate: false }]]);
+
+  assert.deepEqual(parse(tools.show_on_map({ id: 'a1' })), { status: 'needs_confirmation', view: 'map' });
+  assert.deepEqual(parse(tools.switch_view({ view: 'list' })), { status: 'needs_confirmation', view: 'list' });
+  assert.equal(actions.calls.length, 1, 'showOnMap i switchView nie uruchamiają się automatycznie');
+  assert.deepEqual(proposals, [
+    { view: 'map', id: 'a1', title: 'Koncert' },
+    { view: 'list', id: null, title: null },
+  ]);
+});
+
+test('rozmowa: liveUser podczas mówienia, odsłanianie agenta słowo po słowie i sendContext', async () => {
+  const updates = [];
+  const scheduled = [];
+  let options;
+  const assistant = createVoiceAssistant(
+    { onChange() {} },
+    {
+      load: async () => ({
+        Conversation: {
+          async startSession(given) {
+            options = given;
+            given.onConnect({ conversationId: 'conv_reveal' });
+            return {
+              sendContextualUpdate(text) { updates.push(text); },
+              sendUserMessage() {},
+              async endSession() {},
+            };
+          },
+        },
+      }),
+      getToken: async () => 'tok_reveal',
+      tools: {},
+      language: () => 'pl',
+      media: () => ({ getUserMedia: async () => ({ getTracks: () => [] }) }),
+      revealMs: 50,
+      maxDurationMs: 0,
+      timer: {
+        set(fn) {
+          const id = scheduled.length + 1;
+          scheduled.push(fn);
+          return id;
+        },
+        clear() {},
+      },
+    },
+  );
+
+  await assistant.start();
+  options.onIncomingEvent({
+    type: 'tentative_user_transcript',
+    tentative_user_transcription_event: { user_transcript: 'Szukam dzisiaj' },
+  });
+  assert.equal(assistant.snapshot.liveUser, 'Szukam dzisiaj');
+  options.onMessage({ role: 'user', message: 'Szukam dzisiaj koncertu' });
+  assert.equal(assistant.snapshot.liveUser, '');
+  assert.deepEqual(assistant.snapshot.transcript, [{ role: 'user', text: 'Szukam dzisiaj koncertu' }]);
+
+  options.onModeChange({ mode: 'speaking' });
+  options.onMessage({ role: 'agent', message: 'Mam dwa koncerty wieczorem.' });
+  assert.equal(assistant.snapshot.agentReveal, 3, 'od razu pokazuje pierwsze słowo');
+  scheduled.shift()();
+  assert.equal(assistant.snapshot.agentReveal, 7, 'kolejne słowo po kroku timera');
+  options.onModeChange({ mode: 'listening' });
+  assert.equal(assistant.snapshot.agentReveal, null, 'po zakończeniu mówienia pokazuje cały tekst');
+
+  assert.equal(assistant.sendContext('user_stayed_in_chat'), true);
+  assert.deepEqual(updates, ['ui_language: pl', 'user_stayed_in_chat']);
+});
+
+test('rozmowa: lokalny limit czasu automatycznie kończy sesję i chroni kredyty', async () => {
+  let timeoutFn = null;
+  let timeoutMs = null;
+  let ended = false;
+  const assistant = createVoiceAssistant(
+    { onChange() {} },
+    {
+      load: async () => ({
+        Conversation: {
+          async startSession(given) {
+            given.onConnect({ conversationId: 'conv_limit' });
+            return {
+              sendContextualUpdate() {},
+              sendUserMessage() {},
+              async endSession() { ended = true; },
+            };
+          },
+        },
+      }),
+      getToken: async () => 'tok_limit',
+      tools: {},
+      language: () => 'pl',
+      media: () => ({ getUserMedia: async () => ({ getTracks: () => [] }) }),
+      revealMs: 0,
+      maxDurationMs: 180_000,
+      timer: {
+        set(fn, ms) {
+          timeoutFn = fn;
+          timeoutMs = ms;
+          return 1;
+        },
+        clear() {},
+      },
+    },
+  );
+
+  await assistant.start();
+  assert.equal(assistant.snapshot.status, 'connected');
+  assert.equal(timeoutMs, 180_000);
+  timeoutFn();
+  assert.equal(ended, true);
+  assert.equal(assistant.snapshot.status, 'idle');
+});
+
+test('przepływ planu głosowego na atrapach: plan, modyfikacja, propozycja widoku plan, brak współrzędnych i brak pogody', async () => {
+  const proposals = [];
+  const actionsCalls = [];
+  const state = { view: 'ai', search: { id: 'q1', params: PARAMS }, results: { params: PARAMS, items: [] } };
+  const tools = createClientTools({
+    actions: {
+      buildPlan: async (opts) => {
+        actionsCalls.push(['buildPlan', opts]);
+        return samplePlan();
+      },
+      modifyPlan: async (opts) => {
+        actionsCalls.push(['modifyPlan', opts]);
+        return {
+          ...samplePlan(),
+          understood: true,
+          changes: [{ code: 'PARAM_CHANGED', data: { field: 'budget', before: 50, after: 0 } }],
+        };
+      },
+      weather: async () => ({
+        date: '2026-12-01',
+        hours: [],
+        rainRisk: null,
+        rainFrom: null,
+        source: { name: 'Open-Meteo', url: 'https://open-meteo.com/' },
+        message: { code: 'WEATHER_BLOCKED', data: {} },
+      }),
+    },
+    getState: () => state,
+    confirmView: (proposal) => proposals.push(proposal),
+  });
+
+  const built = parse(await tools.build_day_plan());
+  assert.equal(built.status, 'ok');
+  assert.deepEqual(actionsCalls[0], ['buildPlan', { navigate: false }]);
+
+  const modified = parse(await tools.modify_plan({ command: 'taniej' }));
+  assert.equal(modified.status, 'ok');
+  assert.equal(modified.understood, true);
+  assert.deepEqual(actionsCalls[1], ['modifyPlan', { command: 'taniej', navigate: false }]);
+
+  assert.deepEqual(parse(tools.switch_view({ view: 'plan' })), { status: 'needs_confirmation', view: 'plan' });
+  assert.deepEqual(proposals, [{ view: 'plan', id: null, title: null }]);
+
+  assert.deepEqual(parse(await tools.get_travel({ to: { lat: null, lon: null } })), {
+    status: 'error', reason: 'INVALID_TO',
+  });
+  const noWeather = parse(await tools.get_weather({ date: '2026-12-01' }));
+  assert.equal(noWeather.status, 'unavailable');
+  assert.equal(noWeather.reason, 'WEATHER_BLOCKED');
+});
+
+test('rozmowa: start z tekstu wycisza mikrofon, a setMicMuted przełącza mówienie bez robienia obu naraz', async () => {
+  const mutedCalls = [];
+  const assistant = createVoiceAssistant(
+    { onChange() {} },
+    {
+      load: async () => ({
+        Conversation: {
+          async startSession(given) {
+            given.onConnect({ conversationId: 'conv_mute' });
+            return {
+              sendContextualUpdate() {},
+              sendUserMessage() {},
+              setMicMuted(flag) { mutedCalls.push(flag); },
+              async endSession() {},
+            };
+          },
+        },
+      }),
+      getToken: async () => 'tok_mute',
+      tools: {},
+      language: () => 'pl',
+      media: () => ({ getUserMedia: async () => ({ getTracks: () => [] }) }),
+      revealMs: 0,
+      maxDurationMs: 0,
+    },
+  );
+
+  assert.equal(await assistant.startWithText('Szukam wystawy na dziś'), true);
+  assert.equal(assistant.snapshot.micMuted, true);
+  assert.deepEqual(mutedCalls, [true]);
+
+  assert.equal(assistant.setMicMuted(false), true);
+  assert.equal(assistant.snapshot.micMuted, false);
+  assert.deepEqual(mutedCalls, [true, false]);
+
+  assert.equal(await assistant.startWithText('A jednak wolę napisać'), true);
+  assert.equal(assistant.snapshot.micMuted, true);
+  assert.deepEqual(mutedCalls, [true, false, true]);
+});
+
+test('dyktowanie: wpisuje słowa na bieżąco do pola, zatrzymuje się i obsługuje brak wsparcia', () => {
+  const unsupportedStates = [];
+  const unsupported = createDictation(
+    { onChange: (s) => unsupportedStates.push(s) },
+    { recognition: () => null },
+  );
+  assert.equal(unsupported.start(''), false);
+  assert.equal(unsupportedStates.at(-1).error, 'dictation');
+
+  const states = [];
+  let recInstance = null;
+  let stopped = false;
+  class FakeRecognition {
+    constructor() {
+      recInstance = this;
+    }
+
+    start() {}
+
+    stop() {
+      stopped = true;
+    }
+  }
+  const dictation = createDictation(
+    { onChange: (s) => states.push(s), language: () => 'pl' },
+    { recognition: () => FakeRecognition, media: () => null, audioContext: () => null },
+  );
+
+  assert.equal(dictation.start('Cześć'), true);
+  assert.equal(dictation.active, true);
+  assert.equal(recInstance.lang, 'pl-PL');
+  assert.equal(recInstance.interimResults, true);
+
+  recInstance.onresult({ results: [[{ transcript: 'szukam koncertu' }]] });
+  assert.equal(states.at(-1).text, 'Cześć szukam koncertu');
+
+  recInstance.onresult({ results: [[{ transcript: 'szukam koncertu' }], [{ transcript: 'wieczorem' }]] });
+  assert.equal(states.at(-1).text, 'Cześć szukam koncertu wieczorem');
+
+  dictation.stop();
+  assert.equal(dictation.active, false);
+  assert.equal(stopped, true);
+  assert.equal(states.at(-1).text, 'Cześć szukam koncertu wieczorem', 'tekst zostaje w chmurce do zatwierdzenia');
 });

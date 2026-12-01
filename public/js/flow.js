@@ -106,12 +106,13 @@ export function cancelQuestion() {
  * @returns {Promise<import('./state.js').Query | null>} `null`, gdy trzeba coś poprawić albo
  *   pytanie zostało zastąpione nowszym
  */
-export async function submitQuestion() {
+/** @param {{ navigate?: boolean }} [options] */
+export async function submitQuestion({ navigate: shouldNavigate = true } = {}) {
   if (state.question.status === 'busy' || syncToday()) return null;
   cancelQuestion();
   const { form, today } = state;
   const text = form.text.trim();
-  if (!text) return begin(paramsFromForm(form, today));
+  if (!text) return begin(paramsFromForm(form, today), {}, new Set(), { navigate: shouldNavigate });
 
   questionRequest = new AbortController();
   const { signal } = questionRequest;
@@ -128,7 +129,12 @@ export async function submitQuestion() {
     const { notUnderstood, understood } = parsed;
     const noDetails = understood.length === 0 && notUnderstood.length === 0;
     const stated = new Set(understood.map(({ field }) => field));
-    return begin(mergeTextWithForm(parsed, form, today), { notUnderstood, noDetails }, stated);
+    return begin(
+      mergeTextWithForm(parsed, form, today),
+      { notUnderstood, noDetails },
+      stated,
+      { navigate: shouldNavigate },
+    );
   } catch (err) {
     if (signal.aborted) return null;
     if (!(err instanceof api.RequestError)) throw err;
@@ -147,7 +153,7 @@ export function runShortcut(id) {
 }
 
 /** Pokazuje wyniki, a gdy nie ma punktu startu, najpierw pyta „Skąd ruszasz?”. */
-function begin({ params, error, unclear }, notes = {}, stated = new Set()) {
+function begin({ params, error, unclear }, notes = {}, stated = new Set(), { navigate: shouldNavigate = true } = {}) {
   cancelQuestion();
   update({
     dayError: error ?? null,
@@ -160,11 +166,11 @@ function begin({ params, error, unclear }, notes = {}, stated = new Set()) {
   const applied = applyProfile(params, state.profile, stated);
   const query = makeQuery(applied.params, { ...notes, unclear, base: applied.profileUsed ? params : null });
   if (query.params.start) {
-    search(query);
+    search(query, { navigate: shouldNavigate });
     return query;
   }
   update({ pending: query });
-  navigate('where', { id: query.id });
+  if (shouldNavigate) navigate('where', { id: query.id });
   return query;
 }
 
@@ -184,9 +190,9 @@ export function continueWithStart(start) {
 /**
  * Pokazuje widok wyników i pobiera propozycje.
  * @param {import('./state.js').Query} query
- * @param {{ replace?: boolean }} [options] `replace` nie dodaje wpisu historii
+ * @param {{ replace?: boolean, navigate?: boolean }} [options] `replace` nie dodaje wpisu historii
  */
-export function search(query, { replace = false } = {}) {
+export function search(query, { replace = false, navigate: shouldNavigate = true } = {}) {
   update({
     search: query,
     pending: null,
@@ -199,7 +205,7 @@ export function search(query, { replace = false } = {}) {
     travel: { status: 'idle', data: null, error: null },
   });
   const loading = loadResults();
-  navigate('results', { id: query.id, replace });
+  if (shouldNavigate) navigate('results', { id: query.id, replace });
   return loading;
 }
 
