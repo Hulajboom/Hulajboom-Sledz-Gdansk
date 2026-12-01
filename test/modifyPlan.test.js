@@ -57,6 +57,52 @@ test('polecenia po polsku, angielsku i ukraińsku, także odmienione i bez znak�
   }
 });
 
+test('każde polecenie PL/EN/UK zmienia plan przez modifyPlan', () => {
+  const examples = {
+    closer: ['coś bliżej', 'something nearer', 'щось поближче'],
+    noEvening: ['bez wieczoru', 'without the evening', 'без вечора'],
+    cheaper: ['taniej', 'cheaper', 'дешевше'],
+    indoor: ['pod dachem', 'indoors', 'у приміщенні'],
+    longer: ['dłużej', 'longer', 'довше'],
+    shorter: ['krócej', 'shorter', 'коротше'],
+    swap: ['zamień', 'replace', 'заміни'],
+  };
+  const activity = event('a', '16:00', '17:00', {
+    price: paid(20), indoor: true, category: 'muzyka', ...north(1),
+  });
+  const replacement = event('b', '16:00', '17:00', {
+    price: paid(10), indoor: true, category: 'muzyka', ...north(1.2),
+  });
+  const expected = {
+    closer: (result) => assert.equal(result.params.maxKm, 3),
+    noEvening: (result) => assert.equal(result.params.to, '18:00'),
+    cheaper: (result) => {
+      assert.equal(result.params.budget, 14);
+      assert.deepEqual(ids(result), ['b']);
+    },
+    indoor: (result) => assert.equal(result.params.indoorOnly, true),
+    longer: (result) => assert.equal(result.params.to, '23:00'),
+    shorter: (result) => assert.equal(result.params.to, '21:00'),
+    swap: (result) => assert.deepEqual(ids(result), ['b']),
+  };
+
+  for (const [command, texts] of Object.entries(examples)) {
+    for (const text of texts) {
+      const result = modifyPlan({
+        activities: [activity, replacement],
+        params: params({ from: '12:00', to: '22:00', maxKm: 5, budget: 100 }),
+        now: NOW,
+        command: text,
+        itemId: command === 'swap' ? 'a' : null,
+        currentItemIds: ['a'],
+      });
+      assert.equal(result.understood, true, `${command}: ${text}`);
+      assert.ok(!codes(result.changes).includes('UNKNOWN_COMMAND'), `${command}: ${text}`);
+      expected[command](result);
+    }
+  }
+});
+
 test('polecenia nieznane i podobne zwroty o innym znaczeniu', () => {
   for (const text of [
     'pizza', 'opowiedz dowcip', 'dłuższy spacer', 'w środku dnia', 'chcę wyjść wieczorem', 'nie usuwaj wieczoru', 'longer walk',
