@@ -12,7 +12,7 @@ Wymagany jest Node.js 22 lub nowszy.
 
 ~~~powershell
 npm ci
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ~~~
 
