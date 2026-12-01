@@ -1,0 +1,28 @@
+{
+  "name": "gdansk-na-dzis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test \"test/{*.test.js,!(fixtures)/**/*.test.js}\"",
+    "lint": "eslint .",
+    "scrape": "node scripts/scrape.js",
+    "agent:setup": "node scripts/agent-setup.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans": "^5.3.0",
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
+  }
+}

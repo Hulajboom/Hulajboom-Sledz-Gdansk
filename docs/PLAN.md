@@ -6,9 +6,9 @@ Zasady dla wszystkich zadań: workerzy nie commitują i nie pushują (commituje 
 
 | # | Zadanie | Poziom | Po | Status |
 |---|---|---|---|---|
-| 1 | Scaffold | medium | – | ☐ |
-| 2 | Source recon | heavy | 1 | ☐ |
-| 3 | Data core | careful | 1 | ☐ |
+| 1 | Scaffold | medium | – | ☑ |
+| 2 | Source recon | heavy | 1 | ◐ |
+| 3 | Data core | careful | 1 | ◐ |
 | 4–8 | Source adapters (po jednym na wybrane źródło, 3–5, równolegle) | medium | 2, 3 | ☐ |
 | 9 | Query parser | careful | 3 | ☐ |
 | 10 | Planner and weather | careful | 3 | ☐ |

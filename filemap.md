@@ -5,4 +5,18 @@
 - `docs/SPEC.md` — kontrakty modułów i API, reguły danych, projekt UI
 - `docs/PLAN.md` — zadania, zależności, status
 - `docs/decisions.md` — decyzje; dopisz tu każdą nową
+- `package.json` — zależności i komendy npm
+- `.env.example` — nazwy zmiennych środowiskowych
+- `eslint.config.js` — reguły lintera (Node i przeglądarka)
+- `.gitattributes` — końce linii LF i pliki binarne
+- `server/index.js` — `createApp()`, pliki statyczne, obsługa błędów, start serwera
+- `server/loadRoutes.js` — automatyczne montowanie tras i opis konwencji
+- `server/routes/` — jeden moduł na trasę; teraz `health.js`
+- `server/core/` — logika domenowa (na razie pusty)
+- `server/sources/` — adaptery źródeł (na razie pusty)
+- `data/cache/` — snapshoty i cache (na razie pusty)
+- `scripts/scrape.js`, `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
+- `public/index.html` — strona aplikacji (na razie sama nazwa)
+- `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
+- `test/app.test.js` — testy serwera, zasobów i wczytywania tras
 - `index.html`, `testowo`, `testowa2` — wcześniejsze pliki zespołu, niezwiązane z aplikacją; nie zmieniaj
