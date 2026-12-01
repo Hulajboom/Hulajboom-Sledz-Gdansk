@@ -41,7 +41,17 @@ Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowie
 | `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })` |
 | `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; prognoza MET Norway |
 
-Od PR #27 `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `true`, a limit rozmowy to 180 s. Agent na koncie dostaje te narzędzia i limit dopiero po `npm run agent:setup`; uruchamia go tylko osoba wskazana przez zespół (Mikołaj).
+Od PR #27 `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `true`, a limit rozmowy to 180 s. Agent na koncie dostaje te narzędzia i limit dopiero po `npm run agent:setup`.
+
+### Kto może uruchomić `agent:setup`
+
+Każda osoba z zespołu, na koncie lub w workspace ElevenLabs, do którego ma uprawnienie. Przed uruchomieniem:
+
+1. `git switch main` i `git pull --ff-only origin main`, żeby wgrać aktualną konfigurację z `scripts/agent/config.js`.
+2. Sprawdź `ELEVENLABS_AGENT_ID` w swoim `.env`. Z ID skrypt zmienia tego agenta, bez ID tworzy nowego na Twoim koncie. Wspólnego agenta zmieniasz tylko kluczem z konta, na którym on jest; z własnego konta uruchom skrypt bez ID i wpisz do `.env` ID swojej kopii.
+3. Uruchom `npm run agent:setup -- --dry-run` i przejrzyj zakres zmian.
+4. Uruchom `npm run agent:setup` raz. Po błędzie nie ponawiaj w pętli, tylko sprawdź komunikat.
+5. Napisz w [Issue #23](https://github.com/Hulajboom/Aplikacja/issues/23), kto, kiedy i z którego commita zaktualizował wspólnego agenta, żeby dwie osoby nie nadpisywały sobie zmian.
 
 ## Na ekranie, bez zmian w agencie
 

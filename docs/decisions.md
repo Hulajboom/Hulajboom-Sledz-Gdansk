@@ -48,3 +48,7 @@ Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osoba
 ## Profil i pierwsze uruchomienie — 2026-12-02
 
 Użytkownik wpisuje wiek, a aplikacja zapisuje wyłącznie kategorię: dzieci 0–12, młodzież 13–17, dorośli 18–59, seniorzy 60+. Liczba wieku nie trafia do profilu ani do ElevenLabs. Rozmowa ElevenLabs jest dostępna wyłącznie po lokalnym potwierdzeniu pełnoletności; osoby poniżej 18 lat konfigurują profil ręcznie. Profil zachowuje dotychczasowe preferencje i zapisuje też preferowane imię, zainteresowania, dzielnicę, tryb uproszczony i język.
+
+## Kto uruchamia `agent:setup` — 2026-12-02
+
+`npm run agent:setup` może uruchomić każda osoba z zespołu, nie tylko Mikołaj, kluczem z konta lub workspace, do którego ma uprawnienie. Przed uruchomieniem robi `git pull`, sprawdza `ELEVENLABS_AGENT_ID` i `--dry-run`, a po aktualizacji wspólnego agenta zapisuje to w Issue #23; listę kroków opisuje `docs/agent.md`.
