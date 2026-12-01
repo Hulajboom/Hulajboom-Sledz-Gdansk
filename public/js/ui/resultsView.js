@@ -12,6 +12,8 @@ import {
 import { icon } from './icons.js';
 import { createEmpty, createError, createLoading } from './resultStates.js';
 import { createNotices, createSummary } from './summary.js';
+import { createPlanView } from './planView.js';
+import { planMapSegments, planStopNumbers } from './planHelpers.js';
 
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
@@ -42,6 +44,14 @@ export function createResultsView() {
   const summary = h('div');
   const notices = h('div', { class: 'stack' });
   const list = h('div', { class: 'results__list' });
+  const planView = createPlanView();
+  const plan = planView.element;
+  const mapPlanNote = h('p', { class: 'plan-map-note', text: () => t('plan.mapNote') });
+  const planTab = h('button', { type: 'button', class: 'toggle', 'aria-pressed': 'false', text: () => t('plan.tab'), on: { click: () => {
+    switchView('plan');
+    if (state.plan.status === 'idle') import('../actions.js').then(({ buildPlan }) => buildPlan().catch(() => {}));
+  } } });
+  const listTab = h('button', { type: 'button', class: 'toggle', 'aria-pressed': 'true', text: () => t('results.title'), on: { click: () => switchView('list') } });
   const afterMap = h('div', { tabindex: '-1', class: 'after-map' });
   const calendar = createCalendarButton({
     getActivity: () => state.results.items.find(({ id }) => id === state.selectedId) ?? null,
@@ -93,6 +103,8 @@ export function createResultsView() {
       ),
       jump,
       layoutSwitch,
+      h('div', { class: 'plan__tabs', role: 'group', 'aria-label': () => t('results.layout') }, listTab, planTab),
+      plan,
       list,
       h(
         'div',
@@ -105,7 +117,7 @@ export function createResultsView() {
         }),
       ),
     ),
-    h('div', { class: 'results__map' }, mapPanel.element),
+    h('div', { class: 'results__map' }, mapPlanNote, mapPanel.element),
     afterMap,
   );
 
@@ -177,12 +189,17 @@ export function createResultsView() {
   function updateMap() {
     const { results, search, districts } = state;
     const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
+    const activePlan = state.planBVisible ? state.plan.data?.planB : state.plan.data;
+    const planItems = activePlan?.items ?? [];
+    mapPlanNote.hidden = state.resultsView !== 'plan' || !planItems.some(({ type }) => type === 'activity');
     mapPanel.setData({
       viewKey: search?.id ?? null,
       isReady: districts.status !== 'loading',
       centre,
       start: search?.params.start ?? null,
       items: results.items.filter(hasPoint),
+      planNumbers: planStopNumbers(state.planBVisible ? state.plan.data?.planB?.items : state.plan.data?.items),
+      planSegments: planMapSegments(planItems),
     });
   }
 
@@ -201,6 +218,11 @@ export function createResultsView() {
     if (canScroll && next === 'map') listScroll = scrollY;
     shownLayout = next;
     element.dataset.layout = next;
+    const showPlan = state.resultsView === 'plan';
+    plan.hidden = !showPlan;
+    list.hidden = showPlan || next === 'map';
+    planTab.setAttribute('aria-pressed', String(showPlan));
+    listTab.setAttribute('aria-pressed', String(!showPlan));
     for (const [name, control] of Object.entries(layoutButtons)) {
       bind(control, 'aria-pressed', String(name === next));
     }
@@ -243,11 +265,11 @@ export function createResultsView() {
     renderList();
     announceResults();
   });
-  subscribe(['results', 'layout'], renderLayout);
+  subscribe(['results', 'layout', 'resultsView'], renderLayout);
   subscribe(['results', 'selectedId'], renderSelection);
-  subscribe(['results', 'search', 'districts'], updateMap);
+  subscribe(['results', 'search', 'districts', 'plan', 'planBVisible'], updateMap);
   subscribe(['reveal'], reveal);
   wide.addEventListener('change', renderSelection);
 
-  return { element, refresh: () => mapPanel.refresh() };
+  return { element, refresh: () => { mapPanel.refresh(); planView.refresh(); } };
 }

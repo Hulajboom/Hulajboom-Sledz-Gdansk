@@ -43,6 +43,7 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {'list' | 'map'} layout widok wyników na wąskim ekranie
  * @property {'plan' | 'list' | 'map'} resultsView aktywna zakładka wyników
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} plan
+ * @property {boolean} planBVisible czy widoczny jest wariant planu B
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} weather
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} travel
  * @property {string | null} selectedId pozycja wybrana na liście lub mapie
@@ -74,6 +75,7 @@ export const state = {
   layout: 'list',
   resultsView: 'list',
   plan: { status: 'idle', data: null, error: null },
+  planBVisible: false,
   weather: { status: 'idle', data: null, error: null },
   travel: { status: 'idle', data: null, error: null },
   selectedId: null,
