@@ -61,9 +61,11 @@ body {
 
 .languages {
   display: flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
   padding: var(--space-1);
   border: var(--border) solid var(--glass-edge);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-button);
   background: var(--glass);
   box-shadow: var(--glass-rim);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -406,25 +408,17 @@ body {
     scroll-padding-top: var(--header);
   }
 
-  /* Nagłówek nie ma własnego paska: nazwa i języki są w bocznym panelu. */
+  /* Nagłówek nie ma własnego paska: nazwa jest w bocznym panelu. */
   .header {
     display: contents;
   }
 
-  .brand,
-  .languages {
+  .brand {
     position: fixed;
+    top: var(--space-3);
     left: calc(var(--safe-left) + var(--space-5));
     z-index: var(--z-header);
-  }
-
-  .brand {
-    top: var(--space-3);
     min-height: var(--rail-brand);
-  }
-
-  .languages {
-    bottom: var(--space-5);
   }
 
   .menu {
@@ -433,7 +427,7 @@ body {
     display: flex;
     height: calc(100vh - 2 * var(--space-3));
     height: calc(100dvh - 2 * var(--space-3));
-    padding-block: var(--rail-brand) var(--rail-languages);
+    padding-top: var(--rail-brand);
   }
 
   .menu__list {

@@ -25,6 +25,13 @@ Kolejność 1–5 to ocena **niezawodności** (błędy podczas sprawdzania i tru
 
 Pasujące przykłady z pobranych danych (nie statystyka): muzyka – `nck`, `jzg`; ruch – gimnastyka 50+ (`wbpg`), treningi cyrkowe (`gak`), bieganie (`jzg`); spotkania – `gak`, `wbpg`; dzieci i rodziny – `gak`, `wbpg`, `ikm`; bezpłatne – `gak`, `nck`, `ikm`.
 
+## Współrzędne miejsc
+
+- **Państwowy Rejestr Granic (PRG, GUGiK):** punkty adresowe z oficjalnej usługi WFS. [Geoportal](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/) podaje, że dane są bezpłatne i do dowolnego wykorzystania (sprawdzone 1.12.2026). Przyjmujemy tylko jedyny punkt z dokładną ulicą i numerem w Gdańsku. Z PRG jest 11 z 12 miejsc.
+- **GAK Gama:** nie ma punktu w PRG. Punkt pochodzi z linku „jak dojechać” na [stronie Gamy](https://gak.gda.pl/placowki/gama/).
+- **Typ „dom kultury”:** [GAK](https://gak.gda.pl/kim-jestesmy/) opisuje się jako sieć ośmiu domów kultury i wymienia tam osiem miejsc, w tym siedem z naszej listy (sprawdzone 1.12.2026). Z typu wynika `indoor: true` (PROMPT §4).
+- Współrzędne ma 63 z 76 wydarzeń. Miejsca niejednoznaczne zostają bez nich.
+
 ## Do decyzji zespołu
 
 1. **Warunki wszystkich 5 wybranych źródeł są niejasne.** W tym, co dało się przeczytać, nie ma ani zakazu, ani zgody na automatyczne pobieranie. **„Nie znaleziono” nie znaczy „wolno”.** Proponujemy przechowywać fakty, krótki opis i link, a przed publikacją poprosić o zgodę.

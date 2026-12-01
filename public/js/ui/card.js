@@ -1,9 +1,10 @@
+import { toSavedEvent } from '../calendar.js';
 import {
   ACCESS_FIELDS, AUDIENCES, distanceText, extraDistrict, hasPoint, hoursText, needsRawPrice, priceText,
   telHref, whenText, yesNoText,
 } from '../facts.js';
 import { getLanguage, t } from '../i18n.js';
-import { button, externalLink, h } from './dom.js';
+import { bind, button, externalLink, h } from './dom.js';
 import { hasIcon, icon } from './icons.js';
 
 /**
@@ -13,6 +14,8 @@ import { hasIcon, icon } from './icons.js';
  * @property {boolean} hasStart czy wyszukiwanie miało punkt startu
  * @property {(id: string) => void} onShowOnMap
  * @property {(id: string) => void} onBackToMarker
+ * @property {(id: string) => boolean} isSaved czy wydarzenie jest w kalendarzu
+ * @property {(activity: import('../facts.js').Activity) => string[]} onSave zwraca klucze komunikatu
  */
 
 /** Treść ze źródła jest po polsku i wstawiamy ją tylko jako tekst. */
@@ -149,6 +152,21 @@ export function createCard(activity, context) {
   });
   selected.append(back);
 
+  // Zapis jest też na karcie, bo wydarzenia bez współrzędnych nie da się wybrać na mapie.
+  const saveLabel = () => t(context.isSaved(activity.id) ? 'saving.inCalendar' : 'saving.add');
+  const saveStatus = h('p', { class: 'hint', role: 'status' });
+  const save = toSavedEvent(activity, context.today) && button({
+    label: saveLabel,
+    icon: 'calendar',
+    'aria-describedby': titleId,
+    on: {
+      click: () => {
+        const keys = context.onSave(activity);
+        bind(saveStatus, 'text', () => keys.map((key) => t(key)).join(' '));
+      },
+    },
+  });
+
   const element = h(
     'article',
     {
@@ -193,12 +211,19 @@ export function createCard(activity, context) {
           on: { click: () => context.onShowOnMap(activity.id) },
         })
         : h('p', { class: 'no-data', text: () => t('card.noPoint') }),
+      save,
       sourceLinks(activity),
     ),
+    save && saveStatus,
   );
 
   return {
     element,
+    refreshSaved() {
+      if (!save) return;
+      bind(save.querySelector('span'), 'text', saveLabel);
+      if (!context.isSaved(activity.id)) bind(saveStatus, 'text', '');
+    },
     setSelected(isSelected, { canReturn = false } = {}) {
       element.classList.toggle('is-selected', isSelected);
       selected.hidden = !isSelected;

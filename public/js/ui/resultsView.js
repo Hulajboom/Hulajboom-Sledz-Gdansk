@@ -4,7 +4,7 @@ import { selectActivity, showInList, showQuestion, showSection } from '../flow.j
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
 import { state, subscribe } from '../state.js';
-import { createCalendarButton } from './calendarButton.js';
+import { addToCalendar, createCalendarButton } from './calendarButton.js';
 import { createCard } from './card.js';
 import {
   announce, bind, button, focusQuietly, h,
@@ -163,6 +163,8 @@ export function createResultsView() {
       hasStart: start !== null,
       onShowOnMap: showOnMap,
       onBackToMarker: (id) => mapPanel.focusMarker(id),
+      isSaved: (id) => state.calendar.some((event) => event.id === id),
+      onSave: addToCalendar,
     };
     cards = new Map(results.items.map((item) => [item.id, createCard(item, context)]));
     list.replaceChildren(
@@ -271,6 +273,9 @@ export function createResultsView() {
   subscribe(['results', 'layout', 'resultsView'], renderLayout);
   subscribe(['results', 'selectedId'], renderSelection);
   subscribe(['results', 'search', 'districts', 'plan', 'planBVisible'], updateMap);
+  subscribe(['calendar'], () => {
+    for (const card of cards.values()) card.refreshSaved();
+  });
   subscribe(['reveal'], reveal);
   wide.addEventListener('change', renderSelection);
 

@@ -1,233 +1,201 @@
 /**
- * Buduje data/venues.json z danych OpenStreetMap (© autorzy OpenStreetMap, ODbL).
+ * Buduje data/venues.json. Punkty pochodzą z Państwowego Rejestru Granic (PRG, GUGiK).
  *
- *   node scripts/build-venues.js                     jedno zapytanie do Overpass API
- *   node scripts/build-venues.js --save=plik         to samo i zapis surowej odpowiedzi
- *   node scripts/build-venues.js --input=plik        zapisana wcześniej odpowiedź Overpass
+ *   node scripts/build-venues.js           jedno małe zapytanie o każdy adres
+ *   node scripts/locate-snapshot.js        potem: współrzędne w zapisanych wydarzeniach (bez sieci)
  *
- * Serwer Overpass: instancja Private.coffee (patrz build-districts.js i docs/decisions.md).
+ * PRG: oficjalna usługa WFS, której dane są „dostępne bezpłatnie i do dowolnego wykorzystania”
+ * (docs/sources.md). Serwer Overpass Private.coffee nie odpowiedział na żadną z prób.
  *
- * Lista miejsc (`VENUES`) pochodzi z rekordów adapterów `ikm`, `nck` i `gak` (próbne pobranie
- * 1.12.2026): nazwy i adresy są takie jak w źródłach. Celowo pomijamy:
- * - „Stary Chełm” (obszar, a nie budynek) i wpisy łączące dwa budynki (NCK 7324);
- * - „Biblioteka na Wyspie” (adres tymczasowy) i filie wbpg (brak udanego pobrania);
- * - drugi adres „GAK Gama” (ul. Uczniowska 10): wpis ma adres ze Starowiejskiej, więc rekordy
- *   z Uczniowskiej się do niego nie dopasują.
+ * Zasady:
+ * - szukamy tylko w gminie Gdańsk, po dokładnej ulicy i numerze zapisanych jak w rejestrze.
+ *   Brak punktu albo kilka punktów oznacza miejsce bez współrzędnych i wpis w raporcie;
+ * - GAK Gama (ul. Starowiejska 15/16) nie ma punktu w PRG. Używamy punktu z linku „jak dojechać”
+ *   na jej oficjalnej stronie;
+ * - adresy NCK pochodzą ze strony kontaktowej NCK, bo strony wydarzeń ich nie podają;
+ * - `type` jest tylko tam, gdzie potwierdza go oficjalna strona (`typeUrl`). GAK opisuje się jako
+ *   sieć ośmiu domów kultury i na tej samej stronie wymienia osiem miejsc, w tym siedem z listy;
+ * - `access` zostaje `null`, bo te źródła nie opisują dostępności budynków.
  *
- * Dopasowanie (współrzędne są dokładnie takie jak w obiekcie OSM, bez liczenia środka):
- * - z adresem: obiekty OSM z tą samą ulicą i numerem. Jeśli dokładnie jeden z nich ma pasującą
- *   nazwę, wygrywa. Jeśli żaden nie ma nazwy pasującej, ale pod adresem jest dokładnie jeden
- *   obiekt, bierzemy go (budynek pod tym adresem). W innym razie miejsce jest niejednoznaczne;
- * - bez adresu w źródle (NCK): dokładnie jeden obiekt OSM z pasującą nazwą;
- * - brak jednoznacznego wyniku → `lat`/`lon` = `null` i komunikat w raporcie.
- * Pola `type`, `indoor` i `access` zostają `null`: źródła ich nie podają, a tagów OSM o wózkach
- * nie mapujemy na `stepFree` (docs/sources.md, „Dostępność”).
+ * Celowo pomijamy „Stary Chełm” (obszar, a nie budynek), wpisy łączące dwa budynki (NCK 7324)
+ * i filie wbpg (brak udanego pobrania). Rekordy „GAK Gama” z ul. Uczniowskiej 10 mają inny adres,
+ * więc się nie dopasują.
  */
-import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { parseArgs } from 'node:util';
+import * as cheerio from 'cheerio';
 import { createHttp } from '../server/core/http.js';
 import { writeJson } from '../server/core/jsonFile.js';
 import { validateVenues, VENUES_FILE } from '../server/core/places.js';
-import { fold } from '../server/core/text.js';
+import { isPoint } from '../server/core/values.js';
 
-const OVERPASS_URL = 'https://overpass.private.coffee/api/interpreter';
-/** Serwer ma 25 s na zapytanie, więc klient czeka dłużej niż domyślne 15 s. */
+export const PRG_URL = 'https://mapy.geoportal.gov.pl/wss/ext/wfs/KrajowaIntegracjaNumeracjiAdresowej';
+/** Opis zbioru. Konkretny punkt wskazuje `prgId`. */
+export const PRG_INFO_URL = 'https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/';
+const FEATURE = 'adresyUlice:A07_Punkty_adresowe';
+const GDANSK_ID = '2261011';
 const TIMEOUT_MS = 40_000;
-/** Ramka obejmuje Gdańsk z Wyspą Sobieszewską. */
-const BBOX = '54.27,18.42,54.45,18.95';
+
+const NCK_CONTACT_URL = 'https://www.nck.org.pl/pl/kontakt';
+const gakUrl = (slug) => `https://gak.gda.pl/placowki/${slug}/`;
+const CULTURAL_CENTRE = { type: 'dom kultury', typeUrl: 'https://gak.gda.pl/kim-jestesmy/' };
 
 /**
  * @typedef {object} VenueDefinition
  * @property {string} id
  * @property {string} name nazwa jak w rekordach źródła
  * @property {string[]} [aliases] inne nazwy z rekordów
- * @property {string | null} address adres ze źródła (`null`, gdy źródło go nie podaje)
- * @property {{ street: string, housenumber: string } | null} osmAddress ulica i numer do porównania z OSM
- * @property {string[]} osmNames fragmenty nazwy obiektu OSM (bez wielkości liter i znaków diakrytycznych)
+ * @property {string} address
+ * @property {string} [addressUrl] skąd jest adres, gdy nie z rekordów wydarzeń
+ * @property {{ street: string, number: string }} [prg] ulica i numer zapisane jak w PRG
+ * @property {{ lat: number, lon: number, sourceUrl: string }} [point] punkt podany przez samo miejsce
+ * @property {string} [type]
+ * @property {string} [typeUrl] strona, która potwierdza typ miejsca
  */
 
 /** @type {VenueDefinition[]} */
 export const VENUES = [
   {
     id: 'ikm-targ-rakowy', name: 'Instytut Kultury Miejskiej', address: 'Targ Rakowy 11, Gdańsk',
-    osmAddress: { street: 'Targ Rakowy', housenumber: '11' }, osmNames: ['Instytut Kultury Miejskiej'],
+    prg: { street: 'Targ Rakowy', number: '11' },
   },
   {
     id: 'nck-ratusz-staromiejski', name: 'NCK – Ratusz Staromiejski',
-    aliases: ['NCK – Ratusz Staromiejski, Sala Mieszczańska'], address: null, osmAddress: null,
-    osmNames: ['Ratusz Staromiejski'],
+    aliases: ['NCK – Ratusz Staromiejski, Sala Mieszczańska'],
+    address: 'ul. Korzenna 33/35, Gdańsk', addressUrl: NCK_CONTACT_URL,
+    prg: { street: 'Korzenna', number: '33/35' },
   },
   {
-    id: 'nck-centrum-sw-jana', name: 'NCK – Centrum św. Jana', address: null, osmAddress: null,
-    osmNames: ['Centrum Świętego Jana', 'Centrum św. Jana'],
+    id: 'nck-centrum-sw-jana', name: 'NCK – Centrum św. Jana',
+    address: 'ul. Świętojańska 50, Gdańsk', addressUrl: NCK_CONTACT_URL,
+    prg: { street: 'Świętojańska', number: '50' },
   },
   {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
-    osmAddress: { street: 'Pilotów', housenumber: '11' }, osmNames: ['Plama'],
+    prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-stacja-orunia', name: 'GAK Stacja Orunia', address: 'ul. Dworcowa 9, Gdańsk',
-    osmAddress: { street: 'Dworcowa', housenumber: '9' }, osmNames: ['Stacja Orunia'],
+    prg: { street: 'Dworcowa', number: '9' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-scena-muzyczna', name: 'GAK Scena Muzyczna', address: 'ul. Nowiny 2B, Gdańsk',
-    osmAddress: { street: 'Nowiny', housenumber: '2B' }, osmNames: ['Scena Muzyczna'],
+    prg: { street: 'Nowiny', number: '2B' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-gama', name: 'GAK Gama', address: 'ul. Starowiejska 15/16, Gdańsk',
-    osmAddress: { street: 'Starowiejska', housenumber: '15/16' }, osmNames: ['Gama'],
+    point: { lat: 54.389482, lon: 18.649194, sourceUrl: gakUrl('gama') }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-winda', name: 'GAK Winda', address: 'ul. Racławicka 17, Gdańsk',
-    osmAddress: { street: 'Racławicka', housenumber: '17' }, osmNames: ['Winda'],
+    prg: { street: 'Racławicka', number: '17' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-dom-sztuki', name: 'GAK Dom Sztuki', address: 'ul. Stryjewskiego 25, Gdańsk',
-    osmAddress: { street: 'Stryjewskiego', housenumber: '25' }, osmNames: ['Dom Sztuki'],
+    prg: { street: 'Wilhelma Stryjewskiego', number: '25' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-projektornia', name: 'GAK Projektornia', address: 'ul. Dworska 29A, Gdańsk',
-    osmAddress: { street: 'Dworska', housenumber: '29A' }, osmNames: ['Projektornia'],
+    prg: { street: 'Dworska', number: '29a' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'dom-literatury', name: 'Dom Literatury', address: 'ul. Długa 35, Gdańsk',
-    osmAddress: { street: 'Długa', housenumber: '35' }, osmNames: ['Dom Literatury'],
+    prg: { street: 'Długa', number: '35' },
   },
   {
     id: 'kurort-stara-wedzarnia', name: 'Kurort Stara Wędzarnia', address: 'ul. Nadwiślańska 79, Gdańsk',
-    osmAddress: { street: 'Nadwiślańska', housenumber: '79' }, osmNames: ['Stara Wędzarnia'],
+    prg: { street: 'Nadwiślańska', number: '79' },
   },
 ];
 
-const escape = (text) => text.replace(/[\\"]/g, '\\$&');
+const XML_ESCAPES = { '<': '&lt;', '>': '&gt;', '&': '&amp;' };
+const escapeXml = (text) => text.replace(/[<>&]/g, (char) => XML_ESCAPES[char]);
 
-/**
- * Jedno zapytanie z dokładnymi wartościami tagów (bez wzorców), więc Overpass korzysta z indeksu.
- * Miejsca z adresem szukamy pod tym adresem, a bez adresu (NCK) po dokładnej nazwie.
- * Obiekt z inaczej zapisaną ulicą w OSM nie zostanie znaleziony i trafi do raportu.
- */
-export function buildQuery(venues = VENUES) {
-  const lines = venues.flatMap(({ osmAddress, osmNames }) => (osmAddress
-    ? [`  nwr["addr:street"="${escape(osmAddress.street)}"]["addr:housenumber"="${escape(osmAddress.housenumber)}"];`]
-    : osmNames.map((name) => `  nwr["name"="${escape(name)}"];`)));
-  return `[out:json][timeout:25][bbox:${BBOX}];
-(
-${lines.join('\n')}
-);
-out tags center;`;
+/** Adres zapytania o jeden punkt. Układ `urn:…:4326` zwraca kolejność: szerokość, długość. */
+export function pointUrl({ street, number }) {
+  const equal = (field, value) => '<fes:PropertyIsEqualTo>'
+    + `<fes:ValueReference>${field}</fes:ValueReference><fes:Literal>${escapeXml(value)}</fes:Literal>`
+    + '</fes:PropertyIsEqualTo>';
+  const filter = '<fes:Filter xmlns:fes="http://www.opengis.net/fes/2.0"><fes:And>'
+    + equal('ID_GMINY', GDANSK_ID) + equal('NAZWA_ULICY', street) + equal('NUMER_PORZADKOWY', number)
+    + '</fes:And></fes:Filter>';
+  return `${PRG_URL}?${new URLSearchParams({
+    service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: FEATURE,
+    srsName: 'urn:ogc:def:crs:EPSG::4326', count: '5', filter,
+  })}`;
 }
 
-const key = (text) => fold(String(text ?? '')).replace(/^(ul|al|pl)\. ?/, '').replace(/\s+/g, ' ').trim();
-
-function point(element) {
-  const lat = element.lat ?? element.center?.lat;
-  const lon = element.lon ?? element.center?.lon;
-  return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : null;
-}
-
-function osmUrl({ type, id }) {
-  return `https://www.openstreetmap.org/${type}/${id}`;
-}
-
-function describe(element) {
-  return `${osmUrl(element)} (${element.tags?.name ?? 'bez nazwy'})`;
-}
-
-/**
- * @param {VenueDefinition} venue
- * @param {any[]} elements elementy odpowiedzi Overpass
- * @returns {{ element: any | null, problem: string | null }}
- */
-export function matchVenue(venue, elements) {
-  const located = elements.filter((element) => point(element));
-  const nameMatches = (element) => venue.osmNames.some((name) => key(element.tags?.name).includes(key(name)));
-
-  if (venue.osmAddress) {
-    const { street, housenumber } = venue.osmAddress;
-    const atAddress = located.filter(({ tags = {} }) => (
-      key(tags['addr:street']).endsWith(key(street)) && key(tags['addr:housenumber']) === key(housenumber)
-    ));
-    const named = atAddress.filter(nameMatches);
-    if (named.length === 1) return { element: named[0], problem: null };
-    if (named.length > 1) return { element: null, problem: `kilka obiektów: ${named.map(describe).join(', ')}` };
-    if (atAddress.length === 1) return { element: atAddress[0], problem: null };
+/** @returns {{ gmina: string, street: string, number: string, lat: number, lon: number, prgId: string }[]} */
+export function parsePoints(xml) {
+  const $ = cheerio.load(xml, { xml: true });
+  if ($('wfs\\:FeatureCollection').length !== 1) throw new Error('Odpowiedź PRG nie jest listą punktów.');
+  return $('adresyUlice\\:A07_Punkty_adresowe').toArray().map((element) => {
+    const text = (name) => $(element).find(name).first().text().trim();
+    const field = (name) => text(`adresyUlice\\:${name}`);
+    const [lat, lon] = text('gml\\:pos').split(/\s+/).map(Number);
     return {
-      element: null,
-      problem: atAddress.length === 0
-        ? 'brak obiektu OSM pod tym adresem'
-        : `kilka obiektów pod adresem, żaden z nazwą: ${atAddress.map(describe).join(', ')}`,
+      gmina: field('ID_GMINY'), street: field('NAZWA_ULICY'), number: field('NUMER_PORZADKOWY'),
+      lat, lon, prgId: field('ID_IIP'),
     };
-  }
-
-  const named = located.filter(nameMatches);
-  if (named.length === 1) return { element: named[0], problem: null };
-  return {
-    element: null,
-    problem: named.length === 0 ? 'brak obiektu OSM o tej nazwie' : `kilka obiektów: ${named.map(describe).join(', ')}`,
-  };
+  });
 }
 
-/** Adres z tagów OSM, gdy źródło go nie podaje. */
-function osmAddressText(tags = {}) {
-  const street = tags['addr:street'];
-  const number = tags['addr:housenumber'];
-  if (!street || !number) return null;
-  return `${/^(?:Plac|Aleja|Targ|Rynek)\b/.test(street) ? '' : 'ul. '}${street} ${number}, ${tags['addr:city'] ?? 'Gdańsk'}`;
+/** Przyjmuje tylko jedyny punkt z dokładnie tym adresem. */
+export function matchPoint({ street, number }, points) {
+  const found = points.filter((point) => (
+    point.gmina === GDANSK_ID && point.street === street && point.number === number && isPoint(point)
+  ));
+  if (found.length === 1) return { point: found[0], problem: null };
+  return { point: null, problem: found.length === 0 ? 'brak punktu w PRG' : `kilka punktów w PRG (${found.length})` };
 }
 
 /**
- * @param {{ elements: any[] }} response odpowiedź Overpass
- * @param {VenueDefinition[]} [venues]
- * @returns {{ venues: import('../server/core/places.js').Venue[], report: string[] }}
+ * @param {(url: string) => Promise<string>} getText
+ * @param {VenueDefinition[]} [definitions]
+ * @returns {Promise<{ venues: import('../server/core/places.js').Venue[], report: string[] }>}
  */
-export function buildVenues(response, venues = VENUES) {
-  if (!Array.isArray(response?.elements)) throw new Error('Odpowiedź Overpass nie ma listy elements.');
+export async function buildVenues(getText, definitions = VENUES) {
+  const venues = [];
   const report = [];
-  const result = venues.map((venue) => {
-    const { element, problem } = matchVenue(venue, response.elements);
-    if (problem) report.push(`${venue.name}: ${problem}`);
-    const location = element ? point(element) : null;
-    return {
+  for (const venue of definitions) {
+    let location = venue.point;
+    if (!location) {
+      // Po kolei: błąd przerywa całość, więc nie nadpiszemy dobrych danych niepełnymi.
+      const { point, problem } = matchPoint(venue.prg, parsePoints(await getText(pointUrl(venue.prg))));
+      if (problem) {
+        report.push(`${venue.name}: ${problem}`);
+        continue;
+      }
+      location = { lat: point.lat, lon: point.lon, sourceUrl: PRG_INFO_URL, prgId: point.prgId };
+    }
+    venues.push({
       id: venue.id,
       name: venue.name,
       aliases: venue.aliases ?? [],
-      address: venue.address ?? (element ? osmAddressText(element.tags) : null),
-      lat: location?.lat ?? null,
-      lon: location?.lon ?? null,
-      type: null,
+      address: venue.address,
+      ...(venue.addressUrl && { addressUrl: venue.addressUrl }),
+      lat: location.lat,
+      lon: location.lon,
+      type: venue.type ?? null,
+      ...(venue.typeUrl && { typeUrl: venue.typeUrl }),
       indoor: null,
       access: { stepFree: null, elevator: null, accessibleToilet: null, inductionLoop: null, sourceUrl: null },
-      sourceUrl: element ? osmUrl(element) : null,
-    };
-  });
-  return { venues: result, report };
+      sourceUrl: location.sourceUrl,
+      ...(location.prgId && { prgId: location.prgId }),
+    });
+  }
+  return { venues: validateVenues(venues), report };
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { input: { type: 'string' }, save: { type: 'string' } } });
-  let response;
-  if (values.input) {
-    response = JSON.parse(await readFile(values.input, 'utf8'));
-  } else {
-    // Dokładnie jedno zapytanie: bez ponowień, także po timeoucie.
-    const http = createHttp({ timeoutMs: TIMEOUT_MS });
-    const url = `${OVERPASS_URL}?${new URLSearchParams({ data: buildQuery() })}`;
-    const text = await http.getText(url, { ttlMs: 0, accept: 'application/json', maxRetries: 0 });
-    response = JSON.parse(text);
-    if (values.save) await writeFile(values.save, text);
-  }
-
-  const { venues, report } = buildVenues(response);
-  // Wpis bez współrzędnych nie ma też obiektu źródłowego; validateVenues wymaga sourceUrl.
-  const usable = venues.filter(({ sourceUrl }) => sourceUrl !== null);
-  validateVenues(usable);
-  await writeJson(VENUES_FILE, usable);
-  console.log(`Zapisano ${usable.length} z ${venues.length} miejsc do data/venues.json.`);
+  const http = createHttp({ timeoutMs: TIMEOUT_MS });
+  const getText = (url) => http.getText(url, { ttlMs: 0, accept: 'application/xml', maxRetries: 0 });
+  const { venues, report } = await buildVenues(getText);
+  await writeJson(VENUES_FILE, venues);
+  console.log(`Zapisano ${venues.length} z ${VENUES.length} miejsc do data/venues.json.`);
   for (const line of report) console.error(`Bez współrzędnych: ${line}`);
 }
 
-// Testy importują funkcje; zapytanie wysyła tylko uruchomienie skryptu.
+// Testy importują funkcje; zapytania wysyła tylko uruchomienie skryptu.
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
   try {
     await main();

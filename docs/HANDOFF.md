@@ -1,58 +1,48 @@
 # Przekazanie pracy
 
-Stan sprawdzony: 1 grudnia 2026. Źródłem prawdy jest gałąź main.
+Stan: 1 grudnia 2026. `main` jest wspólną, kanoniczną wersją. Po zmianie branchu wykonaj `git switch main` i `git pull origin main`. Nie kontynuuj starego brancha bez sprawdzenia jego różnicy z `main`.
 
 ## W skrócie
 
-- Ostatni scalony PR: [#24](https://github.com/Hulajboom/Aplikacja/pull/24), commit b93cbc7769d429c5f7645c4a52877fca357d58b3.
-- Podczas przeglądu nie było otwartych PR-ów.
-- Otwarte Issues: [#4](https://github.com/Hulajboom/Aplikacja/issues/4) (WBPG/współrzędne), [#23](https://github.com/Hulajboom/Aplikacja/issues/23) (asystent), [#25](https://github.com/Hulajboom/Aplikacja/issues/25) (plan, mapa i przegląd gałęzi Michała). [#12](https://github.com/Hulajboom/Aplikacja/issues/12) jest zamknięte jako archiwalny notatnik; jego aktywne tematy są przeniesione do tych zgłoszeń.
-- Kod planu dnia jest w main, ale dane miejsc na main nie mają współrzędnych: data/venues.json jest puste. Z tego powodu planu z prawdziwymi danymi nie da się obecnie zweryfikować w UI.
-- Michał zgłosił w #25 gałąź michu/dokonczenie: porównanie GitHuba pokazuje 2 własne commity i 30 zmienionych plików. Gałąź rozeszła się z main po późniejszych zmianach dokumentacji; przed PR-em trzeba odświeżyć porównanie i zsynchronizować ją z aktualnym main. W gałęzi jest 12/12 miejsc z punktami i źródłami oraz 63/76 rekordów wydarzeń ze współrzędnymi; 13 rekordów nadal ich nie ma. Gałąź zawiera też szkice Profilu, Kalendarza i Ustawień. Michał raportuje 555/555 testów i czysty lint; w tej sesji nie było niezależnego statusu CI. To nie jest część main i nie ma dla tego otwartego PR-u; wymaga przeglądu oraz decyzji Michała o scaleniu.
+- Zmiany Michała z `michu/dokonczenie` zostały włączone do wspólnej wersji: współrzędne, Profil, Kalendarz, Ustawienia oraz zapis lokalny i eksport kalendarza do `.ics`.
+- W przeglądzie 26 branchy tylko `michu/dokonczenie` miała unikalne commity. Pozostałe wskazywały na starsze commity znajdujące się już w historii `main`. Zachowaj stare branche jako historię; nowe zadania zaczynaj od `main`.
+- Snapshot `data/cache/activities.json` ma 76 wydarzeń ze źródeł GAK (45), IKM (18) i NCK (13). Współrzędne ma 63 wydarzeń; 13 rekordów ich nie ma. Wszystkie 12 wpisów w `data/venues.json` ma współrzędne i adres źródłowy.
+- Profil i kalendarz zapisują dane wyłącznie w `localStorage` bieżącej przeglądarki. Kalendarz pozwala usuwać zapisane wydarzenia i eksportować `.ics`; nie synchronizuje się między urządzeniami.
+- Aktywne Issues: [#4](https://github.com/Hulajboom/Aplikacja/issues/4) (WBPG), [#23](https://github.com/Hulajboom/Aplikacja/issues/23) (asystent ElevenLabs), [#25](https://github.com/Hulajboom/Aplikacja/issues/25) (poprawki planu i mapy). [#12](https://github.com/Hulajboom/Aplikacja/issues/12) jest archiwalne.
 
-## Co działa na main
+## Co działa
 
-- Wyszukiwanie i mapa dla danych IKM, NCK i GAK; snapshot z 1.12.2026 zawiera 76 rekordów źródłowych.
-- Parser PL/EN/UK, API planowania i interfejs planu dnia.
-- Podstawowa integracja asystenta głosowego. Narzędzia planu i pogody są w kodzie, ale ENABLE_PLAN_TOOLS = false.
-- Nazwa „Śledź Gdańsk”, motyw i logo po PR #24.
+- Wyszukiwanie i propozycje wydarzeń z IKM, NCK i GAK, parser PL/EN/UK, mapa i planer dnia.
+- Profil z dzielnicą startu, budżetem, zainteresowaniami i potrzebami.
+- Kalendarz zapisanych wydarzeń, usuwanie wpisów i pobieranie pliku `.ics`.
+- Ustawienia języka, czyszczenie lokalnego profilu/kalendarza oraz podgląd źródeł i czasu ostatniego pobrania.
+- Współrzędne miejsc oraz części wydarzeń. Brak punktu w danych nie jest uzupełniany zgadywaniem.
+- README z lokalnym uruchomieniem, funkcjami, źródłami, konfiguracją i ograniczeniami.
 
-PR #24 podaje 541/541 testów i czysty lint. To raport z tego PR-u, nie wynik ponownego uruchomienia w tej sesji.
+Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z brancha Michała. Na tamtym commicie GitHub nie pokazywał statusu CI; w tej aktualizacji nie uruchamiano testów automatycznych.
 
 ## Braki i blokery
 
 | Temat | Stan | Następny krok |
 |---|---|---|
-| Współrzędne i plan dnia | Brak współrzędnych w danych na main; kandydat w michu/dokonczenie | Przejrzeć źródła i adresy, potwierdzić działanie danych i poprosić Michała o decyzję przed PR-em/scaleniem |
-| Błędy planu i mapy | 7 uwag z prawdziwych danych w #25: zamiennik, limit odległości, plan dla dzieci, etykiety, pogoda, suma kosztów i widok telefonu | Mikołaj po ukończeniu mikolaj/podstrony; plan zmian i testy pokazać do decyzji przed zmianą logiki dla dzieci |
-| Profil, Kalendarz, Ustawienia | Szkice są tylko w michu/dokonczenie, nie na main; niezweryfikowane w przeglądarce | Przegląd Michała i osobny PR |
-| Asystent ElevenLabs | Rozmowa próbna działała; są poprawki promptu. Narzędzia planu pozostają wyłączone | Jędrek: wyjaśnić kwestie regulaminu i klucza z #23; potem zdecydować o dalszym teście i konfiguracji |
-| Biblioteka wbpg | Adapter istnieje, ale pobrania nie udało się potwierdzić; źródło jest odłożone | Zostawić wyłączone; wrócić po bezpiecznej, pojedynczej próbie zgodnej z #4 |
-| Pogoda i plan B | Brak potwierdzonego dozwolonego źródła prognozy | Nie obiecywać prognozy; wrócić po wskazaniu źródła i sprawdzeniu jego zasad |
-| Bezpieczeństwo serwera | Ograniczenie do localhost jest jeszcze zadaniem z #25 | Maks przed udostępnieniem aplikacji poza własnym komputerem |
-| Dokumentacja | README, handoff i tabela w docs/PLAN.md zostały odświeżone | Po każdym scaleniu aktualizować status, nie kopiować starych list zadań |
+| Wydarzenia bez współrzędnych | 13 z 76 nie ma punktu; nie trafiają do odległości ani planowania | Zachować `null`; uzupełniać wyłącznie na podstawie dozwolonego, sprawdzalnego źródła |
+| Błędy planu i mapy | Siedem zgłoszeń w #25: brak zamiennika/cofnięcia, „Coś bliżej”, plan rodzinny, etykiety, podwójny komunikat pogody, suma kosztów, zakładka telefonu | Mikołaj naprawia po kolei; przed zmianą reguły dla rodzin pokazać plan i uzyskać decyzję |
+| Pogoda i plan B | Kod jest, ale Open-Meteo blokuje pobieranie w `robots.txt`; prognoza jest niedostępna | Jędrek przygotowuje ocenę dozwolonego źródła; bez zapytań API przed wyborem źródła |
+| ElevenLabs | Podstawowa rozmowa działa; narzędzia planu pozostają wyłączone. Nadal trzeba rozstrzygnąć kwestie konta/klucza i uzyskać zgodę zapisaną w #23 | Jędrek zbiera odpowiedzi i warunki; bez `agent:setup` do czasu decyzji |
+| WBPG | Adapter nie ma potwierdzonego udanego pobrania | Jędrek sprawdza stronę i warunki. Jedna kolejna próba dopiero po jawnej zgodzie Mikołaja w #4 |
+| Tryb prosty | Wymagany w PROMPT v1, jeszcze go nie ma | Dodać po poprawkach planu i mapy |
+| Akceptacja na prawdziwym telefonie | Brak wspólnego końcowego przejścia scenariuszy | Po zmianach przejść scenariusze z PROMPT §8 oraz sprawdzić telefon i wydruk |
 
-## Podział kolejnych prac z #25
+## Podział najbliższych prac
 
-- Mikołaj: gałąź mikolaj/podstrony nie istnieje obecnie na GitHubie. Po jej przygotowaniu i wysłaniu naprawić punkty 1–7 z #25. Nie zmieniać reguły odległości ani logiki planera dla dzieci bez pokazania planu i uzyskania decyzji.
-- Maks: gałąź maks/localhost nie istnieje obecnie na GitHubie; ograniczyć serwer do localhost. Po podstronach i poprawkach planu dokończyć narzędzia głosowe.
-- Jędrek: uzyskać odpowiedź ElevenLabs w sprawie klucza i zasad oraz przekazać ją Mikołajowi; dalsze testy dopiero po decyzji Mikołaja jako osoby upoważnionej przez zespół.
-- Michał: sprawdzić michu/dokonczenie, współrzędne i widoki; dopiero po przeglądzie zdecydować o PR/scaleniu.
-- Bez właściciela: dozwolone źródło pogody, wbpg, „najbliższe wydarzenie”, propozycja zmiany języka, testy na prawdziwym telefonie i finalny scenariusz demo.
+- **Mikołaj:** poprawki 1–7 z #25. Nie zmieniaj reguły odległości „Coś bliżej”. Zanim zmienisz logikę doboru wydarzeń dla dzieci, przedstaw przyczynę, plan i sposób sprawdzenia.
+- **Jędrek:** #23 — warunki ElevenLabs i wyniki do decyzji Mikołaja; #4 — stan WBPG. Dodatkowo przygotuj rekomendację dozwolonego źródła pogody bez pobierania danych.
+- **Maks:** kontynuuje swoje osobne zadania poza tym podziałem.
+- **Michał:** po powrocie bierze osobne zadanie; jego dotychczasowe zmiany są już wspólne w `main`.
 
-## Zasady pracy, żeby status się nie rozjeżdżał
+## Reguły pracy i uruchomienia
 
-1. Każde zadanie ma Issue z właścicielem, zakresem, kryterium ukończenia i blockerem.
-2. Praca idzie na osobnej gałęzi; PR do main opisuje zmiany, wyniki sprawdzeń i to, czego nie sprawdzono.
-3. Nie zamykać Issue tylko dlatego, że kod jest na gałęzi. Zamknąć po scaleniu i odnotować commit/PR oraz pozostałe punkty.
-4. Nie uruchamiać npm run agent:setup, skryptów pobierania ani działań na usługach zewnętrznych bez spełnienia warunków z odpowiedniego Issue i dokumentacji.
-5. Po zmianie main aktualizować ten plik i tabelę statusu w docs/PLAN.md.
-
-## Jak przygotować lokalne środowisko
-
-1. Zainstalować Node.js 22+.
-2. npm ci.
-3. Skopiować .env.example do .env tylko wtedy, gdy plik jeszcze nie istnieje; ustawić AUTO_REFRESH=off.
-4. npm run dev.
-
-Do startu bez głosu klucze ElevenLabs mogą pozostać puste. Szczegóły głosu i aktualny blocker są w #23 oraz [docs/agent.md](agent.md).
+1. Przed zadaniem sprawdź Issues i `git status`; pracuj na osobnym branchu od aktualnego `main`.
+2. PR do `main` opisuje zakres, wyniki sprawdzeń i rzeczy niezweryfikowane. Issue zamykaj dopiero po scaleniu i aktualizacji statusu.
+3. Nie publikuj sekretów. Nie uruchamiaj `agent:setup`, scraperów ani żądań do zewnętrznych usług, dopóki nie spełniono warunków z odpowiedniego Issue i `docs/sources.md`.
+4. Lokalnie: Node.js 22+, `npm ci`, utwórz `.env` tylko jeśli go nie ma, ustaw `AUTO_REFRESH=off`, potem `npm run dev`. Klucze ElevenLabs nie są potrzebne do pracy tekstowej.

@@ -133,9 +133,8 @@
   --textarea-min: 9.5rem;
   --brand-width: 3.375rem;
   --brand-height: 2.875rem;
-  /* Miejsce w bocznym panelu na nazwę u góry i języki na dole. */
+  /* Miejsce w bocznym panelu na nazwę. */
   --rail-brand: 5rem;
-  --rail-languages: 4.75rem;
 
   /* Ozdobne bańki. Ich brzeg ma kolor --bubble. */
   --bubbles-width: 14rem;
@@ -203,7 +202,7 @@
   }
 }
 
-/* W bocznym panelu jest też nazwa i języki, więc nad treścią nic nie jest przyklejone. */
+/* W bocznym panelu jest też nazwa, więc nad treścią nic nie jest przyklejone. */
 @media (min-width: 1024px) and (min-height: 600px) {
   :root {
     --header: 0px;

@@ -3,9 +3,8 @@ import { todayInWarsaw } from './dates.js';
 import {
   cancelLocation, cancelQuestion, loadDistricts, loadResults, syncToday,
 } from './flow.js';
-import {
-  DEFAULT_LANGUAGE, getLanguage, LANGUAGE_NAMES, LANGUAGES, setLanguage, t,
-} from './i18n.js';
+import { t } from './i18n.js';
+import { onLanguageChange, startLanguage } from './language.js';
 import { OSM_COPYRIGHT_URL } from './map.js';
 import { startRouter } from './router.js';
 import { loadSaved, state, subscribe, update } from './state.js';
@@ -17,27 +16,10 @@ import { PAGES } from './ui/pages/registry.js';
 import { createResultsView } from './ui/resultsView.js';
 import { createStartView } from './ui/startView.js';
 import { createWhereView } from './ui/whereView.js';
+import { loadUserData, watchUserData } from './userData.js';
 
-const LANGUAGE_KEY = 'gdansk-na-dzis.lang';
 /** Jak często sprawdzamy, czy w Warszawie minęła północ. */
 const CLOCK_INTERVAL_MS = 30_000;
-
-function readLanguage() {
-  try {
-    const saved = localStorage.getItem(LANGUAGE_KEY);
-    return LANGUAGES.includes(saved) ? saved : DEFAULT_LANGUAGE;
-  } catch {
-    return DEFAULT_LANGUAGE;
-  }
-}
-
-function saveLanguage(lang) {
-  try {
-    localStorage.setItem(LANGUAGE_KEY, lang);
-  } catch {
-    // Wybór działa do zamknięcia strony.
-  }
-}
 
 /** Nadaje teksty elementom z index.html. */
 function bindStaticTexts() {
@@ -52,25 +34,6 @@ function bindStaticTexts() {
     {},
     h('span', { lang: 'en', text: () => t('osm.attribution') }),
   ));
-}
-
-function createLanguageSwitch(onChange) {
-  const buttons = LANGUAGES.map((lang) => {
-    const { short, full } = LANGUAGE_NAMES[lang];
-    return h(
-      'button',
-      {
-        type: 'button',
-        class: 'toggle toggle--lang',
-        lang,
-        'aria-pressed': () => String(getLanguage() === lang),
-        on: { click: () => onChange(lang) },
-      },
-      h('span', { text: short }),
-      h('span', { class: 'visually-hidden', text: ` ${full}` }),
-    );
-  });
-  document.getElementById('language').append(...buttons);
 }
 
 function startViews() {
@@ -147,15 +110,13 @@ function start() {
   const hasNewDay = saved !== null && saved.form.day !== 'date' && saved.today !== today;
   update({ ...saved, today, dayNotice: hasNewDay ? { type: 'rollover' } : null });
 
-  setLanguage(readLanguage());
-  document.documentElement.lang = getLanguage();
+  loadUserData();
+  watchUserData();
+  startLanguage();
   bindStaticTexts();
   const views = startViews();
   document.getElementById('menu').append(createMenu());
-  createLanguageSwitch((lang) => {
-    setLanguage(lang);
-    saveLanguage(lang);
-    document.documentElement.lang = lang;
+  onLanguageChange(() => {
     announce('');
     refreshTexts();
     views.refresh();
