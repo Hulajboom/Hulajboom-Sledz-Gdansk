@@ -1,5 +1,7 @@
 # Asystent głosowy
 
+> **Status 1.12.2026 — decyzja w toku:** Issue [#23](https://github.com/Hulajboom/Aplikacja/issues/23) ponownie otworzyło pytanie o robots.txt i używanie wspólnego klucza. Nie uruchamiaj `npm run agent:setup` ani nie rozsyłaj wspólnego klucza, dopóki zespół nie podejmie decyzji. Klucze trzymaj wyłącznie w lokalnym, ignorowanym przez Git pliku `.env`; nie umieszczaj ich w Issues, repozytorium ani zrzutach ekranu.
+
 ## Konfiguracja
 
 1. W panelu [API Keys ElevenLabs](https://elevenlabs.io/app/api/api-keys) utwórz klucz z zakresem **Agents** i ustaw dla niego limit kredytów. Użyj najmniejszego zakresu i limitu wystarczających do testów.
@@ -8,7 +10,7 @@
 4. Uruchom `npm run agent:setup`. Skrypt utworzy agenta i jego narzędzia. Skopiuj wypisane ID do `.env` jako `ELEVENLABS_AGENT_ID=…`.
 5. Kolejne uruchomienia z `ELEVENLABS_AGENT_ID` aktualizują tego agenta. Bez ID skrypt tworzy nowego agenta. Narzędzia o tej samej nazwie w workspace są ponownie używane tylko wtedy, gdy ich konfiguracja jest zgodna; skrypt nie zmienia narzędzi współdzielonych innych osób.
 
-Rozdaj klucz i ID zespołowi prywatnie, np. przez zatwierdzony menedżer haseł lub sekretów. Każda osoba wpisuje je do własnego `.env`; nie dodawaj wartości do repozytorium ani do GitHuba.
+Po decyzji zespołu każda osoba, która ma uprawnienie do testów, wpisuje swoje zatwierdzone dane do własnego `.env`. Do czasu zamknięcia #23 nie udostępniajcie wspólnego klucza; alternatywą jest osobny klucz i agent na własnym koncie. Nigdy nie dodawaj klucza do repozytorium, Issues ani zrzutów ekranu.
 
 ## Dostęp i połączenie z ElevenLabs
 
