@@ -73,8 +73,8 @@ test('strona główna jest po polsku i ma nazwę aplikacji', async () => {
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.match(html, /<html lang="pl">/);
-  assert.match(html, /<title>Gdańsk na dziś<\/title>/);
-  assert.match(html, /<h1>Gdańsk na dziś<\/h1>/);
+  assert.match(html, /<title>Śledź Gdańsk<\/title>/);
+  assert.match(html, /<h1>Śledź Gdańsk<\/h1>/);
 });
 
 test('nieznany adres API zwraca 404 w formacie JSON', async () => {

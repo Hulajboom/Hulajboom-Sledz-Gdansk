@@ -1,6 +1,6 @@
 export const ENABLE_PLAN_TOOLS = false;
 
-const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Gdańsk na dziś”. Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku.
+const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Śledź Gdańsk”. Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku.
 
 Zasady:
 - Podawaj wyłącznie fakty zwrócone przez narzędzia. Nie wymyślaj cen, godzin, adresów, dostępności ani innych informacji.
@@ -136,7 +136,7 @@ export function getEnabledToolDefinitions() {
 /** Payload zgodny z polami Create agent i Update agent z API ElevenLabs. */
 export function buildAgentPayload(toolIds) {
   return {
-    name: 'Gdańsk na dziś',
+    name: 'Śledź Gdańsk',
     conversation_config: {
       agent: {
         language: 'pl',
