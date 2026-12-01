@@ -13,7 +13,8 @@
  * - GAK Gama (ul. Starowiejska 15/16) nie ma punktu w PRG. Używamy punktu z linku „jak dojechać”
  *   na jej oficjalnej stronie;
  * - adresy NCK pochodzą ze strony kontaktowej NCK, bo strony wydarzeń ich nie podają;
- * - `type` jest tylko tam, gdzie strona miejsca wprost tak je nazywa (`typeUrl`);
+ * - `type` jest tylko tam, gdzie potwierdza go oficjalna strona (`typeUrl`). GAK opisuje się jako
+ *   sieć ośmiu domów kultury i na tej samej stronie wymienia osiem miejsc, w tym siedem z listy;
  * - `access` zostaje `null`, bo te źródła nie opisują dostępności budynków.
  *
  * Celowo pomijamy „Stary Chełm” (obszar, a nie budynek), wpisy łączące dwa budynki (NCK 7324)
@@ -36,7 +37,7 @@ const TIMEOUT_MS = 40_000;
 
 const NCK_CONTACT_URL = 'https://www.nck.org.pl/pl/kontakt';
 const gakUrl = (slug) => `https://gak.gda.pl/placowki/${slug}/`;
-const culturalCentre = (slug) => ({ type: 'dom kultury', typeUrl: gakUrl(slug) });
+const CULTURAL_CENTRE = { type: 'dom kultury', typeUrl: 'https://gak.gda.pl/kim-jestesmy/' };
 
 /**
  * @typedef {object} VenueDefinition
@@ -48,7 +49,7 @@ const culturalCentre = (slug) => ({ type: 'dom kultury', typeUrl: gakUrl(slug) }
  * @property {{ street: string, number: string }} [prg] ulica i numer zapisane jak w PRG
  * @property {{ lat: number, lon: number, sourceUrl: string }} [point] punkt podany przez samo miejsce
  * @property {string} [type]
- * @property {string} [typeUrl] strona, która tak nazywa to miejsce
+ * @property {string} [typeUrl] strona, która potwierdza typ miejsca
  */
 
 /** @type {VenueDefinition[]} */
@@ -70,31 +71,31 @@ export const VENUES = [
   },
   {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
-    prg: { street: 'Pilotów', number: '11' }, ...culturalCentre('plama'),
+    prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-stacja-orunia', name: 'GAK Stacja Orunia', address: 'ul. Dworcowa 9, Gdańsk',
-    prg: { street: 'Dworcowa', number: '9' }, ...culturalCentre('stacja-orunia'),
+    prg: { street: 'Dworcowa', number: '9' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-scena-muzyczna', name: 'GAK Scena Muzyczna', address: 'ul. Nowiny 2B, Gdańsk',
-    prg: { street: 'Nowiny', number: '2B' }, ...culturalCentre('scena-muzyczna'),
+    prg: { street: 'Nowiny', number: '2B' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-gama', name: 'GAK Gama', address: 'ul. Starowiejska 15/16, Gdańsk',
-    point: { lat: 54.389482, lon: 18.649194, sourceUrl: gakUrl('gama') }, ...culturalCentre('gama'),
+    point: { lat: 54.389482, lon: 18.649194, sourceUrl: gakUrl('gama') }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-winda', name: 'GAK Winda', address: 'ul. Racławicka 17, Gdańsk',
-    prg: { street: 'Racławicka', number: '17' }, ...culturalCentre('winda'),
+    prg: { street: 'Racławicka', number: '17' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-dom-sztuki', name: 'GAK Dom Sztuki', address: 'ul. Stryjewskiego 25, Gdańsk',
-    prg: { street: 'Wilhelma Stryjewskiego', number: '25' }, ...culturalCentre('dom-sztuki'),
+    prg: { street: 'Wilhelma Stryjewskiego', number: '25' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'gak-projektornia', name: 'GAK Projektornia', address: 'ul. Dworska 29A, Gdańsk',
-    prg: { street: 'Dworska', number: '29a' }, ...culturalCentre('projektornia'),
+    prg: { street: 'Dworska', number: '29a' }, ...CULTURAL_CENTRE,
   },
   {
     id: 'dom-literatury', name: 'Dom Literatury', address: 'ul. Długa 35, Gdańsk',

@@ -68,7 +68,7 @@
     "lat": 54.3922986,
     "lon": 18.59149652,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/plama/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,
@@ -88,7 +88,7 @@
     "lat": 54.3254309,
     "lon": 18.63412395,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/stacja-orunia/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,
@@ -108,7 +108,7 @@
     "lat": 54.32169618,
     "lon": 18.62800236,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/scena-muzyczna/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,
@@ -128,7 +128,7 @@
     "lat": 54.389482,
     "lon": 18.649194,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/gama/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,
@@ -147,7 +147,7 @@
     "lat": 54.38613785,
     "lon": 18.62892487,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/winda/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,
@@ -167,7 +167,7 @@
     "lat": 54.3607236,
     "lon": 18.7109203,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/dom-sztuki/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,
@@ -187,7 +187,7 @@
     "lat": 54.40413903,
     "lon": 18.63055719,
     "type": "dom kultury",
-    "typeUrl": "https://gak.gda.pl/placowki/projektornia/",
+    "typeUrl": "https://gak.gda.pl/kim-jestesmy/",
     "indoor": null,
     "access": {
       "stepFree": null,

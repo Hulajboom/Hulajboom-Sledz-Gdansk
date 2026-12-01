@@ -1,17 +1,20 @@
 import { showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { subscribe } from '../state.js';
+import { saveEvent } from '../userData.js';
 import { announce, bind, button, h } from './dom.js';
 
 /**
- * Dodaje wydarzenie do kalendarza. Na razie niczego nie zapisuje i mówi o tym wprost.
- * Prawdziwy kalendarz zastąpi tylko tę funkcję.
+ * Zapisuje wydarzenie w kalendarzu na tym urządzeniu. Bez wybranej pozycji nic nie zapisuje.
  *
  * @param {import('../facts.js').Activity | null} activity pozycja wybrana na liście lub mapie
  * @returns {string[]} klucze i18n zdań, które zobaczy użytkownik
  */
 export function addToCalendar(activity) {
-  return ['saving.notReady', ...(activity ? [] : ['saving.selectFirst'])];
+  if (!activity) return ['saving.selectFirst'];
+  return [{
+    saved: 'saving.saved', exists: 'saving.exists', noDate: 'saving.noDate', failed: 'saving.failed',
+  }[saveEvent(activity)]];
 }
 
 /**

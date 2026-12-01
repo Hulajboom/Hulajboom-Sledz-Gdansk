@@ -2,6 +2,7 @@
  * Stan aplikacji, powiadomienia o zmianach i zapis w `sessionStorage`. Pytania ani położenia
  * nie ma w adresie strony i historii (SPEC §5).
  */
+import { EMPTY_PROFILE } from './profile.js';
 import { isParams, isPoint, MAX_TEXT_LENGTH } from './query.js';
 
 const STORAGE_KEY = 'gdansk-na-dzis';
@@ -18,6 +19,7 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {string[]} notUnderstood
  * @property {string[]} unclear zrozumiane przez parser fragmenty o nieznanym polu
  * @property {boolean} noDetails czy w tekście nie było żadnych szczegółów
+ * @property {import('./query.js').Params | null} [base] parametry bez profilu; `null`, gdy profil nic nie zmienił
  *
  * @typedef {object} Results
  * @property {'idle' | 'loading' | 'ready' | 'error'} status
@@ -46,6 +48,8 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {boolean} planBVisible czy widoczny jest wariant planu B
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} weather
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} travel
+ * @property {import('./profile.js').Profile} profile z tego urządzenia (userData.js)
+ * @property {import('./calendar.js').SavedEvent[]} calendar z tego urządzenia (userData.js)
  * @property {string | null} selectedId pozycja wybrana na liście lub mapie
  * @property {{ target: 'map' | 'card', id: string } | null} reveal co trzeba teraz pokazać
  */
@@ -78,6 +82,8 @@ export const state = {
   planBVisible: false,
   weather: { status: 'idle', data: null, error: null },
   travel: { status: 'idle', data: null, error: null },
+  profile: EMPTY_PROFILE,
+  calendar: [],
   selectedId: null,
   reveal: null,
 };
@@ -169,5 +175,6 @@ function isQueryOrNull(query) {
   if (query === null) return true;
   const isTextList = (list) => Array.isArray(list) && list.every((item) => typeof item === 'string');
   return typeof query?.id === 'string' && isParams(query.params) && isStartOrNull(query.params.start)
-    && isTextList(query.notUnderstood) && isTextList(query.unclear) && typeof query.noDetails === 'boolean';
+    && isTextList(query.notUnderstood) && isTextList(query.unclear) && typeof query.noDetails === 'boolean'
+    && ((query.base ?? null) === null || (isParams(query.base) && isStartOrNull(query.base.start)));
 }
