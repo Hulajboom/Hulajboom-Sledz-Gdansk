@@ -345,7 +345,7 @@ function fakeHttp(pages) {
   return {
     calls,
     async getText(url, options) {
-      calls.push({ url, ttlMs: options?.ttlMs });
+      calls.push({ url, ttlMs: options?.ttlMs, cacheIf: options?.cacheIf });
       const result = pages[url];
       if (result instanceof Error) throw result;
       if (result === undefined) throw new HttpError('HTTP_STATUS', 'Kod 404', { upstreamStatus: 404 });
@@ -443,4 +443,12 @@ test('nieznany układ jednej strony zostawia fakty z listy, a wszystkich stron t
   const other = run({ list, details: { [URLS.dymiter]: details[URLS.podsumowanie] } })
     .find(({ source }) => source.url === URLS.dymiter);
   assert.equal(other.description, null);
+});
+
+test('fetch: do cache trafia tylko strona, którą umiemy odczytać (PLAN 8b)', async () => {
+  const http = fakeHttp({ [LIST_URL]: list, ...details });
+  await ikm.fetch({ http, now });
+  const { url, cacheIf } = http.calls.find((call) => details[call.url]);
+  assert.equal(cacheIf({ url, text: details[url] }), true);
+  assert.equal(cacheIf({ url, text: '<!doctype html><html><body><p>Wystąpił krytyczny błąd.</p></body></html>' }), false);
 });

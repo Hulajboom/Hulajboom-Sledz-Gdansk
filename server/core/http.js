@@ -24,6 +24,10 @@ const MAX_CACHE_BYTES = 50 * MEGABYTE;
  * @property {number} [ttlMs] czas życia w cache w pamięci (domyślnie 10 min, 0 = bez cache).
  *   Zapytania z danymi użytkownika zawsze wysyłaj z `ttlMs: 0`.
  * @property {number} [maxBytes] limit rozmiaru odpowiedzi po rozpakowaniu (domyślnie 5 MB)
+ * @property {(response: HttpResponse) => boolean} [cacheIf] odpowiedź trafia do cache tylko wtedy,
+ *   gdy zwróci `true`. Adapter podaje tu kontrolę strony, żeby odrzucona strona z kodem 200
+ *   (np. komunikat o błędzie albo inny układ) nie wróciła z cache przy następnym pobraniu.
+ *   Wyjątek liczy się jak `false`. Sama odpowiedź wraca bez zmian.
  * @property {number} [minIntervalMs] najkrótszy odstęp między startami zapytań do tego hosta, także
  *   robots.txt, ponowień i przekierowań w obrębie hosta. Może tylko wydłużyć odstęp ustawiony
  *   w kliencie lub przez `Crawl-delay`; mniejsza wartość nic nie zmienia.
@@ -239,12 +243,12 @@ export function createHttp({
     const ttlMs = extra ? 0 : options.ttlMs ?? defaultTtlMs;
     const url = parseUrl(input);
     const cacheKey = `${accept} ${url.href}`;
+    const request = { host: url.hostname, ...requestLimits(options, maxRetries) };
 
     const cached = ttlMs > 0 ? cache.get(cacheKey) : null;
     if (cached && cached.body.length <= maxBytes) return toResponse(cached);
 
     const headers = { ...dropUserAgent(extra), ...baseHeaders(accept) };
-    const request = { host: url.hostname, ...requestLimits(options, maxRetries) };
     const result = await follow(url, headers, { maxBytes }, request, (hop) => assertAllowed(hop, request));
     if (!result.body) {
       throw new HttpError('HTTP_STATUS', `Kod ${result.status}: ${safeAddress(result.url)}`, {
@@ -255,8 +259,9 @@ export function createHttp({
     const entry = {
       url: result.url.href, status: result.status, contentType: result.contentType, body: result.body,
     };
-    if (ttlMs > 0) cache.set(cacheKey, entry, ttlMs);
-    return toResponse(entry);
+    const response = toResponse(entry);
+    if (ttlMs > 0 && isCacheable(response, options.cacheIf)) cache.set(cacheKey, entry, ttlMs);
+    return response;
   }
 
   return {
@@ -291,12 +296,22 @@ export function safeAddress(url) {
   return `${url.host}${url.pathname}`;
 }
 
+function isCacheable(response, cacheIf) {
+  if (cacheIf === undefined) return true;
+  try {
+    return cacheIf(response) === true;
+  } catch {
+    return false;
+  }
+}
+
 /** Ustawienia jednego wywołania. Błędna wartość to błąd programu, a nie odpowiedź serwera. */
 function requestLimits(options, clientRetries) {
   const { minIntervalMs = 0, maxRetries = clientRetries, retryRateLimited = true, onAttempt } = options;
   if (!Number.isFinite(minIntervalMs) || minIntervalMs < 0) throw new TypeError('minIntervalMs: liczba ≥ 0');
   if (!Number.isInteger(maxRetries) || maxRetries < 0) throw new TypeError('maxRetries: liczba całkowita ≥ 0');
   if (onAttempt !== undefined && typeof onAttempt !== 'function') throw new TypeError('onAttempt: funkcja');
+  if (options.cacheIf !== undefined && typeof options.cacheIf !== 'function') throw new TypeError('cacheIf: funkcja');
   return { minIntervalMs, maxRetries, retryRateLimited: retryRateLimited !== false, onAttempt };
 }
 

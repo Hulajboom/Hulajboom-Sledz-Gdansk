@@ -845,9 +845,8 @@ test('fetch: zbyt wiele błędów przerywa od razu, a odmowa przy pierwszej', as
 test('fetch: każde zapytanie ma odstęp 3 s, najwyżej 1 ponowienie i nic po 429', async () => {
   const fake = fakeHttp(makeSite());
   await adapter.fetch({ http: fake, now: NOW });
-  for (const options of fake.options) assert.deepEqual({ ...options, ttlMs: undefined, onAttempt: undefined }, {
-    ...REQUEST_OPTIONS, ttlMs: undefined, onAttempt: undefined,
-  });
+  const ignored = { ttlMs: undefined, onAttempt: undefined, cacheIf: undefined };
+  for (const options of fake.options) assert.deepEqual({ ...options, ...ignored }, { ...REQUEST_OPTIONS, ...ignored });
 
   const { http, calls, urls } = realHttp(makeSite({ pages: { [event('a')]: status(500) } }));
   const items = await adapter.fetch({ http, now: NOW });
@@ -917,4 +916,17 @@ test('fetch: wolny serwer — po 10 minutach nie zaczyna nowych zapytań, cało�
   ));
   assert.ok(calls.at(-1).at - startedAt < 10 * 60_000);
   assert.ok(time.clock() - startedAt < 15 * 60_000);
+});
+
+test('fetch: strona z błędem krytycznym nie zostaje w cache (PLAN 8b)', async () => {
+  const site = makeSite({ pages: { [event('a')]: [CRITICAL, eventHtml({ title: 'Spotkanie' })] } });
+  const { http, urls } = realHttp(site);
+  const first = await adapter.fetch({ http, now: NOW });
+  assert.equal(normalize(first[0]).description, null, 'pierwsza odpowiedź to błąd');
+  await adapter.fetch({ http, now: NOW });
+  assert.equal(urls().filter((url) => url === event('a')).length, 2, 'drugi raz strona jest pobierana od nowa');
+  // Dobra strona zostaje w cache (12 h), a filie i sitemapa (24 h) nie są pobierane drugi raz.
+  await adapter.fetch({ http, now: NOW });
+  assert.equal(urls().filter((url) => url === event('a')).length, 2);
+  assert.equal(urls().filter((url) => url === SITEMAP).length, 1);
 });

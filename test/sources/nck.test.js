@@ -599,3 +599,15 @@ test('fetch: odmowa kończy pobieranie, a pojedyncze błędy stron nie', async (
   const moved = makeHttp({ [LIST_URL]: { url: 'https://example.org/', text: FULL_LIST } });
   await assert.rejects(nck.fetch({ http: moved.http, now }), invalidResult);
 });
+
+test('fetch: do cache trafia tylko odczytana strona tego samego wydarzenia (PLAN 8b)', async () => {
+  const fake = makeHttp({
+    [LIST_URL]: listWith(7324) + makePager(1, 1), [URLS[7324]]: fixture(FILES[7324]),
+  });
+  await nck.fetch({ http: fake.http, now });
+  const { options } = fake.calls.find(({ url }) => url === URLS[7324]);
+  const page = fixture(FILES[7324]);
+  assert.equal(options.cacheIf({ url: URLS[7324], text: page }), true);
+  assert.equal(options.cacheIf({ url: URLS[7324], text: '<!doctype html><html><body><p>Wystąpił krytyczny błąd.</p></body></html>' }), false);
+  assert.equal(options.cacheIf({ url: `${ORIGIN}/pl/wydarzenie/1/inne`, text: page }), false);
+});
