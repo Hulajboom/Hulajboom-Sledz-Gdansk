@@ -4,8 +4,8 @@
   flex: none;
   width: var(--brand-width);
   height: var(--brand-height);
-  fill: var(--bg);
-  stroke: var(--red);
+  fill: var(--ink);
+  stroke: var(--gold);
   stroke-width: var(--brand-stroke);
   stroke-linecap: round;
 }
@@ -95,7 +95,8 @@ legend.legend {
   min-height: var(--target);
 }
 
-.button--primary:focus-visible {
+.button--primary:focus-visible,
+.button--ask:focus-visible {
   box-shadow: 0 0 0 var(--focus-gap) var(--on-dark);
 }
 
@@ -112,7 +113,6 @@ legend.legend {
 
 @media (hover: hover) {
   .button--secondary:hover,
-  .button--ask:hover,
   .menu__item:not([aria-current]):hover,
   .button--plain:hover,
   .toggle:hover {
@@ -122,6 +122,11 @@ legend.legend {
   .button--primary:hover {
     border-color: var(--red-strong);
     background: var(--red-strong);
+  }
+
+  .button--ask:hover {
+    border-color: var(--ink);
+    background: var(--ink);
   }
 }
 
@@ -178,22 +183,53 @@ legend.legend {
   font-size: var(--text-sm);
 }
 
+/*
+ * Języki na ciemnym nagłówku. `:where()` nie zwiększa wagi reguł, więc reguły
+ * wymuszonych kolorów na końcu pliku nadal działają.
+ */
+:where(.header) .toggle--lang {
+  border-color: var(--on-dark);
+  background: transparent;
+  color: var(--on-dark);
+}
+
+@media (hover: hover) {
+  :where(.header) .toggle--lang:hover {
+    background: var(--sea);
+  }
+}
+
+:where(.header) .toggle--lang:active {
+  border-color: var(--on-dark);
+  background: var(--sea);
+}
+
+/* Poza kolorem wybrany język pokazuje też wewnętrzna ramka. */
+:where(.header) .toggle--lang[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 var(--border-strong) var(--ink);
+}
+
 .button--ask {
   width: 100%;
   min-height: var(--target-primary);
-  border: var(--border-strong) solid var(--sea);
-  color: var(--sea);
+  border-color: var(--sea);
+  background: var(--sea);
+  color: var(--on-dark);
   font-size: var(--text-md);
 }
 
 .button--ask:active {
   border-color: var(--ink);
-  background: var(--surface-2);
+  background: var(--ink);
 }
 
 /* --- Menu i strony w przygotowaniu --- */
 
 .menu__item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -222,15 +258,29 @@ legend.legend {
   background: var(--surface-2);
 }
 
-/* Poza kolorem wybór pokazuje też obwódka. */
 .menu__item[aria-current='page'] {
-  background: var(--gold);
-  box-shadow: inset 0 0 0 var(--border-strong) var(--ink);
+  background: var(--surface-2);
 }
 
-/* Na złotym tle linia fokusu potrzebuje jasnej obwódki. */
-.menu__item[aria-current='page']:focus-visible {
-  box-shadow: inset 0 0 0 calc(var(--focus-width) + var(--border-strong)) var(--on-dark);
+/* Poza tłem wybór pokazuje pasek: w poziomym menu u góry, a w bocznym z lewej. */
+.menu__item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--menu-mark-length) / 2);
+  width: var(--menu-mark-length);
+  height: var(--menu-mark);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+}
+
+@media (min-width: 1024px) {
+  .menu__item[aria-current='page']::before {
+    top: calc(50% - var(--menu-mark-length) / 2);
+    left: 0;
+    width: var(--menu-mark);
+    height: var(--menu-mark-length);
+  }
 }
 
 .menu__short {
@@ -501,7 +551,7 @@ legend.legend {
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: var(--space-4);
   border: var(--border) solid var(--line);
   border-radius: var(--radius-card);
@@ -550,7 +600,7 @@ legend.legend {
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-4);
 }
 
 .fact {
@@ -589,7 +639,7 @@ legend.legend {
 .fact__label {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   color: var(--ink-2);
   font-size: var(--text-sm);
 }
@@ -605,6 +655,11 @@ legend.legend {
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
+}
+
+/* Cena i odległość mają być tak samo łatwe do znalezienia jak czas i miejsce. */
+.fact:not(.fact--main, .fact--wide) .fact__value > :first-child:not(.no-data) {
+  font-weight: var(--weight-semibold);
 }
 
 .no-data {
@@ -855,20 +910,20 @@ legend.legend {
   background: var(--sea);
   box-shadow: 0 0 0 var(--border) var(--sea);
   box-sizing: content-box;
-  transition: width var(--motion-fast) var(--ease), height var(--motion-fast) var(--ease);
+  transition: transform var(--motion-fast) var(--ease);
 }
 
 .marker.is-selected .marker__dot {
-  width: var(--marker-selected);
-  height: var(--marker-selected);
   background: var(--red);
   box-shadow: 0 0 0 var(--marker-ring) var(--red);
+  transform: scale(var(--marker-selected-scale));
 }
 
+/* Nad punktem, żeby podpis rzadziej wchodził pod sąsiednie znaczniki. */
 .marker__label {
   position: absolute;
-  top: 50%;
-  left: calc(100% - var(--space-1));
+  bottom: calc(100% - var(--space-1));
+  left: 50%;
   padding: 0 var(--space-2);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-full);
@@ -877,7 +932,12 @@ legend.legend {
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   white-space: nowrap;
-  transform: translateY(-50%);
+  transform: translateX(-50%);
+}
+
+.marker.is-selected .marker__label {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 var(--border) var(--red);
 }
 
 .marker:focus-visible {
@@ -982,6 +1042,7 @@ legend.legend {
   }
 
   .button--primary,
+  .button--ask,
   .message,
   .marker-start__body,
   .map-popup .leaflet-popup-content-wrapper {
@@ -1074,7 +1135,7 @@ legend.legend {
   max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--space-3) var(--space-4);
-  border: var(--border) solid var(--control-line);
+  border: var(--border-strong) solid var(--ink);
   border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow);

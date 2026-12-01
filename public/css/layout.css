@@ -38,9 +38,14 @@ body {
   justify-content: space-between;
   gap: var(--space-2);
   min-height: var(--header);
-  padding: var(--space-2) var(--gutter);
-  border-bottom: var(--border) solid var(--line);
-  background: var(--bg);
+  /* Tło sięga krawędzi ekranu także obok wcięcia. */
+  margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+  padding-block: var(--space-2);
+  padding-inline: calc(var(--gutter) + var(--safe-left)) calc(var(--gutter) + var(--safe-right));
+  /* Widoczna tylko przy wymuszonych kolorach, gdy znika ciemne tło. */
+  border-bottom: var(--border) solid var(--ink);
+  background: var(--ink);
+  color: var(--on-dark);
 }
 
 .brand {
@@ -81,6 +86,25 @@ body {
   gap: var(--space-5);
   max-width: calc(var(--form-width) + 2 * var(--gutter));
   margin-inline: auto;
+}
+
+/* Ozdoba nad tytułem. Na wąskim ekranie linia jest ucięta przy krawędzi. */
+.view--form::before {
+  content: '';
+  flex: none;
+  width: min(var(--route-width), 100% + var(--gutter));
+  height: var(--route-height);
+  margin-top: calc(-1 * var(--space-3));
+  background: var(--red);
+  -webkit-mask: var(--route-shape) left center / var(--route-width) var(--route-height) no-repeat;
+  mask: var(--route-shape) left center / var(--route-width) var(--route-height) no-repeat;
+  pointer-events: none;
+}
+
+@media (max-height: 599.98px), (forced-colors: active), print {
+  .view--form::before {
+    display: none;
+  }
 }
 
 .title {
