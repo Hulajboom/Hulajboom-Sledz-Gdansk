@@ -25,6 +25,12 @@ const ICONS = {
   miasto_spacer: [path('M11 3v18M8 21h6M11 5h7l3 2.500-3 2.500h-7M11 11H6l-3 2 3 2h5')],
   inne: [rect(4, 4, 6, 6, 1), rect(14, 4, 6, 6, 1), rect(4, 14, 6, 6, 1), rect(14, 14, 6, 6, 1)],
 
+  // Menu
+  ai: [path('M4 4h16v12h-8l-5 4v-4H4zM12 7v6M9 10h6')],
+  home: [path('M4 11l8-7 8 7v9H4zM10 20v-6h4v6')],
+  profile: [circle(12, 8, 4), path('M4 21v-1a8 8 0 0 1 16 0v1')],
+  settings: [path('M4 7h8M16 7h4M4 17h4M12 17h8'), circle(14, 7, 2), circle(10, 17, 2)],
+
   // Skróty
   near: [path('M4 11l8-7 8 7v9H4zM10 20v-6h4v6')],
   free: [path('M19.500 14.500A8 8 0 1 1 9.500 4.500a6.500 6.500 0 0 0 10 10z')],

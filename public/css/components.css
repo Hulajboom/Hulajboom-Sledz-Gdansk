@@ -112,6 +112,8 @@ legend.legend {
 
 @media (hover: hover) {
   .button--secondary:hover,
+  .button--ask:hover,
+  .menu__item:not([aria-current]):hover,
   .button--plain:hover,
   .toggle:hover {
     background: var(--surface-2);
@@ -174,6 +176,81 @@ legend.legend {
   min-width: var(--target);
   padding-inline: var(--space-2);
   font-size: var(--text-sm);
+}
+
+.button--ask {
+  width: 100%;
+  min-height: var(--target-primary);
+  border: var(--border-strong) solid var(--sea);
+  color: var(--sea);
+  font-size: var(--text-md);
+}
+
+.button--ask:active {
+  border-color: var(--ink);
+  background: var(--surface-2);
+}
+
+/* --- Menu i strony w przygotowaniu --- */
+
+.menu__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: var(--menu-item);
+  padding: var(--space-1) 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
+}
+
+/* Fokus do środka, bo pozycje stykają się ze sobą i z krawędzią okna. */
+.menu__item:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.menu__item:active {
+  background: var(--surface-2);
+}
+
+/* Poza kolorem wybór pokazuje też obwódka. */
+.menu__item[aria-current='page'] {
+  background: var(--gold);
+  box-shadow: inset 0 0 0 var(--border-strong) var(--ink);
+}
+
+/* Na złotym tle linia fokusu potrzebuje jasnej obwódki. */
+.menu__item[aria-current='page']:focus-visible {
+  box-shadow: inset 0 0 0 calc(var(--focus-width) + var(--border-strong)) var(--on-dark);
+}
+
+.menu__short {
+  display: none;
+}
+
+@media (max-width: 379.98px) {
+  .menu__full {
+    display: none;
+  }
+
+  .menu__short {
+    display: inline;
+  }
+}
+
+.page-title > .icon {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--sea);
 }
 
 /* --- Pola --- */
@@ -696,8 +773,7 @@ legend.legend {
 
 .map-zoom {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -705,6 +781,43 @@ legend.legend {
   justify-content: flex-start;
   padding-inline: var(--space-3);
   box-shadow: var(--shadow);
+}
+
+/* Komunikat jest w DOM-ie po przycisku, a na ekranie nad nim. */
+.calendar-button {
+  pointer-events: auto;
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.calendar-button > .button {
+  flex: none;
+  box-shadow: var(--shadow);
+}
+
+.calendar-note {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--note-width);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.calendar-note .button--plain {
+  margin-inline-start: 0;
 }
 
 .map-attribution {
@@ -859,8 +972,13 @@ legend.legend {
 @media (forced-colors: active) {
   .toggle[aria-pressed='true'],
   .choice__input:checked + .choice__box,
-  .card.is-selected {
+  .card.is-selected,
+  .menu__item[aria-current='page'] {
     border: var(--focus-width) solid Highlight;
+  }
+
+  .menu__item[aria-current='page'] {
+    text-decoration: underline;
   }
 
   .button--primary,

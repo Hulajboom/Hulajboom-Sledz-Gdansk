@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gdańsk na dziś</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/vendor/font/wght.css">
@@ -28,6 +28,9 @@
     <div class="languages" id="language" role="group" aria-label="Język" data-i18n-label="lang.label"></div>
   </header>
 
+  <div class="page">
+  <nav class="menu" id="menu" aria-label="Menu główne" data-i18n-label="menu.label"></nav>
+
   <main id="main" class="main" tabindex="-1">
     <noscript>
       <div class="view view--form">
@@ -41,6 +44,7 @@
     <p data-i18n="footer.disclaimer">Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska</p>
     <p id="osm-link"><span data-i18n="footer.map">Dane mapy:</span> </p>
   </footer>
+  </div>
 
   <p id="live-region" class="visually-hidden" aria-live="polite"></p>
 </body>

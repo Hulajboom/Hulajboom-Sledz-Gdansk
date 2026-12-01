@@ -3,10 +3,30 @@
 body {
   display: flex;
   flex-direction: column;
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+
+/* Menu, treść i stopka. Nagłówek jest poza nimi, bo w siatce nie mógłby się przykleić. */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.menu {
+  border-bottom: var(--border) solid var(--line);
+  background: var(--bg);
+}
+
+.menu__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .main {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -44,7 +64,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
-  padding: var(--space-4) var(--gutter);
+  padding: var(--space-4) var(--gutter) calc(var(--space-4) + var(--safe-bottom));
   border-top: var(--border) solid var(--line);
   color: var(--ink-2);
   font-size: var(--text-sm);
@@ -73,6 +93,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .stack {
@@ -143,11 +169,22 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding-top: var(--space-5);
+  padding-block: var(--space-5) 0;
 }
 
 .results__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+
+/* Ma własne miejsce pod listą, więc po przewinięciu nie zasłania ostatniej karty. */
+.results__ask {
+  margin: auto calc(-1 * var(--gutter)) 0;
+  padding: var(--space-3) var(--gutter);
+  border-top: var(--border) solid var(--line);
+  background: var(--bg);
 }
 
 .results__head {
@@ -175,7 +212,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding-top: var(--space-3);
+  padding-block: var(--space-3) var(--space-5);
   container-type: inline-size;
 }
 
@@ -207,9 +244,31 @@ body {
   min-width: 0;
 }
 
-.map-panel__canvas {
+.map-panel__body {
+  position: relative;
   flex: 1;
+  display: flex;
   min-height: 0;
+}
+
+/* Osobna warstwa, żeby elementy Leaflet nie zasłaniały przycisku w rogu. */
+.map-panel__canvas {
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Poniżej przycisków powiększenia. Nad linkiem do OpenStreetMap, który ma wysokość pola dotyku. */
+.map-panel__corner {
+  position: absolute;
+  top: var(--zoom-space);
+  right: var(--space-2);
+  bottom: calc(var(--target) + var(--space-2));
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: var(--z-corner);
+  max-width: calc(100% - 2 * var(--space-2));
 }
 
 @media (max-width: 1023.98px) {
@@ -218,35 +277,57 @@ body {
   }
 
   .view--results:not([data-layout='map']) .results__map,
-  .view--results[data-layout='map'] .results__list {
+  .view--results[data-layout='map'] .results__list,
+  .view--results[data-layout='map'] .results__ask {
     display: none;
   }
 
-  .view--results[data-layout='map'] {
-    padding-bottom: 0;
+  .view--results[data-layout='map'] .results__content {
+    flex: none;
   }
 
   .results__map {
-    height: calc(100vh - var(--switch));
-    height: calc(100dvh - var(--switch));
+    height: calc(100vh - var(--switch) - var(--bar-space));
+    height: calc(100dvh - var(--switch) - var(--bar-space));
     min-height: var(--map-min);
     margin-inline: calc(-1 * var(--gutter));
   }
 }
 
 @media (min-width: 1024px) {
+  .page {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .menu {
+    grid-row: 1 / span 2;
+    border-right: var(--border) solid var(--line);
+    border-bottom: 0;
+  }
+
+  .menu__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
   .layout-switch {
     display: none;
   }
 
   .view--results {
     display: grid;
-    grid-template-columns: minmax(var(--content-min), var(--content-max)) minmax(0, 1fr);
+    /* Mapa zajmuje co najmniej prawą połowę okna, o ile lista się mieści. */
+    grid-template-columns:
+      minmax(var(--content-min), min(var(--content-max), 50vw - var(--rail)))
+      minmax(0, 1fr);
     padding: 0;
   }
 
   .results__content {
-    padding: var(--space-5) var(--gutter) var(--space-7);
+    padding: var(--space-5) var(--gutter) 0;
   }
 
   .results__map {
@@ -266,12 +347,34 @@ body {
  * przewijaniu sprawia, że element z fokusem nie chowa się pod nimi.
  */
 @media (min-height: 600px) {
+  html {
+    scroll-padding-bottom: var(--bar-space);
+  }
+
   html:has(body[data-view='results']) {
-    scroll-padding-top: var(--switch);
+    scroll-padding-block: var(--switch) calc(var(--ask) + var(--bar-space));
+  }
+
+  .results__ask {
+    position: sticky;
+    bottom: var(--bar-space);
+    z-index: var(--z-sticky);
   }
 }
 
 @media (max-width: 1023.98px) and (min-height: 600px) {
+  /* W DOM-ie menu jest zaraz po nagłówku, więc kolejność klawiatury się nie zmienia. */
+  .menu {
+    order: 1;
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-header);
+    min-height: var(--bar-space);
+    padding-bottom: var(--safe-bottom);
+    border-top: var(--border) solid var(--line);
+    border-bottom: 0;
+  }
+
   .layout-switch {
     position: sticky;
     top: 0;
@@ -280,10 +383,22 @@ body {
 }
 
 @media (min-width: 1024px) and (min-height: 600px) {
-  body[data-view='results'] .header {
+  html {
+    scroll-padding-top: var(--header);
+  }
+
+  .header {
     position: sticky;
     top: 0;
     z-index: var(--z-header);
+  }
+
+  .menu__list {
+    position: sticky;
+    top: var(--header);
+    max-height: calc(100vh - var(--header));
+    max-height: calc(100dvh - var(--header));
+    overflow-y: auto;
   }
 
   .results__map {

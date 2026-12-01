@@ -28,7 +28,7 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {string | null} error
  *
  * @typedef {object} State
- * @property {'start' | 'where' | 'results'} view
+ * @property {string} view `start`, `where`, `results` albo nazwa innej sekcji (sections.js)
  * @property {number} visits rośnie przy każdym przejściu, także do tego samego widoku
  * @property {string} today dzisiejsza data w Warszawie
  * @property {import('./query.js').Form} form

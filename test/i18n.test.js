@@ -24,8 +24,13 @@ import {
   hasWindowEnded, isParams, makeParams, mergeTextWithForm, paramsFromForm, paramsFromShortcut, suggestChanges,
   toActivityQuery,
 } from '../public/js/query.js';
+import {
+  canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf, SECTIONS,
+} from '../public/js/sections.js';
 import { parseSaved } from '../public/js/state.js';
+import { addToCalendar } from '../public/js/ui/calendarButton.js';
 import { hasIcon } from '../public/js/ui/icons.js';
+import { PAGES } from '../public/js/ui/pages/registry.js';
 import { CATEGORIES } from '../server/core/classify.js';
 import { parseActivityQuery } from '../server/core/params.js';
 import { parseQuery } from '../server/core/parseQuery.js';
@@ -140,7 +145,7 @@ test('tekst z index.html jest taki sam jak w polskim słowniku', () => {
   assert.ok(texts.length >= 3);
   for (const [, key, text] of texts) assert.equal(text, messages.pl[key], key);
   const labels = [...html.matchAll(/aria-label="([^"]+)" data-i18n-label="([^"]+)"/g)];
-  assert.equal(labels.length, 1);
+  assert.equal(labels.length, 2);
   for (const [, text, key] of labels) assert.equal(text, messages.pl[key], key);
 });
 
@@ -565,6 +570,59 @@ test('linki: tylko http(s), a telefon to same cyfry i plus na początku', () => 
   assert.equal(telHref(' +48 58 301 48 11'), 'tel:+48583014811');
   assert.equal(telHref('58+3014811;ext=1'), 'tel:5830148111');
   for (const phone of [null, '', 'brak']) assert.equal(telHref(phone), null);
+});
+
+// --- Menu i historia ---
+
+test('każda sekcja ma ikonę, teksty i stronę', () => {
+  assert.deepEqual(SECTIONS, ['ai', 'home', 'profile', 'calendar', 'settings']);
+  assert.deepEqual(Object.keys(PAGES).sort(), SECTIONS.filter((name) => name !== 'home').sort());
+  for (const section of SECTIONS) {
+    assert.ok(hasIcon(section), section);
+    assert.ok(Object.hasOwn(messages.pl, `menu.${section}`), section);
+  }
+  assert.equal(sectionOf('where'), 'home');
+  assert.equal(sectionOf('ai'), 'ai');
+});
+
+test('wpis historii ma tylko znane nazwy i id', () => {
+  for (const value of [null, 5, {}, { view: 'home' }, { view: 'toString' }, { view: ['ai'] }]) {
+    assert.deepEqual(readEntry(value), homeEntry(), JSON.stringify(value));
+  }
+  // Wpis sprzed dodania menu.
+  assert.deepEqual(readEntry({ view: 'results', id: 'a' }), homeEntry('results', 'a'));
+  assert.deepEqual(
+    readEntry({ view: 'profile', home: 'results', id: 'a', from: 'results', text: 'sekret', lat: 54 }),
+    { view: 'profile', home: 'results', id: 'a', from: 'results' },
+  );
+  assert.deepEqual(
+    readEntry({ view: 'ai', home: 'ai', id: 7, from: 'obce' }),
+    { view: 'ai', home: 'start', id: null, from: null },
+  );
+});
+
+test('menu: powrót do ostatniego widoku i bezpieczne „Zmień pytanie”', () => {
+  const results = homeEntry('results', 'a', 'start');
+  assert.equal(canGoBackToStart(results), true);
+  const ai = chooseSection('ai', results);
+  assert.deepEqual(ai, { view: 'ai', home: 'results', id: 'a', from: 'results' });
+  const calendar = chooseSection('calendar', ai);
+  assert.deepEqual(calendar, { view: 'calendar', home: 'results', id: 'a', from: 'ai' });
+  const back = chooseSection('home', calendar);
+  assert.deepEqual(back, { view: 'results', home: 'results', id: 'a', from: 'calendar' });
+
+  // Przed tymi wynikami w historii jest kalendarz, więc „Wstecz” nie prowadzi do pytania.
+  assert.equal(canGoBackToStart(back), false);
+  assert.equal(chooseSection('home', back), 'question');
+  assert.equal(chooseSection('home', homeEntry()), null);
+  assert.equal(chooseSection('ai', ai), null);
+  assert.equal(chooseSection('obca', ai), null);
+  assert.equal(canGoBackToStart(chooseSection('ai', homeEntry())), false);
+});
+
+test('„Dodaj do kalendarza” niczego nie zapisuje i mówi o tym', () => {
+  assert.deepEqual(addToCalendar(makeActivity()), ['saving.notReady']);
+  assert.deepEqual(addToCalendar(null), ['saving.notReady', 'saving.selectFirst']);
 });
 
 // --- Położenie i zapis w sesji ---
