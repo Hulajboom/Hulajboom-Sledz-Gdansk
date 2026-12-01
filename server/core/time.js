@@ -217,3 +217,39 @@ export function addMinutes(time, minutes) {
   const base = timeToMinutes(time);
   return base === null ? null : minutesToTime(base + minutes);
 }
+
+/** Stałe święta ustawowe (MM-DD), także Wigilia (dzień wolny od 2025 r.). */
+const FIXED_HOLIDAYS = new Set(['01-01', '01-06', '05-01', '05-03', '08-15', '11-01', '11-11', '12-24', '12-25', '12-26']);
+/** Ruchome święta: dni od Wielkanocy (Wielkanoc, Poniedziałek Wielkanocny, Zielone Świątki, Boże Ciało). */
+const EASTER_OFFSETS = [0, 1, 49, 60];
+
+/** Niedziela Wielkanocna w kalendarzu gregoriańskim (algorytm Meeusa/Jonesa/Butchera). */
+function easter(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return makeDate(year, month, day);
+}
+
+/**
+ * Święto ustawowe w Polsce. Tego dnia tygodniowe godziny otwarcia miejsc nie obowiązują.
+ * @param {string} date `YYYY-MM-DD`
+ * @returns {boolean}
+ */
+export function isPublicHoliday(date) {
+  if (dateToUtcMs(date) === null) return false;
+  if (FIXED_HOLIDAYS.has(date.slice(5))) return true;
+  const sunday = easter(Number(date.slice(0, 4)));
+  return EASTER_OFFSETS.some((days) => addDays(sunday, days) === date);
+}
