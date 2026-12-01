@@ -11,8 +11,9 @@ import { DAY_PARTS, DEFAULT_WINDOW, END_OF_DAY } from './timeWords.js';
  *   spójnikiem tworzą jedno okno („po południu i wieczorem”).
  * - Bez końca okno trwa do 23:59, a bez początku od 09:00 (od 00:00, gdy kończy się do 09:00).
  * - Część po północy jest niezrozumiana („od 20 do 2” → 20:00–23:59 i „do 2”).
- * - Czas trwania liczymy od podanej godziny, a gdy nie ma godzin ani pory i chodzi o dziś,
- *   od teraz. Koniec po północy obcinamy do 23:59. W innych przypadkach jest niezrozumiany.
+ * - Czas trwania liczymy od podanej godziny, a gdy nie ma godzin ani pory, od bieżącej
+ *   godziny. Pozwala to przenieść okno na dzień wybrany w formularzu. Koniec po północy
+ *   obcinamy do 23:59.
  * - Bez informacji o godzinach: 09:00–21:00, a dziś od 21:00 do 23:59.
  *
  * @param {import('./context.js').Context} ctx
@@ -31,7 +32,7 @@ export function extractTimes(ctx, { date, dateTo, parts, now }) {
   const duration = chooseDuration(ctx, ofKind('duration'), durationField, (minutes) => {
     if (hours.to !== null) return null;
     if (hours.from !== null) return addDuration(date, formatTime(hours.from), minutes);
-    return isToday && !part ? addDuration(date, local.time, minutes, now.getTime()) : null;
+    return !part ? addDuration(date, local.time, minutes) : null;
   });
 
   if (duration) return { ...duration, isStated: true };

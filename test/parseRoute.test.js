@@ -63,6 +63,13 @@ test('trasa korzysta z dzielnic, zegara i języka przy każdym żądaniu', async
   assert.deepEqual((await parse({ text: 'no jazz' })).params.interests, ['muzyka']);
   assert.deepEqual((await parse({ text: 'no jazz', lang: 'en' })).params.interests, []);
   assert.equal((await parse({ text: 'завтра', lang: 'uk' })).params.date, '2027-01-02');
+
+  current = now;
+  const duration = await parse({ text: 'na 3 godziny', selectedDate: '2026-12-02' });
+  assert.deepEqual([duration.params.date, duration.params.from, duration.params.to], ['2026-12-02', '11:00', '14:00']);
+  assert.deepEqual(duration.understood, [{ field: 'from', text: 'na 3 godziny' }]);
+  const textDateWins = await parse({ text: 'jutro na 3 godziny', selectedDate: '2026-12-03' });
+  assert.deepEqual([textDateWins.params.date, textDateWins.params.from, textDateWins.params.to], ['2026-12-02', '11:00', '14:00']);
 });
 
 test('pusty tekst i tekst o maksymalnej długości są poprawne', async (t) => {
@@ -83,6 +90,8 @@ test('niepoprawne dane dają 400 bez cytowania tekstu', async (t) => {
   const invalid = [
     {}, [], { text: null }, { text: 12 }, { text: ['jutro'] }, { text: { a: 1 } }, { lang: 'pl' },
     { text: 'a'.repeat(501) }, { text: 'jutro', lang: 'de' }, { text: 'jutro', lang: 'PL' }, { text: 'jutro', lang: '' },
+    { text: 'jutro', selectedDate: null }, { text: 'jutro', selectedDate: '2026-02-31' },
+    { text: 'jutro', selectedDate: '2026-11-30' },
     { text: 'jutro', lang: null }, { text: 'jutro', lang: ['pl'] }, { text: 'jutro', lang: 'toString' },
   ];
   for (const body of invalid) {
