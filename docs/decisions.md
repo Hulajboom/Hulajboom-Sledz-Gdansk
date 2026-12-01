@@ -38,3 +38,9 @@ Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osoba
 ## Publikowanie zmian — 2026-12-01
 
 „Wyślij na GitHuba” oznacza commit, push gałęzi i PR; scalenie wymaga osobnej prośby, a zmiana jest wspólna dopiero po scaleniu PR-a. Zasady są w `CLAUDE.md`, a `AGENTS.md` do nich odsyła, żeby Claude i Codex pracowały tak samo.
+
+## Asystent i pogoda (#23, #25) — 2026-12-01
+
+- **Pogoda: MET Norway** zamiast Open-Meteo (robots.txt Open-Meteo zabrania pobierania). Reguła zespołu: ryzyko deszczu, gdy prawdopodobieństwo opadu w 6-godzinnym oknie MET obejmującym godzinę wynosi co najmniej 50%. Okna bierzemy z bloków 00/06/12/18 UTC, więc mogą sięgać poza godziny wyszukiwania. Cache trwa co najmniej 30 min i do nagłówka `Expires`.
+- **Najbliższy termin** liczy serwer (`/api/activities/next`) tymi samymi filtrami co wyszukiwanie; liczą się tylko wydarzenia, nie otwarte miejsca stałe. Narzędzie `search_activities` dokłada `next` przy pustym wyniku, więc agent nie wymaga nowego narzędzia ani `agent:setup`.
+- **Propozycja zmiany języka** powstaje w przeglądarce z ostatecznej transkrypcji wypowiedzi użytkownika (`speechLanguage.js`), bo biblioteka ElevenLabs nie przekazuje wykrytego języka. Przy wątpliwościach (krótkie lub mieszane wypowiedzi, rosyjski) nie proponujemy zmiany.

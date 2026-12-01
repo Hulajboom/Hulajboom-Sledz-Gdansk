@@ -24,7 +24,8 @@
 | `server/core/pipeline.js` | źródła → normalizacja → geokodowanie → deduplikacja → store |
 | `server/core/parseQuery.js` | parser regułowy PL/EN/UK |
 | `server/core/planner.js`, `modifyPlan.js` | czyste funkcje: bez sieci, plików i zegara (`now` jest argumentem) |
-| `server/core/weather.js` | Open-Meteo, cache 30 min |
+| `server/core/weather.js` | MET Norway Locationforecast 2.0 (`complete`), cache co najmniej 30 min i do nagłówka `Expires` |
+| `server/core/nextDate.js` | najbliższy dzień z wydarzeniami po wyszukiwanym zakresie (czysta funkcja) |
 | `server/sources/<id>.js` | jeden adapter na źródło, wykrywany automatycznie (bez wspólnego rejestru do edycji) |
 | `server/scheduler.js` | odświeżanie co 3 h; równoległe uruchomienia są łączone w jedno |
 | `scripts/scrape.js` | CLI: `npm run scrape -- [--source=id] [--dry-run]` |
@@ -91,10 +92,11 @@ JSON. Błąd: `{ "error": { "code", "message" } }` z odpowiednim statusem 4xx/5x
 |---|---|
 | `GET /api/sources` | `{ lastUpdated, sources: [{ id, name, homepage, ok, lastSuccess, lastAttempt, count, rejected, lastError }] }` |
 | `GET /api/activities?…` | `{ items: Activity[], total, params }`; każdy element ma też `distanceKm` i `walkMin` (`null`, gdy brak współrzędnych lub punktu startu). Poza parametrami z PROMPT przyjmuje `dateTo`, `speed` i `limit` (domyślnie 60) |
+| `GET /api/activities/next?…` | te same parametry; `{ date: string \| null, items, total, searchedFrom, searchedTo, params }` — pierwszy dzień po `dateTo ?? date` (najwyżej 31 dni), w którym są **wydarzenia** pasujące do tych samych filtrów. `date: null`: w tym okresie nic nie ma |
 | `POST /api/parse` `{text, lang}` | `{ params, understood: [{ field, text }], notUnderstood: string[], missing: string[] }` |
 | `GET /api/districts` | `{ items: [{ id, name, aliases, lat, lon }] }` dla listy startu w UI |
 | `GET /api/geocode?q` | `{ items: [{ label, lat, lon, kind }] }` |
-| `GET /api/weather?date&from&to` | `{ date, hours: [{ time, temp, precipProb, precip, code }], rainRisk: boolean \| null, rainFrom: 'HH:MM' \| null, source }`; gdy pogoda jest niedostępna, `rainRisk: null` i komunikat |
+| `GET /api/weather?date&from&to` | `{ date, hours: [{ time, temp, precipProb, precip, code }], rainRisk: boolean \| null, rainFrom: 'HH:MM' \| null, source }`; `precipProb` to prawdopodobieństwo z 6-godzinnego okna MET obejmującego godzinę, `code` to `symbol_code` MET; gdy pogoda jest niedostępna, `rainRisk: null` i komunikat |
 | `GET /api/travel?from&to&speed` | `from`/`to` jako `lat,lon`; `{ mode: 'walk' \| 'transit', minutes, estimated: true, distanceKm, transitUrl }` |
 | `POST /api/plan` | `{ items, totalKnownCost, unknownCostCount, warnings, weather, params, planB }` |
 | `POST /api/plan/modify` `{params, command, itemId?, currentItemIds?, excludeIds?}` | to samo co plan + `{ changes, understood: boolean, excludeIds }` |
@@ -181,7 +183,7 @@ Nie używamy herbu, logo ani identyfikacji wizualnej miasta: aplikacja nie może
 3. **Tryb prosty.** Tekst min. 20 px, tekst czarny na białym, jedna kolumna bez mapy („Pokaż mapę” na żądanie), maks. 3 propozycje, przyciski „Blisko domu?”, „Za darmo?”, „Z ludźmi?” (przełączniki z `aria-pressed`), pełne etykiety, numer telefonu jako duży przycisk.
 4. **Druk.** Tylko plan: tytuł z datą, godziny, miejsca, adresy, dojścia, koszty, telefony i adresy URL źródeł. Min. 16 pt, czarny na białym, pozycje się nie dzielą między strony.
 5. **Stany.** Ładowanie: szkielety o wymiarach treści. Brak wyników: konkretne przyciski, np. „Zwiększ odległość” albo „Usuń limit 20 zł”, tylko te, które mogą coś zmienić. Błąd API: komunikat i „Spróbuj ponownie” z zachowaniem wpisanych danych. Źródło niedostępne: informacja z nazwą źródła i datą ostatnich danych. Mapa się nie ładuje: komunikat, a lista działa.
-6. **Stopka.** Źródła z linkami i czasem aktualizacji, atrybucja OSM i Open-Meteo, informacja „Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska”.
+6. **Stopka.** Źródła z linkami i czasem aktualizacji, atrybucja OSM i „Data from MET Norway”, informacja „Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska”.
 
 Teksty w trzech językach są w `i18n.js`, a test sprawdza, czy wszystkie języki mają te same klucze. Liczby i daty formatuje `Intl` (z `timeZone: 'Europe/Warsaw'`), liczbę mnogą `Intl.PluralRules`. Treści wydarzeń mają `lang="pl"`, chyba że źródło podaje inny język. Dane ze źródeł wstawiamy przez `textContent`, a link tworzymy tylko z adresu `http(s)`.
 

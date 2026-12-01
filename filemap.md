@@ -18,7 +18,7 @@
 - `server/services.js` — zależności tras (`req.app.locals.services`)
 - `server/scheduler.js` — odświeżanie danych w tle
 - `server/routes/` — jeden moduł na trasę (`health`, `sources`, `activities`, `districts`, `geocode`)
-- `server/core/` — `http`, `robots`, `hostLimiter` (sieć); `normalize`, `polishDate`, `price`, `classify` (dane źródeł); `filter`, `params`, `geo`, `dedupe` (propozycje); `store`, `pipeline`, `lock`, `jsonFile` (zapis); `geocode`, `geocodeMatch`, `places` (miejsca); `time`, `text`, `values`, `errors` (pomocnicze)
+- `server/core/` — `http`, `robots`, `hostLimiter` (sieć); `normalize`, `polishDate`, `price`, `classify` (dane źródeł); `filter`, `nextDate`, `params`, `geo`, `dedupe` (propozycje); `weather` (MET Norway); `store`, `pipeline`, `lock`, `jsonFile` (zapis); `geocode`, `geocodeMatch`, `places` (miejsca); `time`, `text`, `values`, `errors` (pomocnicze)
 - `server/sources/` — adaptery źródeł (na razie pusty)
 - `data/cache/` — snapshoty i cache (na razie pusty)
 - `data/districts.json`, `data/venues.json` — dzielnice i miejsca ze źródłami
@@ -27,5 +27,6 @@
 - `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
 - `public/index.html` — strona aplikacji (na razie sama nazwa)
 - `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
+- `public/js/speechLanguage.js` — rozpoznanie języka wypowiedzi w rozmowie z asystentem (tylko do propozycji zmiany języka)
 - `test/*.test.js` — testy modułów i API; `test/helpers.js` — wspólne atrapy
 - `index.html`, `testowo`, `testowa2` — wcześniejsze pliki zespołu, niezwiązane z aplikacją; nie zmieniaj
