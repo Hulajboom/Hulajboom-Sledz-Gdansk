@@ -27,3 +27,8 @@
 - **Font Noto Sans.** Pakiet Fontsource z Atkinson Hyperlegible Next (5.3.0) ma tylko latin i latin-ext, bez cyrylicy. Noto Sans ma wszystkie cztery potrzebne podzbiory.
 - **`npm run dev` śledzi tylko importowane moduły.** Dlatego zapis w `data/` nie restartuje serwera, o ile pliki JSON czytamy przez `fs`, a nie przez `import`. Po dodaniu nowego pliku trasy serwer trzeba uruchomić ponownie.
 - **Snapshot danych z 01.12.2026:** `ikm`, `nck`, `gak`; biblioteka odłożona (#4).
+
+
+## Status decyzji ElevenLabs — 2026-12-01
+
+Wcześniejszy wpis o wyjątku wariant A pozostaje historyczną decyzją, ale jest ponownie sprawdzany po uwagach w [issue #23](https://github.com/Hulajboom/Aplikacja/issues/23): robots.txt hosta API zawiera `Disallow: /`, a zasady współdzielenia klucza wymagają potwierdzenia. Do rozstrzygnięcia nie uruchamiać `npm run agent:setup` ani nie udostępniać wspólnego klucza. Używać wyłącznie oficjalnie dozwolonej metody; nie obchodzić robots.txt.
