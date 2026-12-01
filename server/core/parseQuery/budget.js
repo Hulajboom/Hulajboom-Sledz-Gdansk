@@ -2,12 +2,12 @@ import {
   AMOUNT_SUFFIX, AVAILABILITY, BETWEEN_CONNECTORS, BETWEEN_OPENERS, BUDGET_LABEL, FREE, FREE_AROUND_DATE,
   FREE_LINKS_AFTER, FREE_MAYBE_BEFORE, FREE_PERSON_BEFORE, FREE_PRICE_BEFORE, FREE_PRICE_BEFORE_BE,
   FREE_SUFFIX_BEFORE, FREE_TIME_AFTER, NO_LIMIT, PREFERENCE, RANGE_CONNECTORS, RANGE_OPENERS,
-  SPEND_VERBS, TIME_OPENERS,
+  SPEND_VERBS, SPOKEN_TENS, TIME_OPENERS,
 } from './budgetWords.js';
 import { ALTERNATIVES, VERB_NEGATION_FILLERS } from './commonWords.js';
 import { areJoined, claim, findNegation, freeText, isBoundary, reject, use } from './context.js';
 import { hasUnitAfter, isLiteralStart, readLimit, readLiteral, toDecimal } from './numbers.js';
-import { CURRENCY } from './numberWords.js';
+import { CURRENCY, TENS_OF_ZLOTY } from './numberWords.js';
 
 const MAX_BUDGET = 100_000;
 
@@ -99,7 +99,8 @@ function findNoLimit(ctx) {
 function findAmounts(ctx) {
   const mentions = [];
   for (let index = 0; index < ctx.tokens.length; index += 1) {
-    const amount = isLiteralStart(ctx, index) && !ctx.claims[index] ? readAmount(ctx, index) : null;
+    const isAmountStart = isLiteralStart(ctx, index) || SPOKEN_TENS.at(ctx, index) !== null;
+    const amount = isAmountStart && !ctx.claims[index] ? readAmount(ctx, index) : null;
     if (amount?.isValid) mentions.push(...accept(ctx, amount));
     else if (amount) reject(ctx, amount);
     if (amount) index = amount.end - 1;
@@ -136,7 +137,14 @@ function readAmount(ctx, index) {
 
 /** Liczba z ewentualną walutą. „1 000 zł” to jedna liczba, ale tylko gdy potem stoi waluta. */
 function readMoney(ctx, start) {
+  const spoken = SPOKEN_TENS.at(ctx, start);
+  if (spoken) return { ...spoken, hasCurrency: true };
+
   const literal = readLiteral(ctx, start);
+  if (literal.separators === '' && TENS_OF_ZLOTY.has(freeText(ctx, literal.end))) {
+    const tens = toDecimal(literal);
+    return { start, end: literal.end + 1, value: tens === null ? null : tens * 10, hasCurrency: true };
+  }
   let { end } = literal;
   let digits = literal.parts[0];
   if (literal.separators === '' && /^[1-9]$/.test(digits)) {

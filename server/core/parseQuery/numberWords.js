@@ -7,6 +7,9 @@ export const CURRENCY = wordSet(`
   зл злотий злоті злотих злотого
 `);
 
+/** Potocznie dziesiątki złotych: „5 dych” to 50 zł. */
+export const TENS_OF_ZLOTY = wordSet('dycha dychy dych dyszka dyszki dyszek');
+
 export const HOUR_UNITS = wordSet('godzina godzinę godziny godzin godzinach godz h hour hours година годину години годин');
 export const MINUTE_UNITS = wordSet('minuta minutę minuty minut minutach min minute minutes mins хвилина хвилину хвилини хвилин хв');
 export const KM_UNITS = wordSet('km kilometr kilometra kilometry kilometrów kilometre kilometres kilometer kilometers км кілометр кілометри кілометрів');
@@ -19,7 +22,7 @@ export const AGE_UNITS = wordSet(`
 
 /** Liczba przed takim słowem nie jest godziną, nawet po „od” lub „do”. */
 export const UNITS = new Set([
-  ...CURRENCY, ...HOUR_UNITS, ...MINUTE_UNITS, ...KM_UNITS, ...METRE_UNITS, ...AGE_UNITS,
+  ...CURRENCY, ...TENS_OF_ZLOTY, ...HOUR_UNITS, ...MINUTE_UNITS, ...KM_UNITS, ...METRE_UNITS, ...AGE_UNITS,
   ...wordSet(`
     euro eur usd dolarów funtów groszy gr procent % ° stopni
     osób osoby osobę osobą osobami ludzi dzieci dziecka znajomych koleżanek kolegów gości uczestników miejsc biletów

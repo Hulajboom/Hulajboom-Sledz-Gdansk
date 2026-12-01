@@ -177,6 +177,8 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i narzędziami eta
 
   assert.equal(agent.language, 'pl');
   assert.equal(agent.first_message, 'Skąd ruszasz i ile masz wolnego czasu?');
+  assert.match(agent.prompt.prompt, /Nie zgaduj położenia ani odległości/);
+  assert.match(agent.prompt.prompt, /dataMissing: true/);
   assert.deepEqual(Object.keys(body.conversation_config.language_presets).sort(), ['en', 'uk']);
   // API odrzuca język bez `overrides` (422).
   for (const preset of Object.values(body.conversation_config.language_presets)) {
