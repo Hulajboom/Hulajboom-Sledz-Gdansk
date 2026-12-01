@@ -109,14 +109,22 @@ export function msToIso(value) {
 
 /**
  * Odczytuje ISO 8601. Tekst bez przesunięcia oznacza czas w Warszawie.
+ *
+ * Ujemne przesunięcie bez sekund (`2026-12-07T10:00-12:00`, `2026-12-07 15:00-17:00`) nie jest
+ * chwilą: w naszych źródłach to przedział godzin, a strefa `-12:00` naprawdę istnieje, więc
+ * samo sprawdzenie strefy nie wystarczy. Taki tekst daje `null` (patrz `isoTimeRange`).
+ * Ujemna strefa z sekundami, dodatnia strefa i `Z` działają jak dotąd.
+ *
  * @param {unknown} value
  * @returns {number | null} milisekundy epoki; `null` także dla samej daty bez godziny
  */
 export function parseIso(value) {
   const match = typeof value === 'string' ? ISO_PATTERN.exec(value.trim()) : null;
   if (!match) return null;
-  const [, date, time, seconds = '00', zone] = match;
+  const [, date, time, rawSeconds, zone] = match;
+  const seconds = rawSeconds ?? '00';
   if (Number(seconds) > 59) return null;
+  if (zone?.startsWith('-') && rawSeconds === undefined) return null;
   if (!zone) {
     const ms = localToMs(date, time);
     return ms === null ? null : ms + Number(seconds) * 1000;
@@ -126,6 +134,24 @@ export function parseIso(value) {
   const minutes = timeToMinutes(time);
   if (day === null || minutes === null) return null;
   return day + (minutes - zoneToMinutes(zone)) * MINUTE_MS + Number(seconds) * 1000;
+}
+
+const ISO_TIME_RANGE = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})\s*-\s*(\d{2}:\d{2})$/i;
+
+/**
+ * Data z przedziałem godzin w zapisie podobnym do ISO: `2026-12-07 15:00-17:00`,
+ * `2026-12-07T10:00-12:00`. Ujemna strefa z sekundami nie jest przedziałem.
+ *
+ * @param {unknown} value
+ * @returns {{ date: string, from: string, to: string } | null}
+ */
+export function isoTimeRange(value) {
+  const match = typeof value === 'string' ? ISO_TIME_RANGE.exec(value.trim()) : null;
+  if (!match) return null;
+  const [, date, from, to] = match;
+  return dateToUtcMs(date) !== null && TIME_PATTERN.test(from) && TIME_PATTERN.test(to)
+    ? { date, from, to }
+    : null;
 }
 
 function zoneToMinutes(zone) {
