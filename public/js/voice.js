@@ -214,6 +214,24 @@ export function createClientTools({ actions: act = actions, getState = () => sta
     return JSON.stringify({ status: 'needs_confirmation', view: proposal.view });
   };
   const reply = (value) => JSON.stringify(value);
+  /**
+   * Przy pustym wyniku: najbliższy dzień z wydarzeniami przy tych samych filtrach. Agent podaje
+   * tylko tę datę i te pozycje; `none` znaczy, że w sprawdzonym okresie nic nie ma.
+   */
+  const findNext = async (params) => {
+    try {
+      const next = await act.nextDate(params ? { params } : {});
+      if (!next?.date) return { status: 'none', searchedTo: next?.searchedTo ?? null };
+      return {
+        status: 'found',
+        date: next.date,
+        total: next.total,
+        items: next.items.slice(0, MAX_TOOL_ITEMS).map(summarizeActivity),
+      };
+    } catch {
+      return { status: 'unavailable' };
+    }
+  };
   let planSeq = 0;
   let travelSeq = 0;
   let weatherSeq = 0;
@@ -233,6 +251,7 @@ export function createClientTools({ actions: act = actions, getState = () => sta
         }
         const { results, query } = found;
         if (results.status !== 'ready') return reply({ status: 'error', reason: 'SEARCH_FAILED' });
+        const isEmpty = results.total === 0 && results.isDataMissing !== true;
         return reply({
           status: 'ok',
           total: results.total,
@@ -240,6 +259,7 @@ export function createClientTools({ actions: act = actions, getState = () => sta
           items: results.items.slice(0, MAX_TOOL_ITEMS).map(summarizeActivity),
           notUnderstood: query?.notUnderstood ?? [],
           dataMissing: results.isDataMissing === true,
+          ...(isEmpty && { next: await findNext(results.params) }),
         });
       } catch {
         return reply({ status: 'error', reason: 'SEARCH_FAILED' });

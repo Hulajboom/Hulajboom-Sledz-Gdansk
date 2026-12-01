@@ -92,6 +92,22 @@ export function getActivities(params, signal) {
 }
 
 /**
+ * Najbliższy dzień z wydarzeniami po wyszukiwanym zakresie, przy tych samych filtrach.
+ * `date: null` oznacza, że w sprawdzanym okresie nic nie ma.
+ * @param {import('./query.js').Params} params
+ * @param {AbortSignal} [signal]
+ * @returns {Promise<{ date: string | null, items: import('./facts.js').Activity[], total: number,
+ *   searchedFrom: string, searchedTo: string }>}
+ */
+export function getNextDate(params, signal) {
+  return request(`/api/activities/next?${toActivityQuery(params, { limit: 8 })}`, {
+    signal,
+    isValid: (data) => Array.isArray(data?.items) && Number.isInteger(data.total)
+      && (data.date === null || typeof data.date === 'string') && typeof data.searchedTo === 'string',
+  });
+}
+
+/**
  * Stan źródeł danych. `lastUpdated: null` oznacza, że danych jeszcze nie ma.
  * @param {AbortSignal} [signal]
  * @returns {Promise<{ lastUpdated: string | null, sources: object[] }>}

@@ -99,7 +99,7 @@ test('teksty nie mieszają alfabetów w jednym słowie i nie mają wykrzykników
   const untranslated = Object.keys(messages.uk).filter((key) => (
     formsOf(messages.uk[key]).some((text) => !/\p{Script=Cyrillic}/u.test(text))
   ));
-  assert.deepEqual(untranslated, ['app.name', 'osm.attribution']);
+  assert.deepEqual(untranslated, ['app.name', 'osm.attribution', 'weather.attribution']);
 });
 
 test('każdy użyty klucz istnieje, a każdy istniejący jest użyty', () => {
@@ -161,9 +161,11 @@ test('poza i18n.js nie ma tekstów interfejsu', () => {
   }
 });
 
-test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko OSM i link do opisu PRG', () => {
+test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko OSM i linki do opisu PRG oraz licencji MET', () => {
   // Ustawienia tylko linkują do źródła współrzędnych. Przeglądarka nic stamtąd nie pobiera.
   const prg = 'https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/';
+  // Stopka tylko linkuje do licencji prognozy (wymagana atrybucja). Prognozę pobiera serwer.
+  const met = 'https://api.met.no/doc/License';
   for (const { file, code } of sources) {
     assert.doesNotMatch(code, /\.(?:innerHTML|outerHTML)\b|insertAdjacentHTML|document\.write|createContextualFragment|\beval\(/, file);
     if (file !== 'api.js') assert.doesNotMatch(code, /\bfetch\(/, file);
@@ -171,6 +173,7 @@ test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko OSM i 
       // Przestrzeń nazw SVG to identyfikator, a nie adres do pobrania.
       if (url === 'http://www.w3.org/2000/svg') continue;
       if (url === prg && file.endsWith('settingsPage.js')) continue;
+      if (url === met && file === 'app.js') continue;
       assert.match(url, /^https:\/\/(?:tile|www)\.openstreetmap\.org\//, `${file}: ${url}`);
     }
   }

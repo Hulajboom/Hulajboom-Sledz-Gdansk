@@ -27,7 +27,7 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 |---|---|---|
 | Wydarzenia bez współrzędnych | 13 z 76 nie ma punktu; nie trafiają do odległości ani planowania | Zachować `null`; uzupełniać wyłącznie na podstawie dozwolonego, sprawdzalnego źródła |
 | Błędy planu i mapy | Siedem zgłoszeń w #25: brak zamiennika/cofnięcia, „Coś bliżej”, plan rodzinny, etykiety, podwójny komunikat pogody, suma kosztów, zakładka telefonu | Mikołaj naprawia po kolei; przed zmianą reguły dla rodzin pokazać plan i uzyskać decyzję |
-| Pogoda i plan B | Kod jest, ale Open-Meteo blokuje pobieranie w `robots.txt`; prognoza jest niedostępna | Jędrek przygotowuje ocenę dozwolonego źródła; bez zapytań API przed wyborem źródła |
+| Pogoda i plan B | Na branchu `codex/jedrek-asystent-23` kod korzysta z MET Norway z regułą 50% w oknie 6 h; prawdziwej odpowiedzi jeszcze nie pobrano | Uzgodnić kontakt w User-Agencie (repozytorium jest prywatne); potem jedno próbne zapytanie z sieci, która ma dostęp do `api.met.no` |
 | ElevenLabs | Zespół potwierdził, że warunki zostały sprawdzone i akceptuje użycie integracji. Podstawowa rozmowa działa; narzędzia planu pozostają wyłączone | Jędrek może wykonać uzgodniony krótki test na swoim koncie. `agent:setup` tylko po sprawdzeniu lokalnego `.env`, istniejącego ID agenta i dokładnego zakresu zmian |
 | WBPG | Adapter nie ma potwierdzonego udanego pobrania; źródło odłożone poza v1 po błędach 5xx i nieznanym regulaminie | Wrócić dopiero po uzyskaniu zgody biblioteki i uzgodnieniu limitu; nie ponawiać teraz pobierania |
 | Tryb prosty | Wymagany w PROMPT v1, jeszcze go nie ma | Dodać po poprawkach planu i mapy |

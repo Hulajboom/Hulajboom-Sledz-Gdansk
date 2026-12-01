@@ -96,6 +96,23 @@ test('GET /api/activities: filtry, odległość, limit i total', async (t) => {
   assert.deepEqual([withoutStart.distanceKm, withoutStart.walkMin], [null, null]);
 });
 
+test('GET /api/activities/next: najbliższy dzień z wydarzeniami przy tych samych filtrach', async (t) => {
+  const store = await makeStore([
+    makeTimed('2026-12-07T10:00:00+01:00', null, { id: 'rano', source: { url: 'https://a.example/1' } }),
+    makeTimed('2026-12-09T19:00:00+01:00', null, { id: 'wieczor', source: { url: 'https://a.example/2' } }),
+  ]);
+  const get = await startApp(t, { store });
+  const res = await get(`/api/activities/next?date=${DAY}&from=18:00&to=22:00`);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  const body = await res.json();
+  assert.deepEqual([body.date, body.total, body.items.map(({ id }) => id)], ['2026-12-09', 1, ['wieczor']]);
+  assert.deepEqual([body.searchedFrom, body.params.date], ['2026-12-06', DAY]);
+
+  const none = await (await get(`/api/activities/next?date=${DAY}&interests=film`)).json();
+  assert.deepEqual([none.date, none.items], [null, []]);
+  await assertError(await get('/api/activities/next?date=jutro'), 400, 'INVALID_PARAM');
+});
+
 test('GET /api/activities odrzuca niepoprawne parametry kodem 400', async (t) => {
   const get = await startApp(t);
   for (const query of [

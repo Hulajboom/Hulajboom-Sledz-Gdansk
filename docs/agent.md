@@ -30,15 +30,20 @@ Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowie
 
 | Narzędzie | Parametry | Akcja interfejsu |
 |---|---|---|
-| `search_activities` | `text: string` (wymagany) | `search({ text })` |
+| `search_activities` | `text: string` (wymagany) | `search({ text })`; przy pustym wyniku (i dostępnych danych) odpowiedź ma też `next`: `found` z najbliższą datą i pozycjami, `none` albo `unavailable` |
 | `show_on_map` | `id: string` (wymagany) | `showOnMap(id)` |
-| `switch_view` | `view: "list" \| "map"` (wymagany) | `switchView(view)` |
-| `build_day_plan` | bez parametrów | `buildPlan()`; obecnie wyłączone |
-| `modify_plan` | `command: string` (wymagany), `itemId?: string` | `modifyPlan({ command, itemId })`; obecnie wyłączone |
-| `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })`; obecnie wyłączone |
-| `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; obecnie wyłączone |
+| `switch_view` | `view: "list" \| "map" \| "plan"` (wymagany) | `switchView(view)`; na ekranie AI najpierw propozycja do potwierdzenia |
+| `build_day_plan` | bez parametrów | `buildPlan()` |
+| `modify_plan` | `command: string` (wymagany), `itemId?: string` | `modifyPlan({ command, itemId })`; rozumie m.in. „trochę bliżej”, „taniej”, „pod dachem” (PL/UK/EN) |
+| `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })` |
+| `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; prognoza MET Norway |
 
-Narzędzia planu są zdefiniowane w kodzie, ale `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `false`. Widok planu jest w `main`; przed włączeniem narzędzi trzeba dokończyć i sprawdzić działania głosowe oraz poprawki wskazane w [Issue #25](https://github.com/Hulajboom/Aplikacja/issues/25).
+Od PR #27 `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `true`, a limit rozmowy to 180 s. Agent na koncie dostaje te narzędzia i limit dopiero po `npm run agent:setup`; uruchamia go tylko osoba wskazana przez zespół (Mikołaj).
+
+## Na ekranie, bez zmian w agencie
+
+- Napisy agenta nie pokazują znaczników sposobu mówienia (np. „[slow]”), bo `voice.js` czyści je `stripAudioTags`. Czy głos je wykonuje, zależy od modelu głosu agenta (ustawienie konta, niezmieniane w repozytorium).
+- Gdy użytkownik mówi lub pisze po ukraińsku albo angielsku, a aplikacja jest w innym języku, ekran AI pokazuje propozycję zmiany języka w języku rozmówcy. Język zmienia się dopiero po kliknięciu i jest zapamiętany jak w Ustawieniach; „Nie, dziękuję” nie wraca w tej rozmowie. Rozpoznanie: `public/js/speechLanguage.js`.
 
 ## Kanał telefoniczny w przyszłości
 

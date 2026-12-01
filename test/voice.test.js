@@ -77,6 +77,38 @@ test('narzędzie search_activities: brak punktu startu, błąd i odrzucone wyszu
   assert.equal(parse(await errorResults.search_activities({ text: 'koncert' })).reason, 'SEARCH_FAILED');
 });
 
+test('narzędzie search_activities: przy pustym wyniku podaje najbliższy termin z danych', async () => {
+  const params = { date: '2026-12-05', dateTo: null };
+  const empty = { query: {}, results: { status: 'ready', total: 0, items: [], params, isDataMissing: false } };
+  const later = makeActivity({ id: 'b', title: 'Koncert', dateStart: '2026-12-09' });
+
+  const found = fakeActions(empty);
+  found.nextDate = async (input) => {
+    found.calls.push(['nextDate', input]);
+    return { date: '2026-12-09', total: 1, items: [later], searchedFrom: '2026-12-06', searchedTo: '2027-01-05' };
+  };
+  const reply = parse(await createClientTools({ actions: found, getState: () => ({}) }).search_activities({ text: 'koncert' }));
+  assert.deepEqual(found.calls.at(-1), ['nextDate', { params }]);
+  assert.equal(reply.total, 0);
+  assert.deepEqual(reply.next, { status: 'found', date: '2026-12-09', total: 1, items: [summarizeActivity(later)] });
+
+  const none = fakeActions(empty);
+  none.nextDate = async () => ({ date: null, total: 0, items: [], searchedFrom: '2026-12-06', searchedTo: '2027-01-05' });
+  const noneReply = parse(await createClientTools({ actions: none, getState: () => ({}) }).search_activities({ text: 'koncert' }));
+  assert.deepEqual(noneReply.next, { status: 'none', searchedTo: '2027-01-05' });
+
+  const broken = fakeActions(empty);
+  broken.nextDate = async () => { throw new Error('sieć'); };
+  const brokenReply = parse(await createClientTools({ actions: broken, getState: () => ({}) }).search_activities({ text: 'x' }));
+  assert.deepEqual(brokenReply.next, { status: 'unavailable' });
+
+  const missing = fakeActions({ query: {}, results: { ...empty.results, isDataMissing: true } });
+  missing.nextDate = async () => assert.fail('bez danych nie szukamy kolejnych dni');
+  const missingReply = parse(await createClientTools({ actions: missing, getState: () => ({}) }).search_activities({ text: 'x' }));
+  assert.equal(missingReply.dataMissing, true);
+  assert.ok(!('next' in missingReply));
+});
+
 test('narzędzia show_on_map i switch_view: tylko pozycje z ekranu i znane widoki', () => {
   const actions = fakeActions(null);
   const tools = createClientTools({ actions, getState: () => ({ results: { items: [makeActivity({ id: 'a1' })] } }) });
@@ -144,7 +176,7 @@ function samplePlan(overrides = {}) {
       hours: [{ time: '12:00', temp: 4, precipProb: 20, precip: 0, code: 3 }],
       rainRisk: false,
       rainFrom: null,
-      source: { name: 'Open-Meteo', url: 'https://open-meteo.com/' },
+      source: { name: 'MET Norway', url: 'https://api.met.no/doc/License' },
       message: null,
     },
     planB: null,
@@ -323,7 +355,7 @@ test('narzędzie get_weather: prognoza, brak pogody, walidacja, anulowanie i bł
     ],
     rainRisk: true,
     rainFrom: '15:00',
-    source: { name: 'Open-Meteo', url: 'https://open-meteo.com/' },
+    source: { name: 'MET Norway', url: 'https://api.met.no/doc/License' },
     message: null,
   };
   let currentState = { view: 'results', search: { id: 'q1', params: PARAMS }, results: { params: PARAMS } };
@@ -352,7 +384,7 @@ test('narzędzie get_weather: prognoza, brak pogody, walidacja, anulowanie i bł
     tempMax: 5,
     maxPrecipProb: 75,
     reason: null,
-    source: 'Open-Meteo',
+    source: 'MET Norway',
   });
 
   weatherResult = {
@@ -360,7 +392,7 @@ test('narzędzie get_weather: prognoza, brak pogody, walidacja, anulowanie i bł
     hours: [],
     rainRisk: null,
     rainFrom: null,
-    source: { name: 'Open-Meteo', url: 'https://open-meteo.com/' },
+    source: { name: 'MET Norway', url: 'https://api.met.no/doc/License' },
     message: { code: 'WEATHER_BLOCKED', data: {} },
   };
   const unavailable = parse(await tools.get_weather({ date: '2026-12-01' }));
@@ -720,7 +752,7 @@ test('przepływ planu głosowego na atrapach: plan, modyfikacja, propozycja wido
         hours: [],
         rainRisk: null,
         rainFrom: null,
-        source: { name: 'Open-Meteo', url: 'https://open-meteo.com/' },
+        source: { name: 'MET Norway', url: 'https://api.met.no/doc/License' },
         message: { code: 'WEATHER_BLOCKED', data: {} },
       }),
     },
