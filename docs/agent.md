@@ -1,6 +1,6 @@
 # Asystent głosowy
 
-> **Status 1.12.2026 — decyzja w toku:** Issue [#23](https://github.com/Hulajboom/Aplikacja/issues/23) ponownie otworzyło pytanie o robots.txt i używanie wspólnego klucza. Nie uruchamiaj `npm run agent:setup` ani nie rozsyłaj wspólnego klucza, dopóki Mikołaj — upoważniony przez zespół — nie zapisze decyzji w #23. Klucze trzymaj wyłącznie w lokalnym, ignorowanym przez Git pliku `.env`; nie umieszczaj ich w Issues, repozytorium ani zrzutach ekranu.
+> **Status 1.12.2026 — decyzja zespołu zatwierdzona:** zespół potwierdził Mikołajowi, że sprawdził warunki i akceptuje użycie integracji ElevenLabs w projekcie, w tym opisane niżej serwerowe wywołania API. Jest to decyzja zespołu projektowego, nie pisemne potwierdzenie od ElevenLabs. Klucz trzymaj wyłącznie w lokalnym, ignorowanym przez Git pliku `.env`; nie umieszczaj go w Issues, repozytorium ani zrzutach ekranu. Nie udostępniaj klucza w czacie ani między osobami — każdy testujący używa danych, do których ma uprawnienie.
 
 ## Konfiguracja
 
@@ -10,7 +10,7 @@
 4. Uruchom `npm run agent:setup`. Skrypt utworzy agenta i jego narzędzia. Skopiuj wypisane ID do `.env` jako `ELEVENLABS_AGENT_ID=…`.
 5. Kolejne uruchomienia z `ELEVENLABS_AGENT_ID` aktualizują tego agenta. Bez ID skrypt tworzy nowego agenta. Narzędzia o tej samej nazwie w workspace są ponownie używane tylko wtedy, gdy ich konfiguracja jest zgodna; skrypt nie zmienia narzędzi współdzielonych innych osób.
 
-Po decyzji zespołu każda osoba, która ma uprawnienie do testów, wpisuje swoje zatwierdzone dane do własnego `.env`. Do czasu zamknięcia #23 nie udostępniajcie wspólnego klucza; alternatywą jest osobny klucz i agent na własnym koncie. Nigdy nie dodawaj klucza do repozytorium, Issues ani zrzutów ekranu.
+Po decyzji zespołu każda osoba, która ma uprawnienie do testów, wpisuje swoje zatwierdzone dane do własnego `.env`. Nie kopiuj klucza innej osoby; używaj własnego klucza albo konta/konfiguracji, do których masz uprawnienie. Nigdy nie dodawaj klucza do repozytorium, Issues ani zrzutów ekranu.
 
 ## Dostęp i połączenie z ElevenLabs
 

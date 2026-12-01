@@ -28,7 +28,7 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 | Wydarzenia bez współrzędnych | 13 z 76 nie ma punktu; nie trafiają do odległości ani planowania | Zachować `null`; uzupełniać wyłącznie na podstawie dozwolonego, sprawdzalnego źródła |
 | Błędy planu i mapy | Siedem zgłoszeń w #25: brak zamiennika/cofnięcia, „Coś bliżej”, plan rodzinny, etykiety, podwójny komunikat pogody, suma kosztów, zakładka telefonu | Mikołaj naprawia po kolei; przed zmianą reguły dla rodzin pokazać plan i uzyskać decyzję |
 | Pogoda i plan B | Kod jest, ale Open-Meteo blokuje pobieranie w `robots.txt`; prognoza jest niedostępna | Jędrek przygotowuje ocenę dozwolonego źródła; bez zapytań API przed wyborem źródła |
-| ElevenLabs | Podstawowa rozmowa działa; narzędzia planu pozostają wyłączone. Nadal trzeba rozstrzygnąć kwestie konta/klucza i uzyskać zgodę zapisaną w #23 | Jędrek zbiera odpowiedzi i warunki; bez `agent:setup` do czasu decyzji |
+| ElevenLabs | Zespół potwierdził, że warunki zostały sprawdzone i akceptuje użycie integracji. Podstawowa rozmowa działa; narzędzia planu pozostają wyłączone | Jędrek może wykonać uzgodniony krótki test na swoim koncie. `agent:setup` tylko po sprawdzeniu lokalnego `.env`, istniejącego ID agenta i dokładnego zakresu zmian |
 | WBPG | Adapter nie ma potwierdzonego udanego pobrania | Jędrek sprawdza stronę i warunki. Jedna kolejna próba dopiero po jawnej zgodzie Mikołaja w #4 |
 | Tryb prosty | Wymagany w PROMPT v1, jeszcze go nie ma | Dodać po poprawkach planu i mapy |
 | Akceptacja na prawdziwym telefonie | Brak wspólnego końcowego przejścia scenariuszy | Po zmianach przejść scenariusze z PROMPT §8 oraz sprawdzić telefon i wydruk |
@@ -36,7 +36,7 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 ## Podział najbliższych prac
 
 - **Mikołaj:** poprawki 1–7 z #25. Nie zmieniaj reguły odległości „Coś bliżej”. Zanim zmienisz logikę doboru wydarzeń dla dzieci, przedstaw przyczynę, plan i sposób sprawdzenia.
-- **Jędrek:** #23 — warunki ElevenLabs i wyniki do decyzji Mikołaja; #4 — stan WBPG. Dodatkowo przygotuj rekomendację dozwolonego źródła pogody bez pobierania danych.
+- **Jędrek:** #23 — krótki test asystenta na aktualnych danych i zapis wyników; #4 — WBPG odłożone, wrócić dopiero po uzyskaniu zgody biblioteki. Rekomendacja źródła pogody jest w #25.
 - **Maks:** kontynuuje swoje osobne zadania poza tym podziałem.
 - **Michał:** po powrocie bierze osobne zadanie; jego dotychczasowe zmiany są już wspólne w `main`.
 
@@ -44,5 +44,5 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 
 1. Przed zadaniem sprawdź Issues i `git status`; pracuj na osobnym branchu od aktualnego `main`.
 2. PR do `main` opisuje zakres, wyniki sprawdzeń i rzeczy niezweryfikowane. Issue zamykaj dopiero po scaleniu i aktualizacji statusu.
-3. Nie publikuj sekretów. Nie uruchamiaj `agent:setup`, scraperów ani żądań do zewnętrznych usług, dopóki nie spełniono warunków z odpowiedniego Issue i `docs/sources.md`.
+3. Nie publikuj sekretów. Przed `agent:setup` sprawdź `docs/agent.md`, lokalny `.env`, ID obecnego agenta i dokładny zakres zmian. Scraperów ani żądań do innych zewnętrznych źródeł nie uruchamiaj, dopóki nie spełniono warunków z odpowiedniego Issue i `docs/sources.md`.
 4. Lokalnie: Node.js 22+, `npm ci`, utwórz `.env` tylko jeśli go nie ma, ustaw `AUTO_REFRESH=off`, potem `npm run dev`. Klucze ElevenLabs nie są potrzebne do pracy tekstowej.

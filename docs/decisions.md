@@ -29,6 +29,8 @@
 - **Snapshot danych z 01.12.2026:** `ikm`, `nck`, `gak`; biblioteka odłożona (#4).
 
 
-## Status decyzji ElevenLabs — 2026-12-01
+## Decyzja zespołu ElevenLabs — 2026-12-01
 
-Wcześniejszy wpis o wyjątku wariant A pozostaje historyczną decyzją, ale jest ponownie sprawdzany po uwagach w [issue #23](https://github.com/Hulajboom/Aplikacja/issues/23): robots.txt hosta API zawiera `Disallow: /`, a zasady współdzielenia klucza wymagają potwierdzenia. Do rozstrzygnięcia nie uruchamiać `npm run agent:setup` ani nie udostępniać wspólnego klucza. Używać wyłącznie oficjalnie dozwolonej metody; nie obchodzić robots.txt.
+Zespół potwierdził, że sprawdził warunki i akceptuje użycie integracji ElevenLabs w projekcie, w tym serwerowe wywołania oficjalnego API zgodnie z dokumentacją. To decyzja projektowa zespołu, nie pisemne potwierdzenie dostawcy. Wyjątek dotyczy wyłącznie hosta API i ścieżek obsługiwanych przez `server/core/elevenlabs.js`; nie jest zgodą na scraping stron ElevenLabs ani obchodzenie innych reguł `robots.txt`.
+
+Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osobami. Każdy testujący korzysta z klucza/konta, do którego ma uprawnienie. `npm run agent:setup` może modyfikować zdalną konfigurację agenta, więc przed jego uruchomieniem sprawdź bieżący `.env`, identyfikator istniejącego agenta i zakres zmian. Sama zgoda na integrację nie włącza narzędzi planu; ich flaga pozostaje wyłączona do czasu zakończenia i sprawdzenia prac produktowych w [Issue #25](https://github.com/Hulajboom/Aplikacja/issues/25).
