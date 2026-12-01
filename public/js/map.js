@@ -60,15 +60,20 @@ function groupLabel({ items }) {
  *   onSelect: (id: string | null) => void,
  *   onShowInList: (id: string) => void,
  *   onSkip: () => void,
+ *   corner: HTMLElement, przycisk w prawym dolnym rogu; działa też bez wczytanej mapy
+ *   onPopupOpen: () => void,
  * }} options
  */
-export function createMapPanel({ isWide, onSelect, onShowInList, onSkip }) {
+export function createMapPanel({
+  isWide, onSelect, onShowInList, onSkip, corner, onPopupOpen,
+}) {
   /** @type {MapData} */
   let data = { viewKey: null, isReady: false, centre: null, start: null, items: [] };
   /** @type {Group[]} */
   let groups = [];
   /** @type {Group | null} miejsce z otwartym okienkiem */
   let openGroup = null;
+  let openLayer = null;
   let selectedId = null;
   let L = null;
   let map = null;
@@ -96,7 +101,7 @@ export function createMapPanel({ isWide, onSelect, onShowInList, onSkip }) {
     h('button', { type: 'button', class: 'skip-link', text: () => t('map.skip'), on: { click: onSkip } }),
     h('p', { id: 'map-help', class: 'map-panel__help', text: () => t('map.help') }),
     notice,
-    canvas,
+    h('div', { class: 'map-panel__body' }, canvas, h('div', { class: 'map-panel__corner' }, corner)),
   );
 
   function showNotice(key) {
@@ -141,6 +146,7 @@ export function createMapPanel({ isWide, onSelect, onShowInList, onSkip }) {
       ...options, ...(prefersReducedMotion() && { animate: false }),
     });
     map.on('popupclose', onPopupClose);
+    map.on('moveend', keepPopupClear);
 
     let tileErrors = 0;
     let hasTile = false;
@@ -307,22 +313,37 @@ export function createMapPanel({ isWide, onSelect, onShowInList, onSkip }) {
     }
   }
 
+  /** Po ręcznym przesunięciu mapy okienko mogłoby wejść pod przycisk w rogu. */
+  function keepPopupClear() {
+    if (!openLayer || !isVisible()) return;
+    const popup = openLayer.getElement().getBoundingClientRect();
+    const taken = corner.getBoundingClientRect();
+    const overlaps = popup.right > taken.left && popup.left < taken.right
+      && popup.bottom > taken.top && popup.top < taken.bottom;
+    if (overlaps) map.panBy([0, Math.ceil(popup.bottom - taken.top) + 1]);
+  }
+
   function openPopup(group, { focus = false } = {}) {
+    onPopupOpen();
+    // Dół mapy zajmuje przycisk w rogu.
+    const reserved = canvas.getBoundingClientRect().bottom - corner.getBoundingClientRect().top;
     const popup = new L.Popup({
       className: 'map-popup',
       closeButton: false,
       closeOnEscapeKey: false,
       autoPan: false,
       maxWidth: Math.min(POPUP.maxWidth, canvas.clientWidth - POPUP.margin),
-      maxHeight: Math.min(POPUP.maxHeight, canvas.clientHeight - 2 * POPUP.margin),
+      maxHeight: Math.min(POPUP.maxHeight, canvas.clientHeight - reserved - 2 * POPUP.margin),
       offset: POPUP.offset,
     });
     popup.setLatLng(group.marker.getLatLng()).setContent(popupContent(group)).openOn(map);
     openGroup = group;
+    openLayer = popup;
     showSelection();
 
-    // Środkujemy znacznik razem z okienkiem, które jest nad nim.
-    const point = map.project(group.marker.getLatLng()).subtract([0, popup.getElement().offsetHeight / 2]);
+    // Środkujemy znacznik razem z okienkiem nad nim w części mapy powyżej przycisku.
+    const shift = (reserved - popup.getElement().offsetHeight) / 2;
+    const point = map.project(group.marker.getLatLng()).add([0, shift]);
     map.panTo(map.unproject(point));
     if (focus) popup.getElement().querySelector('button').focus({ preventScroll: true });
   }
@@ -363,6 +384,7 @@ export function createMapPanel({ isWide, onSelect, onShowInList, onSkip }) {
   function onPopupClose({ popup }) {
     const group = openGroup;
     openGroup = null;
+    openLayer = null;
     if (group && popup.getElement()?.contains(document.activeElement)) focusGroup(group);
     showSelection();
   }
@@ -407,10 +429,16 @@ export function createMapPanel({ isWide, onSelect, onShowInList, onSkip }) {
      */
     async reveal(id, { focus }) {
       await sync();
+      // W trakcie wczytywania mapy można było otworzyć inną stronę.
+      if (!isVisible()) return false;
       const group = map && findGroup(id);
       if (group) openPopup(group, { focus });
       else if (focus) panel.focus({ preventScroll: true });
       return Boolean(group);
+    },
+
+    closePopup() {
+      map?.closePopup();
     },
 
     /** Przenosi fokus na znacznik. @param {string} id @returns {boolean} czy się udało */

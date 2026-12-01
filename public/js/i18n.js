@@ -233,6 +233,44 @@ export const messages = {
     'map.showInList': 'Pokaż na liście',
     'map.close': 'Zamknij',
 
+// Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
+    'menu.label': 'Menu główne',
+    'menu.ai': 'AI',
+    'menu.home': 'Główna',
+    'menu.profile': 'Profil',
+    'menu.calendar': 'Kalendarz',
+    'menu.calendarShort': 'Terminy',
+    'menu.settings': 'Ustawienia',
+    'menu.settingsShort': 'Opcje',
+
+    // Wspólne dla stron w przygotowaniu: ui/pages/pageShell.js.
+    'page.notice': 'Ta strona jest jeszcze w przygotowaniu.',
+    'page.back': 'Wróć do głównej',
+
+    // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
+    'ai.title': 'Asystent AI',
+    'ai.text': 'Tutaj będzie asystent głosowy, który pomoże wybrać coś ciekawego w Gdańsku.',
+
+    // Strona profilu: ui/pages/profilePage.js. Tu dodawaj klucze „profile.…”.
+    'profile.title': 'Twój profil',
+    'profile.text': 'Tutaj będą preferencje, które pomogą filtrować propozycje na stronie głównej.',
+
+    // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
+    'calendar.title': 'Kalendarz',
+    'calendar.text': 'Tutaj będą zapisane wydarzenia.',
+
+    // Strona ustawień: ui/pages/settingsPage.js. Tu dodawaj klucze „settings.…”.
+    'settings.title': 'Ustawienia',
+    'settings.text': 'Tutaj będą ustawienia aplikacji.',
+
+    // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
+    'results.askAi': 'Zapytaj AI',
+    'saving.add': 'Dodaj do kalendarza',
+    'saving.notReady': 'Kalendarz jest jeszcze w przygotowaniu. Nic nie zostało zapisane.',
+    'saving.selectFirst': 'W gotowym kalendarzu trzeba będzie najpierw wybrać wydarzenie.',
+    'saving.open': 'Otwórz kalendarz',
+    'saving.close': 'Zamknij',
+
     'category.muzyka': 'Muzyka',
     'category.teatr': 'Teatr',
     'category.film': 'Film',
@@ -462,6 +500,44 @@ export const messages = {
     'map.showInList': 'Показати у списку',
     'map.close': 'Закрити',
 
+// Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
+    'menu.label': 'Головне меню',
+    'menu.ai': 'ШІ',
+    'menu.home': 'Головна',
+    'menu.profile': 'Профіль',
+    'menu.calendar': 'Календар',
+    'menu.calendarShort': 'Події',
+    'menu.settings': 'Опції',
+    'menu.settingsShort': 'Опції',
+
+    // Wspólne dla stron w przygotowaniu: ui/pages/pageShell.js.
+    'page.notice': 'Ця сторінка ще готується.',
+    'page.back': 'Повернутися на головну',
+
+    // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
+    'ai.title': 'ШІ-асистент',
+    'ai.text': 'Тут буде голосовий асистент, який допоможе вибрати щось цікаве в Гданську.',
+
+    // Strona profilu: ui/pages/profilePage.js. Tu dodawaj klucze „profile.…”.
+    'profile.title': 'Ваш профіль',
+    'profile.text': 'Тут будуть уподобання, які допоможуть фільтрувати пропозиції на головній сторінці.',
+
+    // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
+    'calendar.title': 'Календар',
+    'calendar.text': 'Тут будуть збережені події.',
+
+    // Strona ustawień: ui/pages/settingsPage.js. Tu dodawaj klucze „settings.…”.
+    'settings.title': 'Налаштування',
+    'settings.text': 'Тут будуть налаштування застосунку.',
+
+    // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
+    'results.askAi': 'Запитати ШІ',
+    'saving.add': 'Додати до календаря',
+    'saving.notReady': 'Календар ще готується. Нічого не збережено.',
+    'saving.selectFirst': 'У готовому календарі спочатку треба буде вибрати подію.',
+    'saving.open': 'Відкрити календар',
+    'saving.close': 'Закрити',
+
     'category.muzyka': 'Музика',
     'category.teatr': 'Театр',
     'category.film': 'Кіно',
@@ -680,6 +756,44 @@ export const messages = {
     },
     'map.showInList': 'Show in list',
     'map.close': 'Close',
+
+// Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
+    'menu.label': 'Main menu',
+    'menu.ai': 'AI',
+    'menu.home': 'Home',
+    'menu.profile': 'Profile',
+    'menu.calendar': 'Calendar',
+    'menu.calendarShort': 'Dates',
+    'menu.settings': 'Settings',
+    'menu.settingsShort': 'Settings',
+
+    // Wspólne dla stron w przygotowaniu: ui/pages/pageShell.js.
+    'page.notice': 'This page is still being built.',
+    'page.back': 'Back to home',
+
+    // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
+    'ai.title': 'AI assistant',
+    'ai.text': 'This will be a voice assistant that helps you choose something interesting to do in Gdańsk.',
+
+    // Strona profilu: ui/pages/profilePage.js. Tu dodawaj klucze „profile.…”.
+    'profile.title': 'Your profile',
+    'profile.text': 'This will be the place for preferences that help filter the suggestions on the home page.',
+
+    // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
+    'calendar.title': 'Calendar',
+    'calendar.text': 'This will be the place for your saved events.',
+
+    // Strona ustawień: ui/pages/settingsPage.js. Tu dodawaj klucze „settings.…”.
+    'settings.title': 'Settings',
+    'settings.text': 'This will be the place for the app’s settings.',
+
+    // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
+    'results.askAi': 'Ask AI',
+    'saving.add': 'Add to calendar',
+    'saving.notReady': 'The calendar is still being built. Nothing was saved.',
+    'saving.selectFirst': 'Once it’s ready, you’ll need to select an event first.',
+    'saving.open': 'Open calendar',
+    'saving.close': 'Close',
 
     'category.muzyka': 'Music',
     'category.teatr': 'Theatre',

@@ -1,10 +1,11 @@
 import { hasPoint } from '../facts.js';
 import {
-  selectActivity, showInList, showOnMap, showQuestion, switchLayout,
+  selectActivity, showInList, showOnMap, showQuestion, showSection, switchLayout,
 } from '../flow.js';
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
 import { state, subscribe } from '../state.js';
+import { createCalendarButton } from './calendarButton.js';
 import { createCard } from './card.js';
 import {
   announce, bind, button, focusQuietly, h,
@@ -43,7 +44,14 @@ export function createResultsView() {
   const notices = h('div', { class: 'stack' });
   const list = h('div', { class: 'results__list' });
   const afterMap = h('div', { tabindex: '-1', class: 'after-map' });
+  const calendar = createCalendarButton({
+    getActivity: () => state.results.items.find(({ id }) => id === state.selectedId) ?? null,
+    // Komunikat i okienko mapy mogłyby się zasłaniać, więc widać tylko jedno z nich.
+    onOpen: () => mapPanel.closePopup(),
+  });
   const mapPanel = createMapPanel({
+    corner: calendar.element,
+    onPopupOpen: calendar.close,
     isWide: () => wide.matches,
     onSelect: selectActivity,
     onShowInList: showInList,
@@ -87,6 +95,16 @@ export function createResultsView() {
       jump,
       layoutSwitch,
       list,
+      h(
+        'div',
+        { class: 'results__ask' },
+        button({
+          label: () => t('results.askAi'),
+          icon: 'ai',
+          variant: 'ask',
+          on: { click: () => showSection('ai') },
+        }),
+      ),
     ),
     h('div', { class: 'results__map' }, mapPanel.element),
     afterMap,
@@ -179,14 +197,15 @@ export function createResultsView() {
     layoutSwitch.hidden = !canSwitch;
 
     const next = canSwitch ? layout : 'list';
-    const changed = next !== shownLayout;
-    if (changed && next === 'map') listScroll = scrollY;
+    // Wyniki mogą się wczytać w tle, gdy otwarta jest inna strona, a jej nie wolno przewijać.
+    const canScroll = next !== shownLayout && state.view === 'results' && !wide.matches;
+    if (canScroll && next === 'map') listScroll = scrollY;
     shownLayout = next;
     element.dataset.layout = next;
     for (const [name, control] of Object.entries(layoutButtons)) {
       bind(control, 'aria-pressed', String(name === next));
     }
-    if (changed && !wide.matches) scrollTo({ top: next === 'list' ? listScroll : mapTop(), behavior: 'instant' });
+    if (canScroll) scrollTo({ top: next === 'list' ? listScroll : mapTop(), behavior: 'instant' });
   }
 
   /** Przełącznik zostaje na górze okna, a mapa zajmuje resztę. */
@@ -209,7 +228,7 @@ export function createResultsView() {
     if (target === 'map') {
       // Na szerokim ekranie lista zostaje widoczna, więc fokus nie musi jej opuszczać.
       const isShown = await mapPanel.reveal(id, { focus: !wide.matches });
-      if (isShown && wide.matches) announce(t('card.selected'));
+      if (isShown && wide.matches && state.view === 'results') announce(t('card.selected'));
     }
     const card = target === 'card' ? cards.get(id) : null;
     if (!card) return;

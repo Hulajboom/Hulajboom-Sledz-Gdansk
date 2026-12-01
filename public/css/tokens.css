@@ -64,6 +64,7 @@
   --underline-gap: 0.2em;
   --icon-sm: 1.25rem;
   --icon: 1.5rem;
+  --icon-lg: 2rem;
   --icon-stroke: 2px;
 
   /* Układ */
@@ -72,12 +73,24 @@
   --gutter: var(--space-4);
   --header: 4rem;
   --switch: 4.25rem;
+  --rail: 6rem;
+  --menu-item: 4rem;
+  --bar: 4.25rem;
+  /* Miejsce zajęte na dole okna przez menu; 0, gdy menu nie jest tam przyklejone. */
+  --bar-space: 0px;
+  --ask: 5.25rem;
+  --note-width: 20rem;
+  --zoom-space: 7.5rem;
+  /* Marginesy telefonów z wcięciem w ekranie. */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --form-width: 45rem;
   --content-min: 30rem;
   --content-max: 44rem;
   --select-min: 14rem;
   --date-width: 14rem;
-  --map-min: 24rem;
+  --map-min: 28rem;
   --textarea-min: 9.5rem;
   --brand-width: 2.5rem;
   --brand-height: 1.25rem;
@@ -101,6 +114,7 @@
   /* Warstwy */
   --z-map: 0;
   --z-choice: 1;
+  --z-corner: 1;
   --z-sticky: 10;
   --z-header: 20;
   --z-skip: 30;
@@ -110,6 +124,19 @@
   :root {
     --gutter: var(--space-5);
     --textarea-min: 6.5rem;
+  }
+}
+
+/* Ta sama granica co dolnego menu w layout.css. */
+@media (max-width: 1023.98px) and (min-height: 600px) {
+  :root {
+    --bar-space: calc(var(--bar) + var(--safe-bottom));
+  }
+}
+
+@media (max-height: 599.98px) {
+  :root {
+    --map-min: 32rem;
   }
 }
 

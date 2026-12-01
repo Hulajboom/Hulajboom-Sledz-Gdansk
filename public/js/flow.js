@@ -7,7 +7,7 @@ import { todayInWarsaw } from './dates.js';
 import { getPosition, LocationError } from './geo.js';
 import { getLanguage } from './i18n.js';
 import { mergeTextWithForm, paramsFromForm, paramsFromShortcut } from './query.js';
-import { goBack, navigate } from './router.js';
+import { goToStart, navigate, openSection } from './router.js';
 import { NO_RESULTS, state, update, updateForm } from './state.js';
 
 /** Stan źródeł tylko objaśnia brak wyników, więc długo na niego nie czekamy. */
@@ -225,7 +225,13 @@ async function checkDataMissing(signal) {
 
 /** Wraca do pytania z zachowaniem ustawień. */
 export function showQuestion() {
-  goBack();
+  goToStart();
+}
+
+/** Otwiera sekcję z menu. @param {string} section */
+export function showSection(section) {
+  openSection(section);
+  return section;
 }
 
 /** @param {'list' | 'map'} layout */
