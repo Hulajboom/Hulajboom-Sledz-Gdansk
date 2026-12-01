@@ -84,6 +84,20 @@ function readPort() {
   return port;
 }
 
+/**
+ * `AUTO_REFRESH=off` wyłącza pobieranie danych w tle. Brak, pusta wartość albo `on` = jak dotąd.
+ * Literówka jest błędem, żeby serwer nie zaczął po cichu pobierać danych.
+ *
+ * @param {string | undefined} raw
+ * @returns {boolean}
+ */
+export function readAutoRefresh(raw) {
+  const value = raw?.trim().toLowerCase() ?? '';
+  if (value === '' || value === 'on') return true;
+  if (value === 'off') return false;
+  throw new Error(`Nieprawidłowe AUTO_REFRESH: „${raw.trim()}”. Wpisz off albo zostaw puste.`);
+}
+
 /** Problem z zapisanymi danymi nie może zatrzymać startu serwera. */
 async function loadSnapshot(store) {
   try {
@@ -97,6 +111,7 @@ async function loadSnapshot(store) {
 async function start() {
   loadEnv();
   const port = readPort();
+  const autoRefresh = readAutoRefresh(process.env.AUTO_REFRESH);
   const services = await createLiveServices();
   for (const { file, message } of services.sources.errors) {
     console.error(`Niepoprawny adapter ${file}: ${message}`);
@@ -107,7 +122,8 @@ async function start() {
   app.listen(port, (err) => {
     if (!err) {
       console.log(`Gdańsk na dziś: http://localhost:${port}`);
-      createDataScheduler(services).start();
+      if (!autoRefresh) console.log('AUTO_REFRESH=off: serwer nie pobiera danych w tle.');
+      createDataScheduler(services).start({ autoRefresh });
       return;
     }
     console.error(

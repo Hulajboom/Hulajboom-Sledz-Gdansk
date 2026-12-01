@@ -4,16 +4,19 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { HttpError, RobotsDisallowedError } from '../../server/core/errors.js';
+import { createHttp } from '../../server/core/http.js';
 import { openIntervals } from '../../server/core/filter.js';
 import { normalizeActivity } from '../../server/core/normalize.js';
 import adapter from '../../server/sources/wbpg.js';
 import { namePatterns, parseAddress, parseDirections, parsePhone, parseWeek } from '../../server/sources/wbpg/branches.js';
+import { OverloadError, REQUEST_OPTIONS } from '../../server/sources/wbpg/client.js';
 import { exclusionReason, parseTime } from '../../server/sources/wbpg/events.js';
 import { affectedBranches, findNotices, isClosureLine, noticeKind, noticeStatus } from '../../server/sources/wbpg/notices.js';
 import {
   branchUrl, eventUrl, parseBranchPage, parseEventPage, parseListPage, parseSitemap,
 } from '../../server/sources/wbpg/pages.js';
 import { fold } from '../../server/core/text.js';
+import { makeClock, makeFetch, redirect, status, text } from '../helpers.js';
 
 const NOW = new Date('2026-12-01T11:00:00Z');
 const HOST = 'https://wbpg.org.pl';
@@ -107,18 +110,54 @@ function oneEvent(page, box = {}) {
   return run({ boxes: [{ slug: 'a', title, ...box }], events: { a: eventHtml({ title, ...page }) } }).events[0];
 }
 
-/** Zastępuje `ctx.http`. Wartość to treść albo błąd do zgłoszenia. */
+/** Błędy, przy których zapytanie zostało wysłane (w odróżnieniu od np. zakazu w robots.txt). */
+const SENT_ERRORS = new Set(['HTTP_STATUS', 'TIMEOUT', 'NETWORK']);
+
+/**
+ * Zastępuje `ctx.http`. Wartość to treść albo błąd do zgłoszenia. `{ cached: true, … }` udaje
+ * odpowiedź z cache: bez wysłanego zapytania, więc bez `onAttempt`.
+ */
 function fakeHttp(pages) {
   const calls = [];
+  const options = [];
   return {
     calls,
-    async get(url, options = {}) {
-      calls.push({ url, ttlMs: options.ttlMs });
+    options,
+    async get(url, request = {}) {
+      calls.push({ url, ttlMs: request.ttlMs });
+      options.push(request);
       const page = pages[url] ?? new HttpError('HTTP_STATUS', 'brak', { upstreamStatus: 404 });
-      if (page instanceof Error) throw page;
-      return typeof page === 'string' ? { url, status: 200, text: page } : { status: 200, ...page };
+      if (page instanceof Error) {
+        if (SENT_ERRORS.has(page.code)) {
+          request.onAttempt?.({ address: url, status: page.upstreamStatus, error: page.code === 'HTTP_STATUS' ? null : page.code });
+        }
+        throw page;
+      }
+      if (!page.cached) request.onAttempt?.({ address: url, status: 200, error: null });
+      return typeof page === 'string' ? { url, status: 200, text: page } : { url, status: 200, ...page };
     },
   };
+}
+
+/**
+ * Prawdziwy `core/http.js` z atrapą sieci i zegarem, w którym czekanie przesuwa czas.
+ * Wartość strony: treść, funkcja z helpers.js albo tablica kolejnych odpowiedzi.
+ * `delayMs` udaje serwer, który odpowiada tyle czasu na każde zapytanie.
+ */
+function realHttp(site, { delayMs = 0 } = {}) {
+  const time = makeClock();
+  const toResponse = (page) => (typeof page === 'string' ? text(page, { 'content-type': 'text/html; charset=UTF-8' }) : page);
+  const pages = Object.fromEntries(Object.entries(site).map(([url, page]) => [
+    url, Array.isArray(page) ? page.map(toResponse) : toResponse(page),
+  ]));
+  const network = makeFetch(pages, time.clock);
+  const fetch = async (url, options) => {
+    const response = await network.fetch(url, options);
+    time.advance(delayMs);
+    return response;
+  };
+  const http = createHttp({ fetch, clock: time.clock, sleep: time.sleep });
+  return { http, time, calls: network.calls, urls: network.urls };
 }
 
 const http500 = () => new HttpError('HTTP_STATUS', 'Kod 500', { upstreamStatus: 500 });
@@ -765,28 +804,117 @@ test('fetch: błąd listy lub sitemapy przerywa, błąd pojedynczej strony nie',
 test('fetch: zbyt wiele błędów przerywa od razu, a odmowa przy pierwszej', async () => {
   const withBox = (title) => branchHtml({ title, extra: boxHtml({ slug: 'x', title: 'Spotkanie' }) });
   const branches = numberedBranches(32, withBox);
+  // Co druga strona z błędem, więc nie ma trzech błędów z rzędu.
   const failing = (count) => Object.fromEntries(
-    Object.keys(branches).slice(0, count).map((slug) => [branch(slug), http500()]),
+    Object.keys(branches).filter((_, i) => i % 2 === 0).slice(0, count).map((slug) => [branch(slug), http500()]),
   );
   const tolerated = fakeHttp(makeSite({ branches, pages: failing(8) }));
   const items = await adapter.fetch({ http: tolerated, now: NOW });
   assert.equal(items.filter(({ kind }) => kind === 'place').length, 24);
 
-  const broken = fakeHttp(makeSite({ branches, pages: failing(32) }));
+  const broken = fakeHttp(makeSite({ branches, pages: failing(9) }));
   await assert.rejects(adapter.fetch({ http: broken, now: NOW }), /zbyt wielu stron filii \(9 z 32\)/);
-  assert.equal(broken.calls.length, 2 + 9);
+  assert.equal(broken.calls.length, 2 + 17);
 
   const boxes = ['a', 'b', 'c', 'd', 'e'].map((slug) => ({ slug, title: 'Spotkanie' }));
-  const noEvents = Object.fromEntries(boxes.map(({ slug }) => [event(slug), http500()]));
+  const noEvents = Object.fromEntries(['a', 'b', 'd', 'e'].map((slug) => [event(slug), http500()]));
   const events = fakeHttp(makeSite({ boxes, pages: noEvents }));
   await assert.rejects(adapter.fetch({ http: events, now: NOW }), /zbyt wielu stron wydarzeń \(4 z 5\)/);
 
   for (const refusal of [
-    ...[401, 403, 429].map((upstreamStatus) => new HttpError('HTTP_STATUS', 'odmowa', { upstreamStatus })),
-    new HttpError('HOST_PAUSED', 'przerwa'), new RobotsDisallowedError('wbpg.org.pl/filia/x/'),
+    ...[401, 403].map((upstreamStatus) => new HttpError('HTTP_STATUS', 'odmowa', { upstreamStatus })),
+    new RobotsDisallowedError('wbpg.org.pl/filia/x/'),
   ]) {
     const http = fakeHttp(makeSite({ pages: { [branch('biblioteka-testowa')]: refusal } }));
     await assert.rejects(adapter.fetch({ http, now: NOW }), refusal);
     assert.equal(http.calls.length, 3);
   }
+  for (const slowDown of [
+    new HttpError('HTTP_STATUS', 'odmowa', { upstreamStatus: 429 }),
+    new HttpError('HTTP_STATUS', 'przerwa', { upstreamStatus: 503, retryAfterMs: 30_000 }),
+    new HttpError('HOST_PAUSED', 'przerwa'),
+  ]) {
+    const http = fakeHttp(makeSite({ pages: { [branch('biblioteka-testowa')]: slowDown } }));
+    await assert.rejects(adapter.fetch({ http, now: NOW }), (err) => (
+      err instanceof OverloadError && /poprosił o przerwę/.test(err.message) && err.cause === slowDown
+    ));
+    assert.equal(http.calls.length, 3);
+  }
+});
+
+test('fetch: każde zapytanie ma odstęp 3 s, najwyżej 1 ponowienie i nic po 429', async () => {
+  const fake = fakeHttp(makeSite());
+  await adapter.fetch({ http: fake, now: NOW });
+  for (const options of fake.options) assert.deepEqual({ ...options, ttlMs: undefined, onAttempt: undefined }, {
+    ...REQUEST_OPTIONS, ttlMs: undefined, onAttempt: undefined,
+  });
+
+  const { http, calls, urls } = realHttp(makeSite({ pages: { [event('a')]: status(500) } }));
+  const items = await adapter.fetch({ http, now: NOW });
+  assert.equal(items[0].title, 'Spotkanie', 'jedna nieudana strona wydarzenia nie przerywa');
+  assert.equal(urls().filter((url) => url === event('a')).length, 2);
+  for (let i = 1; i < calls.length; i += 1) assert.ok(calls[i].at - calls[i - 1].at >= 3000, calls[i].url);
+});
+
+const withEvent = (title) => branchHtml({ title, extra: boxHtml({ slug: 'x', title: 'Spotkanie' }) });
+
+test('fetch: 3 kolejne strony z błędem serwera przerywają, a strona z cache nie przerywa serii', async () => {
+  const branches = numberedBranches(32, withEvent);
+  const site = (pages) => makeSite({ branches, pages });
+  const [b0, b1, b2, b3] = Object.keys(branches).map(branch);
+  const timeout = new HttpError('TIMEOUT', 'x');
+  const cached = { cached: true, text: branches['biblioteka-2'] };
+
+  const tolerated = fakeHttp(site({ [b0]: http500(), [b1]: timeout, [b3]: http500() }));
+  assert.equal((await adapter.fetch({ http: tolerated, now: NOW })).filter(({ kind }) => kind === 'place').length, 29);
+
+  const hidden = fakeHttp(site({ [b0]: http500(), [b1]: timeout, [b2]: cached, [b3]: http500() }));
+  await assert.rejects(adapter.fetch({ http: hidden, now: NOW }), (err) => (
+    err instanceof OverloadError && /3 kolejnych stronach/.test(err.message)
+  ));
+  assert.equal(hidden.calls.at(-1).url, b3, 'po przerwaniu nie ma kolejnych zapytań');
+});
+
+test('fetch: 10 odpowiedzi 5xx łącznie przerywa, także gdy ponowienie się udało', async () => {
+  const branches = numberedBranches(32, withEvent);
+  const flaky = Object.fromEntries(Object.entries(branches).map(([slug, html]) => [branch(slug), [status(500), html]]));
+  const { http, urls } = realHttp(makeSite({ branches, pages: flaky }));
+  await assert.rejects(adapter.fetch({ http, now: NOW }), (err) => (
+    err instanceof OverloadError && /10 odpowiedziach z błędem 5xx/.test(err.message)
+  ));
+  // robots.txt, lista, sitemapa, 9 filii po 2 próby i pierwsza próba dziesiątej, bez ponowienia.
+  assert.equal(urls().length, 3 + 9 * 2 + 1);
+  assert.equal(urls().at(-1), branch('biblioteka-9'));
+});
+
+test('fetch: Retry-After i 429 przerywają od razu, bez ponowienia i kolejnych zapytań', async () => {
+  for (const answer of [status(503, { 'retry-after': '30' }), status(429)]) {
+    const { http, urls } = realHttp(makeSite({ pages: { [branch('biblioteka-testowa')]: [answer, text('ok')] } }));
+    await assert.rejects(adapter.fetch({ http, now: NOW }), (err) => (
+      err instanceof OverloadError && /poprosił o przerwę/.test(err.message)
+    ));
+    assert.deepEqual(urls().slice(-1), [branch('biblioteka-testowa')]);
+    assert.equal(urls().filter((url) => url === branch('biblioteka-testowa')).length, 1);
+  }
+});
+
+test('fetch: łańcuch przekierowań przerywa pobieranie', async () => {
+  const hop = (n) => `${HOST}/x${n}/`;
+  const chain = Object.fromEntries([1, 2, 3, 4, 5].map((n) => [hop(n), redirect(hop(n + 1))]));
+  const { http, urls } = realHttp(makeSite({ pages: { ...chain, [branch('biblioteka-testowa')]: redirect(hop(1)) } }));
+  await assert.rejects(adapter.fetch({ http, now: NOW }), /zbyt wielu zapytań/);
+  // Strona filii i 4 przekierowania; dalej już nie pytamy.
+  assert.equal(urls().at(-1), hop(4));
+});
+
+test('fetch: wolny serwer — po 10 minutach nie zaczyna nowych zapytań, całość trwa < 15 min', async () => {
+  // 60 filii po 15 s to więcej niż 10 minut.
+  const branches = numberedBranches(60, withEvent);
+  const { http, time, calls } = realHttp(makeSite({ branches }), { delayMs: 15_000 });
+  const startedAt = time.clock();
+  await assert.rejects(adapter.fetch({ http, now: NOW, clock: time.clock }), (err) => (
+    err instanceof OverloadError && /minęło 10 min/.test(err.message)
+  ));
+  assert.ok(calls.at(-1).at - startedAt < 10 * 60_000);
+  assert.ok(time.clock() - startedAt < 15 * 60_000);
 });

@@ -26,11 +26,12 @@ export function createHostLimiter({ clock, sleep, minIntervalMs, maxPauseMs, mak
     return state;
   }
 
-  async function waitForSlot(host, state) {
+  async function waitForSlot(host, state, minIntervalMs) {
     for (;;) {
       const now = clock();
       if (state.pausedUntil - now > maxPauseMs) throw makePauseError(host);
-      const wait = Math.max(state.lastStart + state.interval, state.pausedUntil) - now;
+      const interval = Math.max(state.interval, minIntervalMs);
+      const wait = Math.max(state.lastStart + interval, state.pausedUntil) - now;
       if (wait <= 0) break;
       await sleep(Math.ceil(wait));
     }
@@ -38,10 +39,13 @@ export function createHostLimiter({ clock, sleep, minIntervalMs, maxPauseMs, mak
   }
 
   return {
-    /** Czeka na swoją kolej. Po powrocie można od razu wysłać jedno zapytanie. */
-    acquire(host) {
+    /**
+     * Czeka na swoją kolej. Po powrocie można od razu wysłać jedno zapytanie.
+     * `minIntervalMs` może tylko wydłużyć odstęp od poprzedniego startu, i tylko dla tego zapytania.
+     */
+    acquire(host, minIntervalMs = 0) {
       const state = stateOf(host);
-      const turn = state.queue.then(() => waitForSlot(host, state));
+      const turn = state.queue.then(() => waitForSlot(host, state, minIntervalMs));
       state.queue = turn.catch(() => {});
       return turn;
     },

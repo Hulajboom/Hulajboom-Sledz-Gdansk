@@ -24,6 +24,21 @@ const MAX_CACHE_BYTES = 50 * MEGABYTE;
  * @property {number} [ttlMs] czas życia w cache w pamięci (domyślnie 10 min, 0 = bez cache).
  *   Zapytania z danymi użytkownika zawsze wysyłaj z `ttlMs: 0`.
  * @property {number} [maxBytes] limit rozmiaru odpowiedzi po rozpakowaniu (domyślnie 5 MB)
+ * @property {number} [minIntervalMs] najkrótszy odstęp między startami zapytań do tego hosta, także
+ *   robots.txt, ponowień i przekierowań w obrębie hosta. Może tylko wydłużyć odstęp ustawiony
+ *   w kliencie lub przez `Crawl-delay`; mniejsza wartość nic nie zmienia.
+ * @property {number} [maxRetries] limit ponowień tego wywołania (także dla robots.txt). Może tylko
+ *   zmniejszyć limit klienta; większa wartość nic nie zmienia.
+ * @property {boolean} [retryRateLimited] `false`: po 429 albo po odpowiedzi z `Retry-After` nie
+ *   ponawiamy, tylko od razu kończymy (przerwa dla hosta i tak obowiązuje). Domyślnie `true`.
+ * @property {(attempt: HttpAttempt) => void} [onAttempt] wywoływane po każdym zapytaniu wysłanym
+ *   w ramach tego wywołania (także robots.txt, ponowienia i przekierowania). Odpowiedź z cache
+ *   nie wysyła zapytania. Wyjątek z tej funkcji od razu kończy wywołanie, bez kolejnych prób.
+ *
+ * @typedef {object} HttpAttempt
+ * @property {string} address host i ścieżka, bez parametrów
+ * @property {number | null} status kod odpowiedzi; `null` przy błędzie sieci, timeoucie itp.
+ * @property {string | null} error kod błędu (`TIMEOUT`, `NETWORK`, `TOO_LARGE`) albo `null`
  *
  * @typedef {object} HttpResponse
  * @property {string} url adres po przekierowaniach
@@ -46,6 +61,7 @@ const MAX_CACHE_BYTES = 50 * MEGABYTE;
  *   ograniczeń, ale 429, 5xx, błąd sieci albo błędne przekierowanie = nie pobieramy;
  * - limit obejmuje też robots.txt, przekierowania i ponowienia;
  * - ponowienia (łącznie maks. 2 na wywołanie) tylko przy 429, 5xx i błędach sieci;
+ * - wywołanie może wydłużyć odstęp i zmniejszyć liczbę ponowień (`HttpOptions`), ale nigdy odwrotnie;
  * - po `Retry-After` czekają wszystkie zapytania do hosta. Gdy przerwa jest dłuższa niż
  *   `maxRetryAfterMs`, kończymy błędem zamiast pytać za wcześnie;
  * - cache jest tylko w pamięci. Nic nie zapisujemy na dysku.
@@ -80,8 +96,8 @@ export function createHttp({
   const robotsByOrigin = new Map();
 
   /** Jedna próba: kolejka, zapytanie i cała treść w limicie czasu. */
-  async function attempt(url, headers, { maxBytes, truncate = false }) {
-    await limiter.acquire(url.hostname);
+  async function attempt(url, headers, { maxBytes, truncate = false }, request) {
+    await limiter.acquire(url.hostname, url.hostname === request.host ? request.minIntervalMs : 0);
     const controller = new AbortController();
     const address = safeAddress(url);
     let timer;
@@ -111,50 +127,59 @@ export function createHttp({
       return result;
     };
 
+    let result = null;
+    let failure = null;
     try {
-      return await Promise.race([exchange(), timeout]);
+      result = await Promise.race([exchange(), timeout]);
     } catch (err) {
       controller.abort();
-      if (err instanceof HttpError) throw err;
-      throw new HttpError('NETWORK', `Błąd połączenia: ${address}`, { cause: err });
+      failure = err instanceof HttpError
+        ? err
+        : new HttpError('NETWORK', `Błąd połączenia: ${address}`, { cause: err });
     } finally {
       clearTimeout(timer);
     }
+    request.onAttempt?.({ address, status: result?.status ?? null, error: failure?.code ?? null });
+    if (failure) throw failure;
+    return result;
   }
 
-  async function attemptWithRetries(url, headers, limits, budget) {
+  async function attemptWithRetries(url, headers, limits, budget, request) {
     for (;;) {
       let response = null;
       let error = null;
       try {
-        response = await attempt(url, headers, limits);
+        response = await attempt(url, headers, limits, request);
         if (response.status !== 429 && response.status < 500) return response;
       } catch (err) {
         if (err.code !== 'TIMEOUT' && err.code !== 'NETWORK') throw err;
         error = err;
       }
 
-      const pause = Math.max(parseRetryAfter(response?.retryAfter, clock()) ?? 0, 0);
+      const retryAfter = parseRetryAfter(response?.retryAfter, clock());
+      const pause = Math.max(retryAfter ?? 0, 0);
       if (pause > 0) limiter.pause(url.hostname, pause);
-      if (budget.retries <= 0) {
+      const rateLimited = response?.status === 429 || retryAfter !== null;
+      if (budget.retries <= 0 || (rateLimited && !request.retryRateLimited)) {
         if (error) throw error;
         return response;
       }
-      const backoff = SECOND * 2 ** (maxRetries - budget.retries);
+      const backoff = SECOND * 2 ** budget.used;
       budget.retries -= 1;
+      budget.used += 1;
       if (pause <= maxRetryAfterMs) limiter.pause(url.hostname, backoff);
     }
   }
 
   /** Przechodzi przekierowania. `beforeHop` może odmówić wejścia na dany adres. */
-  async function follow(startUrl, headers, limits, beforeHop) {
-    const budget = { retries: maxRetries };
+  async function follow(startUrl, headers, limits, request, beforeHop) {
+    const budget = { retries: Math.min(maxRetries, request.maxRetries), used: 0 };
     let url = startUrl;
     let hopHeaders = headers;
 
     for (let redirects = 0; ; redirects += 1) {
       await beforeHop?.(url);
-      const response = await attemptWithRetries(url, hopHeaders, limits, budget);
+      const response = await attemptWithRetries(url, hopHeaders, limits, budget, request);
       if (!REDIRECT_STATUSES.has(response.status)) return { ...response, url };
 
       if (redirects >= MAX_REDIRECTS) {
@@ -166,21 +191,22 @@ export function createHttp({
     }
   }
 
-  async function loadRobots(origin) {
+  async function loadRobots(origin, request) {
     const url = new URL('/robots.txt', origin);
     const limits = { maxBytes: ROBOTS_MAX_BYTES, truncate: true };
-    const response = await follow(url, baseHeaders('text/plain,*/*;q=0.5'), limits);
+    const response = await follow(url, baseHeaders('text/plain,*/*;q=0.5'), limits, request);
     const { status, body } = response;
     if (status >= 400 && status < 500 && status !== 429) return robotsFor([], USER_AGENT);
     if (!body) throw new HttpError('HTTP_STATUS', `robots.txt: kod ${status}`, { upstreamStatus: status });
     return robotsFor(parseRobots(robotsText(body)), USER_AGENT);
   }
 
-  function getRobots(origin) {
+  /** robots.txt pobiera się z ustawieniami wywołania, które go potrzebowało jako pierwsze. */
+  function getRobots(origin, request) {
     const known = robotsByOrigin.get(origin);
     if (known && known.expiresAt > clock()) return known.rules;
 
-    const entry = { rules: loadRobots(origin), expiresAt: Infinity };
+    const entry = { rules: loadRobots(origin, request), expiresAt: Infinity };
     robotsByOrigin.set(origin, entry);
     entry.rules.then(
       () => { entry.expiresAt = clock() + ROBOTS_TTL_MS; },
@@ -189,10 +215,10 @@ export function createHttp({
     return entry.rules;
   }
 
-  async function assertAllowed(url) {
+  async function assertAllowed(url, request) {
     let robots;
     try {
-      robots = await getRobots(url.origin);
+      robots = await getRobots(url.origin, request);
     } catch (err) {
       throw new HttpError('ROBOTS_UNAVAILABLE', `Nie udało się pobrać robots.txt: ${url.host}`, { cause: err });
     }
@@ -218,10 +244,12 @@ export function createHttp({
     if (cached && cached.body.length <= maxBytes) return toResponse(cached);
 
     const headers = { ...dropUserAgent(extra), ...baseHeaders(accept) };
-    const result = await follow(url, headers, { maxBytes }, assertAllowed);
+    const request = { host: url.hostname, ...requestLimits(options, maxRetries) };
+    const result = await follow(url, headers, { maxBytes }, request, (hop) => assertAllowed(hop, request));
     if (!result.body) {
       throw new HttpError('HTTP_STATUS', `Kod ${result.status}: ${safeAddress(result.url)}`, {
         upstreamStatus: result.status,
+        retryAfterMs: parseRetryAfter(result.retryAfter, clock()),
       });
     }
     const entry = {
@@ -261,6 +289,15 @@ export function createOfflineHttp() {
 /** Host i ścieżka do logów. Parametry zapytania mogą zawierać dane użytkownika. */
 export function safeAddress(url) {
   return `${url.host}${url.pathname}`;
+}
+
+/** Ustawienia jednego wywołania. Błędna wartość to błąd programu, a nie odpowiedź serwera. */
+function requestLimits(options, clientRetries) {
+  const { minIntervalMs = 0, maxRetries = clientRetries, retryRateLimited = true, onAttempt } = options;
+  if (!Number.isFinite(minIntervalMs) || minIntervalMs < 0) throw new TypeError('minIntervalMs: liczba ≥ 0');
+  if (!Number.isInteger(maxRetries) || maxRetries < 0) throw new TypeError('maxRetries: liczba całkowita ≥ 0');
+  if (onAttempt !== undefined && typeof onAttempt !== 'function') throw new TypeError('onAttempt: funkcja');
+  return { minIntervalMs, maxRetries, retryRateLimited: retryRateLimited !== false, onAttempt };
 }
 
 function baseHeaders(accept) {
