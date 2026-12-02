@@ -11,6 +11,7 @@ import { chooseLanguage } from '../../language.js';
 import {
   createOnboardingFlow,
   extractProfilePatchFromUtterance,
+  findDiscussedActivity,
   isOffTopicRequest,
   parseYesNo,
   splitStructuredReply,
@@ -638,7 +639,11 @@ export function createAiPage() {
     if (!chosen) return;
     clearProposal();
     assistant.setPaused(true);
-    actions.openResults(chosen.view, chosen.id);
+    // Propozycja bez wskazanego punktu: zaznaczamy ten, o którym właśnie rozmawialiśmy, jeśli jest jasne który.
+    const discussed = chosen.view === 'map' && !chosen.id
+      ? findDiscussedActivity([...onboarding.getState().messages, ...snapshot.transcript], state.results.items)
+      : null;
+    actions.openResults(chosen.view, chosen.id ?? discussed);
   }
 
   function declineProposal() {
