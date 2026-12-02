@@ -221,9 +221,10 @@ export function switchView(view) {
 
 /** Otwiera ekran wyników w wybranym widoku (po potwierdzeniu propozycji w czacie AI). */
 export function openResults(view, id = null) {
+  // Najpierw przełączamy ekran: na ukrytej mapie nie da się zaznaczyć punktu ani otworzyć kafelka.
+  if (state.view !== 'results' && state.search) navigate('results', { id: state.search.id });
   if (id) showOnMap(id);
   else switchView(view);
-  if (state.view !== 'results' && state.search) navigate('results', { id: state.search.id });
 }
 
 /** Skrót ekranu startowego również jest dostępny przez wspólny moduł działań. @param {string} id */

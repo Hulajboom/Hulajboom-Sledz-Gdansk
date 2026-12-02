@@ -7,6 +7,7 @@ import {
   extractInterestsFromAnswer,
   extractPreferredName,
   extractProfilePatchFromUtterance,
+  findDiscussedActivity,
   isLocalTestHost,
   parseYesNo,
   resetNewUserState,
@@ -139,6 +140,21 @@ test('od 60 lat po wieku pada pytanie o tryb uproszczony; „tak” go włącza,
 
   const adult = run('59');
   assert.deepEqual([adult.replies[0].reply, adult.step], ['Co lubisz robić?', 'interests'], 'poniżej 60 lat bez pytania');
+});
+
+test('omawiany punkt do zaznaczenia na mapie: wybór użytkownika, polecenie AI, a lista niczego nie przesądza', () => {
+  const items = [
+    { id: 'gwiazda', title: 'Gwiazda betlejemska z krepiny | warsztaty rękodzieła' },
+    { id: 'laka', title: 'Łąka siedmiu kolorów | 50 lat haftem malowane' },
+    { id: 'kino', title: 'Kino' },
+    { id: 'bez-tytulu', title: null },
+  ];
+  const list = { role: 'agent', text: '1. Gwiazda betlejemska z krepiny\n2. Łąka siedmiu kolorów' };
+  assert.equal(findDiscussedActivity([list, { role: 'user', text: 'ta łąka siedmiu kolorów brzmi fajnie' }], items), 'laka');
+  assert.equal(findDiscussedActivity([list], items), null, 'kilka tytułów naraz to nie wybór');
+  assert.equal(findDiscussedActivity([{ role: 'agent', text: 'Polecam: Gwiazda betlejemska z krepiny.' }, { role: 'user', text: 'ok' }], items), 'gwiazda');
+  assert.equal(findDiscussedActivity([{ role: 'user', text: 'pójdę do kina' }], items), null, 'za krótki tytuł nie rozstrzyga');
+  assert.equal(findDiscussedActivity([], items), null);
 });
 
 test('„tak” i „nie” w trzech językach', () => {

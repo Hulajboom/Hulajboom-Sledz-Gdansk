@@ -75,6 +75,36 @@ export function parseYesNo(text) {
   return yes === no ? null : yes;
 }
 
+const MIN_TITLE_MATCH = 6;
+
+/**
+ * Który punkt omawiano w rozmowie, gdy propozycja mapy nie wskazuje konkretnego. Szukamy od
+ * najnowszej wypowiedzi: pierwsza, w której pada tytuł (albo jego pierwszy człon przed „ | ”)
+ * dokładnie jednej pozycji z wyników, rozstrzyga. Wypowiedź z kilkoma tytułami (np. lista
+ * propozycji) niczego nie przesądza, więc szukamy dalej wstecz.
+ * @param {{ role: string, text: string }[]} messages od najstarszej
+ * @param {{ id: string, title: string | null }[]} items wyniki widoczne na mapie
+ * @returns {string | null} id pozycji albo `null`, gdy nie da się jej jednoznacznie wskazać
+ */
+export function findDiscussedActivity(messages, items) {
+  const norm = (value) => foldAscii(value).toLowerCase().replace(/\s+/g, ' ').trim();
+  const names = items
+    .filter(({ id, title }) => id && typeof title === 'string')
+    .map(({ id, title }) => {
+      const full = norm(title);
+      const short = norm(title.split(/ [|–] /)[0]);
+      return { id, keys: [...new Set([full, short])].filter((key) => key.length >= MIN_TITLE_MATCH) };
+    })
+    .filter(({ keys }) => keys.length > 0);
+  for (const { text } of [...messages].reverse()) {
+    const said = norm(text);
+    const found = names.filter(({ keys }) => keys.some((key) => said.includes(key)));
+    if (found.length === 1) return found[0].id;
+    if (found.length > 1) return null;
+  }
+  return null;
+}
+
 /** Wykrywa wątki poboczne spoza celu aplikacji (np. przepisy kulinarne, przepis na kebaba, zadania domowe). */
 export function isOffTopicRequest(text) {
   const raw = String(text ?? '').trim();

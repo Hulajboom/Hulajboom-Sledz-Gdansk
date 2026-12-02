@@ -66,6 +66,8 @@ export function createResultsView() {
   let cards = new Map();
   /** Karta, z której można wrócić do znacznika. */
   let returnId = null;
+  /** Punkt do zaznaczenia, gdy prośba przyszła przed pokazaniem ekranu wyników. */
+  let pendingRevealId = null;
   /** Tryb prosty: czy użytkownik poprosił o wszystkie propozycje tego wyszukiwania. */
   let showAll = false;
 
@@ -490,6 +492,12 @@ export function createResultsView() {
   async function reveal() {
     const { target, id } = state.reveal ?? {};
     if (target === 'map') {
+      // Ekran wyników jeszcze się nie pokazał (np. przejście z czatu AI): zaznaczymy punkt po wejściu.
+      if (state.view !== 'results') {
+        pendingRevealId = id;
+        return;
+      }
+      pendingRevealId = null;
       const isShown = await revealOnMap(id, { focus: true });
       if (!isShown) announce(t('card.noPoint'));
       return;
@@ -548,6 +556,15 @@ export function createResultsView() {
     if (state.view !== 'results') {
       assistant.close();
       tile.close();
+      return;
+    }
+    if (pendingRevealId) {
+      const id = pendingRevealId;
+      pendingRevealId = null;
+      // Mapa dostaje rozmiar dopiero po narysowaniu ekranu.
+      requestAnimationFrame(() => {
+        revealOnMap(id, { focus: true }).then((isShown) => { if (!isShown) announce(t('card.noPoint')); });
+      });
     }
   });
   wide.addEventListener('change', () => {
