@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElevenLabsClient } from '../server/core/elevenlabs.js';
-import { ENABLE_PLAN_TOOLS, MANAGED_TOOL_DEFINITIONS, MAX_CONVERSATION_SECONDS } from '../scripts/agent/config.js';
+import {
+  AGENT_MAX_TOKENS,
+  AGENT_TEMPERATURE,
+  ENABLE_PLAN_TOOLS,
+  MANAGED_TOOL_DEFINITIONS,
+  MAX_CONVERSATION_SECONDS,
+  TURN_TIMEOUT_SECONDS,
+} from '../scripts/agent/config.js';
 import { dryRunConfiguration, loadEnvFile, runAgentSetup } from '../scripts/agent-setup.js';
 
 const TEST_KEY = 'test-key-never-log-this';
@@ -193,6 +200,11 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 nar
   }
   assert.equal(body.platform_settings.auth.enable_auth, true);
   assert.equal(body.conversation_config.conversation.max_duration_seconds, MAX_CONVERSATION_SECONDS);
+  assert.equal(body.conversation_config.turn.turn_timeout, TURN_TIMEOUT_SECONDS);
+  assert.equal(body.conversation_config.turn.turn_eagerness, 'patient');
+  assert.equal(body.conversation_config.turn.speculative_turn, false);
+  assert.equal(agent.prompt.max_tokens, AGENT_MAX_TOKENS);
+  assert.equal(agent.prompt.temperature, AGENT_TEMPERATURE);
   assert.equal(agent.prompt.built_in_tools.language_detection.params.system_tool_type, 'language_detection');
   assert.deepEqual(
     attachedTools.map(({ tool_config }) => tool_config.name).sort(),

@@ -81,12 +81,7 @@ function inspectorContext(currentPrefs = null) {
   return [
     `persona: ${t('ai.tagline')}.`,
     formatPreferencesContext(prefs, state.today),
-    'Track and update 4 key preferences during the conversation: district, time/hours, duration, and activity (plus budget and accessibility needs when mentioned).',
-    'Captured preferences are saved to the user profile automatically and shown live in the bottom-left corner of the screen.',
-    'Keep answers short (2-3 sentences). Ask at most 1-2 short questions at once; never re-ask known preferences.',
-    'As soon as the user mentions a district or activity, call search_activities right away and present at most TOP 3 choices briefly (title, hour, venue, price or missing data) without reading IDs.',
-    'If search_activities returns noResults=true (and dataMissing=false), ask concisely what to change: different hours, different district/place, or different activity — then search again with the updated preferences and present TOP 3.',
-    'Always reply aloud by voice. Never switch views automatically; when a tool returns needs_confirmation, ask the user aloud whether they want to switch to the map, list, or plan.',
+    'Reply aloud in the user language (pl/uk/en). Follow the system prompt and tool results strictly.',
   ].join(' ');
 }
 
@@ -636,7 +631,6 @@ export function createAiPage() {
     onPreferencesChange: (prefs) => {
       livePrefs = prefs;
       renderProfileHud();
-      assistant?.sendContext(formatPreferencesContext(prefs, state.today));
     },
   });
   const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
