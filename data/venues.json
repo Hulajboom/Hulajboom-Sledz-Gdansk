@@ -61,6 +61,26 @@
     "prgId": "PL.PZGIK.200.PRG_f5bfd5c1-e20c-4263-a309-260025227288_2026-11-25T17:08:48+02:00"
   },
   {
+    "id": "pfb-olowianka",
+    "name": "Polska Filharmonia Bałtycka",
+    "aliases": [],
+    "address": "ul. Ołowianka 1, Gdańsk",
+    "addressUrl": "https://filharmonia.gda.pl/",
+    "lat": 54.352404,
+    "lon": 18.66017073,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_d233158a-5f92-4c08-9550-ad0fce20e87b_2026-11-25T17:47:31+02:00"
+  },
+  {
     "id": "gak-plama",
     "name": "GAK Plama",
     "aliases": [],

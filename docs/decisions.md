@@ -136,3 +136,7 @@ Po „Przejdź na mapę” najpierw przełączamy ekran, a dopiero potem zaznacz
 ## Mikrofon w AI jako przełącznik — 2026-12-02
 
 Mikrofon słucha tylko po włączeniu (przycisk mikrofonu albo „Pogadać”) i aż do wyłączenia; włączony słucha w sposób ciągły i sam wysyła wypowiedzi po przerwach. Nic nie włącza go samo, a przycisk zawsze pokazuje stan.
+
+## Wyłączanie źródeł i Filharmonia — 2026-12-02
+
+Adapter może mieć `enabled: false` z powodem: nie wywołuje go ani `npm run scrape`, ani odświeżanie w tle, a `/api/sources` i Ustawienia pokazują go jako wyłączony. Tak wyłączyliśmy WBPG do czasu zgody biblioteki. `.env.example` ma `AUTO_REFRESH=off`. Doszło piąte źródło wydarzeń: Polska Filharmonia Bałtycka (RSS repertuaru + strony wydarzeń, warunki w docs/sources.md).

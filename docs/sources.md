@@ -25,6 +25,54 @@ Kolejność 1–5 to ocena **niezawodności** (błędy podczas sprawdzania i tru
 
 Pasujące przykłady z pobranych danych (nie statystyka): muzyka – `nck`, `jzg`; ruch – gimnastyka 50+ (`wbpg`), treningi cyrkowe (`gak`), bieganie (`jzg`); spotkania – `gak`, `wbpg`; dzieci i rodziny – `gak`, `wbpg`, `ikm`; bezpłatne – `gak`, `nck`, `ikm`.
 
+## Ponowna ocena warunków — 2.12.2026
+
+Sprawdzono **2 grudnia 2026 r., 19:21–19:24** (Europe/Warsaw), przez `server/core/http.js` (User-Agent `HackathonCityGuide/0.1`, 1 zapytanie/s na host), tylko GET. Wydarzeń z tych stron nie pobierano poza dwiema listami UG i PG (do oceny struktury).
+
+| Źródło | robots.txt (ścieżki, których potrzebujemy) | Warunki | API / iCal / RSS / JSON-LD | Decyzja |
+|---|---|---|---|---|
+| Gdański Archipelag Kultury (`gak`) | `Disallow:` puste – wszystko dozwolone | bez zmian względem 1.12 (brak zakazu) | sitemapy, RSS tylko wiadomości | **ZIELONE**, aktywne |
+| Otwarty IKM (`ikm`) | `Disallow:` puste | bez zmian (brak zakazu) | sitemap | **ZIELONE**, aktywne |
+| Nadbałtyckie Centrum Kultury (`nck`) | blokuje tylko `/core/`, `/profiles/` itp. (Drupal) | bez zmian (brak zakazu) | – (iCal ma błędne godziny, nie używamy) | **ZIELONE**, aktywne |
+| Najbliższe wydarzenia – UG | blokuje tylko ścieżki techniczne Drupala; `/news/pl/events` dozwolone | na stronie głównej brak regulaminu i znaku ©; podlinkowana jest tylko deklaracja dostępności | – (brak JSON-LD i iCal na liście) | **ZIELONE** (jak GAK/IKM/NCK: brak zakazu) |
+| Wydarzenia – Politechnika Gdańska | jak UG; `/wydarzenia` dozwolone | brak regulaminu; [polityka prywatności](https://pg.edu.pl/polityka-prywatnosci) dotyczy cookies i danych osobowych, bez zapisów o kopiowaniu treści | JSON-LD na stronach (dane uczelni) | **ZIELONE** (jak wyżej) |
+| Wojewódzka Biblioteka Publiczna (`wbpg`) | `Disallow:` puste | bez zmian; pobieranie niestabilne (5xx) | sitemap | **ŻÓŁTE**: adapter wyłączony (`enabled: false`) do zgody biblioteki (Issue #4) |
+| Jestem z Gdańska | plik pusty (0 B) | stopka zastrzega wszystkie prawa (bez zmian) | brak; część listy tylko przez POST | **ŻÓŁTE**: potrzebna zgoda Gdańskiej Organizacji Turystycznej |
+| Trójmiasto.pl – Kultura | `Disallow: /*.ical$`, `/ajax/`, `/_ajax/`; `Content-Signal: ai-train=no` | bez zmian (regulaminy przeczytane 1.12) | iCal zablokowany | **CZERWONE** |
+| gr3miasto.pl | blokuje `/admin`, `/panel`, `/storage` i in. | regulamin, cz. VIII: zakaz przechowywania treści bez pisemnej zgody (bez zmian) | – | **CZERWONE** |
+| Kluby i domy sąsiedzkie (BIP) | blokuje tylko 2 podstrony | zasady ponownego wykorzystywania BIP (bez zmian) | – | **CZERWONE** z powodu danych: brak godzin i stron miejsc |
+| Kluby sportowe (BIP) | jak wyżej | jak wyżej | – | **CZERWONE** z powodu danych: rejestr bez linków i godzin, możliwe dane osobowe |
+
+**Zapytania (2.12.2026, czas Warszawy):**
+- 19:21 i 19:22–19:23: robots.txt wszystkich 10 hostów (BIP, trojmiasto.pl, gak, ug, pg, ikm, nck, gr3miasto, wbpg, jestemzgdanska) – wszystkie 200. Pierwsze przejście się powtórzyło, bo skrypt nie zapisał wyniku; razem 20 zapytań o robots.txt.
+- 19:22: `https://ug.edu.pl/` (200), `https://ug.edu.pl/news/pl/events` (200), `https://pg.edu.pl/` (200), `https://pg.edu.pl/wydarzenia` (200).
+- 19:23: `https://pg.edu.pl/polityka-prywatnosci` (200).
+- Wcześniej tego dnia (ok. 07:55) pełne `npm run scrape` uruchomiło przez pomyłkę także `wbpg`: ok. 10 odpowiedzi 5xx, adapter przerwał, nic nie zapisano. Od teraz `wbpg` ma `enabled: false`, więc ani `npm run scrape`, ani odświeżanie w tle go nie wywołują.
+
+## Nowe źródła spoza listy organizatora — 2.12.2026
+
+Sprawdzono **2 grudnia 2026 r., 19:35–19:47** (Europe/Warsaw), przez `server/core/http.js`, tylko GET. Szukaliśmy organizatorów wydarzeń w Gdańsku (nie agregatorów), z danymi do pobrania bez logowania, kluczy i formularzy.
+
+| Źródło | robots.txt | Warunki | Dane | Decyzja |
+|---|---|---|---|---|
+| **Polska Filharmonia Bałtycka** (`pfb`) | standardowe reguły Joomla; `/repertuar` dozwolone | brak regulaminu serwisu; w stopce „© 2020 Polska Filharmonia Bałtycka” bez zakazu | RSS repertuaru (`/repertuar?format=feed&type=rss`, 10 pozycji, `pubDate` = początek); strona wydarzenia: data, cena, miejsce, kategorie | **ZIELONE, aktywne** (adapter `pfb`) |
+| Muzeum Gdańska | 404 (brak pliku = brak zakazów) | regulaminy zwiedzania i lekcji, bez zapisów o treściach serwisu | HTML (TYPO3), lista `/wydarzenia/` | ZIELONE, adapter do zrobienia |
+| Europejskie Centrum Solidarności | `Disallow:` puste | [regulaminy](https://ecs.gda.pl/regulamin) dotyczą przestrzeni, parkingu, biblioteki; stopka „Wszelkie prawa zastrzeżone” | RSS `/wydarzenia/feed/` ma tylko datę publikacji, termin trzeba czytać ze stron | ZIELONE z adnotacją (prawa zastrzeżone jak przy innych instytucjach), adapter do zrobienia |
+| Gdański Teatr Szekspirowski | zezwala; `Content-Signal: search=yes, ai-input=yes, ai-train=no` | regulaminy widowni i bonów | REST WordPressa ma typ `event`, ale bez dat spektakli; daty tylko w HTML `/kalendarium/` | ZIELONE, adapter HTML do zrobienia |
+| Teatr Wybrzeże | `Disallow: /api/*` (nie używamy API) | regulamin (aplikacja Next.js, treść niewczytana w HTML) | HTML `/repertuar` (650 kB) | ŻÓŁTE: najpierw przeczytać regulamin |
+| Opera Bałtycka | brak reguł | regulaminy uczestnictwa i imprez; stopka „Wszelkie prawa zastrzeżone” | HTML `/repertuar` | ZIELONE z adnotacją, adapter do zrobienia |
+| gdansk.pl – wydarzenia | blokuje m.in. szablon `/wydarzenia/%tytul2%…` | stopka „© Gdańskie Centrum Multimedialne”, regulaminu nie znaleziono | HTML | **nie używamy**: kalendarz zbiorczy (przepisuje wydarzenia innych organizatorów); bierzemy dane od organizatorów |
+| Otwarte dane Gdańska (CKAN) | `Disallow: /api/` | – | API zablokowane w robots.txt | **nie używamy API**; pliki zbiorów do sprawdzenia osobno |
+
+**Zasady `pfb`:** termin ze strony wydarzenia („piątek, 4/12/2026, 19:00”), a gdy strona nie działa – `pubDate` z RSS. Sale Filharmonii („Sala Koncertowa”, „Sala Kameralna”, „Foyer”) to budynek przy ul. Ołowianka 1 (adres ze stopki strony Filharmonii, punkt z PRG: `pfb-olowianka` w `data/venues.json`); inne miejsce zostaje samą nazwą bez adresu. Cena tylko z pola „Cena” z kwotą; „Wyprzedany” = nieznana cena. Opisu nie kopiujemy.
+
+**Zapytania (2.12.2026, czas Warszawy):**
+- 19:35–19:36: robots.txt i strona główna: muzeumgdansk.pl (robots 404), ecs.gda.pl, teatrszekspirowski.pl, filharmonia.gda.pl, teatrwybrzeze.pl, operabaltycka.pl, www.gdansk.pl, ckan.multimediagdansk.pl.
+- 19:38–19:39: `ecs.gda.pl/regulamin`, `teatrwybrzeze.pl/regulamin`, `operabaltycka.pl/regulaminy-i-procedury`, listy: `muzeumgdansk.pl/wydarzenia/`, `teatrszekspirowski.pl/kalendarium/`, `teatrszekspirowski.pl/wp-json/`, `ecs.gda.pl/wydarzenia`, `filharmonia.gda.pl/repertuar`, `teatrwybrzeze.pl/repertuar`, `operabaltycka.pl/repertuar`, `www.gdansk.pl/wydarzenia`.
+- 19:43: `teatrszekspirowski.pl/wp-json/wp/v2/types`, RSS Filharmonii, RSS wydarzeń ECS; 19:45: jedna strona koncertu Filharmonii i `/wp-json/wp/v2/event?per_page=3`.
+- 19:46: PRG (GUGiK WFS) – jedno zapytanie o adres Ołowianka 1.
+- Potem: `npm run scrape -- --source=pfb --dry-run` i `npm run scrape -- --source=pfb` (po RSS + 10 stron wydarzeń każde; przy zapisie robots.txt Nominatim zablokował geokodowanie, czego się spodziewaliśmy).
+
 ## Współrzędne miejsc
 
 - **Państwowy Rejestr Granic (PRG, GUGiK):** punkty adresowe z oficjalnej usługi WFS. [Geoportal](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/) podaje, że dane są bezpłatne i do dowolnego wykorzystania (sprawdzone 1.12.2026). Przyjmujemy tylko jedyny punkt z dokładną ulicą i numerem w Gdańsku. Z PRG jest 11 z 12 miejsc.

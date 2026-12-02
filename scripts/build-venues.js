@@ -70,6 +70,12 @@ export const VENUES = [
     prg: { street: 'Świętojańska', number: '50' },
   },
   {
+    // Adres ze stopki strony Filharmonii; adapter `pfb` przypisuje tu tylko jej sale.
+    id: 'pfb-olowianka', name: 'Polska Filharmonia Bałtycka',
+    address: 'ul. Ołowianka 1, Gdańsk', addressUrl: 'https://filharmonia.gda.pl/',
+    prg: { street: 'Ołowianka', number: '1' },
+  },
+  {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
     prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },

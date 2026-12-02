@@ -114,11 +114,15 @@ function createSources() {
     try {
       const { sources } = await getSources();
       names = sources.map(({ name }) => name);
-      nodes = sources.map(({ name, homepage, lastSuccess }) => h(
+      // Wyłączone źródło (np. czeka na zgodę właściciela) nie ma danych, więc pokazujemy powód zamiast daty.
+      nodes = sources.map(({ name, homepage, lastSuccess, enabled, disabledReason }) => h(
         'div',
         {},
         externalLink(homepage, {}, h('span', { lang: 'pl', text: name })) ?? h('p', { lang: 'pl', text: name }),
-        h('p', { class: 'hint tabular', text: () => updatedText(lastSuccess) }),
+        enabled === false
+          ? h('p', { class: 'hint', text: () => t('settings.sourceDisabled') })
+          : h('p', { class: 'hint tabular', text: () => updatedText(lastSuccess) }),
+        enabled === false && disabledReason && h('p', { class: 'hint', lang: 'pl', text: disabledReason }),
       ));
       if (nodes.length === 0) nodes.push(h('p', { text: () => t('fact.noData') }));
     } catch {

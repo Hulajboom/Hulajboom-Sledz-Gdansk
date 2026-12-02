@@ -64,7 +64,9 @@ Każde wydarzenie pochodzi ze źródła i ma link do swojej strony. Braków nie 
 - [Gdański Archipelag Kultury](https://gak.gda.pl/) — wydarzenia.
 - [Instytut Kultury Miejskiej (Otwarty IKM)](https://ikm.gda.pl/) — wydarzenia.
 - [Nadbałtyckie Centrum Kultury](https://nck.org.pl/) — wydarzenia.
-- [Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku](https://wbpg.org.pl/) — adapter jest gotowy, ale serwis odpowiada błędami 5xx, więc nie dostarcza teraz rekordów (szczegóły w [docs/sources.md](docs/sources.md)).
+- [Polska Filharmonia Bałtycka](https://filharmonia.gda.pl/) — koncerty i warsztaty (RSS repertuaru i strony wydarzeń).
+- [Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku](https://wbpg.org.pl/) — adapter jest w repozytorium, ale **wyłączony** (`enabled: false`): czeka na zgodę biblioteki (Issue #4), a serwis odpowiadał błędami 5xx.
+- Uniwersytet Gdański i Politechnika Gdańska — warunki sprawdzone 2.12.2026, adapterów jeszcze nie ma. Jestem z Gdańska — czeka na zgodę. Trójmiasto.pl, gr3miasto.pl i rejestry z BIP — nie używamy (warunki albo brak danych).
 - Mapa: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), kafelki [Stadia Maps](https://stadiamaps.com/) i [OpenMapTiles](https://openmaptiles.org/).
 - Pogoda: [MET Norway](https://api.met.no/doc/License) (Data from MET Norway).
 - Współrzędne dzielnic i miejsc: [Państwowy Rejestr Granic (GUGiK)](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/).
@@ -85,7 +87,7 @@ Node.js 22+, Express i moduły ES. Jeden serwis serwuje API i frontend (czysty H
 | Zmienna | Znaczenie |
 |---|---|
 | `PORT` | Port serwera; domyślnie `3000`. |
-| `AUTO_REFRESH` | `off` wyłącza pobieranie danych w tle. |
+| `AUTO_REFRESH` | `off` wyłącza pobieranie danych w tle (domyślnie w `.env.example`; puste albo `on` = pobieranie co 3 h). |
 | `ELEVENLABS_API_KEY` | Opcjonalny klucz, tylko po stronie serwera. |
 | `ELEVENLABS_AGENT_ID` | Opcjonalny identyfikator agenta ElevenLabs. |
 
@@ -93,7 +95,7 @@ Sekretów nie dodawaj do repozytorium, Issues ani zrzutów ekranu. `.env.example
 
 ## Znane ograniczenia
 
-- Działają trzy źródła wydarzeń; biblioteka (WBPG) chwilowo nie dostarcza danych.
+- Działają cztery źródła wydarzeń (GAK, IKM, NCK, Filharmonia); biblioteka (WBPG) jest wyłączona do czasu zgody.
 - Nie ma jeszcze miejsc stałych z godzinami otwarcia (np. bibliotek i domów kultury), więc plan składa się tylko z wydarzeń.
 - Część wydarzeń nie ma współrzędnych w źródle — nie liczymy dla nich odległości i nie planujemy dojścia.
 - Profil, znajomi i kalendarz są tylko w `localStorage` tej przeglądarki; nie ma kont ani synchronizacji. Plik `.ics` nie aktualizuje się po zmianie danych źródłowych.

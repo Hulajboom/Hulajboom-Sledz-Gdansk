@@ -21,8 +21,13 @@ function readOptions() {
   }
 }
 
-function checkSources({ adapters, errors }, only) {
+function checkSources({ adapters, disabled = [], errors }, only) {
   for (const { file, message } of errors) console.error(`Niepoprawny adapter ${file}: ${message}`);
+  for (const { id, reason } of disabled) console.log(`Pomijam wyłączone źródło ${id}${reason ? `: ${reason}` : ''}.`);
+  const off = only ? disabled.find(({ id }) => id === only) : null;
+  if (off) {
+    throw new CliError(`Źródło „${only}” jest wyłączone${off.reason ? ` (${off.reason})` : ''}. Niczego nie pobrano.`);
+  }
   if (only && errors.some(({ file }) => path.basename(file, '.js') === only)) {
     throw new CliError(`Źródło „${only}” ma niepoprawny adapter. Niczego nie pobrano.`);
   }
