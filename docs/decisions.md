@@ -64,3 +64,7 @@ Panel rozmowy korzysta z publicznych `createVoiceAssistant` i `createClientTools
 ## Plan dnia w Kalendarzu — 2026-12-02
 
 Michał zdecydował, że plan dnia przechodzi z Głównej do Kalendarza; przeniesie go Mikołaj razem z nowym wyglądem Kalendarza (szczegóły w `docs/HANDOFF.md`). Główna pokazuje tylko listę i mapę, a podsumowanie nie pokazuje zainteresowań ani potrzeb, bo ustawia się je w Profilu.
+
+## Krótka nazwa na karcie — 2026-12-02
+
+Nagłówek karty to pierwszy człon prawdziwego tytułu (do „ | ” albo „ – ”), a pełny tytuł jest mniejszy pod spodem. Niczego nie dopisujemy ani nie streszczamy, więc nazwa zawsze pochodzi ze źródła; tytuł bez członów pokazujemy raz.

@@ -1,7 +1,7 @@
 import { toSavedEvent } from '../calendar.js';
 import {
   ACCESS_FIELDS, AUDIENCES, distanceText, extraDistrict, hasPoint, hoursText, needsRawPrice, priceText,
-  telHref, whenText, yesNoText,
+  shortTitle, telHref, whenText, yesNoText,
 } from '../facts.js';
 import { getLanguage, t } from '../i18n.js';
 import { bind, button, externalLink, h } from './dom.js';
@@ -46,13 +46,26 @@ function fact(iconName, label, content, { main = false, wide = false, compact = 
 /** Tekst interfejsu. „Brak danych” ma spokojniejszy kolor, ale zawsze jest widoczny. */
 const value = (text, isKnown = true) => h('p', { class: isKnown ? null : 'no-data', text });
 
-function categoryLabel(category) {
+/**
+ * Nagłówek karty: ikona kategorii i krótka nazwa (pierwszy człon tytułu), a pod nią mniejszy
+ * pełny tytuł ze źródła. Nazwę kategorii czyta czytnik ekranu.
+ */
+function cardHead({ title, category }, titleId, fullId) {
+  const short = shortTitle(title);
   const isKnown = hasIcon(category);
   return h(
-    'p',
-    { class: 'card__category' },
-    icon(isKnown ? category : 'inne'),
-    isKnown ? h('span', { text: () => t(`category.${category}`) }) : sourceText(category),
+    'div',
+    { class: 'card__head' },
+    h(
+      'h3',
+      { id: titleId, class: 'card__title' },
+      icon(isKnown ? category : 'inne'),
+      isKnown
+        ? h('span', { class: 'visually-hidden', text: () => `${t(`category.${category}`)}: ` })
+        : sourceText(`${category}: `, { class: 'visually-hidden' }),
+      sourceText(short ?? title),
+    ),
+    short && h('p', { id: fullId, class: 'card__full-title', lang: 'pl', text: title }),
   );
 }
 
@@ -65,12 +78,20 @@ function whenFact(activity, { range, today }) {
   ], { main: true, compact: true });
 }
 
+/** Miejsce i adres w jednej linii, mniejszą czcionką; nazwa miejsca jest pogrubiona. */
 function whereFact(activity) {
   const { venueName, address } = activity;
-  const places = [venueName, address, extraDistrict(activity)].filter(Boolean);
-  return fact('pin', () => t('fact.where'), places.length > 0
-    ? places.map((text) => h('p', {}, sourceText(text)))
-    : value(() => t('fact.noData'), false), { main: true, compact: true });
+  const rest = [address, extraDistrict(activity)].filter(Boolean);
+  const isKnown = Boolean(venueName) || rest.length > 0;
+  return fact('pin', () => t('fact.where'), isKnown
+    ? h(
+      'p',
+      { class: 'card__place' },
+      venueName && sourceText(venueName, { class: 'card__venue' }),
+      venueName && rest.length > 0 && ', ',
+      rest.length > 0 && sourceText(rest.join(', ')),
+    )
+    : value(() => t('fact.noData'), false), { wide: true, compact: true });
 }
 
 function priceFact({ price }) {
@@ -208,6 +229,9 @@ export function createSaveControl(activity, context, { describedBy } = {}) {
  */
 export function createCard(activity, context) {
   const titleId = `title-${activity.id}`;
+  const fullId = `full-title-${activity.id}`;
+  // Przyciski opisuje pełny tytuł, bo krótka nazwa może się powtarzać w kilku kartach.
+  const describedBy = shortTitle(activity.title) ? fullId : titleId;
   const selected = h(
     'div',
     { class: 'card__selected', hidden: true },
@@ -221,7 +245,7 @@ export function createCard(activity, context) {
   selected.append(back);
 
   // Zapis jest też na karcie, bo wydarzenia bez współrzędnych nie da się wybrać na mapie.
-  const save = createSaveControl(activity, context, { describedBy: titleId });
+  const save = createSaveControl(activity, context, { describedBy });
 
   const element = h(
     'article',
@@ -235,8 +259,7 @@ export function createCard(activity, context) {
         },
       },
     },
-    h('h3', { id: titleId, class: 'card__title', lang: 'pl', text: activity.title }),
-    categoryLabel(activity.category),
+    cardHead(activity, titleId, fullId),
     selected,
     h(
       'dl',
@@ -248,27 +271,13 @@ export function createCard(activity, context) {
     ),
     h(
       'div',
-      { class: 'card__actions' },
-      hasPoint(activity)
-        ? smallButton({
-          label: () => t('card.showOnMap'),
-          icon: 'map',
-          'aria-describedby': titleId,
-          on: { click: () => context.onShowOnMap(activity.id) },
-        })
-        : h('p', { class: 'no-data', text: () => t('card.noPoint') }),
-      save?.button,
-    ),
-    save?.note,
-    h(
-      'div',
       { class: 'card__foot' },
       h(
         'details',
         { class: 'details card__more' },
         h(
           'summary',
-          { class: 'details__summary', 'aria-describedby': titleId },
+          { class: 'details__summary', 'aria-describedby': describedBy },
           icon('chevron'),
           h('span', { text: () => t('card.details') }),
         ),
@@ -290,6 +299,21 @@ export function createCard(activity, context) {
       ),
       sourceLink(activity),
     ),
+    // Główne działania na dole karty, pośrodku.
+    h(
+      'div',
+      { class: 'card__actions' },
+      hasPoint(activity)
+        ? smallButton({
+          label: () => t('card.showOnMap'),
+          icon: 'map',
+          'aria-describedby': describedBy,
+          on: { click: () => context.onShowOnMap(activity.id) },
+        })
+        : h('p', { class: 'no-data', text: () => t('card.noPoint') }),
+      save?.button,
+    ),
+    save?.note,
   );
 
   return {

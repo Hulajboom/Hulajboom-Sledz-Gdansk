@@ -174,6 +174,25 @@ export function yesNoText(value, lang) {
   return translate(lang, value === false ? 'fact.no' : 'fact.noData');
 }
 
+/** Separatory, którymi źródła doklejają do nazwy cykl, rodzaj wydarzenia albo organizatora. */
+const TITLE_PARTS = /\s+[|–—]\s+/;
+
+/**
+ * Krótka nazwa na kartę: pierwszy człon prawdziwego tytułu, do pierwszego „ | ” albo „ – ”.
+ * Niczego nie dopisujemy ani nie zmieniamy, więc to zawsze fragment tytułu ze źródła.
+ * `null`, gdy tytuł nie ma członów i krótka nazwa byłaby taka sama jak pełna.
+ *
+ * @param {string} title
+ * @returns {string | null}
+ */
+export function shortTitle(title) {
+  if (typeof title !== 'string') return null;
+  const full = title.trim();
+  const [first] = full.split(TITLE_PARTS);
+  const short = first.trim();
+  return short && short !== full ? short : null;
+}
+
 /** Dzielnicę pokazujemy tylko wtedy, gdy nie ma jej już w nazwie miejsca ani w adresie. */
 export function extraDistrict({ venueName, address, district }) {
   if (!district) return null;
