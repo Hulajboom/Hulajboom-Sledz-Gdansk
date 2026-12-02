@@ -98,7 +98,7 @@ export function createCalendarPage() {
       const count = eventsOnDay(state.calendar, date).length;
       const isToday = date === state.today;
       return h('button', {
-        type: 'button', class: 'calendar-day', 'data-date': date, 'aria-pressed': date === selectedDay,
+        type: 'button', class: 'calendar-day', 'data-date': date, 'aria-pressed': date === selectedDay ? 'true' : 'false',
         'aria-label': () => t('calendar.dayLabel', { date: formatDays({ date, dateTo: null }, getLanguage(), { today: state.today, weekday: 'long' }), count, today: isToday ? `, ${t('calendar.today')}` : '' }),
         on: { click: () => { selectedDay = date; renderSelection(); } },
       },
@@ -115,7 +115,7 @@ export function createCalendarPage() {
   function renderSelection() {
     for (const dayButton of dayButtons.querySelectorAll('.calendar-day')) {
       const { date } = dayButton.dataset;
-      bind(dayButton, 'aria-pressed', date === selectedDay);
+      bind(dayButton, 'aria-pressed', date === selectedDay ? 'true' : 'false');
       dayButton.classList.toggle('is-selected', date === selectedDay);
     }
     bind(selectedHeading, 'text', () => formatDays({ date: selectedDay, dateTo: null }, getLanguage(), { today: state.today, weekday: 'long' }));
