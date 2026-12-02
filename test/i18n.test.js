@@ -143,7 +143,8 @@ test('każdy użyty klucz istnieje, a każdy istniejący jest użyty', () => {
 
 test('tekst z index.html jest taki sam jak w polskim słowniku', () => {
   const texts = [...html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]+)</g)];
-  assert.ok(texts.length >= 3);
+  // Stopki już nie ma (źródła są w Ustawieniach), więc w index.html zostały dwa teksty.
+  assert.ok(texts.length >= 2);
   for (const [, key, text] of texts) assert.equal(text, messages.pl[key], key);
   const labels = [...html.matchAll(/aria-label="([^"]+)" data-i18n-label="([^"]+)"/g)];
   assert.equal(labels.length, 1);
@@ -166,7 +167,7 @@ test('poza i18n.js nie ma tekstów interfejsu', () => {
 test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko mapa (OSM, Stadia Maps, OpenMapTiles) i linki do opisu PRG oraz licencji MET', () => {
   // Ustawienia tylko linkują do źródła współrzędnych. Przeglądarka nic stamtąd nie pobiera.
   const prg = 'https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/';
-  // Stopka tylko linkuje do licencji prognozy (wymagana atrybucja). Prognozę pobiera serwer.
+  // Ustawienia tylko linkują do licencji prognozy (wymagana atrybucja). Prognozę pobiera serwer.
   const met = 'https://api.met.no/doc/License';
   for (const { file, code } of sources) {
     assert.doesNotMatch(code, /\.(?:innerHTML|outerHTML)\b|insertAdjacentHTML|document\.write|createContextualFragment|\beval\(/, file);
@@ -175,7 +176,7 @@ test('frontend nie wstawia HTML-a z tekstu, a adresy zewnętrzne to tylko mapa (
       // Przestrzeń nazw SVG to identyfikator, a nie adres do pobrania.
       if (url === 'http://www.w3.org/2000/svg') continue;
       if (url === prg && file.endsWith('settingsPage.js')) continue;
-      if (url === met && file === 'app.js') continue;
+      if (url === met && file.endsWith('settingsPage.js')) continue;
       // Kafelki mapy ze Stadia Maps (na danych OSM) i strony z atrybucją OSM, Stadia i OpenMapTiles.
       assert.match(url, /^https:\/\/(?:www\.openstreetmap\.org\/|tiles\.stadiamaps\.com\/tiles\/|stadiamaps\.com\/$|openmaptiles\.org\/$)/, `${file}: ${url}`);
     }

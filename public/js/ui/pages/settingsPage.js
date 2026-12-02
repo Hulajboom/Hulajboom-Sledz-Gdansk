@@ -2,13 +2,16 @@ import { getSources } from '../../api.js';
 import { formatDays, formatTime, parseInstant, toWarsaw } from '../../dates.js';
 import { getLanguage, LANGUAGE_NAMES, LANGUAGES, t } from '../../i18n.js';
 import { chooseLanguage } from '../../language.js';
-import { OSM_COPYRIGHT_URL } from '../../map.js';
+import { OPENMAPTILES_URL, OSM_COPYRIGHT_URL, STADIA_URL } from '../../map.js';
 import { state, subscribe } from '../../state.js';
 import { clearUserData } from '../../userData.js';
 import { bind, button, externalLink, h } from '../dom.js';
 import { createPageShell } from './pageShell.js';
+import { profileRow } from './profilePage.js';
 
 const PRG_URL = 'https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/';
+/** Licencja i atrybucja prognozy pogody (server/core/weather.js). MET Norway (NLOD 2.0 / CC BY 4.0) jej wymaga. */
+const MET_LICENSE_URL = 'https://api.met.no/doc/License';
 
 function updatedText(value) {
   const instant = parseInstant(value);
@@ -93,14 +96,14 @@ function createDataControls() {
   );
 }
 
+/**
+ * Wszystkie źródła danych w jednym miejscu (innych stron nie zaśmiecają): rozwijane wiersze
+ * jak w profilu. Mapa ma dodatkowo własny podpis „i” w rogu, którego wymagają licencje kafelków.
+ */
 function createSources() {
   const content = h('div', { class: 'stack stack--tight' });
-  const credit = (label, url, name) => h(
-    'p',
-    {},
-    h('span', { text: () => `${t(label)} ` }),
-    externalLink(url, {}, h('span', { text: name })),
-  );
+  let names = [];
+  const link = (url, text, lang = 'en') => h('p', {}, externalLink(url, {}, h('span', { lang, text })));
   let request = 0;
 
   async function load() {
@@ -110,6 +113,7 @@ function createSources() {
     let nodes;
     try {
       const { sources } = await getSources();
+      names = sources.map(({ name }) => name);
       nodes = sources.map(({ name, homepage, lastSuccess }) => h(
         'div',
         {},
@@ -118,13 +122,42 @@ function createSources() {
       ));
       if (nodes.length === 0) nodes.push(h('p', { text: () => t('fact.noData') }));
     } catch {
+      names = [];
       nodes = [
         h('p', { role: 'alert', text: () => t('settings.sourcesError') }),
         button({ label: () => t('error.retry'), icon: 'retry', on: { click: load } }),
       ];
     }
-    if (current === request) content.replaceChildren(...nodes);
+    if (current === request) {
+      content.replaceChildren(...nodes);
+      events.render();
+    }
   }
+
+  const events = profileRow({
+    id: 'settings-source-events', iconName: 'calendar', title: () => t('settings.sourceEvents'),
+    summary: () => (names.length ? names.join(' • ') : t('settings.sourcesLoading')),
+    body: [content],
+  });
+  const map = profileRow({
+    id: 'settings-source-map', iconName: 'map', title: () => t('settings.sourceMap'),
+    summary: () => [t('osm.attribution'), t('stadia.attribution'), t('openmaptiles.attribution')].join(' • '),
+    body: [
+      link(OSM_COPYRIGHT_URL, () => t('osm.attribution')),
+      link(STADIA_URL, () => t('stadia.attribution')),
+      link(OPENMAPTILES_URL, () => t('openmaptiles.attribution')),
+    ],
+  });
+  const weather = profileRow({
+    id: 'settings-source-weather', iconName: 'info', title: () => t('settings.sourceWeather'),
+    summary: () => t('weather.attribution'),
+    body: [link(MET_LICENSE_URL, () => t('weather.attribution'))],
+  });
+  const addresses = profileRow({
+    id: 'settings-source-addresses', iconName: 'pin', title: () => t('settings.sourceAddresses'),
+    summary: () => t('settings.prg'),
+    body: [link(PRG_URL, () => t('settings.prg'), null)],
+  });
 
   // Stan pobierania może się zmienić, więc odczytujemy go przy każdym otwarciu strony.
   subscribe(['visits'], () => {
@@ -132,11 +165,9 @@ function createSources() {
   });
   return h(
     'div',
-    { class: 'stack' },
+    { class: 'stack settings-sources' },
     h('h3', { class: 'legend', text: () => t('settings.sources') }),
-    content,
-    credit('settings.addresses', PRG_URL, () => t('settings.prg')),
-    credit('footer.map', OSM_COPYRIGHT_URL, () => t('osm.attribution')),
+    h('div', { class: 'profile-list' }, events.element, map.element, weather.element, addresses.element),
   );
 }
 
@@ -147,6 +178,8 @@ export function createSettingsPage() {
     createLanguages(),
     createDataControls(),
     createSources(),
+    // Zastrzeżenie małym drukiem na samym dole (dawniej w stopce każdej strony).
+    h('p', { class: 'hint settings-disclaimer', text: () => t('footer.disclaimer') }),
   );
   return { element };
 }
