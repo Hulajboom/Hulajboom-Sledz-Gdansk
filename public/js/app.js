@@ -13,7 +13,7 @@ import {
   announce, bind, focusQuietly, refreshTexts,
 } from './ui/dom.js';
 import { createHerring } from './ui/herring.js';
-import { createMenu, createThemeToggle } from './ui/menu.js';
+import { createMenu, createSimpleToggle, createThemeToggle } from './ui/menu.js';
 import { startTheme } from './theme.js';
 import { PAGES } from './ui/pages/registry.js';
 import { createResultsView } from './ui/resultsView.js';
@@ -124,7 +124,7 @@ function start() {
   const views = startViews();
   startTheme();
   // Przełącznik motywu stoi przed listą: na telefonie po lewej stronie paska (CSS przenosi go na dół panelu na komputerze).
-  document.getElementById('menu').append(createThemeToggle(), createMenu());
+  document.getElementById('menu').append(createThemeToggle(), createSimpleToggle(), createMenu());
   onLanguageChange(() => {
     announce('');
     refreshTexts();

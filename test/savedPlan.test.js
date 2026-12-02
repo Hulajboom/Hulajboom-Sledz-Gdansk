@@ -132,3 +132,24 @@ test('POST /api/plan/saved odrzuca brak id, zbyt wiele id, „dateTo” i pole �
     assert.equal((await res.json()).error.code, 'INVALID_PARAM', label);
   }
 });
+
+test('plan z kalendarza: posiłek nie wypycha zapisanego wydarzenia, tylko daje ostrzeżenie', () => {
+  // Pora posiłku wypada w trakcie drugiego wydarzenia; po nim jest tylko 30 minut do trzeciego.
+  const activities = [
+    event('rano', '10:00', '11:30'),
+    event('poludnie', '12:00', '13:30'),
+    event('popoludnie', '14:00', '15:30'),
+  ];
+  const result = plan(activities, ['rano', 'poludnie', 'popoludnie'], { from: '09:45', to: '20:00' });
+  assert.deepEqual(ids(result), ['rano', 'poludnie', 'popoludnie']);
+  assert.deepEqual(result.notPlaced, []);
+  assert.ok(codes(result.warnings).includes('NO_MEAL_TIME'));
+  assert.ok(!result.items.some(({ type, kind }) => type === 'break' && kind === 'meal'));
+});
+
+test('plan z kalendarza: posiłek zostaje, gdy się mieści', () => {
+  const activities = [event('rano', '10:00', '11:30'), event('wieczor', '17:00', '18:30')];
+  const result = plan(activities, ['rano', 'wieczor'], { from: '09:45', to: '20:00' });
+  assert.deepEqual(ids(result), ['rano', 'wieczor']);
+  assert.ok(!codes(result.warnings).includes('NO_MEAL_TIME'));
+});

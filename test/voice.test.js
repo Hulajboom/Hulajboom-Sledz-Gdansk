@@ -1106,3 +1106,92 @@ test('update_profile: sprawdza dane i przekazuje do kreatora tylko poprawne pola
   }, true]]);
   assert.equal(parse(createClientTools().update_profile({})).reason, 'PROFILE_SETUP_UNAVAILABLE');
 });
+
+test('poprawki asystenta: wybrane wydarzenia w build_day_plan, kumulacja zainteresowań/wieku i pauza na mapie', async () => {
+  // 1. build_day_plan przekazuje wybrane id i tytuły do actions.buildPlan jako selectedIds.
+  const planCalls = [];
+  const items = [
+    makeActivity({ id: 'evt-kino', title: 'KINO IKM: Pokaz' }),
+    makeActivity({ id: 'evt-laka', title: 'Łąka siedmiu kolorów' }),
+    makeActivity({ id: 'evt-auty', title: 'AUTY-BIOGRAFIA' }),
+  ];
+  const tools = createClientTools({
+    actions: {
+      buildPlan: async (opts) => {
+        planCalls.push(opts);
+        return samplePlan();
+      },
+    },
+    getState: () => ({ view: 'ai', search: { id: 'q1', params: PARAMS }, results: { params: PARAMS, items } }),
+    confirmView: () => {},
+  });
+  const reply = parse(await tools.build_day_plan({
+    selected_event_ids: ['evt-kino'],
+    selected_titles: ['Łąka siedmiu kolorów', 'AUTY-BIOGRAFIA'],
+  }));
+  assert.equal(reply.status, 'ok');
+  assert.deepEqual(planCalls, [{ navigate: false, selectedIds: ['evt-kino', 'evt-laka', 'evt-auty'] }]);
+  assert.deepEqual(reply.requestedIds, ['evt-kino', 'evt-laka', 'evt-auty']);
+
+  // 2. Kolejne wypowiedzi kumulują zainteresowania (bez nadpisywania) i zapisują kategorię wieku.
+  let liveProfile = { start: null, budget: null, interests: [], slow: false, stepFree: false, indoorOnly: false, ageGroup: null };
+  const persist = (next) => { liveProfile = next; return true; };
+  const t1 = mergeParsedPreferences(
+    { params: { interests: ['film'] }, understood: [{ field: 'interests', text: 'kino' }], missing: ['time'] },
+    { currentPrefs: null, currentProfile: liveProfile, text: 'Mam 20 lat, interesuje mnie kino', persistProfile: persist },
+  );
+  assert.deepEqual(t1.preferences.interests, ['film']);
+  assert.equal(liveProfile.ageGroup, 'dorośli');
+
+  const t2 = mergeParsedPreferences(
+    { params: { interests: ['wystawa', 'teatr'] }, understood: [{ field: 'interests', text: 'sztuka, teatr' }], missing: ['time'] },
+    { currentPrefs: t1.preferences, currentProfile: liveProfile, text: 'I jeszcze sztuka oraz teatr', persistProfile: persist },
+  );
+  assert.deepEqual(t2.preferences.interests, ['film', 'wystawa', 'teatr']);
+  assert.deepEqual(liveProfile.interests, ['film', 'wystawa', 'teatr']);
+
+  // 3. setPaused(true/false) wycisza mikrofon i głośność oraz wysyła kontekst mapy/powrotu.
+  const volumes = [];
+  const muted = [];
+  const contexts = [];
+  const assistant = createVoiceAssistant(
+    { onChange() {} },
+    {
+      load: async () => ({
+        Conversation: {
+          async startSession(given) {
+            given.onConnect({ conversationId: 'conv_pause' });
+            return {
+              setVolume({ volume }) { volumes.push(volume); },
+              setMicMuted(flag) { muted.push(flag); },
+              sendContextualUpdate(msg) { contexts.push(msg); },
+              sendUserMessage() {},
+              async endSession() {},
+            };
+          },
+        },
+      }),
+      getToken: async () => 'tok_pause',
+      tools: {},
+      language: () => 'pl',
+      media: () => ({ getUserMedia: async () => ({ getTracks: () => [] }) }),
+      canStart: () => true,
+      revealMs: 0,
+      maxDurationMs: 0,
+    },
+  );
+  await assistant.start();
+  assert.equal(assistant.setPaused(true), true);
+  assert.equal(assistant.snapshot.paused, true);
+  assert.equal(assistant.snapshot.micMuted, true);
+  assert.equal(volumes.at(-1), 0);
+  assert.match(contexts.at(-1), /user_browsing_map/);
+
+  assert.equal(assistant.setPaused(false), true);
+  assert.equal(assistant.snapshot.paused, false);
+  assert.equal(assistant.snapshot.micMuted, false);
+  assert.equal(volumes.at(-1), 1);
+  assert.match(contexts.at(-1), /user_returned_to_chat/);
+  assert.ok(muted.includes(true) && muted.at(-1) === false);
+  await assistant.stop();
+});

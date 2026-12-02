@@ -3074,6 +3074,15 @@ body[data-simple-mode='true'] .choice-line__value {
   background: var(--surface-2);
 }
 
+/* Tryb prosty: mocniejszy kontrast tekstu i wyraźniejsze ramki kontrolek. */
+body[data-simple-mode='true'] :is(.choice-line__value, .plan__time, .summary__item) {
+  color: var(--ink);
+}
+
+body[data-simple-mode='true'] :is(.button, .toggle, .control, .choice-line) {
+  border-width: var(--border-strong);
+}
+
 .menu__theme-label {
   position: absolute;
   width: 1px;

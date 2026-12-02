@@ -31,10 +31,12 @@ import { isAllowed } from './rules.js';
  *
  * @param {import('./day.js').Candidate[]} sequence
  * @param {import('./day.js').Day} day
- * @param {{ startAt?: number, stays?: number[] }} [options] `stays`: długości kolejnych pobytów
+ * @param {{ startAt?: number, stays?: number[], mealsOptional?: boolean }} [options] `stays`: długości
+ *   kolejnych pobytów; `mealsOptional`: posiłek dodajemy, gdy się mieści, ale jego brak nie usuwa
+ *   punktu (plan z kalendarza, gdzie punkty wybrał użytkownik)
  * @returns {Schedule | null} `null`, gdy punkty się nie mieszczą
  */
-export function schedule(sequence, day, { startAt = day.window.start, stays = [] } = {}) {
+export function schedule(sequence, day, { startAt = day.window.start, stays = [], mealsOptional = false } = {}) {
   const [first] = sequence;
   const leg = day.leg(null, first);
   const visit = findVisit(first, startAt + leg.ms + earlyFor(first), stays[0] ?? first.stay);
@@ -55,6 +57,7 @@ export function schedule(sequence, day, { startAt = day.window.start, stays = []
       leg: day.leg(previous.candidate, candidate),
       lastMeal,
       isLast: index === sequence.length - 1,
+      mealsOptional,
     });
     for (const { step, lastMeal: nextMeal } of options) {
       steps[index] = step;
@@ -99,7 +102,7 @@ function findVisit({ fixed, intervals }, earliest, stay) {
  *   zjeść tylko wcześniej, posiłku nie ma.
  */
 function gapOptions(gap) {
-  const { candidate, stay, from, leg, lastMeal, isLast } = gap;
+  const { candidate, stay, from, leg, lastMeal, isLast, mealsOptional = false } = gap;
   const wait = waitFor(candidate);
   const plain = findVisit(candidate, from + leg.ms + wait, stay);
   if (!plain) return [];
@@ -112,7 +115,7 @@ function gapOptions(gap) {
   const mealFirst = from >= due;
   const canEatLater = !isLast && !mealFirst;
   const canSkip = isLast && rest < MEAL_REQUIRED_REST;
-  const fallback = canEatLater || canSkip ? [withoutMeal] : [];
+  const fallback = canEatLater || canSkip || mealsOptional ? [withoutMeal] : [];
   const visit = findVisit(candidate, from + leg.ms + MEAL + wait, stay);
   // Wydarzenia z godziną nie da się przesunąć, więc sprawdzamy też termin bez miejsca na posiłek.
   const latest = (visit ?? (candidate.fixed ? plain : { start: Infinity })).start - wait - MEAL;

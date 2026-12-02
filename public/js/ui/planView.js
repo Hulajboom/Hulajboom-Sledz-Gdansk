@@ -291,6 +291,9 @@ export function createPlanView({ navigate = true, saved = false, retry = null, o
           on: { click: () => window.print() },
         })),
       renderWeather(data.weather, hasBackup),
+      // Wyjątek od minimalistycznego planu: w planie z kalendarza mówimy, że zabrakło czasu na posiłek.
+      saved && data.warnings?.some(({ code }) => code === 'NO_MEAL_TIME')
+        && h('p', { class: 'hint plan__note', role: 'note', text: () => t('plan.warning.noMeal') }),
     ].filter(Boolean);
 
     if (activePlan.items.length === 0 && saved) {

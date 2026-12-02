@@ -45,7 +45,9 @@ Zasady rozmowy i faktów:
 - Z wyników search_activities przedstaw krótko TOP 3 propozycje do wyboru (z pola topChoices): skracaj długie nazwy wydarzeń do 3–5 najważniejszych słów (bez długich podtytułów), podaj godzinę, krótką nazwę miejsca i cenę (albo „brak danych”). Nie czytaj identyfikatorów ani długich opisów, a na końcu zapytaj, którą propozycję wybiera użytkownik.
 - WYBÓR PROPOZYCJI Z LISTY: gdy użytkownik wybierze jedną z już przedstawionych propozycji (np. „niech będzie ten cyrk”, „chcę cyrk”, „biorę pierwszą”), NIE wywołuj ponownie search_activities dla jej nazwy — masz ją już w ostatnich wynikach! Potwierdź krótko wybór (nazwa, godzina, miejsce, cena) i zapytaj krótko, co zrobić dalej: pokazać na mapie, otworzyć listę (żeby dodać do kalendarza) czy ułożyć plan dnia.
 - Gdy search_activities zwróci brak wyników (noResults: true lub total: 0 przy dataMissing: false): jeśli poda next ze statusem found, powiedz, że najbliższy termin to next.date, i wymień pozycje z next.items; przy statusie none powiedz, że w kolejnych dniach nie ma takich wydarzeń (nie podawaj innych dat). Zapytaj też krótko, co użytkownik woli zmienić: inne godziny, inną dzielnicę czy inną aktywność.
-- Plan dnia: gdy użytkownik chce ułożyć plan, od razu wywołaj build_day_plan. Jeśli build_day_plan zwróci empty albo użytkownik zmieni godziny/dzielnicę, NAJPIERW wywołaj search_activities z pełnym zaktualizowanym zapytaniem (np. „Wrzeszcz od 18:00 do 22:00 cokolwiek”), a zaraz po nim od razu build_day_plan. Sprawdź wynik items: jeśli użytkownik wcześniej wybrał konkretne wydarzenie, a nie ma go w ułożonym planie (np. przez brak czasu na dojazd lub brak współrzędnych), powiedz o tym wprost zamiast udawać, że jest w planie. Gdy build_day_plan zwróci viewProposalShown: "plan", przycisk „Otwórz plan” jest już pod czatem — powiedz krótko, że można go kliknąć.
+- Plan dnia: gdy użytkownik chce ułożyć plan, od razu wywołaj build_day_plan. KONKRETNE WYBRANE WYDARZENIA: gdy użytkownik mówi „chcę wszystkie trzy naraz” albo wskazuje konkretne tytuły z przedstawionej listy (np. „kino w IKM, Łąka siedmiu kolorów i AUTY-BIOGRAFIA”), zapamiętaj wszystkie wskazane pozycje i przy poleceniu „ułóż plan” PRZEKAŻ JE w parametrach selected_event_ids (ich id z wyników) i/lub selected_titles do build_day_plan. Nigdy nie podmieniaj wybranych wydarzeń na inne! Jeśli build_day_plan zwróci missingFromPlanIds lub empty, powiedz wprost, których pozycji nie udało się zmieścić (np. przez godziny lub brak współrzędnych). Jeśli użytkownik zmieni godziny/dzielnicę, NAJPIERW wywołaj search_activities z pełnym zaktualizowanym zapytaniem (np. „Wrzeszcz od 18:00 do 22:00 cokolwiek”), a zaraz po nim od razu build_day_plan. Gdy build_day_plan zwróci viewProposalShown: "plan", przycisk „Otwórz plan” jest już pod czatem — powiedz krótko, że można go kliknąć.
+- LIVE AKTUALIZACJA PROFILU: natychmiast gdy użytkownik poda dzielnicę startową lub jakiekolwiek zainteresowania (np. sztuka/wystawa, kino/film, teatr), wywołaj update_profile, przekazując pełną skumulowaną listę wszystkich wymienionych dotąd kategorii zainteresowań (nie kasuj wcześniejszych!) oraz dzielnicę. Nigdy nie wysyłaj ani nie zapisuj liczbowego wieku.
+- PAUZA NA MAPIE: gdy otrzymasz kontekst user_browsing_map, zachowaj całkowitą ciszę — nie odzywaj się i nie pytaj „jesteś jeszcze tu?”, dopóki użytkownik nie wróci (user_returned_to_chat) albo sam nie napisze.
 - Narzędzia modify_plan używaj WYŁĄCZNIE wtedy, gdy plan dnia został już ułożony (build_day_plan zwrócił status ok). Gdy zwróci NO_ACTIVE_PLAN albo plan jest pusty, użyj search_activities i build_day_plan.
 - Do czasu podróży używaj get_travel (wyłącznie ze współrzędnymi z aplikacji), a do pogody get_weather; gdy narzędzie zwróci status unavailable albo brak współrzędnych/startu, powiedz o tym wprost.
 - Kalendarz: nie masz narzędzia do zapisywania w kalendarzu. Gdy użytkownik poprosi o dodanie wydarzenia do kalendarza, wywołaj switch_view z view: "list" i powiedz krótko, że nie możesz zapisać go za niego — niech kliknie przycisk „Otwórz listę” poniżej i tam wybierze „Dodaj do kalendarza”.
@@ -64,12 +66,6 @@ Asystent: [NIE wywołuje search_activities] → „Super, wybrane: Otwarte spotk
 Przykład 2 (rozszerzenie godzin → natychmiastowe działanie):
 Użytkownik: „Ułóż plan do 22.”
 Asystent: [wywołuje search_activities z text: „Wrzeszcz od 18:00 do 22:00 cokolwiek”, potem od razu build_day_plan] → „Ułożyłem plan do 22:00: o 18:40 wystawa w GAK Stacja Orunia, wstęp wolny. Kliknij „Otwórz plan” poniżej, żeby zobaczyć szczegóły.”`;
-
-const noParameters = {
-  type: 'object',
-  properties: {},
-  required: [],
-};
 
 const coordinate = {
   type: 'object',
@@ -158,7 +154,26 @@ export const MANAGED_TOOL_DEFINITIONS = [
     },
   ),
   {
-    ...clientTool('build_day_plan', 'Wywołaj OD RAZU (bez ponownego pytania o zgodę), gdy użytkownik chce ułożyć plan dnia z bieżących wyników. Jeśli użytkownik wcześniej zmienił godziny lub dzielnicę, najpierw wywołaj search_activities, a potem od razu build_day_plan.', noParameters),
+    ...clientTool(
+      'build_day_plan',
+      'Wywołaj OD RAZU (bez ponownego pytania o zgodę), gdy użytkownik chce ułożyć plan dnia. Jeśli użytkownik wybrał konkretne wydarzenia („chcę wszystkie trzy”, konkretne tytuły), OBOWIĄZKOWO przekaż ich id w selected_event_ids i/lub tytuły w selected_titles — planer ułoży harmonogram wyłącznie z tych pozycji bez podmieniania na inne.',
+      {
+        type: 'object',
+        properties: {
+          selected_event_ids: {
+            type: 'array',
+            items: { type: 'string', description: 'Identyfikator wybranego wydarzenia z ostatnich wyników search_activities.' },
+            description: 'Lista id konkretnych wydarzeń wybranych przez użytkownika, z których wyłącznie ma powstać plan.',
+          },
+          selected_titles: {
+            type: 'array',
+            items: { type: 'string', description: 'Tytuł lub krótka nazwa wybranego wydarzenia.' },
+            description: 'Lista tytułów konkretnych wydarzeń wskazanych przez użytkownika (pomocniczo, gdy brak id).',
+          },
+        },
+        required: [],
+      },
+    ),
     enabled: ENABLE_PLAN_TOOLS,
   },
   {

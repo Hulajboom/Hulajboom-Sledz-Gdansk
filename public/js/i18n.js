@@ -248,6 +248,7 @@ export const messages = {
       other: '{count} bez miejsca na mapie',
     },
     'results.mapTitle': 'Mapa',
+    'results.layout': 'Widok wyników',
     'panel.open': 'Pokaż listę',
     'panel.close': 'Zwiń panel boczny',
     'panel.closeSheet': 'Zwiń listę',
@@ -269,6 +270,8 @@ export const messages = {
     'menu.settings': 'Ustawienia',
     'menu.settingsShort': 'Opcje',
     'theme.dark': 'Tryb ciemny',
+    'simple.toggle': 'Tryb prosty',
+    'simple.showAll': { one: 'Pokaż wszystkie ({count})', few: 'Pokaż wszystkie ({count})', many: 'Pokaż wszystkie ({count})', other: 'Pokaż wszystkie ({count})' },
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Wróć do mapy',
@@ -462,7 +465,7 @@ export const messages = {
     'saving.open': 'Otwórz kalendarz',
     'saving.close': 'Zamknij',
 
-    'plan.title': 'Plan dnia', 'plan.needsSearch': 'Aby ułożyć plan dnia, najpierw wyszukaj propozycje na mapie.', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
+    'plan.title': 'Plan dnia', 'plan.mapNote': 'Schemat, nie dokładna trasa', 'plan.needsSearch': 'Aby ułożyć plan dnia, najpierw wyszukaj propozycje na mapie.', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
     'plan.total': 'Razem: {amount}', 'plan.adjust': 'Zmień plan', 'plan.frost': 'Silny mróz: do {temp}.',
     'plan.totalWithUnknown': 'Razem: {amount} + {count} pozycji bez podanej ceny', 'plan.emptyHint': 'Zmień kryteria i spróbuj ponownie.',
     'plan.noCoordinates': 'W pokazanych propozycjach brakuje współrzędnych. Bez nich planer nie może ułożyć trasy.',
@@ -471,7 +474,7 @@ export const messages = {
     'plan.warning.generic': 'Plan zawiera ostrzeżenie.', 'plan.warning.noStart': 'Brak punktu startu; limit odległości nie działa.', 'plan.warning.noStartDistance': 'Brak punktu startu; ustawiony limit odległości nie działa.', 'plan.warning.dayChosen': 'Plan ułożono na {date} z wybranego zakresu.',
     'plan.warning.interests': 'Brak dopasowania dla zainteresowań: {interests}.', 'plan.warning.otherInterests': 'Dodano pozycje spoza wybranych zainteresowań: {count}.', 'plan.warning.price': 'Nie podano ceny dla {count} pozycji.',
     'plan.warning.access': 'Brak potwierdzenia dostępności bez schodów dla {count} pozycji.', 'plan.warning.weather': 'Brak danych o pogodzie; planu B nie można przygotować.', 'plan.warning.indoor': 'Wszystkie wybrane miejsca są pod dachem.',
-    'plan.warning.noIndoor': 'Nie ma alternatywy pod dachem.', 'plan.warning.outdoorTravel': 'Odcinki na zewnątrz: {count}.', 'plan.warning.empty': 'Plan jest pusty.', 'plan.warning.emptySuggestions': 'Możesz spróbować: {suggestions}.',
+    'plan.warning.noIndoor': 'Nie ma alternatywy pod dachem.', 'plan.warning.outdoorTravel': 'Odcinki na zewnątrz: {count}.', 'plan.warning.empty': 'Plan jest pusty.', 'plan.warning.noMeal': 'Między wydarzeniami nie ma czasu na posiłek.', 'plan.warning.emptySuggestions': 'Możesz spróbować: {suggestions}.',
     'plan.change.generic': 'Plan został zmieniony.', 'plan.change.unknown': 'Nie rozpoznaliśmy polecenia.', 'plan.change.negated': 'Pominięto zaprzeczone polecenie.', 'plan.change.conflict': 'Polecenia były sprzeczne.', 'plan.change.skipped': 'Niektórych poleceń nie dało się zastosować.',
     'plan.change.parameter': 'Zmieniono ustawienie {field}: {before} → {after}.', 'plan.change.alreadySet': 'To ustawienie już obowiązuje: {field} ({value}).', 'plan.change.limit': 'Nie można zmienić dalej: {field} ({value}).', 'plan.change.needsStart': 'Do tej zmiany potrzebny jest punkt startu.', 'plan.change.evening': 'Nie można skrócić tego wieczornego okna zaczynającego się o {from}.', 'plan.change.alreadyFree': 'Plan zawiera już tylko bezpłatne pozycje.', 'plan.change.cannotCheaper': 'Nie znaleźliśmy tańszego planu (znana suma: {cost}).',
     'plan.change.itemRequired': 'Wskaż pozycję do zmiany.', 'plan.change.notFound': 'Nie znaleziono tej pozycji.', 'plan.change.unavailable': 'Ta pozycja nie jest już dostępna: {title}.', 'plan.change.replaced': 'Zamieniono „{removed}” na „{added}”.', 'plan.change.noReplacement': 'Nie znaleziono zamiennika dla „{title}”.', 'plan.change.removed': 'Usunięto pozycję: {title}.', 'plan.change.added': 'Dodano pozycję: {title}.', 'plan.change.time': 'Zmieniono godzinę „{title}”: {before} → {after}.', 'plan.change.unchanged': 'Plan pozostał bez zmian.',
@@ -729,6 +732,7 @@ export const messages = {
       other: '{count} без місця на мапі',
     },
     'results.mapTitle': 'Мапа',
+    'results.layout': 'Вигляд результатів',
     'panel.open': 'Показати список',
     'panel.close': 'Згорнути бічну панель',
     'panel.closeSheet': 'Згорнути список',
@@ -750,6 +754,8 @@ export const messages = {
     'menu.settings': 'Опції',
     'menu.settingsShort': 'Опції',
     'theme.dark': 'Темний режим',
+    'simple.toggle': 'Простий режим',
+    'simple.showAll': { one: 'Показати всі ({count})', few: 'Показати всі ({count})', many: 'Показати всі ({count})', other: 'Показати всі ({count})' },
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Повернутися до мапи',
@@ -943,7 +949,7 @@ export const messages = {
     'saving.open': 'Відкрити календар',
     'saving.close': 'Закрити',
 
-    'plan.title': 'План дня', 'plan.needsSearch': 'Щоб скласти план дня, спочатку знайдіть пропозиції на мапі.', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
+    'plan.title': 'План дня', 'plan.mapNote': 'Схема, не точний маршрут', 'plan.needsSearch': 'Щоб скласти план дня, спочатку знайдіть пропозиції на мапі.', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
     'plan.total': 'Разом: {amount}', 'plan.adjust': 'Змінити план', 'plan.frost': 'Сильний мороз: до {temp}.',
     'plan.totalWithUnknown': 'Разом: {amount} + позицій без зазначеної ціни: {count}', 'plan.emptyHint': 'Змініть умови та спробуйте ще раз.',
     'plan.noCoordinates': 'У показаних пропозиціях немає координат. Без них планувальник не може скласти маршрут.',
@@ -952,7 +958,7 @@ export const messages = {
     'plan.warning.generic': 'У плані є застереження.', 'plan.warning.noStart': 'Немає початкової точки; обмеження відстані не діє.', 'plan.warning.noStartDistance': 'Немає початкової точки; задане обмеження відстані не діє.', 'plan.warning.dayChosen': 'План складено на {date} з вибраного періоду.',
     'plan.warning.interests': 'Немає збігів за інтересами: {interests}.', 'plan.warning.otherInterests': 'Додано позиції поза вибраними інтересами: {count}.', 'plan.warning.price': 'Ціну не вказано для позицій: {count}.',
     'plan.warning.access': 'Безбар’єрність не підтверджена для позицій: {count}.', 'plan.warning.weather': 'Немає даних про погоду; план Б недоступний.', 'plan.warning.indoor': 'Усі вибрані місця в приміщенні.',
-    'plan.warning.noIndoor': 'Немає альтернативи в приміщенні.', 'plan.warning.outdoorTravel': 'Ділянки надворі: {count}.', 'plan.warning.empty': 'План порожній.', 'plan.warning.emptySuggestions': 'Можна спробувати: {suggestions}.',
+    'plan.warning.noIndoor': 'Немає альтернативи в приміщенні.', 'plan.warning.outdoorTravel': 'Ділянки надворі: {count}.', 'plan.warning.empty': 'План порожній.', 'plan.warning.noMeal': 'Між подіями немає часу на їжу.', 'plan.warning.emptySuggestions': 'Можна спробувати: {suggestions}.',
     'plan.change.generic': 'План змінено.', 'plan.change.unknown': 'Не вдалося розпізнати команду.', 'plan.change.negated': 'Заперечену команду пропущено.', 'plan.change.conflict': 'Команди суперечили одна одній.', 'plan.change.skipped': 'Деякі команди не вдалося застосувати.',
     'plan.change.parameter': 'Змінено налаштування {field}: {before} → {after}.', 'plan.change.alreadySet': 'Це налаштування вже діє: {field} ({value}).', 'plan.change.limit': 'Більше не можна змінювати: {field} ({value}).', 'plan.change.needsStart': 'Для цієї зміни потрібна початкова точка.', 'plan.change.evening': 'Не можна скоротити вечірнє вікно, яке починається о {from}.', 'plan.change.alreadyFree': 'У плані вже лише безкоштовні позиції.', 'plan.change.cannotCheaper': 'Не знайшли дешевшого плану (відома сума: {cost}).',
     'plan.change.itemRequired': 'Виберіть позицію для зміни.', 'plan.change.notFound': 'Позицію не знайдено.', 'plan.change.unavailable': 'Ця позиція більше недоступна: {title}.', 'plan.change.replaced': '«{removed}» замінено на «{added}».', 'plan.change.noReplacement': 'Не знайдено заміну для «{title}».', 'plan.change.removed': 'Позицію видалено: {title}.', 'plan.change.added': 'Додано позицію: {title}.', 'plan.change.time': 'Змінено час «{title}»: {before} → {after}.', 'plan.change.unchanged': 'План не змінився.',
@@ -1198,6 +1204,7 @@ export const messages = {
       other: '{count} without a map location',
     },
     'results.mapTitle': 'Map',
+    'results.layout': 'Results view',
     'panel.open': 'Show list',
     'panel.close': 'Collapse side panel',
     'panel.closeSheet': 'Collapse list',
@@ -1219,6 +1226,8 @@ export const messages = {
     'menu.settings': 'Settings',
     'menu.settingsShort': 'Settings',
     'theme.dark': 'Dark mode',
+    'simple.toggle': 'Simple mode',
+    'simple.showAll': { one: 'Show all ({count})', other: 'Show all ({count})' },
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Back to the map',
@@ -1412,7 +1421,7 @@ export const messages = {
     'saving.open': 'Open calendar',
     'saving.close': 'Close',
 
-    'plan.title': 'Day plan', 'plan.needsSearch': 'Search for suggestions on the map first to build a day plan.', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
+    'plan.title': 'Day plan', 'plan.mapNote': 'Schematic, not an exact route', 'plan.needsSearch': 'Search for suggestions on the map first to build a day plan.', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
     'plan.total': 'Total: {amount}', 'plan.adjust': 'Change plan', 'plan.frost': 'Severe frost: down to {temp}.',
     'plan.totalWithUnknown': 'Total: {amount} + {count} items without a listed price', 'plan.emptyHint': 'Change the criteria and try again.',
     'plan.noCoordinates': 'The shown suggestions have no coordinates. Without them, the planner cannot create a route.',
@@ -1421,7 +1430,7 @@ export const messages = {
     'plan.warning.generic': 'The plan has a warning.', 'plan.warning.noStart': 'No starting point; the distance limit is not applied.', 'plan.warning.noStartDistance': 'No starting point; the selected distance limit is not applied.', 'plan.warning.dayChosen': 'The plan uses {date} from the selected date range.',
     'plan.warning.interests': 'No matches for these interests: {interests}.', 'plan.warning.otherInterests': 'Stops outside the selected interests were added: {count}.', 'plan.warning.price': 'No price is listed for {count} stops.',
     'plan.warning.access': 'Step-free access is unconfirmed for {count} stops.', 'plan.warning.weather': 'Weather data is unavailable; no backup plan can be prepared.', 'plan.warning.indoor': 'All selected places are indoors.',
-    'plan.warning.noIndoor': 'No indoor alternative is available.', 'plan.warning.outdoorTravel': 'Outdoor legs: {count}.', 'plan.warning.empty': 'The plan is empty.', 'plan.warning.emptySuggestions': 'You can try: {suggestions}.',
+    'plan.warning.noIndoor': 'No indoor alternative is available.', 'plan.warning.outdoorTravel': 'Outdoor legs: {count}.', 'plan.warning.empty': 'The plan is empty.', 'plan.warning.noMeal': 'There is no time for a meal between the events.', 'plan.warning.emptySuggestions': 'You can try: {suggestions}.',
     'plan.change.generic': 'The plan was changed.', 'plan.change.unknown': 'The command was not understood.', 'plan.change.negated': 'A negated command was skipped.', 'plan.change.conflict': 'The commands conflicted.', 'plan.change.skipped': 'Some commands could not be applied.',
     'plan.change.parameter': 'Changed {field}: {before} → {after}.', 'plan.change.alreadySet': 'This setting is already active: {field} ({value}).', 'plan.change.limit': 'This setting cannot be changed further: {field} ({value}).', 'plan.change.needsStart': 'This change needs a starting point.', 'plan.change.evening': 'This evening window starting at {from} cannot be shortened.', 'plan.change.alreadyFree': 'The plan already includes only free stops.', 'plan.change.cannotCheaper': 'No cheaper plan was found (known total: {cost}).',
     'plan.change.itemRequired': 'Choose a stop to change.', 'plan.change.notFound': 'The stop was not found.', 'plan.change.unavailable': 'This stop is no longer available: {title}.', 'plan.change.replaced': 'Replaced “{removed}” with “{added}”.', 'plan.change.noReplacement': 'No replacement was found for “{title}”.', 'plan.change.removed': 'Removed stop: {title}.', 'plan.change.added': 'Added stop: {title}.', 'plan.change.time': 'Changed the time for “{title}”: {before} → {after}.', 'plan.change.unchanged': 'The plan did not change.',
