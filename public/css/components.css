@@ -1616,7 +1616,8 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
 
 /* --- Asystent głosowy (ui/pages/aiPage.js) --- */
 
-body[data-view='ai'] .footer {
+body[data-view='ai'] .footer,
+body[data-view='profile'] .footer {
   display: none;
 }
 
@@ -2109,28 +2110,407 @@ body[data-view='ai'] .footer {
   gap: var(--space-3);
   width: 100%;
   max-width: var(--prose);
+  padding: var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
-.setup-ai__form {
+.setup-ai > .hint {
+  margin: 0;
+}
+
+/* Przed rozmową status i napisy są puste, więc nie zajmują miejsca w ramce. */
+.setup-ai > .voice-status:empty,
+.setup-ai > .transcript:empty {
+  display: none;
+}
+
+/* Pytanie o tryb uproszczony pod wiekiem (60+): ta sama ramka co linijki wyborów. */
+.senior-simple {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
+  box-shadow: var(--glass-rim);
 }
 
-.setup-ai__row {
+.senior-simple[hidden] {
+  display: none;
+}
+
+.senior-simple > p {
+  margin: 0;
+}
+
+
+/* --- Profil: grupy wyborów jako linijki do rozwinięcia --- */
+
+/* To samo szkło i gradient co przyciski, ale z mniejszym zaokrągleniem pola. */
+.choice-line {
+  width: 100%;
+  max-width: var(--prose);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+}
+
+.choice-line__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--button);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
+}
+
+.choice-line__summary::-webkit-details-marker {
+  display: none;
+}
+
+.choice-line__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.choice-line__title {
+  font-weight: var(--weight-semibold);
+}
+
+.choice-line__title::after {
+  content: ':';
+}
+
+.choice-line__value {
+  color: var(--ink-2);
+}
+
+.choice-line__summary > .icon,
+.details-toggle > .icon {
+  flex: none;
+  transition: transform var(--motion) var(--ease);
+}
+
+.choice-line[open] > .choice-line__summary > .icon,
+.details-toggle[aria-expanded='true'] > .icon {
+  transform: rotate(180deg);
+}
+
+.choice-line[open] > .choice-line__body {
+  animation: choice-line-open var(--motion) var(--ease);
+}
+
+@keyframes choice-line-open {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-1)));
+  }
+}
+
+.choice-line__body {
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.choice-line__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice-line__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.choice-line__input {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0;
+  accent-color: var(--sea);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .choice-line__summary:hover,
+  .choice-line__option:hover {
+    background: var(--surface);
+  }
+}
+
+.details-toggle {
+  align-self: flex-start;
+}
+
+/* --- Profil: znajomi (symulacja) --- */
+
+.friends,
+.profile-view,
+.profile-friends {
+  width: 100%;
+  max-width: var(--prose);
+}
+
+/* Mały przycisk „Znajomi” w prawym górnym rogu profilu, obok tytułu. */
+.page-title > .friends-entry {
+  flex: none;
+  margin-inline-start: auto;
+  min-height: var(--target);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.friends__list,
+.friends__picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends__list,
+.friends__form {
+  align-self: stretch;
+}
+
+.friends__name {
+  font-weight: var(--weight-semibold);
+}
+
+.friends__badge {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--border) solid var(--sea);
+  border-radius: var(--radius-full);
+  color: var(--sea);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.friends__demo > p,
+.friends__output > p {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .friends__badge {
+    border-color: ButtonText;
+  }
+}
+
+/* Suwak budżetu: wybrana wartość obok etykiety, skrajne wartości pod suwakiem. */
+.budget-slider__head,
+.budget-slider__ends {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.budget-slider__value {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+.budget-slider__ends {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/*
+ * Szyna z kropkami leży pod przezroczystym suwakiem. Kropki zaczynają się i kończą pół uchwytu
+ * od krawędzi, więc wypadają dokładnie pod uchwytem w każdym kroku.
+ */
+.budget-slider__track {
+  position: relative;
+  min-height: var(--target);
+}
+
+.budget-slider__rail {
+  position: absolute;
+  inset-inline: calc(var(--icon) / 2);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--space-2);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.budget-slider__rail::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: var(--border-strong);
+  background: var(--control-line);
+  transform: translateY(-50%);
+}
+
+.budget-slider__dot {
+  position: relative;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--control-line);
+}
+
+.budget-slider__input {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: var(--target);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.budget-slider__input::-webkit-slider-runnable-track {
+  height: var(--target);
+  background: transparent;
+}
+
+.budget-slider__input::-moz-range-track {
+  height: var(--target);
+  background: transparent;
+}
+
+.budget-slider__input::-webkit-slider-thumb {
+  width: var(--icon);
+  height: var(--icon);
+  margin-top: calc((var(--target) - var(--icon)) / 2);
+  border: var(--border-strong) solid var(--on-dark);
+  border-radius: var(--radius-full);
+  background: var(--sea);
+  box-shadow: var(--glass-rim);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.budget-slider__input::-moz-range-thumb {
+  width: var(--icon);
+  height: var(--icon);
+  border: var(--border-strong) solid var(--on-dark);
+  border-radius: var(--radius-full);
+  background: var(--sea);
+  box-shadow: var(--glass-rim);
+}
+
+.budget-slider__input:focus-visible {
+  outline: var(--focus-width) solid var(--sea);
+  outline-offset: var(--focus-gap);
+  border-radius: var(--radius-control);
+}
+
+@media (forced-colors: active) {
+  .budget-slider__rail::before,
+  .budget-slider__dot {
+    background: ButtonText;
+  }
+
+  .budget-slider__input::-webkit-slider-thumb {
+    background: Highlight;
+  }
+
+  .budget-slider__input::-moz-range-thumb {
+    background: Highlight;
+  }
+}
+
+.profile-main,
+.profile-details,
+.profile-content {
+  width: 100%;
+  max-width: var(--prose);
+}
+
+/* Pola w kolumnie mają jedną szerokość, a nie szerokość swojej treści. */
+:where(.profile-main, .profile-details, .friends__form) > .field {
+  align-self: stretch;
+}
+
+.inline-add {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
 }
 
-.setup-ai__row > .control {
+.inline-add > .control {
   flex: 1 1 12rem;
-  min-height: var(--button);
-  padding: 0 var(--space-3);
+  width: auto;
 }
 
-.setup-profile-summary:empty {
-  display: none;
+.chip--removable {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline-end: 0;
+}
+
+.chip__remove {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .chip__remove:hover {
+    background: var(--surface);
+  }
+}
+
+@media (forced-colors: active) {
+  .choice-line,
+  .setup-ai,
+  .senior-simple {
+    background: Canvas;
+  }
+
+  .choice-line__summary:hover,
+  .choice-line__option:hover {
+    outline: var(--border) solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-line[open] > .choice-line__body {
+    animation: none;
+  }
 }
 
 .chip-list {

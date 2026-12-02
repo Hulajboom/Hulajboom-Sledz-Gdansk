@@ -1,6 +1,6 @@
 import { formatDays } from '../dates.js';
 import { runShortcut, search } from '../actions.js';
-import { searchFromProfile } from '../flow.js';
+import { showSection } from '../flow.js';
 import { getLanguage, t } from '../i18n.js';
 import { MAX_TEXT_LENGTH, SHORTCUTS } from '../query.js';
 import { navigate } from '../router.js';
@@ -8,7 +8,7 @@ import { state, subscribe, updateForm } from '../state.js';
 import { dayPicker } from './dayPicker.js';
 import { announce, bind, button, h } from './dom.js';
 import { message } from './messages.js';
-import { createProfileSetup } from './profileSetup.js';
+import { needsSetup } from './pages/profilePage.js';
 import { startPicker } from './startPicker.js';
 
 /** Licznik znaków pokazujemy dopiero wtedy, gdy zbliża się limit. */
@@ -162,21 +162,24 @@ export function createStartView() {
     ),
     h('div', { class: 'button-row' }, back),
   );
-  const setup = createProfileSetup(() => searchFromProfile());
-  const root = h('section', { class: 'view view--form' }, dayNotice(), form, setup);
+  // Konfiguracja profilu jest w „Mój profil”, więc strona główna zawsze pokazuje formularz.
+  const root = h('section', { class: 'view view--form' }, dayNotice(), form);
 
   function render() {
-    const isSetup = !state.profile.setupComplete;
-    setup.hidden = !isSetup;
-    form.hidden = isSetup;
     back.hidden = !state.search;
     // Pusty start i tak uzupełnia profil (`applyProfile`), więc pokazujemy go od razu w formularzu.
-    if (!isSetup && !state.form.start && state.profile.start) updateForm({ start: state.profile.start });
-    // `app.js` przenosi fokus na pierwszy nagłówek widoku, więc widoczna część idzie pierwsza.
-    const shown = isSetup ? setup : form;
-    if (root.children[1] !== shown) root.insertBefore(shown, root.children[1]);
+    if (!needsSetup(state.profile) && !state.form.start && state.profile.start) updateForm({ start: state.profile.start });
   }
   subscribe(['profile', 'search'], render);
   render();
+
+  // Pierwsze uruchomienie (profil nieskonfigurowany) zaczyna się od strony „Mój profil”.
+  // Sprawdzamy raz, po pierwszym pokazaniu widoku, i tylko gdy aplikacja startuje od ekranu głównego.
+  let checkedFirstRun = false;
+  subscribe(['visits'], () => {
+    if (checkedFirstRun) return;
+    checkedFirstRun = true;
+    if (needsSetup(state.profile) && state.view === 'start') queueMicrotask(() => showSection('profile'));
+  });
   return root;
 }
