@@ -12,6 +12,7 @@ import {
   createOnboardingFlow,
   extractProfilePatchFromUtterance,
   isOffTopicRequest,
+  parseYesNo,
   splitStructuredReply,
   toneProfileForUser,
 } from '../../onboarding.js';
@@ -259,24 +260,14 @@ export function createAiPage() {
     label: () => t(PROPOSAL_OPEN_KEYS[pendingProposal?.view] ?? 'ai.proposal.openMap'),
     variant: 'primary',
     on: {
-      click: () => {
-        const chosen = pendingProposal;
-        if (!chosen) return;
-        clearProposal();
-        assistant.setPaused(true);
-        actions.openResults(chosen.view, chosen.id);
-      },
+      click: () => acceptProposal(),
     },
   });
   const proposalStay = button({
     label: () => t('ai.proposal.stay'),
     variant: 'secondary',
     on: {
-      click: () => {
-        if (!pendingProposal) return;
-        clearProposal();
-        assistant.sendContext('user_stayed_in_chat');
-      },
+      click: () => declineProposal(),
     },
   });
   const proposalCard = h(
@@ -292,13 +283,7 @@ export function createAiPage() {
     label: () => (languageOffer ? translate(languageOffer, 'ai.language.switch') : ''),
     variant: 'primary',
     on: {
-      click: () => {
-        const lang = languageOffer;
-        if (!lang) return;
-        clearLanguageOffer();
-        chooseLanguage(lang);
-        assistant.sendContext(`ui_language: ${lang}`);
-      },
+      click: () => acceptLanguageOffer(),
     },
   });
   const languageDismiss = button({
@@ -616,6 +601,51 @@ export function createAiPage() {
   function clearLanguageOffer() {
     languageOffer = null;
     languageCard.hidden = true;
+    chatBox.hidden = transcript.childElementCount === 0 && !pendingProposal;
+  }
+
+  function acceptProposal() {
+    const chosen = pendingProposal;
+    if (!chosen) return;
+    clearProposal();
+    assistant.setPaused(true);
+    actions.openResults(chosen.view, chosen.id);
+  }
+
+  function declineProposal() {
+    if (!pendingProposal) return;
+    clearProposal();
+    assistant.sendContext('user_stayed_in_chat');
+  }
+
+  function acceptLanguageOffer() {
+    const lang = languageOffer;
+    if (!lang) return;
+    clearLanguageOffer();
+    chooseLanguage(lang);
+    assistant.sendContext(`ui_language: ${lang}`);
+  }
+
+  /**
+   * Okienko wyboru czeka tylko na najbliższą odpowiedź użytkownika. „Tak” (powiedziane albo
+   * wpisane) robi to samo co przycisk, „nie” je zamyka, a każda inna wypowiedź oznacza zmianę
+   * tematu, więc okienko też znika i nie wisi nad dalszą rozmową.
+   * @param {string} text kolejna wypowiedź użytkownika (po pokazaniu okienka)
+   * @returns {boolean} czy wypowiedź była odpowiedzią „tak” albo „nie” na okienko
+   */
+  function resolveChoiceCards(text) {
+    if (!pendingProposal && !languageOffer) return false;
+    const answer = parseYesNo(text);
+    if (pendingProposal) {
+      if (answer === true) acceptProposal();
+      else if (answer === false) declineProposal();
+      else clearProposal();
+    }
+    if (languageOffer) {
+      if (answer === true) acceptLanguageOffer();
+      else clearLanguageOffer();
+    }
+    return answer !== null;
   }
 
   /**
@@ -625,6 +655,8 @@ export function createAiPage() {
   function checkSpokenLanguage(messages) {
     if (messages.length < checkedMessages) checkedMessages = 0;
     for (const { role, text } of messages.slice(checkedMessages)) {
+      // Najpierw odpowiedź na okienko pokazane wcześniej, potem ewentualna nowa propozycja języka.
+      if (role === 'user') resolveChoiceCards(text);
       const lang = role === 'user' ? detectSpeechLanguage(text) : null;
       if (!lang || lang === getLanguage() || offeredLanguages.has(lang)) continue;
       offeredLanguages.add(lang);
@@ -904,6 +936,10 @@ export function createAiPage() {
       assistant.startWithText(trimmed, voice);
       return;
     }
+
+    // Poza rozmową z agentem wypowiedź nie trafia do transkrypcji, więc okienko rozstrzygamy tutaj.
+    // „Tak” albo „nie” na okienko to odpowiedź, a nie nowe pytanie o wydarzenia.
+    if (resolveChoiceCards(trimmed)) return;
 
     const flowBefore = onboarding.getState();
     if (flowBefore.active) {
