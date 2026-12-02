@@ -5,7 +5,6 @@ import { formatPrice, getLanguage, t } from '../i18n.js';
 import { state, subscribe, update } from '../state.js';
 import { externalLink, h, button } from './dom.js';
 import { planNotice } from './planHelpers.js';
-import { showSection } from '../flow.js';
 
 const COMMANDS = [
   ['closer', 'plan.action.closer', 'plan.command.closer'],
@@ -200,10 +199,7 @@ export function createPlanView({ navigate = true } = {}) {
     undo.disabled = plan.status === 'loading';
 
     if (!state.search || state.results.status !== 'ready' || state.results.items.length === 0) {
-      content.replaceChildren(
-        h('p', { text: () => t('plan.needsSearch') }),
-        button({ label: () => t('page.back'), icon: 'back', on: { click: () => showSection('home') } }),
-      );
+      content.replaceChildren(h('p', { text: () => t('plan.needsSearch') }));
       return;
     }
     if (plan.status === 'idle') {
