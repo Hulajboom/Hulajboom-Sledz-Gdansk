@@ -78,7 +78,7 @@ test('pierwsze uruchomienie: profil pokazuje wiek i wybór „asystent” albo �
   const view = element.querySelector('.profile-view');
   assert.ok(view.firstElementChild.classList.contains('inspector'), 'na samej górze jest Inspektor Śledź');
   assert.equal(element.querySelector('#inspector-title').textContent, 'Inspektor Śledź');
-  assert.equal(view.children[1].firstElementChild.id, 'profile-age-row', 'pod Inspektorem są „Lata”');
+  assert.equal(view.children[1].firstElementChild.id, 'profile-age-row', 'pod Inspektorem jest „Wiek”');
   assert.equal(element.querySelector('#profile-age-row').open, true, 'przy pierwszym wejściu wiek jest rozwinięty');
 
   manual.click();
@@ -254,7 +254,7 @@ test('„Mój profil”: kategorie to wiersze jak w liście ustawień, w ustalon
     assert.ok(summary.querySelector('.choice-line__chevron'), `${row.id}: strzałka po prawej`);
   }
   const value = (id) => element.querySelector(`#${id}`).querySelector('.choice-line__value').textContent;
-  assert.equal(element.querySelector('#profile-age-row').querySelector('.choice-line__title').textContent, 'Lata');
+  assert.equal(element.querySelector('#profile-age-row').querySelector('.choice-line__title').textContent, 'Wiek');
   assert.equal(value('profile-age-row'), 'Seniorzy');
   assert.equal(value('profile-name-row'), 'Ala');
   assert.equal(value('profile-district-row'), DISTRICT.name);
@@ -330,7 +330,7 @@ test('podsumowanie linijki w trzech językach', () => {
   }
 });
 
-// --- Znajomi (tryb pokazowy) ---
+// --- Znajomi ---
 
 const FRIENDS_KEY = 'sledz-gdansk.friends';
 const setUpProfile = () => ui.saveProfile({ ...ui.EMPTY_PROFILE, ageGroup: 'dorośli', setupComplete: true });
@@ -345,7 +345,7 @@ test('znajomi: wiersz „Znajomi” otwiera osobny ekran i wraca do profilu', ()
 
   assert.ok(entry.closest('.profile-list'), '„Znajomi” to wiersz na liście kategorii');
   assert.equal(entry.tagName, 'BUTTON', 'wiersz można kliknąć i wybrać klawiaturą');
-  assert.equal(entry.textContent, 'Znajomi 2 osoby', 'bez imion znajomych, tylko ich liczba');
+  assert.equal(entry.textContent, 'Znajomi Brak odpowiedzi', 'na starcie nie ma przykładowych znajomych');
   assert.equal(friendsView.hidden, true);
 
   entry.click();
@@ -361,24 +361,16 @@ test('znajomi: wiersz „Znajomi” otwiera osobny ekran i wraca do profilu', ()
   assert.equal(element.querySelector('h2').textContent, 'Twój profil');
 });
 
-test('znajomi: przykładowi Janina i Maciek są oznaczeni, nie trafiają do zapisu i można ich usunąć', () => {
+test('znajomi: na starcie lista jest pusta, bez trybu pokazowego ani przykładowych osób', () => {
   setUpProfile();
   const { element } = ui.createProfilePage();
   element.querySelector('.friends-entry').click();
   const section = element.querySelector('.friends');
 
-  assert.deepEqual(friendNames(element), ['Janina', 'Maciek']);
-  assert.equal(element.querySelector('#friend-demo-janina').querySelector('.choice-line__value').textContent, '62 lata');
-  assert.equal(element.querySelector('#friend-demo-maciek').querySelector('.choice-line__value').textContent, '29 lat');
-  assert.equal(element.querySelectorAll('.friends__badge').length, 2, 'każdy przykład ma etykietę „Przykład”');
-  assert.match(section.querySelector('.friends__demo').textContent, /przykładowe osoby/);
-  assert.equal(localStorage.getItem(FRIENDS_KEY), null, 'przykłady nie są zapisywane');
-
-  buttonWithText(section, 'friends.removeDemo').click();
   assert.deepEqual(friendNames(element), []);
-  assert.equal(ui.loadFriends().showDemo, false);
-  assert.equal(section.querySelector('.friends__demo').hidden, true);
-  assert.equal(element.querySelector('.friends-entry').querySelector('.choice-line__value').textContent, 'Brak odpowiedzi');
+  assert.equal(section.querySelector('.friends__demo'), null);
+  assert.equal(element.querySelectorAll('.friends__badge').length, 0);
+  assert.equal(localStorage.getItem(FRIENDS_KEY), null);
 });
 
 test('znajomi: wiersz jest widoczny także przy pierwszym uruchomieniu', () => {
@@ -404,6 +396,7 @@ test('znajomi: dodanie zapisuje imię, kategorię wieku i zainteresowania, bez l
   add.click();
   assert.equal(form.hidden, false);
   assert.equal(add.getAttribute('aria-expanded'), 'true');
+  assert.equal(form.querySelector('label[for="friend-age"]').textContent, 'Wiek');
 
   form.dispatchEvent(new Event('submit', { cancelable: true }));
   assert.equal(form.querySelector('p.hint[role="status"]').textContent, 'Wpisz imię znajomego.');
@@ -417,49 +410,53 @@ test('znajomi: dodanie zapisuje imię, kategorię wieku i zainteresowania, bez l
   assert.equal(stored.friends.length, 1);
   assert.deepEqual({ ...stored.friends[0], id: 'x' }, { id: 'x', name: 'Ola', ageGroup: 'dorośli', interests: ['teatr'] });
   assert.ok(!localStorage.getItem(FRIENDS_KEY).includes('41'), 'liczba lat znajomego nie trafia do zapisu');
-  assert.deepEqual(friendNames(element), ['Janina', 'Maciek', 'Ola']);
+  assert.deepEqual(friendNames(element), ['Ola']);
+  assert.equal(section.querySelector('.friends__item').querySelector('.choice-line__value').textContent, 'Wiek: Dorośli');
+  assert.equal(element.querySelector('.friends-entry').textContent, 'Znajomi 1 osoba');
   assert.equal(form.hidden, true);
 
   section.querySelectorAll('button').find((el) => el.textContent === 'Usuń: Ola').click();
-  assert.deepEqual(friendNames(element), ['Janina', 'Maciek']);
+  assert.deepEqual(friendNames(element), []);
   assert.deepEqual(ui.loadFriends().friends, []);
 });
 
 test('znajomi: „Sprawdź, na co chce iść” pokazuje prawdziwe wydarzenia z API z linkiem do źródła', async () => {
   setUpProfile();
+  localStorage.setItem(FRIENDS_KEY, JSON.stringify({
+    friends: [{ id: 'f1', name: 'Ola', ageGroup: 'dorośli', interests: ['muzyka', 'wystawa'] }],
+  }));
   ui.update({ today: '2026-12-02' });
   activities = [makeActivity({ id: 'a', title: 'Koncert testowy' }), makeActivity({ id: 'b', title: 'Wystawa testowa' })];
   const { element } = ui.createProfilePage();
-  const janina = element.querySelector('#friend-demo-janina');
-  const check = buttonWithText(janina, 'friends.check');
+  const ola = element.querySelector('#friend-f1');
+  const check = buttonWithText(ola, 'friends.check');
 
   check.click();
   await tick();
   const request = requests.find((address) => address.startsWith('/api/activities?'));
   assert.match(request, /date=2026-12-02/);
   assert.match(request, /interests=muzyka(%2C|,)wystawa/);
-  const links = janina.querySelector('.friends__picks').querySelectorAll('a');
+  const links = ola.querySelector('.friends__picks').querySelectorAll('a');
   assert.deepEqual(links.map((link) => link.getAttribute('href')), ['https://a.example/wydarzenie/1', 'https://a.example/wydarzenie/1']);
-  assert.match(janina.querySelector('.friends__output').textContent, /Symulacja/);
-  assert.match(janina.querySelector('.friends__output').textContent, /Koncert testowy/);
+  assert.match(ola.querySelector('.friends__output').textContent, /Koncert testowy/);
 
   activities = [];
   check.click();
   await tick();
-  assert.equal(janina.querySelector('.friends__output').textContent, ui.translate('pl', 'friends.none'));
+  assert.equal(ola.querySelector('.friends__output').textContent, ui.translate('pl', 'friends.none'));
 
   activities = null;
   check.click();
   await tick();
-  assert.equal(janina.querySelector('.friends__output').textContent, ui.translate('pl', 'friends.error'));
+  assert.equal(ola.querySelector('.friends__output').textContent, ui.translate('pl', 'friends.error'));
 });
 
-test('znajomi: wiek w trzech językach z poprawną liczbą mnogą', () => {
-  for (const [lang, texts] of [
-    ['pl', ['1 rok', '62 lata', '29 lat']],
-    ['uk', ['1 рік', '62 роки', '29 років']],
-    ['en', ['1 year old', '62 years old', '29 years old']],
+test('znajomi: etykieta wieku w trzech językach', () => {
+  for (const [lang, expected] of [
+    ['pl', 'Wiek: 29'],
+    ['uk', 'Вік: 29'],
+    ['en', 'Age: 29'],
   ]) {
-    assert.deepEqual([1, 62, 29].map((count) => ui.translate(lang, 'friends.age', { count })), texts, lang);
+    assert.equal(ui.translate(lang, 'friends.age', { value: 29 }), expected, lang);
   }
 });

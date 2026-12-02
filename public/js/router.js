@@ -4,10 +4,12 @@
  * wyniki zastępują, więc od ekranu startowego do wyników prowadzi zawsze jeden wpis.
  */
 import { lastDay } from './query.js';
-import { canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf } from './sections.js';
+import {
+  canGoBackToStart, chooseSection, defaultEntry, homeEntry, readEntry, sectionOf,
+} from './sections.js';
 import { state, update } from './state.js';
 
-let current = homeEntry();
+let current = defaultEntry();
 /** Chroni przed drugim `history.back()`, zanim przeglądarka obsłuży pierwsze. */
 let isGoingBack = false;
 

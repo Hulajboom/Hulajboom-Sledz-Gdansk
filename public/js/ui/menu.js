@@ -39,6 +39,31 @@ export function createMenu() {
       bind(element, 'aria-current', section === sectionOf(state.view) ? 'page' : null);
     }
   });
+  const toggle = typeof document !== 'undefined' ? document.getElementById('menu-toggle') : null;
+  const nav = typeof document !== 'undefined' ? document.getElementById('menu') : null;
+  const page = typeof document !== 'undefined' ? document.querySelector('.page') : null;
+  const brand = toggle?.closest?.('.brand') ?? null;
+  if (toggle && nav && page) {
+    let expanded = false;
+    const sync = () => {
+      toggle.setAttribute('aria-expanded', String(expanded));
+      nav.classList.toggle('is-collapsed', !expanded);
+      page.classList.toggle('is-menu-collapsed', !expanded);
+      brand?.classList.toggle('is-menu-open', expanded);
+    };
+    sync();
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      brand?.classList.remove('is-menu-hint');
+      sync();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !expanded) return;
+      expanded = false;
+      sync();
+      toggle.focus();
+    });
+  }
   return h(
     'ul',
     { class: 'menu__list', role: 'list' },

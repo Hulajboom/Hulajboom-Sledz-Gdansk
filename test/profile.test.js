@@ -70,11 +70,13 @@ test('profile budget accepts 10 zł steps up to 100 zł and keeps older values',
 
 test('friends: only name, age group and known interests; anything broken is skipped as a whole', () => {
   const friend = { id: 'f1', name: ' Ola ', ageGroup: 'dorośli', interests: ['teatr'] };
+  assert.deepEqual(parseFriends(JSON.stringify({ friends: [friend] })),
+    { friends: [{ ...friend, name: 'Ola' }] });
   assert.deepEqual(parseFriends(JSON.stringify({ showDemo: false, friends: [friend] })),
-    { showDemo: false, friends: [{ ...friend, name: 'Ola' }] });
+    { friends: [{ ...friend, name: 'Ola' }] });
   assert.deepEqual(parseFriends(null), EMPTY_FRIENDS);
   for (const broken of [{ ...friend, name: '' }, { ...friend, ageGroup: '41' }, { ...friend, interests: ['obce'] }, { ...friend, id: '' }]) {
-    assert.deepEqual(parseFriends(JSON.stringify({ showDemo: true, friends: [broken] })), EMPTY_FRIENDS);
+    assert.deepEqual(parseFriends(JSON.stringify({ friends: [broken] })), EMPTY_FRIENDS);
   }
 });
 
