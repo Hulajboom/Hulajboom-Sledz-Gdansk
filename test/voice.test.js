@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   computeDurationMinutes, createClientTools, createDictation, createVoiceAssistant,
-  extractPreferences, formatPreferencesContext, MAX_TOOL_ITEMS, mergeParsedPreferences,
-  missingPreferences, summarizeActivity, syncProfileFromParams, TOP_CHOICES_COUNT,
+  DICTATION_SILENCE_MS, extractPreferences, formatPreferencesContext, MAX_TOOL_ITEMS,
+  mergeParsedPreferences, missingPreferences, summarizeActivity, syncProfileFromParams,
+  TOP_CHOICES_COUNT,
 } from '../public/js/voice.js';
 import { makeActivity } from './helpers.js';
 
@@ -1193,5 +1194,121 @@ test('poprawki asystenta: wybrane wydarzenia w build_day_plan, kumulacja zainter
   assert.equal(volumes.at(-1), 1);
   assert.match(contexts.at(-1), /user_returned_to_chat/);
   assert.ok(muted.includes(true) && muted.at(-1) === false);
+  await assistant.stop();
+});
+
+test('dyktowanie: automatycznie wysyła wypowiedź po 1 s ciszy, a kolejne słowo resetuje licznik', () => {
+  assert.equal(DICTATION_SILENCE_MS, 1000);
+  const scheduled = [];
+  const cleared = new Set();
+  const fakeTimer = {
+    set(fn, ms) {
+      const id = scheduled.length + 1;
+      scheduled.push({ id, fn, ms });
+      return id;
+    },
+    clear(id) {
+      cleared.add(id);
+    },
+  };
+  let recInstance = null;
+  class FakeRecognition {
+    constructor() { recInstance = this; }
+    start() {}
+    stop() {}
+  }
+  const states = [];
+  const submitted = [];
+  const dictation = createDictation(
+    { onChange: (s) => states.push(s), onAutoSubmit: (text) => submitted.push(text), language: () => 'pl' },
+    { recognition: () => FakeRecognition, media: () => null, audioContext: () => null, timer: fakeTimer },
+  );
+
+  dictation.start();
+  assert.equal(scheduled.length, 0, 'cisza przed rozpoczęciem mówienia nie ucina wypowiedzi');
+
+  recInstance.onresult({ results: [[{ transcript: 'Chciałbym iść' }]] });
+  assert.equal(scheduled.length, 1);
+  assert.equal(scheduled[0].ms, 1000);
+
+  // Krótka pauza i ciąg dalszy zdania resetuje timer ciszy
+  recInstance.onresult({ results: [[{ transcript: 'Chciałbym iść' }], [{ transcript: 'do kina' }]] });
+  assert.equal(cleared.has(scheduled[0].id), true, 'poprzedni timer ciszy został zresetowany');
+  assert.equal(scheduled.length, 2);
+  assert.equal(submitted.length, 0);
+
+  // Po 1 s ciszy wypowiedź jest zatwierdzana i wysyłana automatycznie
+  scheduled[1].fn();
+  assert.deepEqual(submitted, ['Chciałbym iść do kina']);
+  assert.equal(dictation.active, false);
+  assert.equal(states.at(-1).autoSubmitted, true);
+});
+
+test('search_activities: sprawdza pogodę przed propozycją i przy deszczu zostawia wyłącznie miejsca pod dachem', async () => {
+  const outdoor = makeActivity({ id: 'out-1', title: 'Spacer w parku', indoor: false });
+  const indoor1 = makeActivity({ id: 'in-1', title: 'Kino w IKM', indoor: true });
+  const indoor2 = makeActivity({ id: 'in-2', title: 'Wystawa w NCK', indoor: true });
+  const actions = fakeActions({
+    query: { params: { date: '2026-12-02', from: '17:00', to: '20:00' }, notUnderstood: [] },
+    results: { status: 'ready', total: 3, items: [outdoor, indoor1, indoor2], params: { date: '2026-12-02', from: '17:00', to: '20:00' }, isDataMissing: false },
+  });
+  actions.weather = async () => ({
+    date: '2026-12-02',
+    rainRisk: true,
+    rainFrom: '17:00',
+    hours: [{ temp: 5, precipProb: 85 }],
+    source: { name: 'MET Norway' },
+  });
+  const tools = createClientTools({
+    actions,
+    getState: () => ({ view: 'ai', today: '2026-12-02', results: { items: [outdoor, indoor1, indoor2] } }),
+  });
+
+  const reply = parse(await tools.search_activities({ text: 'coś dziś po południu' }));
+  assert.equal(reply.rainDetected, true);
+  assert.equal(reply.indoorOnlyRecommended, true);
+  assert.equal(reply.weather.rainRisk, true);
+  assert.deepEqual(reply.topChoices.map(({ id }) => id), ['in-1', 'in-2']);
+});
+
+test('rozmowa: przerwanie (barge-in) natychmiast kończy mówienie agenta i wraca do słuchania', async () => {
+  let handlers = null;
+  const snapshots = [];
+  const assistant = createVoiceAssistant(
+    { onChange: (s) => snapshots.push(s) },
+    {
+      load: async () => ({
+        Conversation: {
+          async startSession(given) {
+            handlers = given;
+            given.onConnect({ conversationId: 'conv_barge' });
+            return {
+              setVolume() {},
+              setMicMuted() {},
+              sendContextualUpdate() {},
+              sendUserMessage() {},
+              async endSession() {},
+            };
+          },
+        },
+      }),
+      getToken: async () => 'tok_barge',
+      tools: {},
+      language: () => 'pl',
+      media: () => ({ getUserMedia: async () => ({ getTracks: () => [] }) }),
+      canStart: () => true,
+      revealMs: 0,
+      maxDurationMs: 0,
+    },
+  );
+  await assistant.start();
+  handlers.onModeChange({ mode: 'speaking' });
+  handlers.onAgentChatResponsePart({ type: 'start', text: 'Oto bardzo długa odpowiedź...' });
+  assert.equal(assistant.snapshot.mode, 'speaking');
+  assert.equal(assistant.snapshot.liveAgent, 'Oto bardzo długa odpowiedź...');
+
+  handlers.onIncomingEvent({ type: 'interruption' });
+  assert.equal(assistant.snapshot.mode, 'listening');
+  assert.equal(assistant.snapshot.liveAgent, '');
   await assistant.stop();
 });

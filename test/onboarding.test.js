@@ -9,6 +9,8 @@ import {
   extractProfilePatchFromUtterance,
   isLocalTestHost,
   resetNewUserState,
+  splitStructuredReply,
+  toneProfileForUser,
 } from '../public/js/onboarding.js';
 import { EMPTY_PROFILE } from '../public/js/profile.js';
 import { buildAgentPayload } from '../scripts/agent/config.js';
@@ -163,12 +165,39 @@ test('przepływ nowego użytkownika: wybór trybu → 3 pytania z auto-zapisem p
   assert.equal(step4.state.active, false);
 });
 
-test('prompt agenta ElevenLabs wymusza wywiad, esencję do profilu i zakaz tematów pobocznych', () => {
+test('dopasowanie tonu do wieku i parsowanie uporządkowanych list wypunktowanych', () => {
+  assert.equal(toneProfileForUser('dorośli', 20).style, 'young');
+  assert.match(toneProfileForUser('dorośli', 20).directive, /casual/i);
+  assert.equal(toneProfileForUser('seniorzy', 68).style, 'senior');
+  assert.match(toneProfileForUser('seniorzy', 68).directive, /respect/i);
+  assert.equal(toneProfileForUser('dorośli', 42).style, 'adult');
+
+  const multiline = splitStructuredReply('Oto propozycje:\n1. Kino IKM o 18:00\n2. Wystawa w NCK\nKtórą wybierasz?');
+  assert.deepEqual(multiline, {
+    lead: 'Oto propozycje:',
+    items: ['Kino IKM o 18:00', 'Wystawa w NCK'],
+    tail: 'Którą wybierasz?',
+  });
+
+  const inline = splitStructuredReply('Mam trzy propozycje: 1) Kino IKM; 2) Teatr Wybrzeże; 3) Wystawa NCK. Którą wybierasz?');
+  assert.deepEqual(inline, {
+    lead: 'Mam trzy propozycje:',
+    items: ['Kino IKM', 'Teatr Wybrzeże', 'Wystawa NCK.'],
+    tail: 'Którą wybierasz?',
+  });
+  assert.equal(splitStructuredReply('Zwykła krótka odpowiedź bez listy.'), null);
+});
+
+test('prompt agenta ElevenLabs wymusza wywiad, pogodę, ton, listy, esencję i zakaz tematów pobocznych', () => {
   const prompt = buildAgentPayload([]).conversation_config.agent.prompt.prompt;
+  assert.match(prompt, /Śledź Gdańsk/);
   assert.match(prompt, /Jak się do ciebie zwracać\?/);
   assert.match(prompt, /ile masz lat\?/);
   assert.match(prompt, /Co lubisz robić\?/);
   assert.match(prompt, /Co dziś porobimy\?/);
   assert.match(prompt, /przepis na kebaba/);
   assert.match(prompt, /WYCIĄGANIE ESENCJI DO PROFILU/);
+  assert.match(prompt, /POGODA PRZED PROPOZYCJĄ/);
+  assert.match(prompt, /DOPASOWANIE TONU/);
+  assert.match(prompt, /UPORZĄDKOWANE LISTY/);
 });

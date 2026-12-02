@@ -7,6 +7,8 @@ import {
   ENABLE_PLAN_TOOLS,
   MANAGED_TOOL_DEFINITIONS,
   MAX_CONVERSATION_SECONDS,
+  SPECULATIVE_TURN,
+  TURN_EAGERNESS,
   TURN_TIMEOUT_SECONDS,
 } from '../scripts/agent/config.js';
 import { dryRunConfiguration, loadEnvFile, runAgentSetup } from '../scripts/agent-setup.js';
@@ -202,8 +204,9 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 8 nar
   assert.equal(body.platform_settings.auth.enable_auth, true);
   assert.equal(body.conversation_config.conversation.max_duration_seconds, MAX_CONVERSATION_SECONDS);
   assert.equal(body.conversation_config.turn.turn_timeout, TURN_TIMEOUT_SECONDS);
-  assert.equal(body.conversation_config.turn.turn_eagerness, 'patient');
-  assert.equal(body.conversation_config.turn.speculative_turn, false);
+  assert.equal(body.conversation_config.turn.turn_eagerness, TURN_EAGERNESS);
+  assert.equal(body.conversation_config.turn.speculative_turn, SPECULATIVE_TURN);
+  assert.equal(agent.disable_first_message_interruptions, false);
   assert.equal(agent.prompt.max_tokens, AGENT_MAX_TOKENS);
   assert.equal(agent.prompt.temperature, AGENT_TEMPERATURE);
   assert.equal(agent.prompt.built_in_tools.language_detection.params.system_tool_type, 'language_detection');

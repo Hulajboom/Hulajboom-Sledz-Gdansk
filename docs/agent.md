@@ -26,7 +26,10 @@ Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraińsk
 - **Zwięzłość i mowa naturalna:** maksymalnie 2–3 krótkie zdania w trybie głosowym, jedno pytanie naraz.
 - **Zakaz surowego Markdowna:** brak gwiazdek (`**`), wypunktowań myślnikami, nagłówków (`#`) i surowych linków URL w wypowiedziach syntezowanych głosowo.
 - **Wyłącznie fakty z narzędzi i bazy wiedzy:** agent nie wymyśla cen, godzin, adresów, dostępności ani tras. Brak wartości nazywa „brak danych”.
-- **Parametry ElevenLabs (`scripts/agent/config.js`):** `temperature: 0.25`, `max_tokens: -1` (brak ucinania wypowiedzi w połowie zdania), `turn_timeout: -1` (brak ponaglania przy ciszy), `turn_eagerness: "patient"`, `speculative_turn: false`, `max_duration_seconds: 180`.
+- **Parametry ElevenLabs (`scripts/agent/config.js`):** `temperature: 0.25`, `max_tokens: -1` (brak ucinania wypowiedzi w połowie zdania), `turn_timeout: -1` (brak ponaglania przy ciszy), `turn_eagerness: "eager"` i `speculative_turn: true` (szybka reakcja bez długich pauz), `disable_first_message_interruptions: false` (łatwe przerywanie / barge-in od pierwszej chwili), `max_duration_seconds: 180`.
+- **Automatyczne wysyłanie dyktowania po 1 s ciszy:** `createDictation` w `public/js/voice.js` stosuje próg ciszy `DICTATION_SILENCE_MS = 1000` (resetowany każdym kolejnym słowem i aktywną mową, aby nie ucinać krótkich wdechów).
+- **Pogoda przed propozycją i priorytet pod dachem:** `search_activities` (oraz lokalny fallback w `aiPage.js`) sprawdza prognozę pogody (`MET Norway`); gdy `rainRisk === true`, informuje użytkownika o deszczu i proponuje wyłącznie miejsca pod dachem (`indoor: true`).
+- **Ton dopasowany do wieku i uporządkowane listy:** kontekst sesji przekazuje wskazówkę `user_tone` (`young` ≤ 30 lat — swobodny, luźny ton; `senior` 60+ — pełen szacunku, spokojny, wyważony ton i pełne brzmienie), a czat renderuje numerowane propozycje jako czytelną listę wypunktowaną (`<ul class="transcript__list">`) bez surowego Markdowna w mowie.
 
 ### Twarda zasada przełączania widoków, mapy i pauzy (Client Tools)
 - Agent ma **bezwzględny zakaz** automatycznego wywoływania narzędzia zmieniającego sekcję/ekran aplikacji (`show_on_map`, `switch_view`) bez wcześniejszej wyraźnej zgody użytkownika.
