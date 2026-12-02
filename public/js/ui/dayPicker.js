@@ -45,7 +45,8 @@ export function dayPicker() {
     input,
     error,
   );
-  const resolved = h('p', { class: 'hint tabular' });
+  // Wybrany dzień czyta czytnik ekranu; na ekranie wystarczy zaznaczona opcja.
+  const resolved = h('p', { id: 'day-resolved', class: 'visually-hidden' });
 
   function choose(patch) {
     updateForm(patch);
@@ -82,7 +83,7 @@ export function dayPicker() {
 
   return h(
     'fieldset',
-    { class: 'fieldset' },
+    { class: 'fieldset', 'aria-describedby': 'day-resolved' },
     h('legend', { class: 'legend', text: () => t('day.legend') }),
     h('div', { class: 'choices' }, radios.map(({ element }) => element)),
     resolved,

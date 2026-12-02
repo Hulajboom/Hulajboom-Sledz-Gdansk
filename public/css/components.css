@@ -77,11 +77,13 @@ legend.legend {
   font-size: var(--text-sm);
 }
 
-/* Podpowiedź o skrócie klawiszowym tylko tam, gdzie zwykle jest klawiatura. */
-@media not ((hover: hover) and (pointer: fine)) {
-  .hint--keyboard {
-    display: none;
-  }
+/* Nagłówek ekranu startowego jest etykietą pola pytania. */
+.field--question {
+  gap: var(--space-4);
+}
+
+.field--question label {
+  cursor: text;
 }
 
 /* --- Przyciski --- */
@@ -562,6 +564,49 @@ body[data-simple-mode='true'] .control {
   font-weight: var(--weight-semibold);
 }
 
+/* Podsumowanie w jednej linii: wartości z ikonami, etykiety tylko dla czytnika. */
+.results__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+}
+
+.summary--line {
+  gap: var(--space-1) var(--space-4);
+}
+
+.summary__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.summary--line .summary__value {
+  font-weight: var(--weight-regular);
+}
+
+.summary__item > .icon {
+  color: var(--ink-2);
+}
+
+/* „Zmień pytanie” i mały link „Szukaj bez profilu” obok siebie, przy tytule. */
+.results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-3);
+}
+
+.summary__profile .button--plain {
+  min-height: var(--target);
+  margin-inline-start: 0;
+  padding-inline: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
 .layout-switch {
   gap: var(--space-1);
   margin-bottom: var(--space-2);
@@ -577,6 +622,14 @@ body[data-simple-mode='true'] .control {
 .layout-switch .toggle {
   flex: 1;
   padding-inline: var(--space-2);
+  white-space: nowrap;
+}
+
+/* Na wąskim telefonie trzy przyciski mieszczą się tylko bez drugiej ikony. */
+@media (max-width: 479.98px) {
+  .layout-switch .toggle > .icon:nth-child(2) {
+    display: none;
+  }
 }
 
 .results__status {
@@ -621,7 +674,7 @@ body[data-simple-mode='true'] .control {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-5);
+  padding: var(--space-4);
   border: var(--border) solid var(--glass-edge);
   border-radius: var(--radius-card);
   background: var(--panel);
@@ -646,7 +699,7 @@ body[data-simple-mode='true'] .control {
 }
 
 .card__title {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   line-height: var(--leading-snug);
   text-wrap: pretty;
 }
@@ -815,9 +868,81 @@ body[data-simple-mode='true'] .control {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-5);
-  padding-top: var(--space-4);
+  gap: var(--space-2);
+}
+
+/* Zwarte fakty: ikona zamiast widocznej etykiety, wartości w zwykłym rozmiarze. */
+.facts--compact {
+  gap: var(--space-2) var(--space-4);
+}
+
+.facts--compact .fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.facts--compact .fact__label {
+  flex: none;
+  min-height: 1lh;
+}
+
+.facts--compact .fact--main .fact__value > :first-child {
+  font-size: var(--text-base);
+}
+
+@container (min-width: 32rem) {
+  .facts--compact .fact {
+    grid-column: span 3;
+  }
+}
+
+/* Komunikat po zapisie. Pusty region zostaje dla czytnika, ale nie zajmuje miejsca. */
+.save-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.save-note:has(> .save-note__text:empty) {
+  position: absolute;
+}
+
+.save-note .button--plain {
+  min-height: var(--target);
+  margin-inline-start: 0;
+}
+
+/* „Szczegóły” z lewej, „Źródło” z prawej w tym samym wierszu; szczegóły rozwijają się pod nimi. */
+.card__foot {
+  position: relative;
+  padding-top: var(--space-2);
   border-top: var(--border) solid var(--line);
+}
+
+.card__more .details__summary {
+  width: fit-content;
+  font-size: var(--text-sm);
+}
+
+.card__more-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-3) var(--space-1);
+}
+
+.card__foot > .link--source {
+  position: absolute;
+  top: var(--space-2);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target);
+  font-size: var(--text-sm);
 }
 
 /* --- Kalendarz --- */
@@ -987,19 +1112,6 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
 
 /* --- Mapa --- */
 
-.map-panel__help {
-  max-width: none;
-  padding: var(--space-2) var(--space-4);
-  color: var(--ink-2);
-  font-size: var(--text-sm);
-}
-
-@media not ((hover: hover) and (pointer: fine)) {
-  .map-panel__help {
-    display: none;
-  }
-}
-
 .map-panel__notice {
   max-width: none;
   padding: var(--space-3) var(--space-4);
@@ -1073,14 +1185,53 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
   margin-inline-start: 0;
 }
 
+/* Mała ikonka „i”; podpis OSM rozwija się obok niej. Cel dotyku ma pełne --target. */
 .map-attribution {
-  padding-inline: var(--space-2);
-  background: var(--surface);
-  font-size: var(--text-sm);
+  position: relative;
 }
 
 .leaflet-container .leaflet-control-container .leaflet-bottom .map-attribution {
-  margin: 0;
+  margin: 0 var(--space-1) var(--space-1) 0;
+}
+
+.map-attribution__toggle {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  border-radius: var(--radius-full);
+  color: var(--ink-2);
+  list-style: none;
+  cursor: pointer;
+}
+
+.map-attribution__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.map-attribution__toggle .icon {
+  box-sizing: content-box;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.map-attribution[open] .map-attribution__toggle .icon {
+  color: var(--ink);
+}
+
+.map-attribution__text {
+  position: absolute;
+  right: calc(100% + var(--space-1));
+  bottom: 50%;
+  transform: translateY(50%);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-size: var(--text-sm);
+  white-space: nowrap;
 }
 
 .marker {
@@ -1231,6 +1382,157 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
 
 .popup__title {
   font-weight: var(--weight-semibold);
+}
+
+/* --- Rozmowa z asystentem na Głównej --- */
+
+.assistant {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+
+.assistant__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.assistant__title {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.assistant__status {
+  color: var(--ink-2);
+}
+
+/* Napisy: najnowsze na dole, starsze można przewinąć. */
+.assistant__log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: calc(var(--map-min) / 2);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.assistant__log:empty {
+  display: none;
+}
+
+.assistant__line {
+  max-width: 90%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
+
+.assistant__line--user {
+  align-self: flex-end;
+  background: var(--surface);
+  border: var(--border) solid var(--line);
+}
+
+.assistant__who {
+  font-weight: var(--weight-semibold);
+}
+
+.assistant__proposals:empty {
+  display: none;
+}
+
+.assistant__proposals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.assistant__subtitle {
+  font-size: var(--text-md);
+}
+
+.proposals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.proposal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.proposal__title {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  text-align: start;
+  cursor: pointer;
+}
+
+.proposal__meta {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.proposal__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.proposal__question {
+  margin-inline-end: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
+.assistant__controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.assistant__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.assistant__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.assistant__row > .control {
+  flex: 1 1 var(--select-min);
 }
 
 /* --- Wymuszone kolory systemowe --- */

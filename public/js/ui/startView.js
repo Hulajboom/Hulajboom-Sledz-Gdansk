@@ -3,6 +3,7 @@ import { runShortcut, search } from '../actions.js';
 import { searchFromProfile } from '../flow.js';
 import { getLanguage, t } from '../i18n.js';
 import { MAX_TEXT_LENGTH, SHORTCUTS } from '../query.js';
+import { navigate } from '../router.js';
 import { state, subscribe, updateForm } from '../state.js';
 import { dayPicker } from './dayPicker.js';
 import { announce, bind, button, h } from './dom.js';
@@ -20,6 +21,10 @@ const SHORTCUT_LABELS = {
   people: () => t('shortcuts.people'),
 };
 
+/**
+ * Pole pytania. Nagłówek ekranu jest jednocześnie etykietą pola, więc nad polem nie ma
+ * drugiego napisu. Podpowiedzi czyta tylko czytnik ekranu (`aria-describedby`).
+ */
 function questionField() {
   const counter = h('p', { class: 'hint tabular', hidden: true });
   const input = h('textarea', {
@@ -52,12 +57,12 @@ function questionField() {
 
   return h(
     'div',
-    { class: 'field' },
-    h('label', { class: 'legend', for: 'question', text: () => t('start.textLabel') }),
+    { class: 'field field--question' },
+    h('h2', { class: 'title title--start', tabindex: '-1' }, h('label', { for: 'question', text: () => t('start.title') })),
     input,
     counter,
-    h('p', { id: 'question-help', class: 'hint', text: () => t('start.textHelp') }),
-    h('p', { id: 'question-keys', class: 'hint hint--keyboard', text: () => t('start.keys') }),
+    h('p', { id: 'question-help', class: 'visually-hidden', text: () => t('start.textHelp') }),
+    h('p', { id: 'question-keys', class: 'visually-hidden', text: () => t('start.keys') }),
   );
 }
 
@@ -113,29 +118,26 @@ function dayNotice() {
   return region;
 }
 
-/** Ekran startowy. @returns {HTMLElement} */
+/**
+ * Ekran startowy: kreator profilu przy pierwszym uruchomieniu, a potem formularz pytania.
+ * Osoba z zapisanym profilem trafia od razu na propozycje (`app.js` i koniec kreatora), a
+ * formularz otwiera „Zmień pytanie” na wynikach.
+ *
+ * @returns {HTMLElement}
+ */
 export function createStartView() {
   const submit = submitButton();
-  let editing = false;
-  const greeting = h('p', { class: 'home-greeting' });
-  const home = h('div', { class: 'stack home-start', hidden: true },
-    h('h2', { class: 'title title--start', tabindex: '-1', text: () => t('home.title') }),
-    greeting,
-    h('p', { class: 'hint', text: () => t('home.profileHelp') }),
-    h('div', { class: 'button-row' },
-      button({ label: () => t('home.show'), variant: 'primary', on: { click: searchFromProfile } }),
-      button({ label: () => t('home.edit'), on: { click: () => {
-        editing = true;
-        if (!state.form.start && state.profile.start) updateForm({ start: state.profile.start });
-        render();
-        document.getElementById('question')?.focus();
-      } } })),
-  );
+  const back = button({
+    label: () => t('home.back'),
+    icon: 'back',
+    variant: 'plain',
+    on: { click: () => { if (state.search) navigate('results', { id: state.search.id }); } },
+  });
 
   const form = h(
     'form',
     {
-      class: 'form',
+      class: 'form form--start',
       novalidate: true,
       on: {
         submit: (event) => {
@@ -151,44 +153,30 @@ export function createStartView() {
     h(
       'div',
       { class: 'shortcuts', role: 'group', 'aria-labelledby': 'shortcuts-label' },
-      h('p', { id: 'shortcuts-label', class: 'legend', text: () => t('shortcuts.label') }),
+      h('p', { id: 'shortcuts-label', class: 'visually-hidden', text: () => t('shortcuts.label') }),
       h('div', { class: 'button-row' }, Object.keys(SHORTCUTS).map((id) => button({
         label: SHORTCUT_LABELS[id],
         icon: id,
         on: { click: () => runShortcut(id) },
       }))),
     ),
-    h('div', { class: 'button-row' }, button({
-      label: () => t('home.back'),
-      on: { click: () => { editing = false; render(); } },
-    })),
+    h('div', { class: 'button-row' }, back),
   );
-  const details = h('div', { class: 'stack', hidden: true },
-    h('h2', { class: 'title title--start', tabindex: '-1', text: () => t('start.title') }),
-    h('p', { class: 'hint', text: () => t('home.profileHelp') }),
-    form,
-  );
-  const root = h('section', { class: 'view view--form' },
-    dayNotice(),
-    createProfileSetup(() => {
-      editing = false;
-      render();
-      searchFromProfile();
-    }),
-    home,
-    details,
-  );
+  const setup = createProfileSetup(() => searchFromProfile());
+  const root = h('section', { class: 'view view--form' }, dayNotice(), form, setup);
 
   function render() {
     const isSetup = !state.profile.setupComplete;
-    const name = state.profile.preferredName;
-    bind(greeting, 'text', () => (name ? t('home.greeting', { name }) : t('home.genericGreeting')));
-    const setup = root.querySelector('.setup');
     setup.hidden = !isSetup;
-    home.hidden = isSetup || editing;
-    details.hidden = isSetup || !editing;
+    form.hidden = isSetup;
+    back.hidden = !state.search;
+    // Pusty start i tak uzupełnia profil (`applyProfile`), więc pokazujemy go od razu w formularzu.
+    if (!isSetup && !state.form.start && state.profile.start) updateForm({ start: state.profile.start });
+    // `app.js` przenosi fokus na pierwszy nagłówek widoku, więc widoczna część idzie pierwsza.
+    const shown = isSetup ? setup : form;
+    if (root.children[1] !== shown) root.insertBefore(shown, root.children[1]);
   }
-  subscribe(['profile'], render);
+  subscribe(['profile', 'search'], render);
   render();
   return root;
 }

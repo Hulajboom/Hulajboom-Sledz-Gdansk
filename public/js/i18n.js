@@ -29,9 +29,8 @@ export const messages = {
     'osm.attribution': '© OpenStreetMap contributors',
     'weather.attribution': 'Data from MET Norway',
 
-    'start.title': 'Masz wolny czas? Co dziś robimy?',
-    'start.textLabel': 'Napisz, czego szukasz',
-    'start.placeholder': 'Mieszkam na Zaspie, mam wolne od 12 do 20, chcę wydać maksymalnie 50 zł, lubię muzykę i chcę się trochę poruszyć.',
+    'start.title': 'Co chcesz dziś zrobić?',
+    'start.placeholder': 'np. koncert we Wrzeszczu po 18, do 30 zł',
     'start.textHelp': 'Możesz podać dzielnicę, godziny, budżet i zainteresowania. Dzień i miejsce z opisu są ważniejsze niż wybrane niżej.',
     'start.keys': 'Ctrl+Enter wysyła pytanie (na Macu Cmd+Enter).',
     'start.charsLeft': {
@@ -42,12 +41,6 @@ export const messages = {
     },
     'start.submit': 'Pokaż propozycje',
     'start.busy': 'Szukamy…',
-    'home.title': 'Propozycje dla Ciebie',
-    'home.greeting': 'Cześć, {name}.',
-    'home.genericGreeting': 'Cześć.',
-    'home.profileHelp': 'Szukamy wydarzeń na dziś według Twoich zainteresowań i wybranej dzielnicy. Możesz zmienić kryteria w każdej chwili.',
-    'home.show': 'Pokaż dopasowane propozycje',
-    'home.edit': 'Zmień kryteria wyszukiwania',
     'home.back': 'Wróć do propozycji',
     'setup.firstMessage': 'Cześć. Skonfigurujmy Twój profil. Jak mam się do Ciebie zwracać?',
     'setup.title': 'Poznajmy się',
@@ -149,11 +142,6 @@ export const messages = {
     'summary.budget': 'Budżet:',
     'summary.maxPrice': 'do {amount}',
     'summary.freeOnly': 'tylko bezpłatne',
-    'summary.interests': 'Zainteresowania:',
-    'summary.needs': 'Potrzeby:',
-    'summary.indoorOnly': 'pod dachem',
-    'summary.stepFree': 'bez schodów',
-    'summary.slow': 'wolniejsze tempo',
 
     'notice.notUnderstood': 'Nie zrozumieliśmy:',
     'notice.unclear': 'Sprawdź, czy wyniki uwzględniają:',
@@ -205,6 +193,7 @@ export const messages = {
     'fact.yes': 'tak',
     'fact.no': 'nie',
     'fact.noData': 'brak danych',
+    'fact.description': 'Opis',
 
     'when.startsAt': '{day}, początek {time}',
     'when.fromTo': 'od: {from}, do: {to}',
@@ -239,7 +228,7 @@ export const messages = {
     'audience.parents': 'rodzice',
     'audience.families': 'rodziny',
 
-    'card.details': 'Opis',
+    'card.details': 'Szczegóły',
     'card.source': 'Źródło',
     'card.alsoIn': 'Także w:',
     'card.showOnMap': 'Pokaż na mapie',
@@ -249,6 +238,7 @@ export const messages = {
 
     'map.label': 'Mapa propozycji',
     'map.canvas': 'Mapa. Strzałki przesuwają widok, a plus i minus zmieniają powiększenie.',
+    'map.attribution': 'Źródło danych mapy',
     'map.help': 'Enter lub spacja wybiera znacznik. Esc zamyka okienko, a z karty wraca do znacznika.',
     'map.skip': 'Pomiń mapę',
     'map.jump': 'Przejdź do mapy',
@@ -406,6 +396,10 @@ export const messages = {
 
     // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
     'results.askAi': 'Zapytaj AI',
+    'results.assistant.proposals': 'Propozycje asystenta',
+    'results.assistant.like': 'Podoba Ci się?',
+    'results.assistant.yes': 'Tak',
+    'results.assistant.no': 'Nie',
     'saving.add': 'Dodaj do kalendarza',
     'saving.inCalendar': 'W kalendarzu',
     'saving.saved': 'Zapisano w kalendarzu w tej przeglądarce.',
@@ -416,7 +410,7 @@ export const messages = {
     'saving.open': 'Otwórz kalendarz',
     'saving.close': 'Zamknij',
 
-    'plan.tab': 'Plan dnia', 'plan.title': 'Plan dnia', 'plan.date': 'Data planu', 'plan.mapNote': 'Schemat, nie dokładna trasa', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
+    'plan.title': 'Plan dnia', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
     'plan.changes': 'Opis zmian', 'plan.warnings': 'Ostrzeżenia planu', 'plan.weatherSummary': 'Prognoza obejmuje {count} godzin.',
     'plan.totalWithUnknown': 'Razem: {amount} + {count} pozycji bez podanej ceny', 'plan.emptyHint': 'Zmień kryteria i spróbuj ponownie.',
     'plan.noCoordinates': 'W pokazanych propozycjach brakuje współrzędnych. Bez nich planer nie może ułożyć trasy.',
@@ -465,9 +459,8 @@ export const messages = {
     'osm.attribution': '© OpenStreetMap contributors',
     'weather.attribution': 'Data from MET Norway',
 
-    'start.title': 'Маєте вільний час? Чим займемося сьогодні?',
-    'start.textLabel': 'Напишіть, що ви шукаєте',
-    'start.placeholder': 'Живу на Заспі, маю вільний час з 12 до 20, хочу витратити максимум 50 злотих, люблю музику і хочу порухатися.',
+    'start.title': 'Що хочете зробити сьогодні?',
+    'start.placeholder': 'Концерт у Вжещі після 18, до 30 злотих',
     'start.textHelp': 'Можна вказати район, години, бюджет та інтереси. День і місце з опису важливіші за вибрані нижче.',
     'start.keys': 'Ctrl+Enter надсилає запит (на Mac — Cmd+Enter).',
     'start.charsLeft': {
@@ -478,12 +471,6 @@ export const messages = {
     },
     'start.submit': 'Показати пропозиції',
     'start.busy': 'Шукаємо…',
-    'home.title': 'Пропозиції для вас',
-    'home.greeting': 'Вітаю, {name}.',
-    'home.genericGreeting': 'Вітаю.',
-    'home.profileHelp': 'Шукаємо події на сьогодні за вашими інтересами та районом. Ви можете змінити критерії будь-коли.',
-    'home.show': 'Показати пропозиції для мене',
-    'home.edit': 'Змінити критерії пошуку',
     'home.back': 'Повернутися до пропозицій',
     'setup.firstMessage': 'Вітаю. Налаштуймо ваш профіль. Як до вас звертатися?',
     'setup.title': 'Познайоммося',
@@ -585,11 +572,6 @@ export const messages = {
     'summary.budget': 'Бюджет:',
     'summary.maxPrice': 'до {amount}',
     'summary.freeOnly': 'лише безкоштовні',
-    'summary.interests': 'Інтереси:',
-    'summary.needs': 'Потреби:',
-    'summary.indoorOnly': 'у приміщенні',
-    'summary.stepFree': 'без сходів',
-    'summary.slow': 'повільніший темп',
 
     'notice.notUnderstood': 'Ми не зрозуміли:',
     'notice.unclear': 'Перевірте, чи враховано в результатах:',
@@ -641,6 +623,7 @@ export const messages = {
     'fact.yes': 'так',
     'fact.no': 'ні',
     'fact.noData': 'немає даних',
+    'fact.description': 'Опис',
 
     'when.startsAt': '{day}, початок о {time}',
     'when.fromTo': 'від: {from}, до: {to}',
@@ -675,7 +658,7 @@ export const messages = {
     'audience.parents': 'батьки',
     'audience.families': 'родини',
 
-    'card.details': 'Опис',
+    'card.details': 'Деталі',
     'card.source': 'Джерело',
     'card.alsoIn': 'Також у:',
     'card.showOnMap': 'Показати на мапі',
@@ -685,6 +668,7 @@ export const messages = {
 
     'map.label': 'Мапа пропозицій',
     'map.canvas': 'Мапа. Стрілки пересувають її, а плюс і мінус змінюють масштаб.',
+    'map.attribution': 'Джерело даних карти',
     'map.help': 'Enter або пробіл вибирає позначку. Esc закриває віконце, а з картки повертає до позначки.',
     'map.skip': 'Пропустити мапу',
     'map.jump': 'Перейти до мапи',
@@ -842,6 +826,10 @@ export const messages = {
 
     // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
     'results.askAi': 'Запитати ШІ',
+    'results.assistant.proposals': 'Пропозиції асистента',
+    'results.assistant.like': 'Вам подобається?',
+    'results.assistant.yes': 'Так',
+    'results.assistant.no': 'Ні',
     'saving.add': 'Додати до календаря',
     'saving.inCalendar': 'У календарі',
     'saving.saved': 'Збережено в календарі в цьому браузері.',
@@ -852,7 +840,7 @@ export const messages = {
     'saving.open': 'Відкрити календар',
     'saving.close': 'Закрити',
 
-    'plan.tab': 'План дня', 'plan.title': 'План дня', 'plan.date': 'Дата плану', 'plan.mapNote': 'Схема, не точний маршрут', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
+    'plan.title': 'План дня', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
     'plan.changes': 'Опис змін', 'plan.warnings': 'Застереження плану', 'plan.weatherSummary': 'Прогноз охоплює {count} годин.',
     'plan.totalWithUnknown': 'Разом: {amount} + позицій без зазначеної ціни: {count}', 'plan.emptyHint': 'Змініть умови та спробуйте ще раз.',
     'plan.noCoordinates': 'У показаних пропозиціях немає координат. Без них планувальник не може скласти маршрут.',
@@ -901,9 +889,8 @@ export const messages = {
     'osm.attribution': '© OpenStreetMap contributors',
     'weather.attribution': 'Data from MET Norway',
 
-    'start.title': 'Got some free time? What shall we do today?',
-    'start.textLabel': 'Tell us what you’re looking for',
-    'start.placeholder': 'I live in Zaspa, I’m free from 12 to 20, I want to spend up to 50 zł, I like music and I’d like some exercise.',
+    'start.title': 'What would you like to do today?',
+    'start.placeholder': 'e.g. a concert in Wrzeszcz after 6 pm, up to 30 zł',
     'start.textHelp': 'You can mention a district, times, a budget and interests. A day or place in your text takes priority over the ones chosen below.',
     'start.keys': 'Press Ctrl+Enter to search (Cmd+Enter on a Mac).',
     'start.charsLeft': {
@@ -912,12 +899,6 @@ export const messages = {
     },
     'start.submit': 'Show suggestions',
     'start.busy': 'Searching…',
-    'home.title': 'Suggestions for you',
-    'home.greeting': 'Hello, {name}.',
-    'home.genericGreeting': 'Hello.',
-    'home.profileHelp': 'We’ll find events for today based on your interests and chosen district. You can change your criteria at any time.',
-    'home.show': 'Show suggestions for me',
-    'home.edit': 'Change search criteria',
     'home.back': 'Back to suggestions',
     'setup.firstMessage': 'Hi. Let’s set up your profile. What should I call you?',
     'setup.title': 'Let’s get to know you',
@@ -1017,11 +998,6 @@ export const messages = {
     'summary.budget': 'Budget:',
     'summary.maxPrice': 'up to {amount}',
     'summary.freeOnly': 'free only',
-    'summary.interests': 'Interests:',
-    'summary.needs': 'Needs:',
-    'summary.indoorOnly': 'indoors',
-    'summary.stepFree': 'step-free',
-    'summary.slow': 'slower pace',
 
     'notice.notUnderstood': 'We didn’t understand:',
     'notice.unclear': 'Check whether the results take this into account:',
@@ -1071,6 +1047,7 @@ export const messages = {
     'fact.yes': 'yes',
     'fact.no': 'no',
     'fact.noData': 'no data',
+    'fact.description': 'Description',
 
     'when.startsAt': '{day}, starts at {time}',
     'when.fromTo': 'from: {from}, until: {to}',
@@ -1105,7 +1082,7 @@ export const messages = {
     'audience.parents': 'parents',
     'audience.families': 'families',
 
-    'card.details': 'Description',
+    'card.details': 'Details',
     'card.source': 'Source',
     'card.alsoIn': 'Also in:',
     'card.showOnMap': 'Show on map',
@@ -1115,6 +1092,7 @@ export const messages = {
 
     'map.label': 'Map of suggestions',
     'map.canvas': 'Map. Use the arrow keys to move it, and plus and minus to zoom.',
+    'map.attribution': 'Map data source',
     'map.help': 'Enter or Space selects a marker. Esc closes a pop-up, or returns from a card to its marker.',
     'map.skip': 'Skip the map',
     'map.jump': 'Go to the map',
@@ -1268,6 +1246,10 @@ export const messages = {
 
     // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
     'results.askAi': 'Ask AI',
+    'results.assistant.proposals': 'Assistant suggestions',
+    'results.assistant.like': 'Do you like it?',
+    'results.assistant.yes': 'Yes',
+    'results.assistant.no': 'No',
     'saving.add': 'Add to calendar',
     'saving.inCalendar': 'In calendar',
     'saving.saved': 'Saved to the calendar in this browser.',
@@ -1278,7 +1260,7 @@ export const messages = {
     'saving.open': 'Open calendar',
     'saving.close': 'Close',
 
-    'plan.tab': 'Day plan', 'plan.title': 'Day plan', 'plan.date': 'Plan date', 'plan.mapNote': 'Schematic, not an exact route', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
+    'plan.title': 'Day plan', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
     'plan.changes': 'Changes', 'plan.warnings': 'Plan warnings', 'plan.weatherSummary': 'The forecast covers {count} hours.',
     'plan.totalWithUnknown': 'Total: {amount} + {count} items without a listed price', 'plan.emptyHint': 'Change the criteria and try again.',
     'plan.noCoordinates': 'The shown suggestions have no coordinates. Without them, the planner cannot create a route.',
