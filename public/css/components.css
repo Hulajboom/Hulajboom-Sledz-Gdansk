@@ -976,6 +976,23 @@ body[data-simple-mode='true'] .control {
 
 /* --- Kalendarz --- */
 
+.calendar-page .calendar-view-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-block: var(--space-3);
+}
+
+.calendar-page .calendar-view-switch .toggle {
+  min-height: var(--target);
+  padding-inline: var(--space-3);
+}
+
+.calendar-page .calendar-view-switch .toggle:focus-visible {
+  outline: var(--focus-width) solid var(--sea);
+  outline-offset: var(--focus-gap);
+}
+
 .calendar-page .calendar-week {
   display: grid;
   grid-template-columns: var(--target) 1fr var(--target);
@@ -1065,7 +1082,7 @@ body[data-simple-mode='true'] .control {
   border-bottom: var(--border) solid var(--control-line);
 }
 
-.calendar-page .saved-event__title { grid-column: 1; font-size: var(--text-md); font-weight: var(--weight-bold); line-height: var(--leading-snug); }
+.calendar-page .saved-event__title { grid-column: 1; margin: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); line-height: var(--leading-snug); }
 .calendar-page .saved-event__when { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .calendar-page .saved-event__past { color: var(--ink-2); font-size: var(--text-marker); }
 .calendar-page .calendar-event__place { grid-column: 1; font-size: var(--text-sm); }
@@ -1098,6 +1115,8 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
 }
 
 @media (max-width: 36rem) {
+  .calendar-page .calendar-view-switch { width: 100%; }
+  .calendar-page .calendar-view-switch .toggle { flex: 1; padding-inline: var(--space-2); white-space: normal; }
   .calendar-page .calendar-week { gap: var(--space-1); }
   .calendar-page .calendar-week__days { display: flex; gap: var(--space-1); overflow-x: auto; padding: var(--space-1); scroll-snap-type: x mandatory; }
   .calendar-page .calendar-day { min-width: var(--target); min-height: var(--target); flex: 0 0 var(--target); padding-inline: 0; scroll-snap-align: center; }

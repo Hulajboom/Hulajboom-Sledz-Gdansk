@@ -376,6 +376,7 @@ export const messages = {
 
     // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
     'calendar.title': 'Kalendarz',
+    'calendar.view': 'Widok kalendarza',
     'calendar.empty': 'Nie masz jeszcze zapisanych wydarzeń. Dodasz je przyciskiem na karcie wydarzenia.',
     'calendar.past': 'Termin minął',
     'calendar.sourceLink': 'Otwórz stronę wydarzenia',
@@ -427,7 +428,7 @@ export const messages = {
     'saving.open': 'Otwórz kalendarz',
     'saving.close': 'Zamknij',
 
-    'plan.title': 'Plan dnia', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
+    'plan.title': 'Plan dnia', 'plan.needsSearch': 'Aby ułożyć plan dnia, najpierw wyszukaj propozycje na stronie głównej.', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
     'plan.changes': 'Opis zmian', 'plan.warnings': 'Ostrzeżenia planu', 'plan.weatherSummary': 'Prognoza obejmuje {count} godzin.',
     'plan.totalWithUnknown': 'Razem: {amount} + {count} pozycji bez podanej ceny', 'plan.emptyHint': 'Zmień kryteria i spróbuj ponownie.',
     'plan.noCoordinates': 'W pokazanych propozycjach brakuje współrzędnych. Bez nich planer nie może ułożyć trasy.',
@@ -823,6 +824,7 @@ export const messages = {
 
     // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
     'calendar.title': 'Календар',
+    'calendar.view': 'Вигляд календаря',
     'calendar.empty': 'У вас ще немає збережених подій. Додайте їх кнопкою на картці події.',
     'calendar.past': 'Дата минула',
     'calendar.sourceLink': 'Відкрити сторінку події',
@@ -874,7 +876,7 @@ export const messages = {
     'saving.open': 'Відкрити календар',
     'saving.close': 'Закрити',
 
-    'plan.title': 'План дня', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
+    'plan.title': 'План дня', 'plan.needsSearch': 'Щоб скласти план дня, спочатку знайдіть пропозиції на головній сторінці.', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
     'plan.changes': 'Опис змін', 'plan.warnings': 'Застереження плану', 'plan.weatherSummary': 'Прогноз охоплює {count} годин.',
     'plan.totalWithUnknown': 'Разом: {amount} + позицій без зазначеної ціни: {count}', 'plan.emptyHint': 'Змініть умови та спробуйте ще раз.',
     'plan.noCoordinates': 'У показаних пропозиціях немає координат. Без них планувальник не може скласти маршрут.',
@@ -1260,6 +1262,7 @@ export const messages = {
 
     // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
     'calendar.title': 'Calendar',
+    'calendar.view': 'Calendar view',
     'calendar.empty': 'You have no saved events yet. Add them with the button on an event card.',
     'calendar.past': 'This date has passed',
     'calendar.sourceLink': 'Open event page',
@@ -1311,7 +1314,7 @@ export const messages = {
     'saving.open': 'Open calendar',
     'saving.close': 'Close',
 
-    'plan.title': 'Day plan', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
+    'plan.title': 'Day plan', 'plan.needsSearch': 'Search for suggestions on the home page first to build a day plan.', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
     'plan.changes': 'Changes', 'plan.warnings': 'Plan warnings', 'plan.weatherSummary': 'The forecast covers {count} hours.',
     'plan.totalWithUnknown': 'Total: {amount} + {count} items without a listed price', 'plan.emptyHint': 'Change the criteria and try again.',
     'plan.noCoordinates': 'The shown suggestions have no coordinates. Without them, the planner cannot create a route.',

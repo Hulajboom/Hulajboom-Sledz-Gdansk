@@ -105,7 +105,8 @@ function hourText(hour) {
   return t('plan.forecastHour', { time, temperature, probability });
 }
 
-export function createPlanView() {
+/** @param {{ navigate?: boolean }} [options] */
+export function createPlanView({ navigate = true } = {}) {
   let previous = null;
   let previousSearchId = state.search?.id ?? null;
   let changeVersion = 0;
@@ -141,7 +142,7 @@ export function createPlanView() {
     const hadFocus = element.contains(document.activeElement);
     retryAction = { command, itemId };
     try {
-      const result = await modifyPlan({ command, itemId });
+      const result = await modifyPlan({ command, itemId, navigate });
       if (version !== changeVersion || result === null) return;
       previous = before;
       retryAction = null;
@@ -197,11 +198,14 @@ export function createPlanView() {
     for (const control of controls.querySelectorAll('button')) control.disabled = plan.status === 'loading';
     undo.disabled = plan.status === 'loading';
 
-    if (!state.search || state.results.status !== 'ready') { content.replaceChildren(); return; }
+    if (!state.search || state.results.status !== 'ready' || state.results.items.length === 0) {
+      content.replaceChildren(h('p', { text: () => t('plan.needsSearch') }));
+      return;
+    }
     if (plan.status === 'idle') {
       content.replaceChildren(
         h('p', { text: () => t('plan.empty') }),
-        button({ label: () => t('plan.build'), on: { click: () => buildPlan().catch(() => {}) } }),
+        button({ label: () => t('plan.build'), on: { click: () => buildPlan({ navigate }).catch(() => {}) } }),
       );
       return;
     }
@@ -211,7 +215,7 @@ export function createPlanView() {
         h('p', { role: 'alert', text: () => t('plan.error') }),
         button({ label: () => t('plan.retry'), on: { click: () => (retryAction
           ? change(retryAction.command, retryAction.itemId)
-          : buildPlan().catch(() => {})) } }),
+          : buildPlan({ navigate }).catch(() => {})) } }),
       );
       return;
     }
