@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { pointsFirst, shortDescription } from '../public/js/facts.js';
+import { pointsFirst } from '../public/js/facts.js';
 import { installFakeDom } from './fakeDom.js';
 import { makeActivity } from './helpers.js';
 
@@ -33,30 +33,6 @@ const CONTEXT = {
 
 const keydown = (key) => Object.assign(new Event('keydown'), { key });
 
-// --- Krótki opis ---
-
-test('krótki opis: pierwsze zdanie ze źródła, ucięte na granicy słowa', () => {
-  assert.equal(shortDescription(null), null);
-  assert.equal(shortDescription(undefined), null);
-  assert.equal(shortDescription('   \n  '), null);
-  assert.equal(shortDescription('Warsztaty dla dzieci. Zapisy w kasie.'), 'Warsztaty dla dzieci.');
-  // Kropka przed cyfrą to skrót, a nie koniec zdania.
-  assert.equal(shortDescription('Start ok. 18:00 w sali A. Wstęp wolny.'), 'Start ok. 18:00 w sali A.');
-  assert.equal(shortDescription('Koncert\n\n  w   kościele'), 'Koncert w kościele');
-
-  const long = `${'słowo '.repeat(40)}koniec`;
-  const cut = shortDescription(long, 50);
-  assert.ok(cut.length <= 50, cut);
-  assert.ok(cut.endsWith('…'));
-  assert.ok(long.startsWith(cut.slice(0, -1)), 'to zawsze początek tekstu ze źródła');
-  assert.doesNotMatch(cut, /\s…$/, 'bez spacji przed wielokropkiem');
-  assert.doesNotMatch(shortDescription('Raz, dwa, trzy, cztery, pięć, sześć', 17), /,…$/);
-});
-
-test('krótki opis: HTML ze źródła zostaje zwykłym tekstem', () => {
-  assert.equal(shortDescription('<b>Gratka</b> dla fanów <script>x</script>'), '<b>Gratka</b> dla fanów <script>x</script>');
-});
-
 // --- Fakty ---
 
 test('kafelek: brakujące pola to „brak danych”, a nieznana cena nie jest darmowa', () => {
@@ -74,15 +50,17 @@ test('kafelek: brakujące pola to „brak danych”, a nieznana cena nie jest da
   assert.doesNotMatch(paid.text, /bezpł/);
 });
 
-test('kafelek: miejsce ze źródła, a dojazd tylko jako „ok. X min” i tylko ze startem', () => {
+test('kafelek: tylko nazwa miejsca, a dojazd tylko jako „ok. X min” i tylko ze startem', () => {
   const activity = makeActivity({ venueName: 'Sala A', address: 'ul. Testowa 1', walkMin: 12, distanceKm: 0.9 });
   const without = ui.tileFacts(activity, CONTEXT, 'pl');
-  assert.equal(without.find(({ name }) => name === 'where').text, 'Sala A, ul. Testowa 1');
+  assert.equal(without.find(({ name }) => name === 'where').text, 'Sala A');
   assert.equal(without.find(({ name }) => name === 'where').isSource, true);
   assert.equal(without.some(({ name }) => name === 'distance'), false);
+  // Bez nazwy miejsca zostaje adres.
+  assert.equal(ui.tileFacts(makeActivity({ address: 'ul. Testowa 1' }), CONTEXT, 'pl')[1].text, 'ul. Testowa 1');
 
   const withStart = ui.tileFacts(activity, { ...CONTEXT, hasStart: true }, 'pl');
-  assert.match(withStart.find(({ name }) => name === 'distance').text, /ok\. 12 min/);
+  assert.equal(withStart.find(({ name }) => name === 'distance').text, 'ok. 12 min pieszo');
 });
 
 // --- Kolejność w panelu ---
@@ -107,7 +85,7 @@ function createTile(events) {
   });
 }
 
-test('kafelek: otwarcie przenosi fokus na nagłówek, a Esc zamyka i oddaje fokus znacznikowi', () => {
+test('kafelek: mało tekstu, fokus na nagłówku, „Szczegóły” otwiera listę, a Esc zamyka', () => {
   const events = [];
   const tile = createTile(events);
   globalThis.document.body.append(tile.element);
@@ -116,8 +94,9 @@ test('kafelek: otwarcie przenosi fokus na nagłówek, a Esc zamyka i oddaje foku
   const item = makeActivity({
     id: 'jeden',
     title: 'Koncert kolęd | cykl zimowy',
-    description: '<b>Wieczór</b> kolęd w sali. Bilety w kasie.',
+    description: 'Wieczór kolęd w sali. Bilety w kasie.',
     venueName: 'Sala A',
+    address: 'ul. Testowa 1',
     lat: 54.35,
     lon: 18.65,
   });
@@ -129,21 +108,24 @@ test('kafelek: otwarcie przenosi fokus na nagłówek, a Esc zamyka i oddaje foku
   const text = tile.element.textContent;
   assert.doesNotMatch(text, /null|undefined/);
   assert.match(text, /Koncert kolęd/);
-  // Opis jest tekstem: znacznik <b> nie tworzy elementu.
-  assert.equal(tile.element.querySelector('.map-tile__description').textContent, '<b>Wieczór</b> kolęd w sali.');
-  assert.equal(tile.element.querySelector('b'), null);
+  // Tylko najważniejsze: bez opisu, adresu i linku do źródła (są w szczegółach na liście).
+  assert.doesNotMatch(text, /Wieczór|ul\. Testowa/);
+  assert.equal(tile.element.querySelector('a'), null);
+  assert.equal(tile.element.querySelectorAll('li').length, 3);
   // Jedno miejsce, jedna pozycja: bez strzałek.
-  assert.equal(tile.element.querySelector('.map-tile__pager').hidden, true);
-  // Źródło i zapis do kalendarza.
-  assert.equal(tile.element.querySelector('a').getAttribute('href'), 'https://a.example/wydarzenie/1');
-  assert.ok(tile.element.querySelectorAll('button').some((button) => button.textContent.includes('Dodaj do kalendarza')));
+  assert.equal(tile.element.querySelector('.map-tile__pager'), null);
+
+  const buttons = tile.element.querySelectorAll('button');
+  assert.ok(buttons.some((button) => button.textContent.includes('Dodaj do kalendarza')));
+  buttons.find((button) => button.textContent.includes('Szczegóły')).click();
+  assert.deepEqual(events.at(-1), ['list', 'jeden']);
 
   tile.element.dispatchEvent(keydown('Escape'));
   assert.equal(tile.isOpen(), false);
   assert.deepEqual(events.at(-1), ['close', { returnFocus: true, id: 'jeden' }]);
 });
 
-test('kafelek: kilka pozycji w jednym miejscu ma strzałki, a brak opisu ukrywa jego linię', () => {
+test('kafelek: kilka pozycji w jednym miejscu ma strzałki przy „gdzie”', () => {
   const events = [];
   const tile = createTile(events);
   const first = makeActivity({ id: 'p1', title: 'Pierwsze', venueName: 'Dom Kultury', lat: 54.35, lon: 18.65 });
@@ -151,22 +133,17 @@ test('kafelek: kilka pozycji w jednym miejscu ma strzałki, a brak opisu ukrywa 
   tile.open([first, second], { id: 'p2', focus: false });
 
   assert.equal(tile.currentId(), 'p2');
-  assert.equal(tile.element.querySelector('.map-tile__pager').hidden, false);
+  const pager = tile.element.querySelector('.map-tile__pager');
+  assert.ok(pager, 'strzałki są widoczne');
   assert.equal(tile.element.querySelector('.map-tile__position').textContent, '2 z 2');
-  assert.equal(tile.element.querySelector('.map-tile__place').textContent, 'Dom Kultury');
-  assert.equal(tile.element.querySelector('.map-tile__description'), null);
+  assert.equal(tile.element.querySelectorAll('li').length, 3, 'tyle samo linii co przy jednej pozycji');
   assert.doesNotMatch(tile.element.textContent, /null|undefined/);
 
-  const [, next] = tile.element.querySelector('.map-tile__pager').querySelectorAll('button');
+  const [, next] = pager.querySelectorAll('button');
   next.click();
   assert.equal(tile.currentId(), 'p1');
   assert.equal(tile.element.querySelector('.map-tile__position').textContent, '1 z 2');
   assert.deepEqual(events.at(-1), ['change', 'p1']);
-
-  // „Pokaż na liście” to ostatni przycisk działań.
-  const actions = tile.element.querySelector('.map-tile__actions');
-  actions.lastElementChild.click();
-  assert.deepEqual(events.at(-1), ['list', 'p1']);
 
   // Zamknięcie bez oddawania fokusu (np. kliknięcie w pustą mapę).
   tile.close();

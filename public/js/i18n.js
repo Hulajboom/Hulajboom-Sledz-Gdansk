@@ -24,9 +24,9 @@ export const messages = {
     'app.skip': 'Przejdź do treści',
     'app.newTab': '(otwiera się w nowej karcie)',
     'footer.disclaimer': 'Projekt z hackathonu, to nie jest oficjalny serwis Miasta Gdańska',
-    'footer.map': 'Dane mapy:',
-    'footer.weather': 'Pogoda:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'stadia.attribution': '© Stadia Maps',
+    'openmaptiles.attribution': '© OpenMapTiles',
     'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Co chcesz dziś zrobić?',
@@ -239,7 +239,6 @@ export const messages = {
       many: '{count} propozycji tutaj',
       other: '{count} propozycji tutaj',
     },
-    'map.showInList': 'Pokaż na liście',
     'map.close': 'Zamknij',
     'map.searchBar': 'Czego szukasz?',
     'map.noPointCount': {
@@ -256,6 +255,7 @@ export const messages = {
     'tile.previous': 'Poprzednia propozycja w tym miejscu',
     'tile.next': 'Następna propozycja w tym miejscu',
     'tile.position': '{index} z {count}',
+    'tile.details': 'Szczegóły',
     'tile.opened': 'Szczegóły: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
@@ -436,11 +436,14 @@ export const messages = {
     'settings.cleared': 'Usunięto profil i kalendarz.',
     'settings.clearFailed': 'Nie udało się usunąć wszystkich danych. Sprawdź ustawienia przeglądarki.',
     'settings.sources': 'Źródła danych',
+    'settings.sourceEvents': 'Wydarzenia',
+    'settings.sourceMap': 'Mapa',
+    'settings.sourceWeather': 'Pogoda',
+    'settings.sourceAddresses': 'Adresy',
     'settings.sourcesLoading': 'Wczytujemy źródła…',
     'settings.sourcesError': 'Nie udało się wczytać źródeł.',
     'settings.updated': 'Ostatnie udane pobranie: {date}, {time}',
     'settings.never': 'Ostatnie udane pobranie: brak danych',
-    'settings.addresses': 'Współrzędne adresów:',
     'settings.prg': 'Państwowy Rejestr Granic (GUGiK)',
 
     // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
@@ -475,7 +478,7 @@ export const messages = {
     'plan.liveChange': 'Zmieniono plan: {message}',
     'plan.loading': 'Układamy plan…', 'plan.error': 'Nie udało się wczytać planu.', 'plan.retry': 'Spróbuj ponownie',
     'plan.source': 'Źródło', 'plan.replace': 'Odpada? Zamień', 'plan.walk': 'Pieszo', 'plan.transit': 'Komunikacją', 'plan.break': 'Przerwa', 'plan.route': 'Pokaż trasę',
-    'plan.print': 'Drukuj plan', 'plan.undo': 'Cofnij', 'plan.undone': 'Przywrócono poprzedni plan.', 'plan.changed': 'Plan został zmieniony.', 'plan.estimated': 'szacunek',
+    'plan.print': 'Drukuj plan', 'plan.undo': 'Cofnij', 'plan.undone': 'Przywrócono poprzedni plan.', 'plan.changed': 'Plan został zmieniony.', 'plan.estimated': 'szacunek', 'plan.until': 'do',
     'plan.rain': 'Możliwy deszcz od {time}.', 'plan.rainNoBackup': 'Możliwy deszcz od {time}.', 'plan.toggleB': 'Pokaż plan B', 'plan.planB': 'Wyświetlany jest wariant planu B.',
     'plan.action.closer': 'Coś bliżej', 'plan.action.noEvening': 'Bez wieczoru', 'plan.action.cheaper': 'Taniej', 'plan.action.indoors': 'Tylko pod dachem',
     'plan.value.noLimit': 'bez limitu', 'plan.value.singleDay': 'jeden dzień', 'plan.value.none': 'brak', 'plan.value.yes': 'tak', 'plan.value.no': 'nie', 'plan.value.distance': '{value} km', 'plan.value.minutes': '{value} min', 'plan.value.speed': '{value} km/h',
@@ -502,9 +505,9 @@ export const messages = {
     'app.skip': 'Перейти до вмісту',
     'app.newTab': '(відкриється в новій вкладці)',
     'footer.disclaimer': 'Проєкт, створений на гакатоні. Це не офіційний сервіс міста Гданськ',
-    'footer.map': 'Дані мапи:',
-    'footer.weather': 'Погода:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'stadia.attribution': '© Stadia Maps',
+    'openmaptiles.attribution': '© OpenMapTiles',
     'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Що хочете зробити сьогодні?',
@@ -717,7 +720,6 @@ export const messages = {
       many: '{count} пропозицій тут',
       other: '{count} пропозиції тут',
     },
-    'map.showInList': 'Показати у списку',
     'map.close': 'Закрити',
     'map.searchBar': 'Що шукаєте?',
     'map.noPointCount': {
@@ -734,6 +736,7 @@ export const messages = {
     'tile.previous': 'Попередня пропозиція в цьому місці',
     'tile.next': 'Наступна пропозиція в цьому місці',
     'tile.position': '{index} з {count}',
+    'tile.details': 'Докладніше',
     'tile.opened': 'Подробиці: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
@@ -914,11 +917,14 @@ export const messages = {
     'settings.cleared': 'Профіль і календар видалено.',
     'settings.clearFailed': 'Не вдалося видалити всі дані. Перевірте налаштування браузера.',
     'settings.sources': 'Джерела даних',
+    'settings.sourceEvents': 'Події',
+    'settings.sourceMap': 'Мапа',
+    'settings.sourceWeather': 'Погода',
+    'settings.sourceAddresses': 'Адреси',
     'settings.sourcesLoading': 'Завантажуємо джерела…',
     'settings.sourcesError': 'Не вдалося завантажити джерела.',
     'settings.updated': 'Останнє успішне завантаження: {date}, {time}',
     'settings.never': 'Останнє успішне завантаження: немає даних',
-    'settings.addresses': 'Координати адрес:',
     'settings.prg': 'Державний реєстр кордонів Польщі (GUGiK)',
 
     // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
@@ -953,7 +959,7 @@ export const messages = {
     'plan.liveChange': 'План змінено: {message}',
     'plan.loading': 'Складаємо план…', 'plan.error': 'Не вдалося завантажити план.', 'plan.retry': 'Спробувати ще раз',
     'plan.source': 'Джерело', 'plan.replace': 'Не підходить? Замінити', 'plan.walk': 'Пішки', 'plan.transit': 'Транспортом', 'plan.break': 'Перерва', 'plan.route': 'Показати маршрут',
-    'plan.print': 'Друкувати план', 'plan.undo': 'Скасувати', 'plan.undone': 'Попередній план відновлено.', 'plan.changed': 'План змінено.', 'plan.estimated': 'оцінка',
+    'plan.print': 'Друкувати план', 'plan.undo': 'Скасувати', 'plan.undone': 'Попередній план відновлено.', 'plan.changed': 'План змінено.', 'plan.estimated': 'оцінка', 'plan.until': 'до',
     'plan.rain': 'Можливий дощ із {time}.', 'plan.rainNoBackup': 'Можливий дощ із {time}.', 'plan.toggleB': 'Показати план Б', 'plan.planB': 'Показано запасний план.',
     'plan.action.closer': 'Щось ближче', 'plan.action.noEvening': 'Без вечора', 'plan.action.cheaper': 'Дешевше', 'plan.action.indoors': 'Лише в приміщенні',
     'plan.value.noLimit': 'без обмеження', 'plan.value.singleDay': 'один день', 'plan.value.none': 'немає', 'plan.value.yes': 'так', 'plan.value.no': 'ні', 'plan.value.distance': '{value} км', 'plan.value.minutes': '{value} хв', 'plan.value.speed': '{value} км/год',
@@ -980,9 +986,9 @@ export const messages = {
     'app.skip': 'Skip to content',
     'app.newTab': '(opens in a new tab)',
     'footer.disclaimer': 'A hackathon project. This is not an official City of Gdańsk service',
-    'footer.map': 'Map data:',
-    'footer.weather': 'Weather:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'stadia.attribution': '© Stadia Maps',
+    'openmaptiles.attribution': '© OpenMapTiles',
     'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'What would you like to do today?',
@@ -1185,7 +1191,6 @@ export const messages = {
       one: '{count} suggestion here',
       other: '{count} suggestions here',
     },
-    'map.showInList': 'Show in list',
     'map.close': 'Close',
     'map.searchBar': 'What are you looking for?',
     'map.noPointCount': {
@@ -1200,6 +1205,7 @@ export const messages = {
     'tile.previous': 'Previous suggestion here',
     'tile.next': 'Next suggestion here',
     'tile.position': '{index} of {count}',
+    'tile.details': 'Details',
     'tile.opened': 'Details: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
@@ -1380,11 +1386,14 @@ export const messages = {
     'settings.cleared': 'Your profile and calendar have been deleted.',
     'settings.clearFailed': 'Some data could not be deleted. Check your browser settings.',
     'settings.sources': 'Data sources',
+    'settings.sourceEvents': 'Events',
+    'settings.sourceMap': 'Map',
+    'settings.sourceWeather': 'Weather',
+    'settings.sourceAddresses': 'Addresses',
     'settings.sourcesLoading': 'Loading sources…',
     'settings.sourcesError': 'The sources could not be loaded.',
     'settings.updated': 'Last successful update: {date}, {time}',
     'settings.never': 'Last successful update: no data',
-    'settings.addresses': 'Address coordinates:',
     'settings.prg': 'National Register of Boundaries (GUGiK)',
 
     // Przyciski na ekranie wyników: ui/resultsView.js i ui/calendarButton.js.
@@ -1419,7 +1428,7 @@ export const messages = {
     'plan.liveChange': 'Plan changed: {message}',
     'plan.loading': 'Building your plan…', 'plan.error': 'Could not load the plan.', 'plan.retry': 'Try again',
     'plan.source': 'Source', 'plan.replace': 'Not suitable? Replace', 'plan.walk': 'Walking', 'plan.transit': 'Transit', 'plan.break': 'Break', 'plan.route': 'Show route',
-    'plan.print': 'Print plan', 'plan.undo': 'Undo', 'plan.undone': 'Previous plan restored.', 'plan.changed': 'Plan updated.', 'plan.estimated': 'estimate',
+    'plan.print': 'Print plan', 'plan.undo': 'Undo', 'plan.undone': 'Previous plan restored.', 'plan.changed': 'Plan updated.', 'plan.estimated': 'estimate', 'plan.until': 'until',
     'plan.rain': 'Rain possible from {time}.', 'plan.rainNoBackup': 'Rain possible from {time}.', 'plan.toggleB': 'Show backup plan', 'plan.planB': 'Backup plan selected.',
     'plan.action.closer': 'Somewhere closer', 'plan.action.noEvening': 'No evening', 'plan.action.cheaper': 'Cheaper', 'plan.action.indoors': 'Indoors only',
     'plan.value.noLimit': 'no limit', 'plan.value.singleDay': 'one day', 'plan.value.none': 'none', 'plan.value.yes': 'yes', 'plan.value.no': 'no', 'plan.value.distance': '{value} km', 'plan.value.minutes': '{value} min', 'plan.value.speed': '{value} km/h',

@@ -22,6 +22,7 @@ import {
   extractPreferences, formatPreferencesContext, mergeParsedPreferences, REVEAL_CHAR_MS,
 } from '../../voice.js';
 import { announce, bind, button, h } from '../dom.js';
+import { createHerring } from '../herring.js';
 import { icon } from '../icons.js';
 import { message } from '../messages.js';
 
@@ -180,15 +181,6 @@ function createNeonBorder() {
   return svg;
 }
 
-/** Klonuje logo Śledzia z nagłówka do małego pływającego wskaźnika. */
-function cloneLogo() {
-  const source = document.querySelector('.brand__mark');
-  if (!source) return null;
-  const copy = source.cloneNode(true);
-  copy.setAttribute('class', 'brand__mark voice-pill__logo');
-  return copy;
-}
-
 /** Wiersz napisów: kto mówi i co. Treść wstawiamy jako tekst, nigdy jako HTML. */
 function transcriptRow({ role, text, live = false, speaking = false }) {
   const rowClass = `transcript__row transcript__row--${role}${live ? ' transcript__row--live' : ''}`;
@@ -299,7 +291,15 @@ export function createAiPage() {
     h('div', { class: 'ai-proposal__actions' }, languageSwitch, languageDismiss),
   );
 
-  const chatBox = h('div', { class: 'ai-chat', hidden: true }, scrollHint, transcript, proposalCard, languageCard);
+  // Inspektor Śledź (zdjęcie) pojawia się nad rozmową z pierwszą odpowiedzią i rusza pyskiem, gdy mówi.
+  const speakerHerring = createHerring({ className: 'ai-speaker__herring' });
+  const speaker = h(
+    'div',
+    { class: 'ai-speaker', hidden: true },
+    speakerHerring,
+    h('span', { class: 'ai-speaker__name', text: () => t('ai.agent') }),
+  );
+  const chatBox = h('div', { class: 'ai-chat', hidden: true }, speaker, scrollHint, transcript, proposalCard, languageCard);
 
   const hints = h(
     'ul',
@@ -393,10 +393,11 @@ export function createAiPage() {
     },
     icon('back'),
   );
+  const pillHerring = createHerring({ className: 'voice-pill__logo' });
   const pill = h(
     'div',
     { class: 'voice-bar voice-pill', role: 'region', 'aria-label': () => t('ai.barLabel'), hidden: true },
-    cloneLogo(),
+    pillHerring,
     h(
       'p',
       { class: 'voice-pill__text' },
@@ -447,6 +448,9 @@ export function createAiPage() {
       rows.push(transcriptRow({ role: 'agent', text: snapshot.liveAgent, live: true, speaking: true }));
     }
     transcript.replaceChildren(...rows);
+    speaker.hidden = !items.some(({ role }) => role === 'agent') && !snapshot.liveAgent;
+    speakerHerring.classList.toggle('is-talking', agentSpeaking);
+    pillHerring.classList.toggle('is-talking', agentSpeaking);
     chatBox.hidden = rows.length === 0 && !pendingProposal && !languageOffer;
     scrollHint.hidden = rows.length <= 2;
     if (rows.length > 0 && !userScrolledUp) {
@@ -501,7 +505,7 @@ export function createAiPage() {
     h(
       'div',
       { class: 'ai-onboarding__card' },
-      cloneLogo(),
+      createHerring({ className: 'voice-pill__logo' }),
       h('h3', { id: 'ai-onboarding-title', class: 'ai-onboarding__title', text: () => t('ai.onboarding.question') }),
       h('div', { class: 'ai-onboarding__actions' }, onboardingTalk, onboardingChat),
     ),

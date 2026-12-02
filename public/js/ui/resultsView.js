@@ -230,6 +230,8 @@ export function createResultsView() {
     const tabLabel = () => t(isOpen ? 'panel.close' : 'panel.open');
     bind(panelTab, 'aria-label', tabLabel);
     bind(panelTab, 'title', tabLabel);
+    // Otwarty panel może zasłonić znacznik z kafelkiem, więc przesuwamy mapę.
+    if (tile.isOpen()) requestAnimationFrame(() => mapPanel.keepOpenVisible(insets()));
   }
 
   // Przeciągnięcie nagłówka dolnego panelu w dół zamyka go (telefon).
@@ -264,8 +266,17 @@ export function createResultsView() {
       top: Math.max(0, barBox.bottom - box.top),
       right: 0,
       bottom: tileBox ? Math.max(0, box.bottom - tileBox.top) : 0,
-      left: wide.matches && isPanelOpen() ? panel.offsetWidth : 0,
+      left: wide.matches ? Math.max(0, coveredRight() - box.left) : 0,
     };
+  }
+
+  /** Prawa krawędź tego, co zasłania mapę z lewej na komputerze: bocznego menu i otwartego panelu. */
+  function coveredRight() {
+    const menu = document.getElementById('menu');
+    const menuRight = menu && !menu.classList.contains('is-collapsed') ? menu.getBoundingClientRect().right : 0;
+    // Panel się wysuwa, więc liczymy jego docelowe miejsce, a nie bieżące w trakcie animacji.
+    const panelRight = isPanelOpen() ? panel.offsetLeft + panel.offsetWidth : 0;
+    return Math.max(menuRight, panelRight);
   }
 
   function openTile(items, { id = null, focus }) {

@@ -98,3 +98,11 @@ Na Głównej mapa wyników jest domyślnie rozwinięta (`state.layout === 'map'`
 ## Mapa jako główny ekran — 2026-12-02
 
 Zakładka „Główna” to teraz „Mapa”: mapa na cały ekran od razu pokazuje punkty na dziś według profilu (bez profilu: bez filtrów i bez startu, środek w Śródmieściu), a lista jest dodatkiem w wysuwanym panelu (z lewej na komputerze, z dołu na telefonie), domyślnie zamkniętym. Znacznik otwiera kwadratowy kafelek (`ui/mapTile.js`) z faktami z wiersza listy i pierwszym zdaniem opisu ze źródła, bez zdjęć: w danych ich nie ma, a zdjęcia ze stron źródeł to cudze utwory bez licencji. Złożona mapa i `--map-open-scale` z poprzedniego wpisu zniknęły.
+
+## Mapa pod całą stroną, kafelki Stadia Maps, krótki kafelek punktu — 2026-12-02
+
+Na komputerze mapa leży pod całą stroną (`position: fixed`), a menu i logo pływają nad nią; zwinięte menu nie dodaje już paska u góry. Zamiast map Google (klucz API w przeglądarce, regulamin zabrania pobierania kafelków bez API) i CARTO (od niedawna wymaga klucza) używamy Stadia Maps: „OSM Bright” i „Alidade Smooth Dark”, bez klucza na localhost, z atrybucją Stadia, OpenMapTiles i OSM. Kafelek punktu ma stały rozmiar i tylko kiedy, gdzie i cenę; opis i źródło są pod „Szczegóły” na liście.
+
+## Inspektor Śledź jako logo i mówiący śledź — 2026-12-02
+
+Logo to kreskówkowy śledź z boku w kapeluszu detektywa (deerstalker z tweedu), rysowany w `ui/herring.js` jako SVG z kodu: duże oko, brew, rumieniec i pysk z językiem. Wersję ze zdjęciem (domena publiczna, FDA) zastąpiliśmy kreskówką, bo lepiej pasuje do aplikacji. W logo śledź jest mały; przy rozmowie z AI (strona AI, rozmowa na mapie, pływający wskaźnik) rośnie, gdy asystent mówi głosem albo odsłania odpowiedź, i rusza szczęką. Przy ograniczonym ruchu nie rośnie płynnie i pysk stoi.

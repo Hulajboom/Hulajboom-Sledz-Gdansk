@@ -169,8 +169,7 @@ summary,
   stroke-linejoin: round;
 }
 
-.link,
-.footer a {
+.link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);

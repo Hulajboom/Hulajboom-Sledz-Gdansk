@@ -300,6 +300,10 @@ Nie znaleziono licencji ani warunków ponownego wykorzystania **tych** dokument�
 - Tagi OSM mają ograniczony zakres: np. `wheelchair=yes` nie zawsze oznacza dostęp bez stopni do każdej sali. Mapowanie na `stepFree` trzeba osobno uzasadnić; nie wynika z tego rekonesansu.
 - [robots.txt OSM](https://www.openstreetmap.org/robots.txt) zabrania automatycznego pobierania m.in. `/node/`, `/way/` i `/relation/`. Linki do obiektów mogą służyć użytkownikom, ale adapter nie powinien ich pobierać. Innych instancji Overpass i plików z danymi OSM (np. Geofabrik) nie sprawdzano. Nie należy ich używać do obejścia zakazu.
 
+### Kafelki mapy: Stadia Maps
+- Przeglądarka pobiera kafelki z `tiles.stadiamaps.com` (style „OSM Bright” i „Alidade Smooth Dark”, dane OSM i OpenMapTiles). Na localhost działa bez klucza; po wdrożeniu trzeba dodać domenę w darmowym koncie Stadia (bez klucza w kodzie). Wymagana atrybucja: © Stadia Maps, © OpenMapTiles, © OpenStreetMap (jest w rogu mapy i w stopce). Serwis widzi adres IP użytkownika, tak jak wcześniej serwery kafelków OSM.
+- Odrzucone: mapy Google (klucz API w przeglądarce, regulamin zabrania pobierania kafelków bez API) i CARTO (od 2026 zwraca „API KEY REQUIRED”).
+
 ---
 
 ## Jak sprawdzano

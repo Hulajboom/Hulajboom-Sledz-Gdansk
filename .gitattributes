@@ -2,5 +2,6 @@
 *.docx binary
 *.png binary
 *.jpg binary
+*.webp binary
 *.woff binary
 *.woff2 binary

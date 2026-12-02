@@ -5,14 +5,14 @@ import {
 } from './flow.js';
 import { t } from './i18n.js';
 import { onLanguageChange, startLanguage } from './language.js';
-import { OSM_COPYRIGHT_URL } from './map.js';
 import { isLocalTestHost, resetNewUserState } from './onboarding.js';
 import { lastDay } from './query.js';
 import { startRouter } from './router.js';
 import { loadSaved, state, subscribe, update } from './state.js';
 import {
-  announce, bind, externalLink, focusQuietly, h, refreshTexts,
+  announce, bind, focusQuietly, refreshTexts,
 } from './ui/dom.js';
+import { createHerring } from './ui/herring.js';
 import { createMenu, createThemeToggle } from './ui/menu.js';
 import { startTheme } from './theme.js';
 import { PAGES } from './ui/pages/registry.js';
@@ -21,31 +21,19 @@ import { createStartView } from './ui/startView.js';
 import { createWhereView } from './ui/whereView.js';
 import { loadUserData, watchUserData } from './userData.js';
 
-/** Licencja i atrybucja prognozy pogody (server/core/weather.js). */
-const MET_LICENSE_URL = 'https://api.met.no/doc/License';
-
 /** Jak często sprawdzamy, czy w Warszawie minęła północ. */
 const CLOCK_INTERVAL_MS = 30_000;
 
 /** Nadaje teksty elementom z index.html. */
 function bindStaticTexts() {
+  // Logo: Inspektor Śledź rysowany w ui/herring.js (to samo SVG mówi w rozmowie z AI).
+  document.getElementById('brand-mark')?.replaceWith(createHerring({ className: 'brand__mark' }));
   for (const element of document.querySelectorAll('[data-i18n]')) {
     bind(element, 'text', () => t(element.dataset.i18n));
   }
   for (const element of document.querySelectorAll('[data-i18n-label]')) {
     bind(element, 'aria-label', () => t(element.dataset.i18nLabel));
   }
-  document.getElementById('osm-link').append(externalLink(
-    OSM_COPYRIGHT_URL,
-    {},
-    h('span', { lang: 'en', text: () => t('osm.attribution') }),
-  ));
-  // Licencja MET Norway (NLOD 2.0 / CC BY 4.0) wymaga tej atrybucji.
-  document.getElementById('weather-link').append(externalLink(
-    MET_LICENSE_URL,
-    {},
-    h('span', { lang: 'en', text: () => t('weather.attribution') }),
-  ));
 }
 
 function startViews() {

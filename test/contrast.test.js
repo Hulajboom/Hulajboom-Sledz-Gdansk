@@ -205,7 +205,8 @@ test('każdy kolor tekstu, obramowania i tła z CSS jest w tabeli par', () => {
   const DECORATIVE = new Set([
     'line', 'glass-edge', 'gloss', 'bubbles-image',
     'ai-glass-edge', 'ai-neon', 'ai-neon-soft', 'ai-dot-glass',
-    'fish-brown', 'fish-brown-dark', 'fish-accent-blue',
+    // Logo i mówiący śledź (ui/herring.js): rysunek, nie tekst.
+    'herring-outline', 'hat-edge',
   ]);
   // WCAG nie wymaga kontrastu od logo. Złoty obrys nie powinien trafiać na elementy poza logo.
   const goldStrokes = otherCss.flatMap(({ css }) => css.match(/[^{}]+\{[^{}]*stroke:\s*var\(--gold\)[^{}]*\}/g) ?? []);

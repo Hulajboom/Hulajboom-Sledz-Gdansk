@@ -11,8 +11,20 @@ import { icon } from './ui/icons.js';
 import { startLabel } from './ui/startPicker.js';
 
 const LEAFLET_URL = '/vendor/leaflet/leaflet-src.esm.js';
-const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+/**
+ * Kafelki Stadia Maps na danych OSM: „OSM Bright” (kolorowe i czytelne, w stylu Google Maps)
+ * i „Alidade Smooth Dark” w ciemnym motywie. Na localhost działają bez klucza; po wdrożeniu
+ * trzeba dodać domenę w darmowym koncie Stadia. Mapy Google wymagałyby klucza API
+ * w przeglądarce, a ich kafelków nie wolno pobierać bez API. `{r}` to „@2x” na ekranach
+ * o dużej gęstości pikseli.
+ */
+const TILE_URLS = {
+  light: 'https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}{r}.png',
+  dark: 'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png',
+};
 export const OSM_COPYRIGHT_URL = 'https://www.openstreetmap.org/copyright';
+export const STADIA_URL = 'https://stadiamaps.com/';
+export const OPENMAPTILES_URL = 'https://openmaptiles.org/';
 const MAX_ZOOM = 19;
 /** Obejmuje większość Gdańska; na wąskiej mapie trzeba oddalić widok. */
 const ZOOM = { wide: 12, narrow: 11 };
@@ -144,7 +156,12 @@ export function createMapPanel({ onActivate, onBackgroundClick, onSkip }) {
 
     let tileErrors = 0;
     let hasTile = false;
-    new L.TileLayer(TILE_URL, { maxZoom: MAX_ZOOM })
+    // Motyw czytamy z <html data-theme> (theme.js) i podmieniamy kafelki po każdej jego zmianie.
+    const root = document.documentElement;
+    const themeTiles = () => TILE_URLS[root.dataset.theme === 'dark' ? 'dark' : 'light'];
+    const tiles = new L.TileLayer(themeTiles(), { maxZoom: MAX_ZOOM });
+    new MutationObserver(() => tiles.setUrl(themeTiles())).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    tiles
       .on('tileload', () => {
         if (!hasTile) showNotice(null);
         hasTile = true;
@@ -178,6 +195,10 @@ export function createMapPanel({ onActivate, onBackgroundClick, onSkip }) {
         'p',
         { class: 'map-attribution__text' },
         externalLink(OSM_COPYRIGHT_URL, {}, h('span', { lang: 'en', text: () => t('osm.attribution') })),
+        ' ',
+        externalLink(STADIA_URL, {}, h('span', { lang: 'en', text: () => t('stadia.attribution') })),
+        ' ',
+        externalLink(OPENMAPTILES_URL, {}, h('span', { lang: 'en', text: () => t('openmaptiles.attribution') })),
       ),
     ));
   }
