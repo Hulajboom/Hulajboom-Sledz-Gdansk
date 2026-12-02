@@ -79,7 +79,7 @@ Plan dnia pokazuje tylko dwa ostrzeżenia z prognozy: deszcz (reguła MET ≥ 50
 
 ## Główna jak Profil, mapa złożona — 2026-12-02
 
-Propozycje na Głównej są wierszami `choice-line` jak w Profilu (wspólne `rowIcon` i `chevron` w `ui/choiceLine.js`); wszystkie pola karty są w rozwinięciu. Mapa jest domyślnie niskim paskiem z podglądem i rozwija się po najechaniu (200 ms, tylko mysz), fokusie albo kliknięciu wydarzenia; zastąpiła przełącznik „Lista / Mapa”, bo jeden pasek nad listą jest prostszy niż dwa widoki, a mapa jest stale widoczna.
+Propozycje na Głównej są wierszami `choice-line` jak w Profilu (wspólne `rowIcon` i `chevron` w `ui/choiceLine.js`); wszystkie pola karty są w rozwinięciu. Mapa jest domyślnie złożona (na komputerze do wąskiego paska przy prawej krawędzi, z którego wysuwa się w lewo; na telefonie do niskiego paska nad listą) i rozwija się po najechaniu (200 ms, tylko mysz), fokusie albo kliknięciu wydarzenia; zastąpiła przełącznik „Lista / Mapa”, bo jeden pasek nad listą jest prostszy niż dwa widoki, a mapa jest stale widoczna.
 
 ## Tryb ciemny — 2026-12-02
 

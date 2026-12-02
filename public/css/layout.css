@@ -250,7 +250,7 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: var(--map-peek);
+  height: var(--map-peek-narrow);
   isolation: isolate;
   overflow: hidden;
   border: var(--border) solid var(--glass-edge);
@@ -356,10 +356,35 @@ body {
   }
 }
 
+/*
+ * Na komputerze mapa zwija się w prawo: złożona to wąski pasek na całą wysokość przy prawej
+ * krawędzi, a rozwinięta wysuwa się w lewo na całą prawą kolumnę. Lista w lewej kolumnie się
+ * nie przesuwa, bo zmienia się tylko szerokość mapy w jej własnej kolumnie.
+ */
 @media (min-width: 1024px) {
-  .results__map:not([data-map='collapsed']) {
+  .results__map {
+    justify-self: end;
+    width: var(--map-peek-width);
     height: calc(100vh - 2 * var(--space-3));
     height: calc(100dvh - 2 * var(--space-3));
+    transition: width var(--motion) var(--ease);
+  }
+
+  .results__map:not([data-map='collapsed']) {
+    width: calc(100% - var(--space-3));
+  }
+
+  /* W wąskim pasku etykieta „Pokaż mapę” biegnie pionowo, jak zakładka. */
+  .results__map[data-map='collapsed'] .map-toggle--expand {
+    align-items: center;
+    padding: var(--space-2);
+  }
+
+  .results__map[data-map='collapsed'] .map-toggle__chip {
+    min-width: var(--target);
+    min-height: 0;
+    padding: var(--space-4) var(--space-1);
+    writing-mode: vertical-rl;
   }
 }
 
@@ -491,7 +516,7 @@ body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--e
     padding: var(--space-5) var(--gutter) 0;
   }
 
-  /* Złożona mapa ma wysokość paska (--map-peek), rozwinięta wypełnia okno (wyżej). */
+  /* Szerokość i wysokość mapy (złożonej i rozwiniętej) są wyżej, przy przyciskach mapy. */
   .results__map {
     align-self: start;
     margin: var(--space-3) var(--space-3) var(--space-3) 0;
@@ -592,4 +617,14 @@ body[data-simple-mode='true'] .map-toggle__chip,
 body[data-simple-mode='true'] .map-toggle--collapse {
   min-height: var(--menu-item);
   font-size: var(--text-base);
+}
+
+/* Tryb prosty na komputerze: zwykły poziomy przycisk zamiast pionowej zakładki. */
+body[data-simple-mode='true'] .results__map[data-map='collapsed'] {
+  width: auto;
+}
+
+body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle__chip {
+  padding: var(--space-1) var(--space-4);
+  writing-mode: horizontal-tb;
 }

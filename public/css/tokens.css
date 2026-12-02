@@ -161,8 +161,8 @@
   --select-min: 14rem;
   --date-width: 14rem;
   --map-min: 28rem;
-  /* Złożona mapa na wynikach: niski pasek z podglądem (desktop i telefon). */
-  --map-peek: 13rem;
+  /* Złożona mapa na wynikach: wąski pasek przy prawej krawędzi (komputer) albo niski nad listą (telefon). */
+  --map-peek-width: 5rem;
   --map-peek-narrow: 8.5rem;
   /* Filtr kafelków OSM; w ciemnym motywie przyciemnia tylko obraz mapy (znaczniki i podpisy bez zmian). */
   --map-tiles: none;
