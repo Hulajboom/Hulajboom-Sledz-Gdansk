@@ -166,6 +166,9 @@
   --brand-height: 2.875rem;
   /* Miejsce w bocznym panelu na nazwę. */
   --rail-brand: 5rem;
+  /* Plan dnia: kolumna godzin i kolumna linii z numerami przystanków. */
+  --plan-time: 3.75rem;
+  --plan-rail: 1.5rem;
 
   /* Ozdobne bańki. Ich brzeg ma kolor --bubble. */
   --bubbles-width: 14rem;
