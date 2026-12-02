@@ -193,36 +193,6 @@ export function shortTitle(title) {
   return short && short !== full ? short : null;
 }
 
-/** Domyślna długość krótkiego opisu w kafelku mapy. */
-export const SHORT_DESCRIPTION_MAX = 160;
-/**
- * Koniec zdania: kropka, wykrzyknik, pytajnik albo wielokropek przed spacją i wielką literą.
- * Cyfra po kropce nie kończy zdania („ok. 18:00”, „godz. 19”).
- */
-const SENTENCE_END = /[.!?…](?=\s+[\p{Lu}„"(])/u;
-
-/**
- * Krótki opis do kafelka: pierwsze zdanie opisu ze źródła, najwyżej `max` znaków, ucięte na
- * granicy słowa z „…”. Niczego nie dopisujemy ani nie streszczamy: to zawsze początek tekstu
- * ze źródła (wstawiany tylko jako tekst, więc znaczniki HTML zostają zwykłymi znakami).
- *
- * @param {unknown} description
- * @param {number} [max]
- * @returns {string | null} `null`, gdy opisu nie ma
- */
-export function shortDescription(description, max = SHORT_DESCRIPTION_MAX) {
-  if (typeof description !== 'string') return null;
-  const text = description.replace(/\s+/g, ' ').trim();
-  if (!text) return null;
-  const end = text.search(SENTENCE_END);
-  const sentence = end === -1 ? text : text.slice(0, end + 1);
-  if (sentence.length <= max) return sentence;
-  const cut = sentence.slice(0, max - 1);
-  const space = cut.lastIndexOf(' ');
-  const words = space > 0 ? cut.slice(0, space) : cut;
-  return `${words.replace(/[\s,;:–—-]+$/u, '')}…`;
-}
-
 /** Dzielnicę pokazujemy tylko wtedy, gdy nie ma jej już w nazwie miejsca ani w adresie. */
 export function extraDistrict({ venueName, address, district }) {
   if (!district) return null;

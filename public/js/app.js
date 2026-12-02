@@ -5,13 +5,14 @@ import {
 } from './flow.js';
 import { t } from './i18n.js';
 import { onLanguageChange, startLanguage } from './language.js';
-import { OSM_COPYRIGHT_URL } from './map.js';
+import { OPENMAPTILES_URL, OSM_COPYRIGHT_URL, STADIA_URL } from './map.js';
 import { lastDay } from './query.js';
 import { startRouter } from './router.js';
 import { loadSaved, state, subscribe, update } from './state.js';
 import {
   announce, bind, externalLink, focusQuietly, h, refreshTexts,
 } from './ui/dom.js';
+import { createHerring } from './ui/herring.js';
 import { createMenu, createThemeToggle } from './ui/menu.js';
 import { startTheme } from './theme.js';
 import { PAGES } from './ui/pages/registry.js';
@@ -28,6 +29,8 @@ const CLOCK_INTERVAL_MS = 30_000;
 
 /** Nadaje teksty elementom z index.html. */
 function bindStaticTexts() {
+  // Logo: Inspektor Śledź rysowany w ui/herring.js (to samo SVG mówi w rozmowie z AI).
+  document.getElementById('brand-mark')?.replaceWith(createHerring({ className: 'brand__mark' }));
   for (const element of document.querySelectorAll('[data-i18n]')) {
     bind(element, 'text', () => t(element.dataset.i18n));
   }
@@ -38,6 +41,14 @@ function bindStaticTexts() {
     OSM_COPYRIGHT_URL,
     {},
     h('span', { lang: 'en', text: () => t('osm.attribution') }),
+  ), ' ', externalLink(
+    STADIA_URL,
+    {},
+    h('span', { lang: 'en', text: () => t('stadia.attribution') }),
+  ), ' ', externalLink(
+    OPENMAPTILES_URL,
+    {},
+    h('span', { lang: 'en', text: () => t('openmaptiles.attribution') }),
   ));
   // Licencja MET Norway (NLOD 2.0 / CC BY 4.0) wymaga tej atrybucji.
   document.getElementById('weather-link').append(externalLink(

@@ -16,6 +16,7 @@ import { state, subscribe } from '../state.js';
 import { createClientTools, createVoiceAssistant } from '../voice.js';
 import { createSaveControl } from './card.js';
 import { bind, button, focusQuietly, h } from './dom.js';
+import { createHerring } from './herring.js';
 import { icon } from './icons.js';
 
 const ERROR_KEYS = {
@@ -27,6 +28,11 @@ const ERROR_KEYS = {
 
 /** Tekst ze źródła (tytuł, miejsce) jest po polsku i wstawiamy go tylko jako tekst. */
 const sourceText = (text, props = {}) => h('span', { lang: 'pl', ...props, text });
+
+/** Asystent mówi: głosem albo odsłaniając odpowiedź słowo po słowie. */
+function isAgentTalking({ status, mode, liveAgent, agentReveal }) {
+  return status === 'connected' && (mode === 'speaking' || Boolean(liveAgent) || agentReveal !== null);
+}
 
 function statusKey({ status, mode, error }, isEnabled) {
   if (isEnabled === false) return 'ai.disabled';
@@ -91,6 +97,8 @@ export function createHomeAssistant({ onClose, onFocus, saveContext }, deps = {}
 
   const titleId = 'assistant-title';
   const heading = h('h3', { id: titleId, class: 'assistant__title', tabindex: '-1', text: () => t('ai.barLabel') });
+  // Inspektor Śledź przy rozmowie na mapie; rusza pyskiem, gdy odpowiada.
+  const herring = createHerring({ className: 'assistant__herring' });
   const end = button({ label: () => t('ai.stop'), icon: 'close', on: { click: close } });
   end.classList.add('button--small');
   const status = h('p', { class: 'assistant__status', role: 'status' });
@@ -136,7 +144,7 @@ export function createHomeAssistant({ onClose, onFocus, saveContext }, deps = {}
   const element = h(
     'section',
     { class: 'assistant', 'aria-labelledby': titleId, hidden: true },
-    h('div', { class: 'assistant__head' }, heading, end),
+    h('div', { class: 'assistant__head' }, herring, heading, end),
     status,
     log,
     proposals,
@@ -145,6 +153,7 @@ export function createHomeAssistant({ onClose, onFocus, saveContext }, deps = {}
 
   function render() {
     bind(status, 'text', () => t(statusKey(snapshot, isEnabled)));
+    herring.classList.toggle('is-talking', isAgentTalking(snapshot));
     const busy = snapshot.status === 'connecting';
     talk.hidden = snapshot.status === 'connected';
     bind(talk, 'aria-disabled', busy || isEnabled === false ? 'true' : null);

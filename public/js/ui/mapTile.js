@@ -1,16 +1,17 @@
 /**
- * Kwadratowy kafelek ze szczegółami punktu na mapie (jak karta miejsca w Google Maps).
- * Pokazuje najważniejsze fakty z wiersza listy, krótki opis ze źródła i działania. Treści ze
- * źródła wstawiamy tylko jako tekst. Zdjęć nie ma: w danych ich nie ma, a zdjęcia ze stron
- * źródeł to cudze utwory.
+ * Kafelek punktu na mapie (jak karta miejsca w Google Maps). Zawsze ma ten sam rozmiar i tylko
+ * najważniejsze informacje: nazwę, kiedy, gdzie i cenę z dojazdem. Resztę (opis, źródło,
+ * dostępność) pokazuje wiersz listy, który otwiera przycisk „Szczegóły”. Treści ze źródła
+ * wstawiamy tylko jako tekst. Zdjęć nie ma: w danych ich nie ma, a zdjęcia ze stron źródeł to
+ * cudze utwory.
  */
 import {
-  distanceText, hoursText, priceText, shortDescription, shortTitle, whenText,
+  hoursText, priceText, shortTitle, whenText,
 } from '../facts.js';
-import { getLanguage, t, translate } from '../i18n.js';
+import { formatKm, getLanguage, t, translate } from '../i18n.js';
 import { groupLabel } from '../map.js';
 import { createSaveControl } from './card.js';
-import { announce, bind, externalLink, focusQuietly, h } from './dom.js';
+import { announce, bind, button, focusQuietly, h } from './dom.js';
 import { hasIcon, icon } from './icons.js';
 
 /**
@@ -27,8 +28,8 @@ import { hasIcon, icon } from './icons.js';
 const sourceText = (text, props = {}) => h('span', { lang: 'pl', ...props, text });
 
 /**
- * Fakty w kolejności z wiersza listy: kiedy, gdzie, cena i dojazd. Pusty fakt to „brak danych”.
- * Czysta funkcja: zwraca teksty, a nie elementy.
+ * Najważniejsze fakty: kiedy, gdzie (sama nazwa miejsca, a bez niej adres), cena i dojazd.
+ * Pusty fakt to „brak danych”. Czysta funkcja: zwraca teksty, a nie elementy.
  *
  * @param {import('../facts.js').Activity} activity
  * @param {Pick<TileContext, 'range' | 'today' | 'hasStart'>} context
@@ -39,7 +40,7 @@ export function tileFacts(activity, { range, today, hasStart }, lang) {
   const when = activity.kind === 'place'
     ? hoursText(activity, lang, { range, today })
     : whenText(activity, lang, today);
-  const where = [activity.venueName, activity.address].filter(Boolean).join(', ') || null;
+  const where = activity.venueName || activity.address || null;
   const { price } = activity;
   const isPriceKnown = price.free !== null || price.min > 0 || price.max > 0;
   // Tak samo jak w wierszu listy: termin znamy, gdy źródło podaje datę, a godziny, gdy je podaje.
@@ -51,19 +52,21 @@ export function tileFacts(activity, { range, today, hasStart }, lang) {
     { name: 'where', text: where ?? translate(lang, 'fact.noData'), isKnown: where !== null, isSource: where !== null },
     { name: 'price', text: priceText(price, lang), isKnown: isPriceKnown, isSource: false },
   ];
-  const isDistanceKnown = hasStart && (Number.isFinite(activity.distanceKm) || Number.isFinite(activity.walkMin));
-  if (isDistanceKnown) {
-    facts.push({ name: 'distance', text: distanceText(activity, lang, hasStart), isKnown: true, isSource: false });
+  // Dojazd tylko ze startem i krótko: „ok. X min pieszo”, a bez czasu sama odległość.
+  if (hasStart && Number.isFinite(activity.walkMin)) {
+    facts.push({ name: 'distance', text: translate(lang, 'distance.walk', { minutes: activity.walkMin }), isKnown: true, isSource: false });
+  } else if (hasStart && Number.isFinite(activity.distanceKm)) {
+    facts.push({ name: 'distance', text: formatKm(activity.distanceKm, lang), isKnown: true, isSource: false });
   }
   return facts;
 }
 
-const FACT_ICONS = { when: 'calendar', where: 'pin', price: 'price', distance: 'distance' };
+const FACT_ICONS = { when: 'calendar', where: 'pin', price: 'price' };
 
 /**
  * @param {{
  *   context: () => TileContext,
- *   onShowInList: (id: string) => void,
+ *   onShowInList: (id: string) => void, „Szczegóły”: otwiera listę na wierszu tej pozycji
  *   onClose: (options: { returnFocus: boolean, id: string | null }) => void,
  *   onChange: (id: string) => void, zmiana pozycji strzałkami ‹ ›
  * }} options
@@ -76,16 +79,14 @@ export function createMapTile({ context, onShowInList, onClose, onChange }) {
   let save = null;
 
   const heading = h('h3', { id: 'map-tile-title', class: 'map-tile__title', tabindex: '-1' });
-  const place = h('p', { class: 'map-tile__place' });
   const position = h('span', { class: 'map-tile__position tabular', 'aria-live': 'polite' });
-  const previous = iconButton('back', () => t('tile.previous'), () => step(-1));
-  const next = iconButton('forward', () => t('tile.next'), () => step(1));
-  const pager = h('div', { class: 'map-tile__pager' }, previous, position, next);
+  const previous = iconButton('back', () => t('tile.previous'), () => step(-1), 'map-tile__step');
+  const next = iconButton('forward', () => t('tile.next'), () => step(1), 'map-tile__step');
+  const pager = h('span', { class: 'map-tile__pager' }, previous, position, next);
   const close = iconButton('close', () => t('map.close'), () => hide({ returnFocus: true }));
   const badge = h('span', { class: 'map-tile__badge', 'aria-hidden': 'true' });
-  const body = h('div', { class: 'map-tile__body' });
-  // Link „Źródło ↗” stoi w górnym rzędzie, obok zamknięcia, żeby działania zmieściły się w kwadracie.
-  const sourceSlot = h('span', { class: 'map-tile__source-slot' });
+  const facts = h('ul', { class: 'map-tile__facts', role: 'list' });
+  const actions = h('div', { class: 'map-tile__actions' });
 
   const element = h(
     'section',
@@ -102,15 +103,21 @@ export function createMapTile({ context, onShowInList, onClose, onChange }) {
         },
       },
     },
-    h('div', { class: 'map-tile__top' }, h('div', { class: 'map-tile__group' }, place, pager), sourceSlot, close),
-    h('div', { class: 'map-tile__main' }, badge, heading),
-    body,
+    h('div', { class: 'map-tile__top' }, badge, heading, close),
+    facts,
+    actions,
   );
 
-  function iconButton(name, label, onClick) {
+  function iconButton(name, label, onClick, extraClass = '') {
     return h(
       'button',
-      { type: 'button', class: 'map-tile__icon-button', 'aria-label': label, title: label, on: { click: onClick } },
+      {
+        type: 'button',
+        class: `map-tile__icon-button ${extraClass}`.trim(),
+        'aria-label': label,
+        title: label,
+        on: { click: onClick },
+      },
       icon(name),
     );
   }
@@ -122,6 +129,21 @@ export function createMapTile({ context, onShowInList, onClose, onChange }) {
     onChange(items[index].id);
   }
 
+  /** Jedna linia faktu; gdy w miejscu jest kilka pozycji, przy „gdzie” stoją strzałki ‹ 1 z 3 ›. */
+  function factLine(activity, name, { isShared }) {
+    const fact = () => tileFacts(activity, context(), getLanguage()).find((entry) => entry.name === name);
+    const distance = () => tileFacts(activity, context(), getLanguage()).find((entry) => entry.name === 'distance');
+    const text = () => (name === 'price' && distance() ? `${fact().text} · ${distance().text}` : fact().text);
+    return h(
+      'li',
+      { class: fact().isKnown ? 'map-tile__fact' : 'map-tile__fact no-data' },
+      icon(FACT_ICONS[name]),
+      h('span', { class: 'visually-hidden', text: () => `${t(`fact.${name}`)}: ` }),
+      h('span', { class: 'map-tile__fact-text tabular', lang: fact().isSource ? 'pl' : null, text }),
+      name === 'where' && isShared && pager,
+    );
+  }
+
   function render() {
     const activity = items[index];
     const ctx = context();
@@ -129,13 +151,8 @@ export function createMapTile({ context, onShowInList, onClose, onChange }) {
     const short = shortTitle(activity.title);
     const category = hasIcon(activity.category) ? activity.category : 'inne';
 
-    place.hidden = !isShared;
-    pager.hidden = !isShared;
-    if (isShared) {
-      const venue = items.every(({ venueName }) => venueName && venueName === items[0].venueName) ? items[0].venueName : null;
-      place.replaceChildren(venue ? sourceText(venue) : h('span', { text: () => groupLabel({ items }) }));
-      bind(position, 'text', () => t('tile.position', { index: index + 1, count: items.length }));
-    }
+    if (isShared) bind(position, 'text', () => t('tile.position', { index: index + 1, count: items.length }));
+    bind(pager, 'aria-label', isShared ? () => groupLabel({ items }) : null);
 
     badge.replaceChildren(icon(category));
     // Puste pozycje pomijamy: `replaceChildren` wstawiłby je jako tekst „null”.
@@ -148,45 +165,25 @@ export function createMapTile({ context, onShowInList, onClose, onChange }) {
       short && sourceText(activity.title, { class: 'visually-hidden' }),
     ].filter(Boolean));
 
-    const description = shortDescription(activity.description);
-    save = createSaveControl(activity, ctx, { describedBy: 'map-tile-title' });
-    const source = externalLink(
-      activity.source?.url,
-      { class: 'link link--source map-tile__source' },
-      h('span', { text: () => t('card.source') }),
-      h('span', { class: 'visually-hidden', lang: 'pl', text: activity.source?.name ? `: ${activity.source.name}` : '' }),
-    );
-    // Mała ikona z podpowiedzią, żeby działania zmieściły się w jednym rzędzie kwadratu.
-    const showInList = iconButton('list', () => t('map.showInList'), () => onShowInList(activity.id));
-    showInList.setAttribute('aria-describedby', 'map-tile-title');
+    facts.replaceChildren(...['when', 'where', 'price'].map((name) => factLine(activity, name, { isShared })));
 
-    sourceSlot.replaceChildren(...(source ? [source] : []));
-    // Tak samo tutaj, np. przy braku opisu.
-    body.replaceChildren(...[
-      h(
-        'ul',
-        { class: 'map-tile__facts', role: 'list' },
-        tileFacts(activity, ctx, 'pl').map(({ name }) => {
-          const fact = () => tileFacts(activity, context(), getLanguage()).find((entry) => entry.name === name);
-          const isKnown = fact().isKnown;
-          return h(
-            'li',
-            { class: isKnown ? 'map-tile__fact' : 'map-tile__fact no-data' },
-            icon(FACT_ICONS[name]),
-            h('span', { class: 'visually-hidden', text: () => `${t(`fact.${name}`)}: ` }),
-            h('span', { class: 'tabular', lang: fact().isSource ? 'pl' : null, text: () => fact().text }),
-          );
-        }),
-      ),
-      description && h('p', { class: 'map-tile__description', lang: 'pl', text: description }),
-      h(
-        'div',
-        { class: 'map-tile__actions' },
-        save?.button,
-        showInList,
-      ),
-      save?.note,
-    ].filter(Boolean));
+    // Kafelek ma stały rozmiar, więc komunikat po zapisie mówi czytnik, a przycisk zmienia napis.
+    save = createSaveControl(activity, {
+      ...ctx,
+      onSave: (item) => {
+        const keys = context().onSave(item);
+        announce(keys.map((key) => t(key)).join(' '));
+        return keys;
+      },
+    }, { describedBy: 'map-tile-title' });
+    const details = button({
+      label: () => t('tile.details'),
+      icon: 'list',
+      'aria-describedby': 'map-tile-title',
+      on: { click: () => onShowInList(activity.id) },
+    });
+    details.classList.add('button--small', 'map-tile__details');
+    actions.replaceChildren(...[save?.button, details].filter(Boolean));
   }
 
   /** @param {{ returnFocus: boolean }} options */
