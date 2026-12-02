@@ -1,5 +1,4 @@
 import { finalDay, toIcs } from '../../calendar.js';
-import { formatDays } from '../../dates.js';
 import { whenText } from '../../facts.js';
 import { getLanguage, t } from '../../i18n.js';
 import { state, subscribe } from '../../state.js';
@@ -24,11 +23,11 @@ export function createCalendarPage() {
     'div',
     { class: 'stack stack--tight' },
     button({ label: () => t('calendar.download'), icon: 'calendar', on: { click: download } }),
-    h('p', { class: 'hint', text: () => t('calendar.downloadHelp') }),
   );
   const { element, heading } = createPageShell({
     name: 'calendar', title: () => t('calendar.title'), text: () => t('calendar.text'),
   }, status, empty, list, save);
+  element.classList.add('calendar-page');
 
   function remove(id) {
     const index = state.calendar.findIndex((event) => event.id === id);
@@ -42,21 +41,18 @@ export function createCalendarPage() {
     else focusQuietly(heading);
   }
 
-  /** Link „Szczegóły” do strony wydarzenia albo zwykły tekst, gdy poprawnego adresu nie ma. */
+  /** Zwięzły, dostępny link do strony wydarzenia; niepoprawne adresy są pomijane. */
   function createDetails(event, titleId) {
-    const link = externalLink(
-      event.source?.url,
-      { class: 'link saved-event__details', 'aria-describedby': titleId },
-      h('span', { text: () => t('calendar.details') }),
-      h('span', { class: 'visually-hidden', lang: 'pl', text: `– ${event.source?.name ?? ''}` }),
-    );
-    return link ?? h('span', { class: 'no-data', text: () => t('calendar.noLink') });
+    return externalLink(event.source?.url, {
+      class: 'link saved-event__source-link',
+      'aria-label': () => t('calendar.sourceLink'),
+      'aria-describedby': titleId,
+    });
   }
 
   function createItem(event) {
     const titleId = `saved-${event.id}`;
     const place = [event.venueName, event.address].filter(Boolean).join(', ');
-    const date = (day) => formatDays({ date: day, dateTo: null }, getLanguage(), { today: state.today });
     return h(
       'li',
       { class: 'card saved-event' },
@@ -68,14 +64,10 @@ export function createCalendarPage() {
         finalDay(event) < state.today && h('span', { class: 'saved-event__past', text: () => t('calendar.past') }),
       ),
       place ? h('p', { lang: 'pl', text: place }) : h('p', { class: 'no-data', text: () => t('fact.noData') }),
-      h('p', { class: 'saved-event__note', text: () => t('calendar.mayChange', { date: date(event.savedOn) }) }),
       h(
         'div',
         { class: 'saved-event__actions' },
         createDetails(event, titleId),
-        event.source?.name && h('span', {
-          class: 'saved-event__source', lang: 'pl', title: event.source.name, 'aria-hidden': 'true', text: event.source.name,
-        }),
         button({
           label: () => t('calendar.remove'),
           icon: 'close',
