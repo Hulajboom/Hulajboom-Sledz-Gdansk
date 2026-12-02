@@ -41,16 +41,17 @@ export function readEntry(value) {
 }
 
 /**
- * Wpis, który otwiera wybór w menu.
+ * Wpis, który otwiera wybór w menu. Ponowny wybór tej samej sekcji niczego nie zmienia: na mapie
+ * pytanie otwiera pasek „Czego szukasz?”.
  * @param {string} section
  * @param {Entry} current
- * @returns {Entry | 'question' | null} `question` wraca do pytania, a `null` niczego nie zmienia
+ * @returns {Entry | null} `null` niczego nie zmienia
  */
 export function chooseSection(section, current) {
   const { view, home, id } = current;
   if (!SECTIONS.includes(section)) return null;
   if (sectionOf(view) !== section) return { view: section === 'home' ? home : section, home, id, from: view };
-  return section === 'home' && view !== 'start' ? 'question' : null;
+  return null;
 }
 
 /**

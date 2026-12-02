@@ -1,12 +1,11 @@
 /**
- * Mapa propozycji. Leaflet wczytuje się dopiero wtedy, gdy mapa jest widoczna. Znaczniki,
- * okienka i kontrolki to elementy DOM (bez HTML w tekście), a mapa jest tylko dodatkiem do
- * listy: gdy nie działa, lista nadal ma wszystkie informacje.
+ * Mapa propozycji, główny widok zakładki „Mapa”. Leaflet wczytuje się dopiero wtedy, gdy mapa
+ * jest widoczna. Znaczniki i kontrolki to elementy DOM (bez HTML w tekście). Szczegóły punktu
+ * pokazuje kafelek (ui/mapTile.js), a nie okienko Leaflet. Gdy mapa nie działa, wysuwana lista
+ * nadal ma wszystkie informacje.
  */
-import { whenText } from './facts.js';
 import { markerKey } from './geo.js';
-import { getLanguage, t } from './i18n.js';
-import { state } from './state.js';
+import { t } from './i18n.js';
 import { bind, button, externalLink, h, prefersReducedMotion } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { startLabel } from './ui/startPicker.js';
@@ -20,7 +19,6 @@ const ZOOM = { wide: 12, narrow: 11 };
 const NARROW_MAP_PX = 480;
 /** Pojedyncze błędy kafelków są normalne, więc jeden nie wystarcza do komunikatu. */
 const TILE_ERRORS_LIMIT = 3;
-const POPUP = { maxWidth: 288, maxHeight: 320, margin: 48, offset: [0, -14] };
 const FOCUS_PADDING = [48, 48];
 const SELECTED_Z_OFFSET = 1000;
 const START_Z_OFFSET = -10_000;
@@ -49,7 +47,8 @@ function groupByPlace(items) {
   return [...groups.values()];
 }
 
-function groupLabel({ items }) {
+/** Np. „3 wydarzenia tutaj”. @param {{ items: import('./facts.js').Activity[] }} group */
+export function groupLabel({ items }) {
   const onlyEvents = items.every(({ kind }) => kind === 'event');
   return t(onlyEvents ? 'map.eventsHere' : 'map.itemsHere', { count: items.length });
 }
@@ -58,21 +57,17 @@ function groupLabel({ items }) {
  * Tworzy panel mapy.
  *
  * @param {{
- *   isWide: () => boolean, czy lista i mapa są widoczne obok siebie
- *   onSelect: (id: string | null) => void,
- *   onShowInList: (id: string) => void,
+ *   onActivate: (items: import('./facts.js').Activity[]) => void, kliknięcie albo Enter na znaczniku
+ *   onBackgroundClick: () => void, kliknięcie w pustą mapę
  *   onSkip: () => void,
- *   popupActions?: (item: import('./facts.js').Activity) => Node[], dodatkowe przyciski pozycji w okienku
  * }} options
  */
-export function createMapPanel({
-  isWide, onSelect, onShowInList, onSkip, popupActions = () => [],
-}) {
+export function createMapPanel({ onActivate, onBackgroundClick, onSkip }) {
   /** @type {MapData} */
   let data = { viewKey: null, isReady: false, centre: null, start: null, items: [] };
   /** @type {Group[]} */
   let groups = [];
-  /** @type {Group | null} miejsce z otwartym okienkiem */
+  /** @type {Group | null} miejsce z otwartym kafelkiem */
   let openGroup = null;
   let selectedId = null;
   let L = null;
@@ -96,7 +91,6 @@ export function createMapPanel({
       class: 'map-panel',
       tabindex: '-1',
       'aria-label': () => t('map.label'),
-      on: { keydown: closeOnEscape },
     },
     h('button', { type: 'button', class: 'skip-link', text: () => t('map.skip'), on: { click: onSkip } }),
     // Obsługę klawiaturą opisujemy tylko czytnikowi ekranu; na mapie byłaby zbędnym napisem.
@@ -146,7 +140,7 @@ export function createMapPanel({
     map.panBy = (offset, options) => panBy(offset, {
       ...options, ...(prefersReducedMotion() && { animate: false }),
     });
-    map.on('popupclose', onPopupClose);
+    map.on('click', () => onBackgroundClick());
 
     let tileErrors = 0;
     let hasTile = false;
@@ -162,7 +156,8 @@ export function createMapPanel({
       .addTo(map);
     markers = new L.LayerGroup().addTo(map);
 
-    addControl('topleft', h(
+    // Przybliżanie w prawym dolnym rogu, jak w Google Maps: górę mapy zajmuje pasek wyszukiwania.
+    addControl('bottomright', h(
       'div',
       { class: 'map-zoom' },
       button({ label: () => t('map.zoomIn'), icon: 'plus', on: { click: () => map.zoomIn() } }),
@@ -233,7 +228,7 @@ export function createMapPanel({
   }
 
   function drawMarkers() {
-    map.closePopup();
+    openGroup = null;
     markers.clearLayers();
     data.planSegments?.forEach(({ mode, points }) => {
       if (points.length > 1) {
@@ -319,95 +314,30 @@ export function createMapPanel({
     }
   }
 
-  // --- Wybór i okienka ---
+  // --- Wybór ---
+
+  /** Znacznik otwiera kafelek ze szczegółami wszystkich pozycji w tym miejscu. */
+  function activate(group) {
+    setOpenGroup(group);
+    onActivate(group.items);
+  }
+
+  /** @param {Group | null} group */
+  function setOpenGroup(group) {
+    openGroup = group;
+    if (map) showSelection();
+  }
 
   /**
-   * Jedna pozycja na szerokim ekranie: fokus przechodzi na kartę. W innych przypadkach
-   * przechodzi do okienka, a z niego można otworzyć wybraną kartę.
+   * Przesuwa mapę tylko wtedy, gdy znacznik byłby pod kafelkiem albo panelem.
+   * @param {Group} group
+   * @param {{ top: number, right: number, bottom: number, left: number }} insets zasłonięte brzegi w px
    */
-  function activate(group) {
-    const [item, ...others] = group.items;
-    if (others.length > 0) {
-      // Wybór z innego miejsca zaznaczałby dwa znaczniki naraz.
-      if (!group.items.some(({ id }) => id === selectedId)) onSelect(null);
-      openPopup(group, { focus: true });
-    } else if (isWide()) {
-      openPopup(group);
-      onShowInList(item.id);
-    } else {
-      onSelect(item.id);
-      openPopup(group, { focus: true });
-    }
-  }
-
-  function openPopup(group, { focus = false } = {}) {
-    const popup = new L.Popup({
-      className: 'map-popup',
-      closeButton: false,
-      closeOnEscapeKey: false,
-      autoPan: false,
-      maxWidth: Math.min(POPUP.maxWidth, canvas.clientWidth - POPUP.margin),
-      maxHeight: Math.min(POPUP.maxHeight, canvas.clientHeight - 2 * POPUP.margin),
-      offset: POPUP.offset,
+  function keepVisible(group, insets) {
+    map.panInside(group.marker.getLatLng(), {
+      paddingTopLeft: [insets.left + FOCUS_PADDING[0], insets.top + FOCUS_PADDING[1]],
+      paddingBottomRight: [insets.right + FOCUS_PADDING[0], insets.bottom + FOCUS_PADDING[1]],
     });
-    popup.setLatLng(group.marker.getLatLng()).setContent(popupContent(group)).openOn(map);
-    openGroup = group;
-    showSelection();
-
-    // Środkujemy znacznik razem z okienkiem nad nim.
-    const shift = -popup.getElement().offsetHeight / 2;
-    const point = map.project(group.marker.getLatLng()).add([0, shift]);
-    map.panTo(map.unproject(point));
-    if (focus) popup.getElement().querySelector('button').focus({ preventScroll: true });
-  }
-
-  function popupContent(group) {
-    const isShared = group.items.length > 1;
-    return h(
-      'div',
-      { class: 'popup' },
-      isShared && h('p', { class: 'popup__heading', text: () => groupLabel(group) }),
-      h(
-        'ul',
-        { class: 'popup__list', role: 'list' },
-        group.items.map((item) => h(
-          'li',
-          { class: 'popup__item' },
-          h('p', { id: `popup-title-${item.id}`, class: 'popup__title', lang: 'pl', text: item.title }),
-          item.kind === 'event'
-            && h('p', { class: 'hint tabular', text: () => whenText(item, getLanguage(), state.today) }),
-          h(
-            'button',
-            { type: 'button', class: 'button button--secondary', on: { click: () => onShowInList(item.id) } },
-            icon('list'),
-            h('span', { text: () => t('map.showInList') }),
-            h('span', { class: 'visually-hidden', lang: 'pl', text: `: ${item.title}` }),
-          ),
-          popupActions(item),
-        )),
-      ),
-      button({
-        label: () => t('map.close'),
-        icon: 'close',
-        variant: 'plain',
-        on: { click: () => map.closePopup() },
-      }),
-    );
-  }
-
-  function onPopupClose({ popup }) {
-    const group = openGroup;
-    openGroup = null;
-    if (group && popup.getElement()?.contains(document.activeElement)) focusGroup(group);
-    showSelection();
-  }
-
-  function closeOnEscape(event) {
-    if (event.key !== 'Escape' || !openGroup) return;
-    event.stopPropagation();
-    const group = openGroup;
-    map.closePopup();
-    focusGroup(group);
   }
 
   function focusGroup(group) {
@@ -435,23 +365,30 @@ export function createMapPanel({
     },
 
     /**
-     * Pokazuje znacznik pozycji i otwiera jego okienko.
+     * Oznacza miejsce pozycji jako otwarte w kafelku i pokazuje je poza zasłoniętymi brzegami.
      * @param {string} id
-     * @param {{ focus: boolean }} options
-     * @returns {Promise<boolean>} czy znacznik jest na mapie
+     * @param {{ top: number, right: number, bottom: number, left: number }} insets
+     * @returns {Promise<import('./facts.js').Activity[] | null>} pozycje w tym miejscu albo `null`
      */
-    async reveal(id, { focus }) {
+    async reveal(id, insets) {
       await sync();
       // W trakcie wczytywania mapy można było otworzyć inną stronę.
-      if (!isVisible()) return false;
-      const group = map && findGroup(id);
-      if (group) openPopup(group, { focus });
-      else if (focus) panel.focus({ preventScroll: true });
-      return Boolean(group);
+      if (!isVisible() || !map) return null;
+      const group = findGroup(id);
+      if (!group) return null;
+      setOpenGroup(group);
+      keepVisible(group, insets);
+      return group.items;
     },
 
-    closePopup() {
-      map?.closePopup();
+    /** Kafelek zamknięty: żaden znacznik nie jest otwarty. */
+    clearOpen() {
+      setOpenGroup(null);
+    },
+
+    /** Przesuwa mapę, żeby otwarty znacznik nie chował się pod kafelkiem. */
+    keepOpenVisible(insets) {
+      if (map && openGroup) keepVisible(openGroup, insets);
     },
 
     /** Przenosi fokus na znacznik. @param {string} id @returns {boolean} czy się udało */
@@ -466,11 +403,9 @@ export function createMapPanel({
       (map ? canvas : panel).focus();
     },
 
-    /** Po zmianie języka okienko ma tekst o innej długości. */
+    /** Po zmianie rozmiaru obszaru mapy (np. przeładowanie układu). */
     refresh() {
-      map?.eachLayer((layer) => {
-        if (layer instanceof L.Popup) layer.update();
-      });
+      map?.invalidateSize({ animate: false });
     },
   };
 }

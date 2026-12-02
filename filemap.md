@@ -27,7 +27,10 @@
 - `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
 - `public/index.html` — strona aplikacji (na razie sama nazwa)
 - `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
-- `public/js/ui/choiceLine.js` — wspólny wiersz jak w liście ustawień (ikona, strzałka) dla Profilu i propozycji na Głównej
+- `public/js/ui/choiceLine.js` — wspólny wiersz jak w liście ustawień (ikona, strzałka) dla Profilu i listy propozycji na Mapie
+- `public/js/ui/resultsView.js` — zakładka „Mapa”: mapa na cały ekran, pasek „Czego szukasz?” z chipami, wysuwany panel z listą
+- `public/js/ui/mapTile.js` — kwadratowy kafelek ze szczegółami punktu na mapie (zamiast okienka Leaflet)
+- `public/js/map.js` — mapa Leaflet: znaczniki, wspólne znaczniki dla jednego miejsca, kontrolki
 - `public/js/theme.js`, `public/js/theme-init.js` — motyw jasny/ciemny (zapis wyboru, przełącznik w menu, ustawienie przed narysowaniem strony)
 - `public/js/speechLanguage.js` — rozpoznanie języka wypowiedzi w rozmowie z asystentem (tylko do propozycji zmiany języka)
 - `test/*.test.js` — testy modułów i API; `test/helpers.js` — wspólne atrapy

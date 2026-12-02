@@ -1,30 +1,31 @@
-import { hasPoint } from '../facts.js';
-import { showOnMap, switchView } from '../actions.js';
+import { hasPoint, pointsFirst } from '../facts.js';
+import { switchView } from '../actions.js';
 import { selectActivity, showInList, showQuestion, showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
 import { state, subscribe } from '../state.js';
 import { addToCalendar } from './calendarButton.js';
-import { createCard, createSaveControl } from './card.js';
+import { createCard } from './card.js';
 import {
-  announce, bind, button, h,
+  announce, bind, button, focusQuietly, h,
 } from './dom.js';
 import { icon } from './icons.js';
 import { createEmpty, createError, createLoading } from './resultStates.js';
 import { createNotices, createProfileLink, createSummary } from './summary.js';
 import { createHomeAssistant } from './homeAssistant.js';
+import { createMapTile } from './mapTile.js';
 
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
-/** Opóźnienie rozwinięcia mapy po najechaniu; przypadkowe przejechanie kursorem jej nie rozwija. */
-const HOVER_DELAY_MS = 200;
 /** Śródmieście to środek mapy. */
 const CENTRE_DISTRICT = 'srodmiescie';
+/** Przeciągnięcie dolnego panelu w dół o tyle pikseli go zamyka. */
+const SHEET_CLOSE_PX = 64;
 
 const countText = () => t('results.count', { count: state.results.total });
 const partialText = () => t('results.partial', { shown: state.results.items.length, total: state.results.total });
 
-/** Zapis do kalendarza z karty i z okienka mapy działa tak samo. */
+/** Zapis do kalendarza z wiersza listy i z kafelka mapy działa tak samo. */
 function saveContext() {
   return {
     today: state.today,
@@ -38,8 +39,12 @@ function isPartial() {
   return state.results.total > state.results.items.length;
 }
 
+/** Panel z listą jest otwarty, gdy aktywną zakładką wyników jest lista. */
+const isPanelOpen = () => state.resultsView === 'list';
+
 /**
- * Ekran wyników: opis pytania, lista kart i mapa.
+ * Zakładka „Mapa”: mapa na cały ekran z punktami, pływający pasek wyszukiwania, kafelek
+ * ze szczegółami punktu i lista w wysuwanym panelu (z lewej na komputerze, z dołu na telefonie).
  * @returns {{ element: HTMLElement, refresh: () => void }}
  */
 export function createResultsView() {
@@ -48,35 +53,48 @@ export function createResultsView() {
   let cards = new Map();
   /** Karta, z której można wrócić do znacznika. */
   let returnId = null;
-  let shownLayout = 'list';
-  let listScroll = 0;
 
-  const heading = h('h2', { id: 'results-title', class: 'title', tabindex: '-1', text: () => t('results.title') });
+  // Nagłówek strony jest tylko dla czytnika i tytułu karty; na ekranie widać mapę.
+  const heading = h('h2', { id: 'results-title', class: 'visually-hidden', tabindex: '-1', text: () => t('results.mapTitle') });
   const summary = h('div', { class: 'results__summary' });
-  const notices = h('div', { class: 'stack' });
+  const notices = h('div', { class: 'stack results__notices' });
   const list = h('div', { class: 'results__list' });
-  const afterMap = h('div', { tabindex: '-1', class: 'after-map' });
-  const mapPanel = createMapPanel({
-    isWide: () => wide.matches,
-    onSelect: selectActivity,
-    onShowInList: showInList,
-    onSkip: () => afterMap.focus(),
-    // W okienku znacznika można od razu dodać wydarzenie do kalendarza.
-    popupActions: (item) => {
-      const save = createSaveControl(item, saveContext(), { describedBy: `popup-title-${item.id}` });
-      return save ? [save.button, save.note] : [];
+  /** Wiersze listy i kafelek liczą dojazd tylko wtedy, gdy wyszukiwanie miało start. */
+  const tileContext = () => ({
+    range: { date: state.results.params?.date ?? state.today, dateTo: state.results.params?.dateTo ?? null },
+    hasStart: (state.results.params ?? state.search?.params)?.start != null,
+    ...saveContext(),
+  });
+
+  const tile = createMapTile({
+    context: tileContext,
+    onShowInList: (id) => {
+      // Na telefonie dolny panel zasłoniłby kafelek, więc go zamykamy.
+      if (!wide.matches) tile.close();
+      showInList(id);
     },
+    onClose: ({ returnFocus, id }) => {
+      mapPanel.clearOpen();
+      if (returnFocus && id && !mapPanel.focusMarker(id)) focusQuietly(heading);
+      element.dataset.tile = 'closed';
+    },
+    onChange: (id) => selectActivity(id),
+  });
+
+  const mapPanel = createMapPanel({
+    onActivate: (items) => openTile(items, { focus: true }),
+    onBackgroundClick: () => tile.close(),
+    onSkip: () => (wide.matches ? panelTab : handle).focus(),
   });
 
   const assistant = createHomeAssistant({
     onClose: () => {
       delete element.dataset.assistant;
-      // Po wyjściu z Głównej fokus zostaje tam, gdzie przeniósł go nowy widok.
       if (state.view === 'results') ask.focus();
     },
     onFocus: (id) => {
       selectActivity(id);
-      mapPanel.reveal(id, { focus: false });
+      revealOnMap(id, { focus: false });
     },
     saveContext,
   });
@@ -87,197 +105,223 @@ export function createResultsView() {
     on: { click: openAssistant },
   });
 
-  /*
-   * Mapa jest domyślnie złożona: niski pasek z prawdziwym podglądem. Rozwija się na chwilę po
-   * najechaniu kursorem albo fokusie, a na stałe po kliknięciu (wtedy `state.layout === 'map'`).
-   */
-  const mapId = 'results-map';
-  /** @type {'collapsed' | 'peek' | 'open'} */
-  let mapState = 'collapsed';
-  let peekTimer = 0;
-  /** Element, który rozwinął mapę kliknięciem; po zwinięciu wraca na niego fokus. */
-  let mapOpener = null;
-  const expandMap = h(
+  // --- Pasek nad mapą: pytanie i filtry jako chipy ---
+
+  const search = h(
     'button',
-    {
-      type: 'button',
-      class: 'map-toggle map-toggle--expand',
-      'aria-expanded': 'false',
-      'aria-controls': mapId,
-      on: { click: () => pinMap() },
-    },
-    // Cały pasek jest przyciskiem, a etykieta wygląda jak mały przycisk na dole podglądu.
-    h('span', { class: 'map-toggle__chip' }, icon('map'), h('span', { text: () => t('map.expand') })),
+    { type: 'button', class: 'results__search', on: { click: showQuestion } },
+    icon('edit'),
+    h('span', { class: 'results__search-text', text: () => t('map.searchBar') }),
   );
-  const collapseMap = h(
-    'button',
-    {
-      type: 'button',
-      class: 'map-toggle map-toggle--collapse',
-      'aria-expanded': 'true',
-      'aria-controls': mapId,
-      on: { click: () => unpinMap() },
-    },
-    icon('close'),
-    h('span', { text: () => t('map.collapse') }),
-  );
-  const mapBox = h(
-    'div',
-    {
-      id: mapId,
-      class: 'results__map',
-      'data-map': 'collapsed',
-      on: {
-        pointerenter: onMapEnter,
-        pointerleave: onMapLeave,
-        pointerdown: (event) => {
-          // Kliknięcie w rozwiniętą na chwilę mapę zostawia ją otwartą.
-          if (mapState === 'peek' && !event.target.closest('.map-toggle')) pinMap({ focusOpener: false });
-        },
-        focusin: () => { if (mapState === 'collapsed' && !isSimple()) setMapState('peek'); },
-        focusout: (event) => {
-          if (mapState === 'peek' && !mapBox.contains(event.relatedTarget)) setMapState('collapsed');
-        },
-        keydown: (event) => {
-          // Okienko znacznika zamyka się pierwsze (map.js zatrzymuje wtedy Esc).
-          if (event.key === 'Escape' && mapState !== 'collapsed') {
-            event.preventDefault();
-            unpinMap();
-          }
-        },
-      },
-    },
-    mapPanel.element,
-    expandMap,
-    collapseMap,
-  );
-  const jump = h('button', {
-    type: 'button',
-    class: 'skip-link skip-link--map',
-    text: () => t('map.jump'),
-    on: { click: () => mapPanel.focus() },
-  });
-  const change = button({ label: () => t('results.change'), icon: 'edit', on: { click: showQuestion } });
-  change.classList.add('button--small');
-  /** „Szukaj bez profilu” stoi obok „Zmień pytanie”, gdy profil zmienił wyniki. */
   const profileSlot = h('div', { class: 'results__profile' });
+  const statusChip = h('button', {
+    type: 'button',
+    class: 'results__chip results__chip--status',
+    'aria-controls': 'results-panel',
+    on: { click: () => switchView('list') },
+  });
+  const noPointChip = h('button', {
+    type: 'button',
+    class: 'results__chip',
+    hidden: true,
+    'aria-controls': 'results-panel',
+    on: { click: () => switchView('list') },
+  });
+  const bar = h(
+    'div',
+    { class: 'results__bar' },
+    search,
+    h('div', { class: 'results__chips' }, summary, profileSlot, statusChip, noPointChip),
+  );
+
+  // --- Panel z listą ---
+
+  const panelTitle = h('h3', { id: 'results-panel-title', class: 'results__panel-title', tabindex: '-1', text: () => t('results.title') });
+  const sheetClose = h(
+    'button',
+    {
+      type: 'button',
+      class: 'results__sheet-close',
+      'aria-label': () => t('panel.closeSheet'),
+      title: () => t('panel.closeSheet'),
+      'aria-controls': 'results-panel',
+      on: { click: () => closePanel({ focus: true }) },
+    },
+    icon('chevron'),
+  );
+  const panelHead = h(
+    'div',
+    { class: 'results__panel-head' },
+    h('span', { class: 'results__grabber', 'aria-hidden': 'true' }),
+    panelTitle,
+    sheetClose,
+  );
+  const panel = h(
+    'section',
+    { id: 'results-panel', class: 'results__panel', 'aria-labelledby': 'results-panel-title' },
+    panelHead,
+    h('div', { class: 'results__panel-body' }, notices, list, assistant.element),
+  );
+  // Komputer: mała zakładka ze strzałką przy lewej krawędzi mapy (jak w Google Maps).
+  const panelTab = h(
+    'button',
+    {
+      type: 'button',
+      class: 'results__panel-tab',
+      'aria-controls': 'results-panel',
+      on: { click: () => (isPanelOpen() ? closePanel({ focus: false }) : openPanel()) },
+    },
+    icon('chevron'),
+  );
+  // Telefon: uchwyt „Lista (N)” nad dolnym menu.
+  const handle = h(
+    'button',
+    {
+      type: 'button',
+      class: 'results__handle',
+      'aria-controls': 'results-panel',
+      on: { click: openPanel },
+    },
+    icon('list'),
+    h('span', { text: () => t('panel.handle', { count: state.results.items.length }) }),
+  );
+
+  const mapBox = h('div', { id: 'results-map', class: 'results__map' }, mapPanel.element);
 
   const element = h(
     'section',
-    { class: 'view view--results', 'aria-labelledby': heading.id },
-    h(
-      'div',
-      { class: 'results__content' },
-      h(
-        'div',
-        { class: 'results__head' },
-        h('div', { class: 'results__title' }, heading, h('div', { class: 'results__actions' }, change, profileSlot)),
-        summary,
-        notices,
-      ),
-      jump,
-      list,
-      assistant.element,
-      h('div', { class: 'results__ask' }, ask),
-    ),
+    { class: 'view view--results', 'aria-labelledby': heading.id, 'data-tile': 'closed' },
+    heading,
     mapBox,
-    afterMap,
+    bar,
+    panel,
+    panelTab,
+    tile.element,
+    h('div', { class: 'results__floating' }, handle, h('div', { class: 'results__ask' }, ask)),
   );
 
-  /** Rozmowa zastępuje listę; mapa zostaje widoczna, także na telefonie (nad rozmową). */
+  /** Rozmowa zastępuje listę w panelu; mapa zostaje widoczna. */
   function openAssistant() {
-    if (state.resultsView !== 'list') switchView('list');
+    tile.close();
     element.dataset.assistant = 'open';
+    switchView('list');
     assistant.open();
   }
 
-  // --- Mapa: złożona, na chwilę albo na stałe ---
+  // --- Panel ---
 
-  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
-  function isSimple() {
-    return document.body.dataset.simpleMode === 'true';
+  function openPanel() {
+    if (!wide.matches) tile.close();
+    switchView('list');
+    focusQuietly(panelTitle);
   }
 
-  function onMapEnter() {
-    if (!canHover.matches || isSimple() || mapState !== 'collapsed') return;
-    clearTimeout(peekTimer);
-    // Krótkie opóźnienie: przypadkowe przejechanie kursorem nie rozwija mapy.
-    peekTimer = setTimeout(() => { if (mapState === 'collapsed') setMapState('peek'); }, HOVER_DELAY_MS);
+  function closePanel({ focus }) {
+    switchView('map');
+    if (focus) (wide.matches ? panelTab : handle).focus();
   }
 
-  function onMapLeave() {
-    clearTimeout(peekTimer);
-    if (mapState === 'peek' && !mapBox.contains(document.activeElement)) setMapState('collapsed');
+  function renderPanel() {
+    const isOpen = isPanelOpen();
+    element.dataset.panel = isOpen ? 'open' : 'closed';
+    panel.inert = !isOpen;
+    bind(panelTab, 'aria-expanded', String(isOpen));
+    bind(handle, 'aria-expanded', String(isOpen));
+    const tabLabel = () => t(isOpen ? 'panel.close' : 'panel.open');
+    bind(panelTab, 'aria-label', tabLabel);
+    bind(panelTab, 'title', tabLabel);
   }
 
-  function pinMap({ focusOpener = true } = {}) {
-    mapOpener = focusOpener ? document.activeElement : null;
-    if (state.layout !== 'map') switchView('map');
-    else setMapState('open');
+  // Przeciągnięcie nagłówka dolnego panelu w dół zamyka go (telefon).
+  let dragStart = null;
+  panelHead.addEventListener('pointerdown', (event) => {
+    if (wide.matches || event.target.closest('button')) return;
+    dragStart = event.clientY;
+    panelHead.setPointerCapture(event.pointerId);
+  });
+  panelHead.addEventListener('pointermove', (event) => {
+    if (dragStart === null) return;
+    panel.style.setProperty('--drag', `${Math.max(0, event.clientY - dragStart)}px`);
+  });
+  const endDrag = (event) => {
+    if (dragStart === null) return;
+    const distance = event.clientY - dragStart;
+    dragStart = null;
+    panel.style.removeProperty('--drag');
+    if (distance > SHEET_CLOSE_PX) closePanel({ focus: false });
+  };
+  panelHead.addEventListener('pointerup', endDrag);
+  panelHead.addEventListener('pointercancel', endDrag);
+
+  // --- Kafelek ---
+
+  /** Brzegi mapy zasłonięte paskiem, panelem i kafelkiem, żeby znacznik nie chował się pod nimi. */
+  function insets() {
+    const box = mapBox.getBoundingClientRect();
+    const barBox = bar.getBoundingClientRect();
+    const tileBox = tile.isOpen() ? tile.element.getBoundingClientRect() : null;
+    return {
+      top: Math.max(0, barBox.bottom - box.top),
+      right: 0,
+      bottom: tileBox ? Math.max(0, box.bottom - tileBox.top) : 0,
+      left: wide.matches && isPanelOpen() ? panel.offsetWidth : 0,
+    };
   }
 
-  function unpinMap() {
-    const opener = mapOpener;
-    mapOpener = null;
-    if (state.layout === 'map') switchView('list');
-    else setMapState('collapsed');
-    if (opener?.isConnected && opener !== expandMap) opener.focus({ preventScroll: true });
-    else if (mapBox.contains(document.activeElement)) expandMap.focus({ preventScroll: true });
+  function openTile(items, { id = null, focus }) {
+    tile.open(items, { id, focus });
+    element.dataset.tile = 'open';
+    selectActivity(tile.currentId());
+    requestAnimationFrame(() => mapPanel.keepOpenVisible(insets()));
   }
 
-  /** @param {'collapsed' | 'peek' | 'open'} next */
-  function setMapState(next) {
-    if (next === mapState) return;
-    const wasExpanded = mapState !== 'collapsed';
-    mapState = next;
-    mapBox.dataset.map = next;
-    const isExpanded = next !== 'collapsed';
-    bind(expandMap, 'aria-expanded', String(isExpanded));
-    if (wasExpanded !== isExpanded) announce(t(isExpanded ? 'map.expanded' : 'map.collapsed'));
-  }
-
-  /** Czeka, aż mapa skończy się rozwijać, żeby znacznik wylądował na środku nowego widoku. */
-  function afterMapResize() {
-    const duration = parseFloat(getComputedStyle(mapBox).transitionDuration) || 0;
-    if (duration === 0) return Promise.resolve();
-    return new Promise((resolve) => {
-      const finish = () => {
-        mapBox.removeEventListener('transitionend', onEnd);
-        resolve();
-      };
-      // Przejścia elementów w środku (np. przycisków) też wysyłają transitionend; liczy się tylko mapa.
-      const onEnd = (event) => {
-        if (event.target === mapBox && ['width', 'height'].includes(event.propertyName)) finish();
-      };
-      mapBox.addEventListener('transitionend', onEnd);
-      setTimeout(finish, duration * 1000 + 100);
-    });
+  /** Pokazuje znacznik pozycji i otwiera jego kafelek. @returns {Promise<boolean>} */
+  async function revealOnMap(id, { focus }) {
+    const items = await mapPanel.reveal(id, insets());
+    if (!items) return false;
+    openTile(items, { id, focus });
+    return true;
   }
 
   // --- Wyniki ---
 
   function renderHead() {
-    const { search, results, today } = state;
-    if (!search) return;
-    const { start } = search.params;
-    const params = results.params ?? search.params;
+    const { search: query, results, today } = state;
+    if (!query) return;
+    const { start } = query.params;
+    const params = results.params ?? query.params;
     summary.replaceChildren(createSummary(params, start, today));
-    profileSlot.replaceChildren(...(search.base ? [createProfileLink()] : []));
-    notices.replaceChildren(...createNotices(search, params));
+    profileSlot.replaceChildren(...(query.base ? [createProfileLink()] : []));
+    notices.replaceChildren(...createNotices(query, params));
+  }
+
+  function renderStatus() {
+    const { status, items } = state.results;
+    const withoutPoint = items.filter((item) => !hasPoint(item)).length;
+    bind(statusChip, 'text', () => {
+      if (status === 'loading') return t('results.loading');
+      if (status === 'error') return t('error.title');
+      return countText();
+    });
+    statusChip.hidden = status === 'idle';
+    noPointChip.hidden = withoutPoint === 0;
+    bind(noPointChip, 'text', () => t('map.noPointCount', { count: withoutPoint }));
+    bind(handle.lastElementChild, 'text', () => t('panel.handle', { count: items.length }));
   }
 
   function renderList() {
-    const { results, today } = state;
+    const { results } = state;
     cards = new Map();
     returnId = null;
     if (results.status === 'loading') list.replaceChildren(...createLoading());
     else if (results.status === 'error') list.replaceChildren(createError(results.error));
     else if (results.status === 'ready' && results.items.length === 0) {
-      list.replaceChildren(createEmpty(results, results.params, today));
+      list.replaceChildren(createEmpty(results, results.params, state.today));
     } else if (results.status === 'ready') renderCards();
     else list.replaceChildren();
   }
 
+  /** Najpierw pozycje z punktem na mapie (w kolejności wyników), na końcu te bez miejsca. */
   function renderCards() {
     const { results, today } = state;
     const { date, dateTo, start } = results.params;
@@ -285,12 +329,12 @@ export function createResultsView() {
       range: { date, dateTo },
       today,
       hasStart: start !== null,
-      onShowOnMap: openOnMap,
+      onShowOnMap: showOnMapFromList,
       onOpen: onOpenRow,
       onBackToMarker: (id) => mapPanel.focusMarker(id),
       ...saveContext(),
     };
-    cards = new Map(results.items.map((item) => [item.id, createCard(item, context)]));
+    cards = new Map(pointsFirst(results.items).map((item) => [item.id, createCard(item, context)]));
     list.replaceChildren(
       h(
         'p',
@@ -312,43 +356,24 @@ export function createResultsView() {
     else announce(isPartial() ? `${countText()}. ${partialText()}` : countText());
   }
 
-  function updateMap() {
-    const { results, search, districts } = state;
-    const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
-    mapPanel.setData({
-      viewKey: search?.id ?? null,
-      isReady: districts.status !== 'loading',
-      centre,
-      start: search?.params.start ?? null,
-      items: results.items.filter(hasPoint),
-    });
+  /** Bez wyników albo przy błędzie mapa jest pusta, więc otwieramy panel z wyjaśnieniem. */
+  function openPanelWhenEmpty() {
+    const { status, items } = state.results;
+    const isEmpty = status === 'error' || (status === 'ready' && items.length === 0);
+    if (isEmpty && !isPanelOpen()) queueMicrotask(() => switchView('list'));
   }
 
-  // --- Lista i mapa ---
-
-  /**
-   * `state.layout === 'map'` znaczy: mapa rozwinięta kliknięciem. Bez wyników zostaje złożona.
-   * Na telefonie po rozwinięciu przewijamy do mapy, a po zwinięciu wracamy do listy.
-   */
-  function renderLayout() {
-    const { results, layout } = state;
-    const hasItems = results.status === 'loading' || results.items.length > 0;
-    const next = hasItems && layout === 'map' ? 'map' : 'list';
-    // Wyniki mogą się wczytać w tle, gdy otwarta jest inna strona, a jej nie wolno przewijać.
-    const canScroll = next !== shownLayout && state.view === 'results' && !wide.matches;
-    if (canScroll && next === 'map') listScroll = scrollY;
-    shownLayout = next;
-    element.dataset.layout = next;
-    if (next === 'map') setMapState('open');
-    else if (mapState === 'open') setMapState('collapsed');
-    if (canScroll && next === 'map') {
-      mapBox.scrollIntoView({ block: 'start', behavior: 'instant' });
-      // Po rozwinięciu jeszcze raz, bo okienko znacznika mogło przesunąć stronę.
-      afterMapResize().then(() => {
-        if (mapState === 'open') mapBox.scrollIntoView({ block: 'start', behavior: 'instant' });
-      });
-    }
-    if (canScroll && next === 'list') scrollTo({ top: listScroll, behavior: 'instant' });
+  function updateMap() {
+    const { results, search: query, districts } = state;
+    const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
+    tile.close();
+    mapPanel.setData({
+      viewKey: query?.id ?? null,
+      isReady: districts.status !== 'loading',
+      centre,
+      start: query?.params.start ?? null,
+      items: results.items.filter(hasPoint),
+    });
   }
 
   function renderSelection() {
@@ -360,14 +385,13 @@ export function createResultsView() {
     mapPanel.select(selectedId);
   }
 
-  /** Pokazuje wybraną pozycję tam, gdzie poprosił o to użytkownik. */
+  /** Pokazuje wybraną pozycję tam, gdzie poprosił o to użytkownik (np. asystent albo kafelek). */
   async function reveal() {
     const { target, id } = state.reveal ?? {};
     if (target === 'map') {
-      await afterMapResize();
-      // Na szerokim ekranie lista zostaje widoczna, więc fokus nie musi jej opuszczać.
-      const isShown = await mapPanel.reveal(id, { focus: !wide.matches });
-      if (isShown && wide.matches && state.view === 'results') announce(t('card.selected'));
+      const isShown = await revealOnMap(id, { focus: true });
+      if (!isShown) announce(t('card.noPoint'));
+      return;
     }
     const card = target === 'card' ? cards.get(id) : null;
     if (!card) return;
@@ -377,43 +401,50 @@ export function createResultsView() {
   }
 
   /**
-   * Rozwinięcie wiersza to kliknięcie wydarzenia: na szerokim ekranie rozwija mapę i pokazuje
-   * znacznik. Na telefonie mapa jest nad listą, więc tylko zaznaczamy znacznik, żeby nie
-   * przewijać strony spod palca; „Pokaż na mapie” rozwija ją wprost.
+   * Rozwinięcie wiersza na komputerze otwiera kafelek punktu (panel zostaje otwarty). Na
+   * telefonie dolny panel zasłania mapę, więc tylko zaznaczamy pozycję; „Pokaż na mapie”
+   * zamyka panel i otwiera kafelek.
    */
   function onOpenRow(id) {
     const item = state.results.items.find((entry) => entry.id === id);
     if (!item) return;
-    if (wide.matches && hasPoint(item)) openOnMap(id);
+    if (wide.matches && hasPoint(item)) revealOnMap(id, { focus: false });
     else selectActivity(id);
   }
 
-  /** Rozwija mapę na wydarzeniu; po „Zwiń mapę” albo Esc fokus wraca tam, skąd przyszło polecenie. */
-  function openOnMap(id) {
-    mapOpener = document.activeElement;
-    showOnMap(id);
+  function showOnMapFromList(id) {
+    if (!wide.matches) switchView('map');
+    revealOnMap(id, { focus: true });
   }
 
   subscribe(['search', 'results', 'today'], renderHead);
   subscribe(['results'], () => {
     renderList();
+    renderStatus();
     announceResults();
+    openPanelWhenEmpty();
   });
-  subscribe(['results', 'layout', 'resultsView'], renderLayout);
+  subscribe(['resultsView'], renderPanel);
   subscribe(['results', 'selectedId'], renderSelection);
   subscribe(['results', 'search', 'districts'], updateMap);
   subscribe(['calendar'], () => {
     for (const card of cards.values()) card.refreshSaved();
+    tile.refreshSaved();
   });
   subscribe(['reveal'], reveal);
-  // Rozmowa kończy się po wyjściu z Głównej.
+  // Rozmowa kończy się po wyjściu z mapy.
   subscribe(['visits'], () => {
-    if (state.view !== 'results') assistant.close();
+    if (state.view !== 'results') {
+      assistant.close();
+      tile.close();
+    }
   });
   wide.addEventListener('change', () => {
     renderSelection();
-    renderLayout();
+    renderPanel();
   });
+  renderPanel();
+  renderStatus();
 
   return { element, refresh: () => mapPanel.refresh() };
 }

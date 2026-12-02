@@ -101,7 +101,6 @@ export const messages = {
     'where.error': 'Najpierw wybierz dzielnicę. Możesz też użyć lokalizacji albo pominąć ten krok.',
 
     'results.title': 'Propozycje',
-    'results.change': 'Zmień pytanie',
     'results.loading': 'Szukamy propozycji…',
     'results.count': {
       one: '{count} propozycja',
@@ -221,7 +220,6 @@ export const messages = {
     'map.attribution': 'Źródło danych mapy',
     'map.help': 'Enter lub spacja wybiera znacznik. Esc zamyka okienko, a z karty wraca do znacznika.',
     'map.skip': 'Pomiń mapę',
-    'map.jump': 'Przejdź do mapy',
     'map.loading': 'Wczytujemy mapę…',
     'map.loadError': 'Nie udało się wczytać mapy. Wszystkie informacje są na liście.',
     'map.tileError': 'Nie udało się wczytać obrazu mapy. Znaczniki i lista nadal działają.',
@@ -243,12 +241,27 @@ export const messages = {
     },
     'map.showInList': 'Pokaż na liście',
     'map.close': 'Zamknij',
-    'map.expand': 'Pokaż mapę', 'map.collapse': 'Zwiń mapę', 'map.expanded': 'Mapa rozwinięta.', 'map.collapsed': 'Mapa zwinięta.',
+    'map.searchBar': 'Czego szukasz?',
+    'map.noPointCount': {
+      one: '{count} bez miejsca na mapie',
+      few: '{count} bez miejsca na mapie',
+      many: '{count} bez miejsca na mapie',
+      other: '{count} bez miejsca na mapie',
+    },
+    'results.mapTitle': 'Mapa',
+    'panel.open': 'Pokaż listę',
+    'panel.close': 'Zwiń panel boczny',
+    'panel.closeSheet': 'Zwiń listę',
+    'panel.handle': 'Lista ({count})',
+    'tile.previous': 'Poprzednia propozycja w tym miejscu',
+    'tile.next': 'Następna propozycja w tym miejscu',
+    'tile.position': '{index} z {count}',
+    'tile.opened': 'Szczegóły: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Menu główne',
     'menu.ai': 'AI',
-    'menu.home': 'Główna',
+    'menu.home': 'Mapa',
     'menu.profile': 'Profil',
     'menu.calendar': 'Kalendarz',
     'menu.calendarShort': 'Terminy',
@@ -257,7 +270,7 @@ export const messages = {
     'theme.dark': 'Tryb ciemny',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
-    'page.back': 'Wróć do głównej',
+    'page.back': 'Wróć do mapy',
 
     // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
     'ai.disabled': 'Asystent głosowy nie jest jeszcze włączony na tym serwerze. Reszta aplikacji działa bez niego.',
@@ -347,7 +360,7 @@ export const messages = {
     'profile.addInterest': 'Dodaj',
     'profile.removeInterest': 'Usuń zainteresowanie: {name}',
     'profile.saved': 'Zapisano w tej przeglądarce.',
-    'profile.setupDone': 'Profil zapisany. Propozycje dla Ciebie znajdziesz na stronie głównej.',
+    'profile.setupDone': 'Profil zapisany. Propozycje dla Ciebie znajdziesz na mapie.',
     'friends.title': 'Znajomi',
     'friends.count': { one: '{count} osoba', few: '{count} osoby', many: '{count} osób', other: '{count} osoby' },
     'friends.back': 'Wróć do profilu',
@@ -433,7 +446,7 @@ export const messages = {
     'saving.open': 'Otwórz kalendarz',
     'saving.close': 'Zamknij',
 
-    'plan.title': 'Plan dnia', 'plan.needsSearch': 'Aby ułożyć plan dnia, najpierw wyszukaj propozycje na stronie głównej.', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
+    'plan.title': 'Plan dnia', 'plan.needsSearch': 'Aby ułożyć plan dnia, najpierw wyszukaj propozycje na mapie.', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
     'plan.total': 'Razem: {amount}', 'plan.adjust': 'Zmień plan', 'plan.frost': 'Silny mróz: do {temp}.',
     'plan.totalWithUnknown': 'Razem: {amount} + {count} pozycji bez podanej ceny', 'plan.emptyHint': 'Zmień kryteria i spróbuj ponownie.',
     'plan.noCoordinates': 'W pokazanych propozycjach brakuje współrzędnych. Bez nich planer nie może ułożyć trasy.',
@@ -553,7 +566,6 @@ export const messages = {
     'where.error': 'Спочатку виберіть район. Також можна скористатися геолокацією або пропустити цей крок.',
 
     'results.title': 'Пропозиції',
-    'results.change': 'Змінити запит',
     'results.loading': 'Шукаємо пропозиції…',
     'results.count': {
       one: '{count} пропозиція',
@@ -673,7 +685,6 @@ export const messages = {
     'map.attribution': 'Джерело даних карти',
     'map.help': 'Enter або пробіл вибирає позначку. Esc закриває віконце, а з картки повертає до позначки.',
     'map.skip': 'Пропустити мапу',
-    'map.jump': 'Перейти до мапи',
     'map.loading': 'Завантажуємо мапу…',
     'map.loadError': 'Не вдалося завантажити мапу. Уся інформація є у списку.',
     'map.tileError': 'Не вдалося завантажити зображення мапи. Позначки та список працюють.',
@@ -695,12 +706,27 @@ export const messages = {
     },
     'map.showInList': 'Показати у списку',
     'map.close': 'Закрити',
-    'map.expand': 'Показати мапу', 'map.collapse': 'Згорнути мапу', 'map.expanded': 'Мапу розгорнуто.', 'map.collapsed': 'Мапу згорнуто.',
+    'map.searchBar': 'Що шукаєте?',
+    'map.noPointCount': {
+      one: '{count} без місця на мапі',
+      few: '{count} без місця на мапі',
+      many: '{count} без місця на мапі',
+      other: '{count} без місця на мапі',
+    },
+    'results.mapTitle': 'Мапа',
+    'panel.open': 'Показати список',
+    'panel.close': 'Згорнути бічну панель',
+    'panel.closeSheet': 'Згорнути список',
+    'panel.handle': 'Список ({count})',
+    'tile.previous': 'Попередня пропозиція в цьому місці',
+    'tile.next': 'Наступна пропозиція в цьому місці',
+    'tile.position': '{index} з {count}',
+    'tile.opened': 'Подробиці: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Головне меню',
     'menu.ai': 'ШІ',
-    'menu.home': 'Головна',
+    'menu.home': 'Мапа',
     'menu.profile': 'Профіль',
     'menu.calendar': 'Календар',
     'menu.calendarShort': 'Події',
@@ -709,7 +735,7 @@ export const messages = {
     'theme.dark': 'Темний режим',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
-    'page.back': 'Повернутися на головну',
+    'page.back': 'Повернутися до мапи',
 
     // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
     'ai.disabled': 'Голосовий асистент ще не ввімкнений на цьому сервері. Решта застосунку працює без нього.',
@@ -799,7 +825,7 @@ export const messages = {
     'profile.addInterest': 'Додати',
     'profile.removeInterest': 'Видалити зацікавлення: {name}',
     'profile.saved': 'Збережено в цьому браузері.',
-    'profile.setupDone': 'Профіль збережено. Пропозиції для вас знайдете на головній сторінці.',
+    'profile.setupDone': 'Профіль збережено. Пропозиції для вас знайдете на мапі.',
     'friends.title': 'Друзі',
     'friends.count': { one: '{count} особа', few: '{count} особи', many: '{count} осіб', other: '{count} особи' },
     'friends.back': 'Повернутися до профілю',
@@ -885,7 +911,7 @@ export const messages = {
     'saving.open': 'Відкрити календар',
     'saving.close': 'Закрити',
 
-    'plan.title': 'План дня', 'plan.needsSearch': 'Щоб скласти план дня, спочатку знайдіть пропозиції на головній сторінці.', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
+    'plan.title': 'План дня', 'plan.needsSearch': 'Щоб скласти план дня, спочатку знайдіть пропозиції на мапі.', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
     'plan.total': 'Разом: {amount}', 'plan.adjust': 'Змінити план', 'plan.frost': 'Сильний мороз: до {temp}.',
     'plan.totalWithUnknown': 'Разом: {amount} + позицій без зазначеної ціни: {count}', 'plan.emptyHint': 'Змініть умови та спробуйте ще раз.',
     'plan.noCoordinates': 'У показаних пропозиціях немає координат. Без них планувальник не може скласти маршрут.',
@@ -1003,7 +1029,6 @@ export const messages = {
     'where.error': 'Choose a district first. You can also use your location or skip this step.',
 
     'results.title': 'Suggestions',
-    'results.change': 'Change the question',
     'results.loading': 'Looking for suggestions…',
     'results.count': {
       one: '{count} suggestion',
@@ -1119,7 +1144,6 @@ export const messages = {
     'map.attribution': 'Map data source',
     'map.help': 'Enter or Space selects a marker. Esc closes a pop-up, or returns from a card to its marker.',
     'map.skip': 'Skip the map',
-    'map.jump': 'Go to the map',
     'map.loading': 'Loading the map…',
     'map.loadError': 'We couldn’t load the map. All the information is in the list.',
     'map.tileError': 'We couldn’t load the map images. The markers and the list still work.',
@@ -1137,12 +1161,25 @@ export const messages = {
     },
     'map.showInList': 'Show in list',
     'map.close': 'Close',
-    'map.expand': 'Show map', 'map.collapse': 'Collapse map', 'map.expanded': 'Map expanded.', 'map.collapsed': 'Map collapsed.',
+    'map.searchBar': 'What are you looking for?',
+    'map.noPointCount': {
+      one: '{count} without a map location',
+      other: '{count} without a map location',
+    },
+    'results.mapTitle': 'Map',
+    'panel.open': 'Show list',
+    'panel.close': 'Collapse side panel',
+    'panel.closeSheet': 'Collapse list',
+    'panel.handle': 'List ({count})',
+    'tile.previous': 'Previous suggestion here',
+    'tile.next': 'Next suggestion here',
+    'tile.position': '{index} of {count}',
+    'tile.opened': 'Details: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Main menu',
     'menu.ai': 'AI',
-    'menu.home': 'Home',
+    'menu.home': 'Map',
     'menu.profile': 'Profile',
     'menu.calendar': 'Calendar',
     'menu.calendarShort': 'Dates',
@@ -1151,7 +1188,7 @@ export const messages = {
     'theme.dark': 'Dark mode',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
-    'page.back': 'Back to home',
+    'page.back': 'Back to the map',
 
     // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
     'ai.disabled': 'The voice assistant is not enabled on this server yet. The rest of the app works without it.',
@@ -1241,7 +1278,7 @@ export const messages = {
     'profile.addInterest': 'Add',
     'profile.removeInterest': 'Remove interest: {name}',
     'profile.saved': 'Saved in this browser.',
-    'profile.setupDone': 'Profile saved. You’ll find suggestions for you on the home page.',
+    'profile.setupDone': 'Profile saved. You’ll find suggestions for you on the map.',
     'friends.title': 'Friends',
     'friends.count': { one: '{count} person', other: '{count} people' },
     'friends.back': 'Back to profile',
@@ -1327,7 +1364,7 @@ export const messages = {
     'saving.open': 'Open calendar',
     'saving.close': 'Close',
 
-    'plan.title': 'Day plan', 'plan.needsSearch': 'Search for suggestions on the home page first to build a day plan.', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
+    'plan.title': 'Day plan', 'plan.needsSearch': 'Search for suggestions on the map first to build a day plan.', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
     'plan.total': 'Total: {amount}', 'plan.adjust': 'Change plan', 'plan.frost': 'Severe frost: down to {temp}.',
     'plan.totalWithUnknown': 'Total: {amount} + {count} items without a listed price', 'plan.emptyHint': 'Change the criteria and try again.',
     'plan.noCoordinates': 'The shown suggestions have no coordinates. Without them, the planner cannot create a route.',

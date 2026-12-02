@@ -36,11 +36,16 @@ export function navigate(view, { id = null, replace = false } = {}) {
   show(entry);
 }
 
-/** Otwiera sekcję z menu. Ponowny wybór sekcji głównej wraca do pytania. @param {string} section */
+/**
+ * Otwiera sekcję z menu. Ponowny wybór tej samej sekcji niczego nie zmienia, tylko „Mapa”
+ * z pytania wraca do ostatnich wyników na mapie. @param {string} section
+ */
 export function openSection(section) {
   const next = chooseSection(section, current);
-  if (next === 'question') goToStart();
-  else if (next) push(resolve(next));
+  if (next) push(resolve(next));
+  else if (section === 'home' && current.view !== 'results' && state.search) {
+    push(resolve(homeEntry('results', state.search.id, current.view)));
+  }
 }
 
 /** Pokazuje ekran startowy. Cofa się w historii tylko wtedy, gdy na pewno tam prowadzi. */

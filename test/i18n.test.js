@@ -626,7 +626,7 @@ test('wpis historii ma tylko znane nazwy i id', () => {
   );
 });
 
-test('menu: powrót do ostatniego widoku i bezpieczne „Zmień pytanie”', () => {
+test('menu: powrót do ostatniego widoku, a ponowny wybór „Mapy” zostawia mapę', () => {
   const results = homeEntry('results', 'a', 'start');
   assert.equal(canGoBackToStart(results), true);
   const ai = chooseSection('ai', results);
@@ -638,7 +638,7 @@ test('menu: powrót do ostatniego widoku i bezpieczne „Zmień pytanie”', () 
 
   // Przed tymi wynikami w historii jest kalendarz, więc „Wstecz” nie prowadzi do pytania.
   assert.equal(canGoBackToStart(back), false);
-  assert.equal(chooseSection('home', back), 'question');
+  assert.equal(chooseSection('home', back), null);
   assert.equal(chooseSection('home', homeEntry()), null);
   assert.equal(chooseSection('ai', ai), null);
   assert.equal(chooseSection('obca', ai), null);

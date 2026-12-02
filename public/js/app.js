@@ -1,7 +1,7 @@
 /** Start aplikacji: język, widoki, historia i zegar. */
 import { todayInWarsaw } from './dates.js';
 import {
-  cancelLocation, cancelQuestion, loadDistricts, loadResults, searchFromProfile, syncToday,
+  cancelLocation, cancelQuestion, exploreToday, loadDistricts, loadResults, syncToday,
 } from './flow.js';
 import { t } from './i18n.js';
 import { onLanguageChange, startLanguage } from './language.js';
@@ -93,6 +93,8 @@ function startViews() {
     }
     // Po odświeżeniu strony wyników nie ma w pamięci, więc pobieramy je ponownie.
     if (view === 'results' && state.results.status === 'idle') loadResults();
+    // „Mapa” bez żadnego wyszukiwania od razu pokazuje punkty na dziś (gdy znamy już dzielnice).
+    if (view === 'start' && !search && !pending && state.districts.status !== 'loading') exploreToday();
   };
   subscribe(['visits'], showView);
 
@@ -138,8 +140,9 @@ function start() {
   });
   startSkipLink();
   startRouter();
+  // Mapa jest głównym ekranem: po wejściu od razu pokazuje punkty na dziś.
   loadDistricts().then(() => {
-    if (state.profile.setupComplete && !state.search && state.view === 'start') searchFromProfile();
+    if (!state.search && state.view === 'start') exploreToday();
   });
 
   setInterval(syncToday, CLOCK_INTERVAL_MS);

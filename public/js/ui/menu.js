@@ -28,7 +28,8 @@ export function createMenu() {
       element: h(
         'button',
         { type: 'button', class: 'menu__item', on: { click: () => showSection(section) } },
-        icon(section),
+        // Sekcja `home` to zakładka „Mapa”.
+        icon(section === 'home' ? 'map' : section),
         h('span', { class: short ? 'menu__full' : null, text: LABELS[section] }),
         short && h('span', { class: 'menu__short', text: short }),
       ),

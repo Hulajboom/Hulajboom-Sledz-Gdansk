@@ -161,9 +161,16 @@
   --select-min: 14rem;
   --date-width: 14rem;
   --map-min: 28rem;
-  /* Złożona mapa na wynikach: wąski pasek przy prawej krawędzi (komputer) albo niski nad listą (telefon). */
-  --map-peek-width: 5rem;
-  --map-peek-narrow: 8.5rem;
+  /* Mapa na cały ekran: odstęp pływających elementów, panel z listą, kafelek punktu i pasek wyszukiwania. */
+  --map-inset: var(--space-3);
+  --map-screen-min: 22rem;
+  --panel-width: 25rem;
+  --panel-tab-width: 1.75rem;
+  --panel-tab-height: 3.5rem;
+  --sheet-height: 72%;
+  --tile-size: 22rem;
+  --tile-badge: 3rem;
+  --search-width: 18rem;
   /* Filtr kafelków OSM; w ciemnym motywie przyciemnia tylko obraz mapy (znaczniki i podpisy bez zmian). */
   --map-tiles: none;
   --textarea-min: 9.5rem;

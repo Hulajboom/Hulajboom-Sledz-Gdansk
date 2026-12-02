@@ -1,4 +1,4 @@
-/* Układ strony. Od 1024 px wyniki mają dwie kolumny (ta sama granica jest w resultsView.js). */
+/* Układ strony. Od 1024 px menu jest bocznym panelem (ta sama granica jest w resultsView.js). */
 
 body {
   display: flex;
@@ -174,91 +174,7 @@ body {
   padding-top: var(--space-3);
 }
 
-/* --- Wyniki: najpierw jeden ekran z przełącznikiem Lista/Mapa --- */
-
-.view--results {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding-block: var(--space-5) 0;
-}
-
-.results__content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-/*
- * Ma własne miejsce pod listą, więc po przewinięciu nie zasłania ostatniej karty. Jest zwarty
- * i stoi z prawej, bo przyciski kart są z lewej.
- */
-.results__ask {
-  display: flex;
-  justify-content: flex-end;
-  margin: auto 0 0;
-  padding-block: var(--space-3);
-  /* Obok zaokrąglonego przycisku można kliknąć w kartę pod nim. */
-  pointer-events: none;
-}
-
-.results__ask > * {
-  pointer-events: auto;
-}
-
-.results__ask > .button--ask {
-  width: auto;
-}
-
-.results__head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
-}
-
-.results__head > .stack {
-  width: 100%;
-}
-
-.results__title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  width: 100%;
-}
-
-.results__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-block: var(--space-3) var(--space-5);
-  container-type: inline-size;
-}
-
-/*
- * `isolation` przycina obraz mapy do zaokrąglonych rogów także w Safari. Mapa jest domyślnie
- * złożona do niskiego paska (`data-map="collapsed"`) i rozwija się wysokością; Leaflet dopasowuje
- * się sam (ResizeObserver w map.js), a środek widoku zostaje na miejscu.
- */
-.results__map {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: var(--map-peek-narrow);
-  isolation: isolate;
-  overflow: hidden;
-  border: var(--border) solid var(--glass-edge);
-  border-radius: var(--radius-card);
-  background: var(--panel);
-  box-shadow: var(--shadow-card);
-  transition: height var(--motion) var(--ease);
-}
+/* --- Mapa (wyniki): style ekranu są w components.css, w sekcji „Mapa na cały ekran” --- */
 
 .cards {
   display: flex;
@@ -272,10 +188,6 @@ body {
 
 .card {
   scroll-margin-top: var(--space-2);
-}
-
-.layout-switch {
-  display: flex;
 }
 
 .map-panel {
@@ -303,8 +215,8 @@ body {
   min-width: 0;
 }
 
-/* Rozmowa z asystentem zastępuje listę, przełączniki i przycisk „Zapytaj AI”. */
-.view--results[data-assistant='open'] :is(.results__list, .layout-switch, .results__ask) {
+/* Rozmowa z asystentem zastępuje listę w panelu; uchwyt i „Zapytaj Śledzia” są wtedy zbędne. */
+.view--results[data-assistant='open'] :is(.results__list, .results__ask) {
   display: none;
 }
 
@@ -312,172 +224,6 @@ body {
   margin-block: var(--space-2) var(--space-5);
 }
 
-@media (max-width: 1023.98px) {
-  .skip-link--map {
-    display: none;
-  }
-
-  /*
-   * Na telefonie złożona mapa to niski pasek pod podsumowaniem, nad listą (zamiast przełącznika
-   * Lista/Mapa). `display: contents` pozwala ustawić ją między nagłówkiem a listą bez zmiany DOM,
-   * w którym na szerokim ekranie jest drugą kolumną.
-   */
-  .results__content {
-    display: contents;
-  }
-
-  /* Rosnąca mapa nie może zepchnąć widoku: przeglądarka nie „kotwiczy” przewinięcia na liście. */
-  .view--results {
-    overflow-anchor: none;
-  }
-
-  .results__head {
-    order: 0;
-  }
-
-  .results__map {
-    order: 1;
-    flex: none;
-    height: var(--map-peek-narrow);
-    margin-block: var(--space-2) var(--space-3);
-    scroll-margin-top: var(--space-2);
-  }
-
-  .results__content > :not(.results__head) {
-    order: 2;
-  }
-
-  .after-map {
-    order: 3;
-  }
-
-  .results__map:not([data-map='collapsed']) {
-    height: max(var(--map-min), calc(100dvh - var(--bar-space) - var(--switch) - var(--space-5)));
-  }
-}
-
-/*
- * Na komputerze mapa zwija się w prawo: złożona to wąski pasek na całą wysokość przy prawej
- * krawędzi, a lista zajmuje resztę szerokości. Rozwinięta mapa wysuwa się w lewo, a lista
- * płynnie się zwęża (kolumna listy to `1fr`, kolumna mapy ma szerokość samej mapy).
- */
-@media (min-width: 1024px) {
-  .results__map {
-    width: var(--map-peek-width);
-    height: calc(100vh - 2 * var(--space-3));
-    height: calc(100dvh - 2 * var(--space-3));
-    transition: width var(--motion) var(--ease);
-  }
-
-  /* Połowa okna, ale lista zachowuje co najmniej --content-min. */
-  .results__map:not([data-map='collapsed']) {
-    width: min(50vw - var(--space-3), 100vw - var(--rail) - var(--content-min) - 2 * var(--space-3));
-  }
-
-  /* W wąskim pasku etykieta „Pokaż mapę” biegnie pionowo, jak zakładka. */
-  .results__map[data-map='collapsed'] .map-toggle--expand {
-    align-items: center;
-    padding: var(--space-2);
-  }
-
-  .results__map[data-map='collapsed'] .map-toggle__chip {
-    min-width: var(--target);
-    min-height: 0;
-    padding: var(--space-4) var(--space-1);
-    writing-mode: vertical-rl;
-  }
-}
-
-/* Przyciski złożonej mapy: cały pasek rozwija mapę, a „Zwiń mapę” stoi w rogu rozwiniętej. */
-.map-toggle {
-  position: absolute;
-  z-index: var(--z-corner);
-}
-
-.map-toggle--expand {
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: var(--space-3);
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.map-toggle__chip,
-.map-toggle--collapse {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--target);
-  padding: var(--space-1) var(--space-4);
-  border: var(--border) solid var(--control-line);
-  border-radius: var(--radius-full);
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-card);
-  color: var(--ink);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.map-toggle--collapse {
-  bottom: var(--space-3);
-  left: var(--space-3);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  cursor: pointer;
-}
-
-.map-toggle--expand:focus-visible {
-  outline: none;
-}
-
-.map-toggle--expand:focus-visible .map-toggle__chip,
-.map-toggle--collapse:focus-visible {
-  outline: var(--focus-width) solid var(--sea);
-  outline-offset: var(--focus-gap);
-}
-
-.results__map:not([data-map='collapsed']) .map-toggle--expand,
-.results__map[data-map='collapsed'] .map-toggle--collapse {
-  display: none;
-}
-
-/* Złożony podgląd tylko pokazuje miejsca; przyciski mapy pojawiają się po rozwinięciu. */
-.results__map[data-map='collapsed'] .leaflet-control-container {
-  visibility: hidden;
-}
-
-@media (hover: hover) {
-  .map-toggle--expand:hover .map-toggle__chip,
-  .map-toggle--collapse:hover {
-    border-color: var(--ink);
-  }
-}
-
-/* Tryb prosty: domyślnie bez mapy, tylko przycisk „Pokaż mapę”. */
-body[data-simple-mode='true'] .results__map[data-map='collapsed'] {
-  height: auto;
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-
-body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-panel {
-  display: none;
-}
-
-body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--expand {
-  position: static;
-  justify-content: flex-start;
-  padding: 0;
-}
 
 @media (min-width: 1024px) {
   .page {
@@ -497,32 +243,6 @@ body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--e
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
   }
-
-  /* Mapa jest obok listy, więc przełącznik Lista/Mapa nie jest potrzebny. */
-  .layout-switch {
-    display: none;
-  }
-
-  .view--results {
-    display: grid;
-    /* Lista bierze całą wolną szerokość; kolumna mapy jest tak szeroka jak mapa (złożona albo rozwinięta). */
-    grid-template-columns: minmax(var(--content-min), 1fr) auto;
-    padding: 0;
-  }
-
-  .results__content {
-    padding: var(--space-5) var(--gutter) 0;
-  }
-
-  /* Szerokość i wysokość mapy (złożonej i rozwiniętej) są wyżej, przy przyciskach mapy. */
-  .results__map {
-    align-self: start;
-    margin: var(--space-3) var(--space-3) var(--space-3) 0;
-  }
-
-  .after-map {
-    grid-column: 1 / -1;
-  }
 }
 
 /*
@@ -532,23 +252,6 @@ body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--e
 @media (min-height: 600px) {
   html {
     scroll-padding-bottom: var(--bar-space);
-  }
-
-  html:has(body[data-view='results']) {
-    scroll-padding-block: var(--switch) calc(var(--ask) + var(--bar-space));
-  }
-
-  .results__ask {
-    position: sticky;
-    bottom: var(--bar-space);
-    z-index: var(--z-sticky);
-  }
-}
-
-/* Na telefonie przycisk zasłaniałby karty, a AI jest też w dolnym menu, więc stoi pod listą. */
-@media (max-width: 1023.98px) {
-  .results__ask {
-    position: static;
   }
 }
 
@@ -561,12 +264,6 @@ body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--e
     z-index: var(--z-header);
     min-height: var(--bar);
     margin-bottom: calc(var(--space-2) + var(--safe-bottom));
-  }
-
-  .layout-switch {
-    position: sticky;
-    top: var(--space-2);
-    z-index: var(--z-sticky);
   }
 }
 
@@ -603,26 +300,4 @@ body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--e
     min-width: 0;
     overflow-y: auto;
   }
-
-  .results__map {
-    position: sticky;
-    top: var(--space-3);
-    margin: var(--space-3) var(--space-3) var(--space-3) 0;
-  }
-}
-
-body[data-simple-mode='true'] .map-toggle__chip,
-body[data-simple-mode='true'] .map-toggle--collapse {
-  min-height: var(--menu-item);
-  font-size: var(--text-base);
-}
-
-/* Tryb prosty na komputerze: zwykły poziomy przycisk zamiast pionowej zakładki. */
-body[data-simple-mode='true'] .results__map[data-map='collapsed'] {
-  width: auto;
-}
-
-body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle__chip {
-  padding: var(--space-1) var(--space-4);
-  writing-mode: horizontal-tb;
 }
