@@ -36,7 +36,6 @@ export function createCalendarPage() {
   const list = h('ul', { class: 'calendar-event-list', role: 'list' });
   const empty = h('p', { class: 'calendar-empty', text: () => t('calendar.empty') });
   const emptyDay = h('p', { class: 'calendar-empty', text: () => t('calendar.emptyDay') });
-  let activeView = 'calendar';
   const calendarTab = viewButton('calendar.title', 'calendar', true, () => showView('calendar'));
   const planTab = viewButton('plan.title', 'distance', false, () => showView('plan'));
   const viewSwitch = h('div', {
@@ -80,7 +79,6 @@ export function createCalendarPage() {
   }
 
   function showView(view) {
-    activeView = view;
     const showPlan = view === 'plan';
     calendarTab.setAttribute('aria-pressed', String(!showPlan));
     planTab.setAttribute('aria-pressed', String(showPlan));
