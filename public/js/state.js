@@ -46,6 +46,8 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {'plan' | 'list' | 'map'} resultsView aktywna zakładka wyników
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} plan
  * @property {boolean} planBVisible czy widoczny jest wariant planu B
+ * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null, key: string | null }} savedPlan
+ *   plan z wydarzeń zapisanych w kalendarzu; `key` to dzień i id, dla których powstał
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} weather
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} travel
  * @property {import('./profile.js').Profile} profile z tego urządzenia (userData.js)
@@ -80,6 +82,7 @@ export const state = {
   resultsView: 'list',
   plan: { status: 'idle', data: null, error: null },
   planBVisible: false,
+  savedPlan: { status: 'idle', data: null, error: null, key: null },
   weather: { status: 'idle', data: null, error: null },
   travel: { status: 'idle', data: null, error: null },
   profile: EMPTY_PROFILE,

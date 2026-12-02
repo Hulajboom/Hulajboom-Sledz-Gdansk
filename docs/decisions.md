@@ -76,3 +76,7 @@ Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój pr
 ## Minimalistyczny plan dnia — 2026-12-02
 
 Plan dnia pokazuje tylko dwa ostrzeżenia z prognozy: deszcz (reguła MET ≥ 50%) i silny mróz, gdy najniższa temperatura w oknie planu wynosi −15 °C lub mniej (próg 1. stopnia ostrzeżenia IMGW). Pozostałe ostrzeżenia API nie są wyświetlane w planie, krótkie przerwy-bufory nie mają osobnych wierszy, a polecenia zmiany planu są schowane pod przyciskiem „Zmień plan”.
+
+## Kalendarz i plan dnia w jednym widoku — 2026-12-02
+
+Kalendarz nie ma już przełącznika „Kalendarz / Plan dnia”: tytuły zapisanych wydarzeń stoją w kafelkach dni, a plan z dojazdami jest pod wybranym dniem. Plan układa nowe `POST /api/plan/saved` z wydarzeń zapisanych na ten dzień: niczego nie dobiera, filtry wyszukiwania i limity zestawu nie obowiązują, przy kolizji zostaje wcześniejsze wydarzenie, a pominięte mają powód. Kalendarz to siatka miesiąca, wydarzenia wybranego dnia są tylko w planie, a ostrzeżenia pogodowe w planie są granatowe zamiast żółtych.

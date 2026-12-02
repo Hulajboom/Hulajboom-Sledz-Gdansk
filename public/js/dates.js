@@ -152,6 +152,24 @@ export function formatWeekday(date, lang) {
   return new Intl.DateTimeFormat(localeOf(lang), { timeZone: TIME_ZONE, weekday: 'short' }).format(noonUtc(date));
 }
 
+/** Miesiąc i rok, np. „grudzień 2026”. @param {string} date @param {string} lang */
+export function formatMonth(date, lang) {
+  return new Intl.DateTimeFormat(localeOf(lang), { timeZone: TIME_ZONE, month: 'long', year: 'numeric' }).format(noonUtc(date));
+}
+
+/**
+ * Dni widoczne w siatce miesiąca: pełne tygodnie od poniedziałku do niedzieli, razem z końcówką
+ * poprzedniego i początkiem następnego miesiąca. @param {string} date dowolny dzień miesiąca
+ * @returns {string[]}
+ */
+export function monthGrid(date) {
+  const first = `${date.slice(0, 8)}01`;
+  const last = addDays(`${addDays(first, 31).slice(0, 8)}01`, -1);
+  const start = addDays(first, -((weekdayOf(first) + 6) % 7));
+  const end = addDays(last, (7 - weekdayOf(last)) % 7);
+  return listDays(start, end);
+}
+
 /** Godzina w Warszawie, zawsze w zapisie 24-godzinnym. @param {number} instant @param {string} lang */
 export function formatTime(instant, lang) {
   return new Intl.DateTimeFormat(localeOf(lang), {
