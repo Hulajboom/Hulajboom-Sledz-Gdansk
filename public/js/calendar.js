@@ -37,6 +37,15 @@ export function finalDay(event) {
   return days.length > 0 ? days.sort().at(-1) : null;
 }
 
+/** Wydarzenia przypadające na wskazany dzień, także wielodniowe i przechodzące przez północ. */
+export function eventsOnDay(events, date) {
+  return events.filter((event) => {
+    const first = firstDay(event);
+    const last = finalDay(event);
+    return first !== null && last !== null && first <= date && last >= date;
+  });
+}
+
 /**
  * @param {import('./facts.js').Activity} activity
  * @param {string} today

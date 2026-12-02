@@ -377,6 +377,12 @@ export const messages = {
     'calendar.removed': 'Usunięto z kalendarza.',
     'calendar.failed': 'Nie udało się usunąć wydarzenia.',
     'calendar.download': 'Pobierz .ics',
+    'calendar.previousWeek': 'Poprzednie 7 dni',
+    'calendar.nextWeek': 'Następne 7 dni',
+    'calendar.chooseDay': 'Wybierz dzień',
+    'calendar.dayLabel': '{date}{today}, liczba wydarzeń: {count}',
+    'calendar.today': 'dziś',
+    'calendar.emptyDay': 'Brak wydarzeń w tym dniu.',
 
     // Strona ustawień: ui/pages/settingsPage.js. Tu dodawaj klucze „settings.…”.
     'settings.title': 'Ustawienia',
@@ -808,6 +814,12 @@ export const messages = {
     'calendar.removed': 'Видалено з календаря.',
     'calendar.failed': 'Не вдалося видалити подію.',
     'calendar.download': 'Завантажити .ics',
+    'calendar.previousWeek': 'Попередні 7 днів',
+    'calendar.nextWeek': 'Наступні 7 днів',
+    'calendar.chooseDay': 'Виберіть день',
+    'calendar.dayLabel': '{date}{today}, кількість подій: {count}',
+    'calendar.today': 'сьогодні',
+    'calendar.emptyDay': 'На цей день подій немає.',
 
     // Strona ustawień: ui/pages/settingsPage.js. Tu dodawaj klucze „settings.…”.
     'settings.title': 'Налаштування',
@@ -1229,6 +1241,12 @@ export const messages = {
     'calendar.removed': 'Removed from your calendar.',
     'calendar.failed': 'The event could not be removed.',
     'calendar.download': 'Download .ics',
+    'calendar.previousWeek': 'Previous 7 days',
+    'calendar.nextWeek': 'Next 7 days',
+    'calendar.chooseDay': 'Choose a day',
+    'calendar.dayLabel': '{date}{today}, events: {count}',
+    'calendar.today': 'today',
+    'calendar.emptyDay': 'No events on this day.',
 
     // Strona ustawień: ui/pages/settingsPage.js. Tu dodawaj klucze „settings.…”.
     'settings.title': 'Settings',
