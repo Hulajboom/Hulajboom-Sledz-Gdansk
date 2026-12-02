@@ -219,7 +219,8 @@ export function search(query, { replace = false, navigate: shouldNavigate = true
     pending: null,
     selectedId: null,
     reveal: null,
-    layout: 'list',
+    // Mapa jest domyślnie rozwinięta; „Zwiń mapę” składa ją do następnego wyszukiwania.
+    layout: 'map',
     resultsView: 'list',
     plan: { status: 'idle', data: null, error: null },
     weather: { status: 'idle', data: null, error: null },

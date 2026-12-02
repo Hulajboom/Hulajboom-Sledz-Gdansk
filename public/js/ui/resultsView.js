@@ -50,6 +50,8 @@ export function createResultsView() {
   let returnId = null;
   let shownLayout = 'list';
   let listScroll = 0;
+  /** Zmiana samych wyników (nowe wyszukiwanie) nie przewija strony; robi to tylko kliknięcie. */
+  let shownResults = null;
 
   const heading = h('h2', { id: 'results-title', class: 'title', tabindex: '-1', text: () => t('results.title') });
   const summary = h('div', { class: 'results__summary' });
@@ -88,8 +90,9 @@ export function createResultsView() {
   });
 
   /*
-   * Mapa jest domyślnie złożona: niski pasek z prawdziwym podglądem. Rozwija się na chwilę po
-   * najechaniu kursorem albo fokusie, a na stałe po kliknięciu (wtedy `state.layout === 'map'`).
+   * Mapa jest domyślnie rozwinięta (`state.layout === 'map'`). „Zwiń mapę” składa ją do niskiego
+   * paska z prawdziwym podglądem; złożona rozwija się na chwilę po najechaniu kursorem albo
+   * fokusie, a na stałe po kliknięciu.
    */
   const mapId = 'results-map';
   /** @type {'collapsed' | 'peek' | 'open'} */
@@ -327,15 +330,17 @@ export function createResultsView() {
   // --- Lista i mapa ---
 
   /**
-   * `state.layout === 'map'` znaczy: mapa rozwinięta kliknięciem. Bez wyników zostaje złożona.
-   * Na telefonie po rozwinięciu przewijamy do mapy, a po zwinięciu wracamy do listy.
+   * `state.layout === 'map'` znaczy: mapa rozwinięta (domyślnie). Bez wyników zostaje złożona.
+   * Na telefonie po rozwinięciu kliknięciem przewijamy do mapy, a po zwinięciu wracamy do listy.
    */
   function renderLayout() {
     const { results, layout } = state;
     const hasItems = results.status === 'loading' || results.items.length > 0;
     const next = hasItems && layout === 'map' ? 'map' : 'list';
+    const isNewResults = results !== shownResults;
+    shownResults = results;
     // Wyniki mogą się wczytać w tle, gdy otwarta jest inna strona, a jej nie wolno przewijać.
-    const canScroll = next !== shownLayout && state.view === 'results' && !wide.matches;
+    const canScroll = next !== shownLayout && !isNewResults && state.view === 'results' && !wide.matches;
     if (canScroll && next === 'map') listScroll = scrollY;
     shownLayout = next;
     element.dataset.layout = next;

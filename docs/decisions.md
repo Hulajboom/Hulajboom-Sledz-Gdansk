@@ -90,3 +90,7 @@ Rozwinięty wiersz nie pokazuje długiego opisu wydarzenia (pole `description` z
 ## Kalendarz i plan dnia w jednym widoku — 2026-12-02
 
 Kalendarz nie ma już przełącznika „Kalendarz / Plan dnia”: tytuły zapisanych wydarzeń stoją w kafelkach dni, a plan z dojazdami jest pod wybranym dniem. Plan układa nowe `POST /api/plan/saved` z wydarzeń zapisanych na ten dzień: niczego nie dobiera, filtry wyszukiwania i limity zestawu nie obowiązują, przy kolizji zostaje wcześniejsze wydarzenie, a pominięte mają powód. Kalendarz to siatka miesiąca, wydarzenia wybranego dnia są tylko w planie, a ostrzeżenia pogodowe w planie są granatowe zamiast żółtych.
+
+## Mapa domyślnie rozwinięta, kalendarz tygodniowy — 2026-12-02
+
+Na Głównej mapa wyników jest domyślnie rozwinięta (`state.layout === 'map'` po każdym wyszukiwaniu), a „Zwiń mapę” składa ją do następnego wyszukiwania; rozwinięta jest o 20% mniejsza (`--map-open-scale: 0.8`: szerokość na komputerze, wysokość na telefonie). Kalendarz pokazuje jeden tydzień od poniedziałku do niedzieli ze strzałkami „Poprzedni / Następny tydzień” zamiast siatki miesiąca, więc kafelek dnia jest wyższy i mieści do 5 tytułów.

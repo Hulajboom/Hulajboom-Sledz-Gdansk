@@ -42,7 +42,7 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {{ status: 'idle' | 'busy' | 'error', error: string | null }} location
  * @property {{ status: 'loading' | 'ready' | 'error', items: { id: string, name: string, lat: number, lon: number }[] }} districts
  * @property {Results} results
- * @property {'list' | 'map'} layout widok wyników na wąskim ekranie
+ * @property {'list' | 'map'} layout `map`: mapa wyników rozwinięta (domyślnie), `list`: złożona
  * @property {'plan' | 'list' | 'map'} resultsView aktywna zakładka wyników
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} plan
  * @property {boolean} planBVisible czy widoczny jest wariant planu B
@@ -78,7 +78,7 @@ export const state = {
   location: { status: 'idle', error: null },
   districts: { status: 'loading', items: [] },
   results: NO_RESULTS,
-  layout: 'list',
+  layout: 'map',
   resultsView: 'list',
   plan: { status: 'idle', data: null, error: null },
   planBVisible: false,

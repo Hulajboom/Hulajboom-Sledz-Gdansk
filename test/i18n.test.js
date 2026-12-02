@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import {
   addDays, formatDays, formatTime, formatWeekday, isValidDate, listDays, parseInstant, resolveDay, thisWeekRange,
-  todayInWarsaw, toWarsaw, weekdayOf, weekendRange,
+  todayInWarsaw, toWarsaw, weekdayOf, weekendRange, weekGrid,
 } from '../public/js/dates.js';
 import {
   ACCESS_FIELDS, AUDIENCES, distanceText, extraDistrict, hasPoint, hoursText, needsRawPrice, priceText, safeHref,
@@ -291,6 +291,14 @@ test('podstawowe działania na datach', () => {
   }
   assert.equal(parseInstant('2026-12-01T18:00:00+01:00'), Date.parse('2026-12-01T17:00:00Z'));
   for (const value of ['2026-12-01T18:00:00', '2026-12-01', 'jutro', null]) assert.equal(parseInstant(value), null);
+});
+
+test('tydzień kalendarza: zawsze od poniedziałku do niedzieli, także na przełomie roku', () => {
+  const week = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'];
+  for (const day of week) assert.deepEqual(weekGrid(day), week, day);
+  assert.deepEqual(weekGrid('2027-01-01'), listDays('2026-12-28', '2027-01-03'));
+  // Tydzień ze zmianą czasu na zimowy.
+  assert.deepEqual(weekGrid('2026-10-25'), listDays('2026-10-19', '2026-10-25'));
 });
 
 test('weekend i „ten tydzień” w każdym dniu tygodnia', () => {

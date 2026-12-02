@@ -352,7 +352,7 @@ body {
   }
 
   .results__map:not([data-map='collapsed']) {
-    height: max(var(--map-min), calc(100dvh - var(--bar-space) - var(--switch) - var(--space-5)));
+    height: calc(var(--map-open-scale) * max(var(--map-min), calc(100dvh - var(--bar-space) - var(--switch) - var(--space-5))));
   }
 }
 
@@ -369,9 +369,9 @@ body {
     transition: width var(--motion) var(--ease);
   }
 
-  /* Połowa okna, ale lista zachowuje co najmniej --content-min. */
+  /* 80% połowy okna, ale lista zachowuje co najmniej --content-min. */
   .results__map:not([data-map='collapsed']) {
-    width: min(50vw - var(--space-3), 100vw - var(--rail) - var(--content-min) - 2 * var(--space-3));
+    width: calc(var(--map-open-scale) * min(50vw - var(--space-3), 100vw - var(--rail) - var(--content-min) - 2 * var(--space-3)));
   }
 
   /* W wąskim pasku etykieta „Pokaż mapę” biegnie pionowo, jak zakładka. */

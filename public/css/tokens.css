@@ -164,6 +164,8 @@
   /* Złożona mapa na wynikach: wąski pasek przy prawej krawędzi (komputer) albo niski nad listą (telefon). */
   --map-peek-width: 5rem;
   --map-peek-narrow: 8.5rem;
+  /* Rozwinięta mapa na wynikach jest o 20% mniejsza niż połowa okna (komputer) albo pełny ekran (telefon). */
+  --map-open-scale: 0.8;
   /* Filtr kafelków OSM; w ciemnym motywie przyciemnia tylko obraz mapy (znaczniki i podpisy bez zmian). */
   --map-tiles: none;
   --textarea-min: 9.5rem;
