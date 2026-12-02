@@ -17,6 +17,9 @@ import { createMapTile } from './mapTile.js';
 import { planMapSegments, planStopNumbers } from './planHelpers.js';
 import { createPlanView } from './planView.js';
 
+/** W trybie prostym lista pokazuje najpierw tyle propozycji (PROMPT v1: maks. 3). */
+const SIMPLE_LIMIT = 3;
+
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
 /** Śródmieście to środek mapy. */
@@ -63,6 +66,8 @@ export function createResultsView() {
   let cards = new Map();
   /** Karta, z której można wrócić do znacznika. */
   let returnId = null;
+  /** Tryb prosty: czy użytkownik poprosił o wszystkie propozycje tego wyszukiwania. */
+  let showAll = false;
 
   // Nagłówek strony jest tylko dla czytnika i tytułu karty; na ekranie widać mapę.
   const heading = h('h2', { id: 'results-title', class: 'visually-hidden', tabindex: '-1', text: () => t('results.mapTitle') });
@@ -165,7 +170,8 @@ export function createResultsView() {
   const viewTabs = h('div', { class: 'layout-switch results__tabs', role: 'group', 'aria-label': () => t('results.layout') },
     tabs.list, tabs.plan);
   const planView = createPlanView({ navigate: false });
-  const listBox = h('div', { class: 'stack results__list-box' }, notices, list);
+  // Zwykły blok (nie `.stack`), żeby lista miała szerokość panelu, a nie swojej treści.
+  const listBox = h('div', { class: 'results__list-box' }, notices, list);
   const sheetClose = h(
     'button',
     {
@@ -392,7 +398,18 @@ export function createResultsView() {
       onBackToMarker: (id) => mapPanel.focusMarker(id),
       ...saveContext(),
     };
-    cards = new Map(pointsFirst(results.items).map((item) => [item.id, createCard(item, context)]));
+    const ordered = pointsFirst(results.items);
+    const isLimited = Boolean(state.profile.simpleMode) && !showAll && ordered.length > SIMPLE_LIMIT;
+    const shown = isLimited ? ordered.slice(0, SIMPLE_LIMIT) : ordered;
+    cards = new Map(shown.map((item) => [item.id, createCard(item, context)]));
+    const more = isLimited && button({
+      label: () => t('simple.showAll', { count: ordered.length }),
+      on: { click: () => {
+        showAll = true;
+        renderCards();
+        cards.get(ordered[SIMPLE_LIMIT].id)?.element.querySelector('button, a')?.focus();
+      } },
+    });
     list.replaceChildren(
       h(
         'p',
@@ -401,6 +418,7 @@ export function createResultsView() {
         isPartial() && h('span', { class: 'hint', text: partialText }),
       ),
       h('div', { class: 'cards event-rows' }, [...cards.values()].map((card) => card.element)),
+      more,
     );
   }
 
@@ -414,11 +432,15 @@ export function createResultsView() {
     else announce(isPartial() ? `${countText()}. ${partialText()}` : countText());
   }
 
-  /** Bez wyników albo przy błędzie mapa jest pusta, więc otwieramy panel z wyjaśnieniem. */
+  /**
+   * Bez wyników albo przy błędzie mapa jest pusta, więc otwieramy panel z wyjaśnieniem.
+   * W trybie prostym zaczynamy od listy, a nie od mapy (PROMPT v1: „domyślnie bez mapy”).
+   */
   function openPanelWhenEmpty() {
     const { status, items } = state.results;
     const isEmpty = status === 'error' || (status === 'ready' && items.length === 0);
-    if (isEmpty && !isPanelOpen()) queueMicrotask(() => switchView('list'));
+    const isSimpleStart = status === 'ready' && Boolean(state.profile.simpleMode);
+    if ((isEmpty || isSimpleStart) && !isPanelOpen()) queueMicrotask(() => switchView('list'));
   }
 
   function updateMap() {
@@ -496,6 +518,7 @@ export function createResultsView() {
   }
 
   subscribe(['search', 'results', 'today'], renderHead);
+  subscribe(['search'], () => { showAll = false; });
   subscribe(['results'], () => {
     renderList();
     renderStatus();
@@ -506,6 +529,14 @@ export function createResultsView() {
   subscribe(['results', 'selectedId'], renderSelection);
   subscribe(['results', 'search', 'districts'], updateMap);
   subscribe(['plan', 'planBVisible', 'resultsView'], updatePlanOnMap);
+  // Włączenie albo wyłączenie trybu prostego zmienia liczbę kart.
+  let wasSimple = Boolean(state.profile.simpleMode);
+  subscribe(['profile'], () => {
+    const isSimple = Boolean(state.profile.simpleMode);
+    if (isSimple === wasSimple) return;
+    wasSimple = isSimple;
+    if (state.results.status === 'ready') renderList();
+  });
   subscribe(['calendar'], () => {
     for (const card of cards.values()) card.refreshSaved();
     tile.refreshSaved();

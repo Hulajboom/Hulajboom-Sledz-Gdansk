@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 import { SECTIONS, sectionOf } from '../sections.js';
 import { state, subscribe } from '../state.js';
 import { getTheme, onThemeChange, setTheme } from '../theme.js';
+import { saveProfile } from '../userData.js';
 import { bind, h } from './dom.js';
 import { icon } from './icons.js';
 
@@ -77,6 +78,29 @@ export function createMenu() {
  * na komputerze ikona z tekstem na dole bocznego panelu. Słońce w jasnym, księżyc w ciemnym.
  * @returns {HTMLElement}
  */
+/**
+ * Przełącznik trybu prostego (większy tekst, mocniejszy kontrast, najwyżej 3 propozycje, lista
+ * zamiast mapy). Zapisuje się w profilu, więc działa też po ponownym otwarciu strony.
+ * @returns {HTMLElement}
+ */
+export function createSimpleToggle() {
+  const element = h(
+    'button',
+    {
+      type: 'button',
+      class: 'menu__item menu__theme menu__simple',
+      title: () => t('simple.toggle'),
+      on: { click: () => saveProfile({ ...state.profile, simpleMode: !state.profile.simpleMode }) },
+    },
+    icon('access'),
+    h('span', { class: 'menu__theme-label', text: () => t('simple.toggle') }),
+  );
+  const render = () => bind(element, 'aria-pressed', String(Boolean(state.profile.simpleMode)));
+  render();
+  subscribe(['profile'], render);
+  return element;
+}
+
 export function createThemeToggle() {
   const element = h(
     'button',

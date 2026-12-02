@@ -270,6 +270,8 @@ export const messages = {
     'menu.settings': 'Ustawienia',
     'menu.settingsShort': 'Opcje',
     'theme.dark': 'Tryb ciemny',
+    'simple.toggle': 'Tryb prosty',
+    'simple.showAll': { one: 'Pokaż wszystkie ({count})', few: 'Pokaż wszystkie ({count})', many: 'Pokaż wszystkie ({count})', other: 'Pokaż wszystkie ({count})' },
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Wróć do mapy',
@@ -752,6 +754,8 @@ export const messages = {
     'menu.settings': 'Опції',
     'menu.settingsShort': 'Опції',
     'theme.dark': 'Темний режим',
+    'simple.toggle': 'Простий режим',
+    'simple.showAll': { one: 'Показати всі ({count})', few: 'Показати всі ({count})', many: 'Показати всі ({count})', other: 'Показати всі ({count})' },
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Повернутися до мапи',
@@ -1222,6 +1226,8 @@ export const messages = {
     'menu.settings': 'Settings',
     'menu.settingsShort': 'Settings',
     'theme.dark': 'Dark mode',
+    'simple.toggle': 'Simple mode',
+    'simple.showAll': { one: 'Show all ({count})', other: 'Show all ({count})' },
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Back to the map',
