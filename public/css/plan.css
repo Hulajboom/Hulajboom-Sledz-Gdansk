@@ -1,10 +1,27 @@
 /* Plan dnia: godziny po lewej, linia z numerami przystanków, treść po prawej. */
-.plan { padding-block: var(--space-4) var(--space-6); }
-.plan__content { display: grid; gap: var(--space-5); }
+/* Plan na szklanej karcie jak pozostałe kafelki: zaokrąglone boki, jasna krawędź i rozmycie tła. */
+.plan {
+  margin-block: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  background: var(--gloss), var(--glass);
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+/* Bez przezroczystości: przy wymaganiu kontrastu, ograniczeniu przezroczystości i bez rozmycia. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .plan { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .plan { background: var(--surface); }
+}
+.plan__content { display: grid; gap: var(--space-4); }
 .plan__content > p { margin: 0; }
 
 .plan__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); }
-.plan__heading { flex-basis: 100%; margin: 0; font-size: var(--text-xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-title); }
+.plan__heading { flex-basis: 100%; margin: 0; font-size: var(--text-lg); line-height: var(--leading-tight); letter-spacing: var(--tracking-title); }
 .plan__date-text { display: inline-block; }
 .plan__date-text::first-letter { text-transform: uppercase; }
 .plan__total { margin: 0; color: var(--ink-2); font-weight: var(--weight-semibold); }
@@ -19,7 +36,7 @@
 .plan__timeline { list-style: none; margin: 0; padding: 0; }
 .plan__stop,
 .plan__segment { position: relative; display: grid; grid-template-columns: var(--plan-time) var(--plan-rail) minmax(0, 1fr); column-gap: var(--space-3); align-items: start; }
-.plan__stop { padding-block: var(--space-4); }
+.plan__stop { padding-block: var(--space-3); }
 .plan__segment { padding-block: var(--space-2); }
 
 /* Linia planu: przystanki i przerwy czerwone, pieszo kropkami, komunikacją ciągła. */
@@ -71,7 +88,7 @@
 @media print {
   body * { visibility: hidden !important; }
   .plan, .plan * { visibility: visible !important; }
-  .plan { position: absolute; inset: 0; width: 100%; padding: 0; color: var(--ink); background: var(--surface); font-size: var(--text-print); }
+  .plan { position: absolute; inset: 0; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; color: var(--ink); background: var(--surface); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; font-size: var(--text-print); }
   .plan__adjust, .plan__status, .plan__print, .plan__weather button, .plan__stop button { display: none !important; }
   .plan__number, .plan__marker { box-shadow: none; }
   .plan__stop, .plan__segment { break-inside: avoid; }
@@ -88,3 +105,7 @@
 .plan__not-placed-item p { margin: 0; }
 .plan__not-placed-name { color: var(--ink); font-weight: var(--weight-semibold); }
 .plan__remove { flex: none; }
+
+@media (max-width: 36rem) {
+  .plan { padding: var(--space-3); border-radius: var(--radius-control); }
+}

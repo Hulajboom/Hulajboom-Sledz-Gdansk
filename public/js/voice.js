@@ -1303,16 +1303,23 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
       return true;
     },
 
-    /** Wysyła wiadomość tekstową z wyciszonym mikrofonem; jeśli rozmowa nie trwa, uruchamia ją w trybie pisania. */
-    async startWithText(text) {
+    /**
+     * Wysyła wiadomość tekstową; jeśli rozmowa nie trwa, uruchamia ją.
+     * `muted: true` (domyślnie, wiadomość wpisana): mikrofon zostaje wyciszony, czyli tryb pisania.
+     * `muted: false` (wiadomość powiedziana, np. z dyktowania): mikrofon zostaje włączony, więc
+     * rozmowa dalej toczy się głosem bez klikania „Wyślij”.
+     * @param {string} text
+     * @param {{ muted?: boolean }} [options]
+     */
+    async startWithText(text, { muted = true } = {}) {
       const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TEXT) : '';
       if (!clean) return false;
       if (conversation) {
-        this.setMicMuted(true);
+        this.setMicMuted(muted);
         return this.sendText(clean);
       }
       pendingText = clean;
-      if (snapshot.status !== 'connecting') await this.start({ muted: true });
+      if (snapshot.status !== 'connecting') await this.start({ muted });
       return true;
     },
 

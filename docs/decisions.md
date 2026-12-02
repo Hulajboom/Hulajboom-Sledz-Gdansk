@@ -121,3 +121,7 @@ Logo to kreskówkowy śledź z boku w kapeluszu detektywa (deerstalker z tweedu)
 ## Plan z kilkoma punktami, pytanie i wiek — 2026-12-02
 
 Plan z pytania ma do 6 punktów, a nieznana cena nie blokuje punktu (większość źródeł jej nie podaje); zostaje ostrzeżenie i liczba punktów bez ceny, nigdy „0 zł”. Pytanie po wywiadzie i nagłówek AI brzmią „Co chcesz dzisiaj robić?”. Wiek (kategoria) podaje się raz: zapis profilu, wywiad i głos go nie zmieniają, a od nowa można zacząć tylko przez „Usuń profil” w Ustawieniach.
+
+## Tryb uproszczony, plan na szkle i ciągła rozmowa głosowa — 2026-12-02
+
+Od 60 lat wywiad (tekstowy i agent głosowy) po wieku pyta o tryb uproszczony i włącza go po „tak”. Tryb uproszczony powiększa cały interfejs (rozmiar bazowy na <html>) i chowa „Profil” w menu. Plan dnia jest szklaną kartą jak pozostałe kafelki. Wypowiedź z dyktowania nie wycisza już mikrofonu agenta, a mikrofon w trakcie rozmowy wznawia słuchanie, więc po przerwie rozmowa dalej idzie głosem bez klikania „Wyślij”.

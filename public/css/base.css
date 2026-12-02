@@ -25,15 +25,21 @@ body {
   caret-color: var(--sea);
 }
 
-/* Czytelniejsze wartości bazowe dla osób, które wybrały tryb uproszczony w profilu. */
+/*
+ * Tryb uproszczony: większy tekst wszędzie. Powiększamy rozmiar bazowy na <html>, więc rosną
+ * wszystkie rozmiary w rem (tekst, odstępy, przyciski), a nie tylko tekst w <body>.
+ */
+:root[data-simple-mode='true'] {
+  font-size: var(--simple-root-size);
+}
+
 body[data-simple-mode='true'] {
-  font-size: max(1.25rem, var(--text-body));
-  line-height: 1.6;
+  line-height: var(--leading-body);
 }
 
 body[data-simple-mode='true'] .hint {
   color: var(--ink);
-  font-size: 1.125rem;
+  font-size: var(--text-body);
 }
 
 /* Morze pod całą stroną: miękki gradient i nieruchome bańki. Czytniki ekranu je pomijają. */

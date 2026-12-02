@@ -124,6 +124,8 @@
 
   /* Tekst */
   --font: 'Noto Sans Variable', system-ui, sans-serif;
+  /* Tryb uproszczony powiększa cały interfejs: wszystkie rozmiary tekstu i odstępy są w rem. */
+  --simple-root-size: 125%;
   --text-sm: 0.875rem;
   --text-menu: var(--text-sm);
   --text-marker: 0.75rem;

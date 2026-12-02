@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { setLanguage } from '../public/js/i18n.js';
+import { setLanguage, translate } from '../public/js/i18n.js';
 import {
   createOnboardingFlow,
   extractAgeYears,
@@ -8,6 +8,7 @@ import {
   extractPreferredName,
   extractProfilePatchFromUtterance,
   isLocalTestHost,
+  parseYesNo,
   resetNewUserState,
   splitStructuredReply,
   toneProfileForUser,
@@ -106,6 +107,44 @@ test('tematy poboczne (np. przepis na kebaba) są przekierowywane i nie trafiaj�
   assert.deepEqual(profile.interests, []);
   assert.deepEqual(profile.otherInterests ?? [], []);
   assert.match(offTopic.reply, /wydarzeń i miejsc w Gdańsku/);
+});
+
+test('od 60 lat po wieku pada pytanie o tryb uproszczony; „tak” go włącza, a niejasna odpowiedź pyta ponownie', () => {
+  setLanguage('pl');
+  const run = (age, ...answers) => {
+    let profile = { ...EMPTY_PROFILE };
+    const flow = createOnboardingFlow({
+      getProfile: () => profile,
+      persistProfile: (next) => {
+        profile = next;
+        return true;
+      },
+      initialComplete: false,
+    });
+    flow.chooseMode('text');
+    flow.submitAnswer('Halina');
+    const replies = [flow.submitAnswer(age), ...answers.map((answer) => flow.submitAnswer(answer))];
+    return { replies, profile, step: flow.getState().step };
+  };
+
+  const yes = run('67', 'może', 'tak');
+  assert.equal(yes.replies[0].reply, translate('pl', 'ai.onboarding.simpleQuestion'));
+  assert.equal(yes.replies[0].state.step, 'simple');
+  assert.equal(yes.replies[1].reply, translate('pl', 'ai.onboarding.simpleRetry'), '„może” to niejasna odpowiedź');
+  assert.equal(yes.replies[2].reply, `${translate('pl', 'ai.onboarding.simpleOn')} Co lubisz robić?`);
+  assert.deepEqual([yes.profile.simpleMode, yes.profile.ageGroup, yes.step], [true, 'seniorzy', 'interests']);
+
+  const no = run('60', 'nie, dziękuję');
+  assert.deepEqual([no.profile.simpleMode, no.replies[1].reply, no.step], [false, 'Co lubisz robić?', 'interests']);
+
+  const adult = run('59');
+  assert.deepEqual([adult.replies[0].reply, adult.step], ['Co lubisz robić?', 'interests'], 'poniżej 60 lat bez pytania');
+});
+
+test('„tak” i „nie” w trzech językach', () => {
+  for (const text of ['tak', 'Tak, poproszę', 'так', 'yes please']) assert.equal(parseYesNo(text), true, text);
+  for (const text of ['nie', 'Nie, dziękuję', 'ні', 'no']) assert.equal(parseYesNo(text), false, text);
+  for (const text of ['nie wiem', 'może', 'tak nie', '']) assert.equal(parseYesNo(text), null, text);
 });
 
 test('wiek podaje się raz: gdy jest już w profilu, po imieniu od razu pytanie o zainteresowania', () => {
