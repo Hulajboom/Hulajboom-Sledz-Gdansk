@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  ageGroupForAge, canUseElevenLabs, parseProfile, prioritizeForProfile,
+  ageGroupForAge, canUseElevenLabs, EMPTY_FRIENDS, EMPTY_PROFILE, parseFriends, parseProfile, prioritizeForProfile,
 } from '../public/js/profile.js';
 
 test('age maps to the agreed categories and is never needed as stored profile data', () => {
@@ -60,6 +60,30 @@ test('legacy profiles keep their saved preferences while remaining unconfigured'
   assert.deepEqual(parsed.interests, ['teatr']);
   assert.equal(parsed.slow, true);
   assert.equal(parsed.ageGroup, undefined);
+});
+
+test('profile budget accepts 10 zł steps up to 100 zł and keeps older values', () => {
+  const base = { start: null, interests: [], slow: false, stepFree: false, indoorOnly: false };
+  for (const budget of [null, 0, 10, 20, 30, 50, 70, 100]) assert.equal(parseProfile(JSON.stringify({ ...base, budget })).budget, budget);
+  for (const budget of [5, 110, '20']) assert.deepEqual(parseProfile(JSON.stringify({ ...base, budget })), EMPTY_PROFILE);
+});
+
+test('friends: only name, age group and known interests; anything broken is skipped as a whole', () => {
+  const friend = { id: 'f1', name: ' Ola ', ageGroup: 'dorośli', interests: ['teatr'] };
+  assert.deepEqual(parseFriends(JSON.stringify({ showDemo: false, friends: [friend] })),
+    { showDemo: false, friends: [{ ...friend, name: 'Ola' }] });
+  assert.deepEqual(parseFriends(null), EMPTY_FRIENDS);
+  for (const broken of [{ ...friend, name: '' }, { ...friend, ageGroup: '41' }, { ...friend, interests: ['obce'] }, { ...friend, id: '' }]) {
+    assert.deepEqual(parseFriends(JSON.stringify({ showDemo: true, friends: [broken] })), EMPTY_FRIENDS);
+  }
+});
+
+test('new needs are optional in old profiles and must be true or false when present', () => {
+  const base = { start: null, budget: null, interests: [], slow: false, stepFree: false, indoorOnly: false };
+  assert.equal(Object.hasOwn(parseProfile(JSON.stringify(base)), 'inductionLoop'), false);
+  const parsed = parseProfile(JSON.stringify({ ...base, inductionLoop: true }));
+  assert.equal(parsed.inductionLoop, true);
+  assert.deepEqual(parseProfile(JSON.stringify({ ...base, inductionLoop: 'tak' })), EMPTY_PROFILE);
 });
 
 test('age group moves matching events first and keeps every other event in order', () => {

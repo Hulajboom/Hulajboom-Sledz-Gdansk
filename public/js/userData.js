@@ -1,13 +1,14 @@
 /**
- * Dane zapisane tylko na tym urządzeniu (`localStorage`): profil i kalendarz.
+ * Dane zapisane tylko na tym urządzeniu (`localStorage`): profil, znajomi i kalendarz.
  * Serwer ich nie przechowuje. Funkcje zapisu zwracają, czy zapis naprawdę się udał.
  */
 import { parseEvents, sortEvents, toSavedEvent } from './calendar.js';
-import { EMPTY_PROFILE, parseProfile } from './profile.js';
+import { EMPTY_PROFILE, parseFriends, parseProfile } from './profile.js';
 import { state, update } from './state.js';
 
 const PROFILE_KEY = 'sledz-gdansk.profile';
 const CALENDAR_KEY = 'sledz-gdansk.calendar';
+const FRIENDS_KEY = 'sledz-gdansk.friends';
 
 function read(key) {
   try {
@@ -51,6 +52,16 @@ export function saveProfile(profile) {
   return true;
 }
 
+/** @returns {import('./profile.js').Friends} */
+export function loadFriends() {
+  return parseFriends(read(FRIENDS_KEY));
+}
+
+/** @param {import('./profile.js').Friends} friends @returns {boolean} */
+export function saveFriends(friends) {
+  return write(FRIENDS_KEY, JSON.stringify(friends));
+}
+
 function saveCalendar(events) {
   if (!write(CALENDAR_KEY, JSON.stringify(events))) return false;
   update({ calendar: events });
@@ -73,9 +84,9 @@ export function removeEvent(id) {
   return saveCalendar(state.calendar.filter((event) => event.id !== id));
 }
 
-/** Usuwa profil i kalendarz. Język to ustawienie, więc zostaje. @returns {boolean} */
+/** Usuwa profil (ze znajomymi) i kalendarz. Język to ustawienie, więc zostaje. @returns {boolean} */
 export function clearUserData() {
-  const results = [write(PROFILE_KEY, null), write(CALENDAR_KEY, null)];
+  const results = [write(PROFILE_KEY, null), write(CALENDAR_KEY, null), write(FRIENDS_KEY, null)];
   // Stan ma odpowiadać temu, co naprawdę zostało na urządzeniu.
   update({
     profile: results[0] ? EMPTY_PROFILE : state.profile,

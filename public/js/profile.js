@@ -3,6 +3,8 @@ import { isPoint } from './query.js';
 
 export const SLOW_SPEED_KMH = 3;
 export const BUDGETS = [0, 20, 50, 100];
+/** Budżety do wyboru w profilu: co 10 zł do 100 zł. Zawiera wszystkie `BUDGETS`, więc stare zapisy są poprawne. */
+export const PROFILE_BUDGETS = Array.from({ length: 11 }, (_, index) => index * 10);
 export const INTERESTS = [
   'muzyka', 'teatr', 'film', 'wystawa', 'warsztaty', 'rekodzielo', 'sport_ruch', 'spotkania',
   'rodzina_dzieci', 'wyklad_nauka', 'impreza', 'miasto_spacer',
@@ -31,6 +33,7 @@ export function canUseElevenLabs(ageGroup) {
  * @property {boolean} slow wolniejsze tempo
  * @property {boolean} stepFree
  * @property {boolean} indoorOnly
+ * @property {boolean} [inductionLoop] potrzebna pętla indukcyjna; wyszukiwanie jeszcze tego nie filtruje
  * @property {string | null} ageGroup
  * @property {string} preferredName
  * @property {boolean} simpleMode
@@ -41,8 +44,11 @@ export function canUseElevenLabs(ageGroup) {
 /** @type {Readonly<Profile>} */
 export const EMPTY_PROFILE = Object.freeze({
   start: null, budget: null, interests: [], slow: false, stepFree: false, indoorOnly: false,
-  ageGroup: null, preferredName: '', simpleMode: false, setupComplete: false, otherInterests: [],
+  inductionLoop: false, ageGroup: null, preferredName: '', simpleMode: false, setupComplete: false, otherInterests: [],
 });
+
+/** Potrzeby dodane później niż reszta profilu. */
+const NEW_NEEDS = ['inductionLoop'];
 
 function isDistrict(start) {
   return isPoint(start) && start.kind === 'district'
@@ -61,23 +67,58 @@ export function parseProfile(json) {
     start, budget, interests, slow, stepFree, indoorOnly,
     ageGroup = null, preferredName = '', simpleMode = false, setupComplete = false, otherInterests = [],
   } = data ?? {};
+  // Nowsze potrzeby. Starsze zapisy ich nie mają i zostają bez zmian.
+  const extraNeeds = Object.fromEntries(NEW_NEEDS.filter((key) => Object.hasOwn(data ?? {}, key)).map((key) => [key, data[key]]));
   const isValid = (start === null || isDistrict(start))
-    && (budget === null || BUDGETS.includes(budget))
+    && (budget === null || PROFILE_BUDGETS.includes(budget))
     && Array.isArray(interests) && interests.every((name) => INTERESTS.includes(name))
-    && [slow, stepFree, indoorOnly, simpleMode, setupComplete].every((value) => typeof value === 'boolean')
+    && [slow, stepFree, indoorOnly, simpleMode, setupComplete, ...Object.values(extraNeeds)]
+      .every((value) => typeof value === 'boolean')
     && (ageGroup === null || AGE_GROUPS.includes(ageGroup))
     && Array.isArray(otherInterests) && otherInterests.every((value) => typeof value === 'string' && value.trim().length <= 80)
     && typeof preferredName === 'string' && preferredName.trim().length <= 60;
   const hasSetupFields = ['ageGroup', 'preferredName', 'simpleMode', 'setupComplete', 'otherInterests']
     .some((key) => Object.hasOwn(data ?? {}, key));
   return isValid ? {
-    start, budget, interests, slow, stepFree, indoorOnly,
+    start, budget, interests, slow, stepFree, indoorOnly, ...extraNeeds,
     ...(hasSetupFields && {
       ageGroup, preferredName: preferredName.trim(), simpleMode,
       setupComplete: setupComplete && ageGroup !== null,
       otherInterests: otherInterests.map((value) => value.trim()).filter(Boolean),
     }),
   } : EMPTY_PROFILE;
+}
+
+/**
+ * Znajomi dodani przez użytkownika. Zapisujemy tylko imię, kategorię wieku i zainteresowania.
+ * `showDemo` mówi, czy pokazywać przykładowych znajomych z trybu pokazowego.
+ * @typedef {{ id: string, name: string, ageGroup: string | null, interests: string[] }} Friend
+ * @typedef {{ showDemo: boolean, friends: Friend[] }} Friends
+ */
+
+/** @type {Readonly<Friends>} */
+export const EMPTY_FRIENDS = Object.freeze({ showDemo: true, friends: [] });
+
+/** Odczytuje zapis znajomych. Niepoprawny pomija w całości. @param {string | null} json @returns {Friends} */
+export function parseFriends(json) {
+  let data;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    return EMPTY_FRIENDS;
+  }
+  if (data === null || typeof data !== 'object') return EMPTY_FRIENDS;
+  const { showDemo = true, friends = [] } = data;
+  const isFriend = (friend) => friend !== null && typeof friend === 'object'
+    && typeof friend.id === 'string' && friend.id !== ''
+    && typeof friend.name === 'string' && friend.name.trim() !== '' && friend.name.trim().length <= 60
+    && (friend.ageGroup === null || AGE_GROUPS.includes(friend.ageGroup))
+    && Array.isArray(friend.interests) && friend.interests.every((name) => INTERESTS.includes(name));
+  if (typeof showDemo !== 'boolean' || !Array.isArray(friends) || !friends.every(isFriend)) return EMPTY_FRIENDS;
+  return {
+    showDemo,
+    friends: friends.map(({ id, name, ageGroup, interests }) => ({ id, name: name.trim(), ageGroup, interests })),
+  };
 }
 
 const AGE_AUDIENCE = {
