@@ -429,7 +429,7 @@ export const messages = {
     'saving.close': 'Zamknij',
 
     'plan.title': 'Plan dnia', 'plan.needsSearch': 'Aby ułożyć plan dnia, najpierw wyszukaj propozycje na stronie głównej.', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
-    'plan.changes': 'Opis zmian', 'plan.warnings': 'Ostrzeżenia planu',
+    'plan.total': 'Razem: {amount}', 'plan.adjust': 'Zmień plan', 'plan.frost': 'Silny mróz: do {temp}.',
     'plan.totalWithUnknown': 'Razem: {amount} + {count} pozycji bez podanej ceny', 'plan.emptyHint': 'Zmień kryteria i spróbuj ponownie.',
     'plan.noCoordinates': 'W pokazanych propozycjach brakuje współrzędnych. Bez nich planer nie może ułożyć trasy.',
     'plan.stopNumber': 'Przystanek {number}', 'plan.flexibleTime': 'Proponowany czas wizyty w godzinach otwarcia.', 'plan.mealBreak': 'Przerwa na posiłek',
@@ -876,7 +876,7 @@ export const messages = {
     'saving.close': 'Закрити',
 
     'plan.title': 'План дня', 'plan.needsSearch': 'Щоб скласти план дня, спочатку знайдіть пропозиції на головній сторінці.', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
-    'plan.changes': 'Опис змін', 'plan.warnings': 'Застереження плану',
+    'plan.total': 'Разом: {amount}', 'plan.adjust': 'Змінити план', 'plan.frost': 'Сильний мороз: до {temp}.',
     'plan.totalWithUnknown': 'Разом: {amount} + позицій без зазначеної ціни: {count}', 'plan.emptyHint': 'Змініть умови та спробуйте ще раз.',
     'plan.noCoordinates': 'У показаних пропозиціях немає координат. Без них планувальник не може скласти маршрут.',
     'plan.stopNumber': 'Зупинка {number}', 'plan.flexibleTime': 'Запропонований час відвідування в години роботи.', 'plan.mealBreak': 'Перерва на їжу',
@@ -1313,7 +1313,7 @@ export const messages = {
     'saving.close': 'Close',
 
     'plan.title': 'Day plan', 'plan.needsSearch': 'Search for suggestions on the home page first to build a day plan.', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
-    'plan.changes': 'Changes', 'plan.warnings': 'Plan warnings',
+    'plan.total': 'Total: {amount}', 'plan.adjust': 'Change plan', 'plan.frost': 'Severe frost: down to {temp}.',
     'plan.totalWithUnknown': 'Total: {amount} + {count} items without a listed price', 'plan.emptyHint': 'Change the criteria and try again.',
     'plan.noCoordinates': 'The shown suggestions have no coordinates. Without them, the planner cannot create a route.',
     'plan.stopNumber': 'Stop {number}', 'plan.flexibleTime': 'Suggested visit time within opening hours.', 'plan.mealBreak': 'Meal break',

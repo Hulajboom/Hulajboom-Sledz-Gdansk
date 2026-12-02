@@ -1,27 +1,66 @@
-.plan { padding-block: var(--space-3) var(--space-5); }
-.plan__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-2); }
-.plan__controls .button { min-height: var(--target); }
-.plan__content { padding-block: var(--space-3); }
-.plan__heading { margin-block: 0 var(--space-2); font-size: var(--text-lg); }
-.plan__date { color: var(--ink-2); }
-.plan__total { font-size: var(--text-md); font-weight: var(--weight-bold); }
-.plan__weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); width: fit-content; max-width: 100%; margin-block: var(--space-2); padding: var(--space-1) var(--space-2); border: var(--border) solid var(--control-line); border-radius: var(--radius-control); background: var(--gold); color: var(--ink); font-size: var(--text-sm); }
+/* Plan dnia: godziny po lewej, linia z numerami przystanków, treść po prawej. */
+.plan { padding-block: var(--space-4) var(--space-6); }
+.plan__content { display: grid; gap: var(--space-5); }
+.plan__content > p { margin: 0; }
+
+.plan__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); }
+.plan__heading { flex-basis: 100%; margin: 0; font-size: var(--text-xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-title); }
+.plan__date-text { display: inline-block; }
+.plan__date-text::first-letter { text-transform: uppercase; }
+.plan__total { margin: 0; color: var(--ink-2); font-weight: var(--weight-semibold); }
+.plan__print { min-height: var(--target); margin-inline-start: auto; font-size: var(--text-sm); }
+
+.plan__weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-4); border: var(--border) solid var(--control-line); border-radius: var(--radius-control); background: var(--gold); color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .plan__weather p { margin: 0; }
 .plan__weather .button { min-height: var(--target); }
-.plan__notices { padding-inline-start: var(--space-5); }
-.plan__notices li + li { margin-block-start: var(--space-1); }
-.plan__timeline { list-style: none; margin: var(--space-4) 0 0; padding: 0 0 0 var(--space-5); border-left: var(--border-strong) solid var(--red); }
-.plan__stop, .plan__segment { position: relative; display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-3) var(--space-3) var(--space-4); }
-.plan__number { position: absolute; left: calc(-1 * var(--space-5) - var(--space-3)); top: var(--space-3); width: var(--space-5); height: var(--space-5); display: grid; place-items: center; border-radius: var(--radius-full); background: var(--red); color: var(--on-dark); font-weight: var(--weight-bold); }
-.plan__stop-label { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
-.plan__stop h3 { margin: 0; font-size: var(--text-md); }
-.plan__stop p { margin: 0; }
-.plan__price { font-weight: var(--weight-bold); }
-.plan__segment { margin-left: var(--space-2); border-left: var(--border-strong) dotted var(--sea); color: var(--sea); }
-.plan__segment--transit { border-left-style: solid; }
-.plan__segment--break { border-left-color: var(--ink-2); color: var(--ink-2); }
-.plan__segment--meal { font-weight: var(--weight-semibold); }
-.plan__live { min-height: 1.5em; }
+
+.plan__timeline { list-style: none; margin: 0; padding: 0; }
+.plan__stop,
+.plan__segment { position: relative; display: grid; grid-template-columns: var(--plan-time) var(--plan-rail) minmax(0, 1fr); column-gap: var(--space-3); align-items: start; }
+.plan__stop { padding-block: var(--space-4); }
+.plan__segment { padding-block: var(--space-2); }
+
+/* Linia planu: przystanki i przerwy czerwone, pieszo kropkami, komunikacją ciągła. */
+.plan__stop::before,
+.plan__segment::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(var(--plan-time) + var(--space-3) + (var(--plan-rail) - var(--border-strong)) / 2); border-inline-start: var(--border-strong) solid var(--red); }
+.plan__timeline > :first-child::before { inset-block-start: calc(var(--space-4) + var(--space-3)); }
+.plan__timeline > :last-child::before { inset-block-end: auto; block-size: calc(var(--space-4) + var(--space-3)); }
+.plan__segment--travel::before { border-inline-start-color: var(--sea); }
+.plan__segment--walk::before { border-inline-start-style: dotted; }
+
+.plan__time { display: grid; justify-items: end; margin: 0; color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-snug); }
+.plan__time-start { color: var(--ink); font-size: var(--text-body); font-weight: var(--weight-bold); }
+.plan__time-note { font-size: var(--text-marker); }
+.plan__segment .plan__time { padding-block-start: var(--space-1); }
+
+.plan__number,
+.plan__marker { position: relative; z-index: var(--z-choice); grid-column: 2; justify-self: center; border-radius: var(--radius-full); box-shadow: 0 0 0 var(--marker-ring) var(--bg); }
+.plan__number { display: grid; place-items: center; inline-size: var(--plan-rail); block-size: var(--plan-rail); background: var(--red); color: var(--on-dark); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.plan__marker { inline-size: var(--space-3); block-size: var(--space-3); margin-block-start: var(--space-2); border: var(--border-strong) solid var(--red); background: var(--surface); }
+.plan__segment--travel .plan__marker { visibility: hidden; }
+
+.plan__body { grid-column: 3; min-inline-size: 0; margin: 0; }
+.plan__stop-label { margin: 0; }
+.plan__title { margin: 0; font-size: var(--text-md); line-height: var(--leading-snug); }
+.plan__meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-1) 0 0; color: var(--ink-2); font-size: var(--text-sm); }
+.plan__price { color: var(--ink); font-weight: var(--weight-semibold); }
+.plan__hint { margin: var(--space-1) 0 0; color: var(--ink-2); font-size: var(--text-sm); }
+.plan__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); margin-block-start: var(--space-1); font-size: var(--text-sm); }
+.plan__source { display: inline-flex; align-items: center; min-height: var(--target); }
+.plan__replace { min-height: var(--target); margin-inline-start: 0; padding-inline: 0; font-size: var(--text-sm); }
+
+.plan__segment .plan__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); padding-block-start: var(--space-1); color: var(--sea); font-size: var(--text-sm); }
+.plan__segment--meal .plan__body { color: var(--ink-2); font-weight: var(--weight-semibold); }
+.plan__route { display: inline-flex; align-items: center; min-height: var(--target); }
+
+.plan__status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin-block-start: var(--space-4); }
+.plan__live { margin: 0; }
+.plan__live:empty { display: none; }
+.plan__adjust { margin-block-start: var(--space-5); }
+.plan__adjust-toggle { width: fit-content; list-style: none; cursor: pointer; }
+.plan__adjust-toggle::-webkit-details-marker { display: none; }
+.plan__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-3); }
+
 .plan-map-note { max-width: none; padding: var(--space-2) var(--space-4); background: var(--surface); color: var(--ink); font-size: var(--text-sm); }
 .plan-map-line { stroke: var(--red); stroke-width: var(--marker-outline); opacity: 0.9; }
 .plan-map-line--walk { stroke-dasharray: 6 8; }
@@ -31,7 +70,8 @@
   body * { visibility: hidden !important; }
   .plan, .plan * { visibility: visible !important; }
   .plan { position: absolute; inset: 0; width: 100%; padding: 0; color: var(--ink); background: var(--surface); font-size: var(--text-print); }
-  .plan__controls, .plan__live, .plan__weather button, .plan__stop button { display: none !important; }
+  .plan__adjust, .plan__status, .plan__print, .plan__weather button, .plan__stop button { display: none !important; }
+  .plan__number, .plan__marker { box-shadow: none; }
   .plan__stop, .plan__segment { break-inside: avoid; }
   .plan__source, .plan__route { overflow-wrap: anywhere; }
   .plan__source::after { content: attr(href); }

@@ -13,6 +13,9 @@ const COMMANDS = [
   ['indoors', 'plan.action.indoors', 'plan.command.indoor'],
 ];
 
+/** Próg „silnego mrozu” jak w ostrzeżeniach IMGW (1. stopień: od −15 °C). */
+const FROST_LIMIT_C = -15;
+
 const FIELD_KEYS = {
   date: 'plan.field.date', dateTo: 'plan.field.dateTo', from: 'plan.field.from', to: 'plan.field.to',
   budget: 'plan.field.budget', interests: 'plan.field.interests', maxKm: 'plan.field.maxKm',
@@ -64,6 +67,18 @@ function formattedParam(field, value) {
   return t('fact.noData');
 }
 
+/** Najniższa znana temperatura w oknie planu albo `null`. */
+function coldestTemp(forecast) {
+  const temps = (Array.isArray(forecast?.hours) ? forecast.hours : [])
+    .map(({ temp } = {}) => temp)
+    .filter(Number.isFinite);
+  return temps.length ? Math.min(...temps) : null;
+}
+
+function formatTemp(value) {
+  return new Intl.NumberFormat(getLanguage(), { style: 'unit', unit: 'celsius', maximumFractionDigits: 0 }).format(value);
+}
+
 function noticeText(notice, kind) {
   const { key, params } = planNotice(notice, kind);
   const translated = { ...params };
@@ -111,22 +126,27 @@ export function createPlanView({ navigate = true } = {}) {
     text: () => liveMessage ? t(liveMessage.key, liveMessage.params) : '',
   });
   const content = h('div', { class: 'plan__content' });
-  const undo = button({ label: () => t('plan.undo'), on: { click: () => {
+  const undo = button({ label: () => t('plan.undo'), variant: 'plain', on: { click: () => {
     if (!previous) return;
     update({ plan: { status: 'ready', data: previous, error: null }, planBVisible: false });
     previous = null;
     liveMessage = { key: 'plan.undone', params: {} };
     render();
     // „Cofnij” właśnie zniknęło.
-    controls.querySelector('button')?.focus();
+    adjustToggle.focus();
   } } });
+  // Polecenia zmiany są schowane pod jednym przyciskiem, żeby nie zasłaniały samego planu.
+  const adjustToggle = h('summary', { class: 'button button--secondary button--small plan__adjust-toggle' },
+    h('span', { text: () => t('plan.adjust') }));
   const controls = h('div', { class: 'plan__controls' },
     ...COMMANDS.map(([, key, commandKey]) => button({
       label: () => t(key),
+      class: 'button button--secondary button--small',
       on: { click: () => change(t(commandKey)) },
     })),
-    button({ label: () => t('plan.print'), on: { click: () => window.print() } }),
   );
+  const adjust = h('details', { class: 'plan__adjust' }, adjustToggle, controls);
+  const status = h('div', { class: 'plan__status' }, live, undo);
 
   async function change(command, itemId = null) {
     if (state.plan.status === 'loading' || !state.plan.data) return;
@@ -154,10 +174,15 @@ export function createPlanView({ navigate = true } = {}) {
     }
   }
 
+  /** Jedyne ostrzeżenia w planie: deszcz i silny mróz, oba z prognozy dla okna planu. */
   function renderWeather(forecast, hasBackup) {
-    if (!forecast || forecast.rainRisk !== true || typeof forecast.rainFrom !== 'string') return null;
+    const isRain = forecast?.rainRisk === true && typeof forecast.rainFrom === 'string';
+    const coldest = coldestTemp(forecast);
+    const isFrost = coldest !== null && coldest <= FROST_LIMIT_C;
+    if (!isRain && !isFrost) return null;
     return h('aside', { class: 'plan__weather', role: 'status' },
-      h('p', { text: () => t(hasBackup ? 'plan.rain' : 'plan.rainNoBackup', { time: forecast.rainFrom }) }),
+      isRain && h('p', { text: () => t(hasBackup ? 'plan.rain' : 'plan.rainNoBackup', { time: forecast.rainFrom }) }),
+      isFrost && h('p', { text: () => t('plan.frost', { temp: formatTemp(coldest) }) }),
       hasBackup && button({ label: () => t(state.planBVisible ? 'plan.mainPlan' : 'plan.toggleB'), on: {
         click: () => update({ planBVisible: !state.planBVisible }),
       } }),
@@ -177,8 +202,9 @@ export function createPlanView({ navigate = true } = {}) {
     if (live.textContent !== liveText) live.textContent = liveText;
     const { plan } = state;
     const isReady = plan.status === 'ready' && Boolean(plan.data);
-    controls.hidden = !isReady;
+    adjust.hidden = !isReady;
     undo.hidden = previous === null;
+    status.hidden = !liveText && previous === null;
     for (const control of controls.querySelectorAll('button')) control.disabled = plan.status === 'loading';
     undo.disabled = plan.status === 'loading';
 
@@ -208,23 +234,24 @@ export function createPlanView({ navigate = true } = {}) {
     if (!data) { content.replaceChildren(h('p', { text: () => t('plan.empty') })); return; }
     const hasBackup = Array.isArray(data.planB?.items);
     const activePlan = state.planBVisible && hasBackup ? data.planB : data;
-    const nodes = [
-      h('h2', { id: 'plan-heading', class: 'plan__heading', text: () => t('plan.title') }),
-      h('p', { class: 'plan__date', text: () => `${t('plan.date')}: ${formattedDate(data.params?.date)}` }),
-      // Suma pustego planu wyglądałaby jak darmowy plan.
-      activePlan.items.length > 0 && h('p', { class: 'plan__total', text: () => t('plan.totalWithUnknown', {
+    const total = () => (activePlan.unknownCostCount > 0
+      ? t('plan.totalWithUnknown', {
         amount: formatPrice(activePlan.totalKnownCost, getLanguage()), count: activePlan.unknownCostCount,
-      }) }),
+      })
+      : t('plan.total', { amount: formatPrice(activePlan.totalKnownCost, getLanguage()) }));
+    const nodes = [
+      h('header', { class: 'plan__header' },
+        h('h2', { id: 'plan-heading', class: 'plan__heading' },
+          h('span', { class: 'visually-hidden', text: () => `${t('plan.date')}: ` }),
+          h('span', { class: 'plan__date-text', text: () => formattedDate(data.params?.date) })),
+        // Suma pustego planu wyglądałaby jak darmowy plan.
+        activePlan.items.length > 0 && h('p', { class: 'plan__total tabular', text: total }),
+        activePlan.items.length > 0 && button({
+          label: () => t('plan.print'), variant: 'plain', class: 'button button--plain plan__print',
+          on: { click: () => window.print() },
+        })),
       renderWeather(data.weather, hasBackup),
     ].filter(Boolean);
-
-    const warnings = state.planBVisible && hasBackup
-      ? [...(data.warnings ?? []), ...(activePlan.warnings ?? [])]
-      : (activePlan.warnings ?? []);
-    if (warnings.length) nodes.push(h('ul', { class: 'plan__notices', 'aria-label': () => t('plan.warnings') },
-      warnings.map((notice) => h('li', { text: () => noticeText(notice, 'warning') }))));
-    if (data.changes?.length) nodes.push(h('ul', { class: 'plan__notices', 'aria-label': () => t('plan.changes') },
-      data.changes.map((notice) => h('li', { text: () => noticeText(notice, 'change') }))));
 
     if (activePlan.items.length === 0) {
       const hasVisibleResults = state.results.items.length > 0;
@@ -246,24 +273,31 @@ export function createPlanView({ navigate = true } = {}) {
         const source = activity.source?.url
           ? externalLink(activity.source.url, { class: 'link plan__source' }, h('span', { text: () => t('plan.source') }))
           : null;
-        const range = () => {
-          const start = formattedTime(item.start);
-          const end = item.end ? formattedTime(item.end) : null;
-          return end ? `${start}–${end}${item.endEstimated ? ` (${t('plan.estimated')})` : ''}` : start;
-        };
-        const replaceButton = button({ label: () => t('plan.replace'), on: { click: () => change(t('plan.command.swap'), item.id) } });
+        const replaceButton = button({
+          label: () => t('plan.replace'), variant: 'plain', class: 'button button--plain plan__replace',
+          on: { click: () => change(t('plan.command.swap'), item.id) },
+        });
         timeline.append(h('li', { class: 'plan__stop', 'data-plan-id': item.id },
+          h('p', { class: 'plan__time tabular' },
+            h('time', { class: 'plan__time-start', datetime: item.start ?? null, text: () => formattedTime(item.start) }),
+            item.end && h('span', { class: 'plan__time-end' },
+              h('span', { 'aria-hidden': 'true', text: '–' }),
+              h('span', { class: 'visually-hidden', text: ' – ' }),
+              h('time', { datetime: item.end, text: () => formattedTime(item.end) })),
+            item.end && item.endEstimated && h('span', { class: 'plan__time-note', text: () => t('plan.estimated') })),
           h('span', { class: 'plan__number', 'aria-hidden': 'true', text: String(stopNumber) }),
-          h('p', { class: 'plan__stop-label visually-hidden', text: () => t('plan.stopNumber', { number: stopNumber }) }),
-          h('time', { class: 'tabular', datetime: item.start ?? null, text: range }),
-          item.flexible && h('p', { class: 'hint', text: () => t('plan.flexibleTime') }),
-          h('h3', { lang: activity.title ? 'pl' : null, text: title }),
-          h('p', { class: 'plan__location', text: location }),
-          h('p', { class: 'plan__price', text: () => priceText(activity.price ?? {}, getLanguage()) }),
-          source,
-          replaceButton,
+          h('div', { class: 'plan__body' },
+            h('p', { class: 'plan__stop-label visually-hidden', text: () => t('plan.stopNumber', { number: stopNumber }) }),
+            h('h3', { class: 'plan__title', lang: activity.title ? 'pl' : null, text: title }),
+            h('p', { class: 'plan__meta' },
+              h('span', { class: 'plan__location', lang: activity.venueName || activity.address ? 'pl' : null, text: location }),
+              h('span', { class: 'plan__price tabular', text: () => priceText(activity.price ?? {}, getLanguage()) })),
+            item.flexible && h('p', { class: 'plan__hint', text: () => t('plan.flexibleTime') }),
+            h('div', { class: 'plan__actions' }, source, replaceButton)),
         ));
       } else {
+        // Krótkie bufory między punktami to tylko luz w planie; widać go po godzinach.
+        if (item.type === 'break' && item.kind !== 'meal') continue;
         const isTravel = item.type === 'travel';
         const mode = isTravel ? item.mode : null;
         const segmentKey = isTravel
@@ -279,9 +313,10 @@ export function createPlanView({ navigate = true } = {}) {
           ? `plan__segment--travel plan__segment--${mode}`
           : `plan__segment--break plan__segment--${item.kind ?? 'buffer'}`;
         timeline.append(h('li', { class: `plan__segment ${segmentClass}` },
-          h('time', { class: 'tabular', datetime: item.start ?? null, text: () => item.start ? formattedTime(item.start) : '' }),
-          h('span', { text: segmentText }),
-          route,
+          h('p', { class: 'plan__time tabular' },
+            h('time', { datetime: item.start ?? null, text: () => item.start ? formattedTime(item.start) : '' })),
+          h('span', { class: 'plan__marker', 'aria-hidden': 'true' }),
+          h('p', { class: 'plan__body' }, h('span', { text: segmentText }), route),
         ));
       }
     }
@@ -291,6 +326,6 @@ export function createPlanView({ navigate = true } = {}) {
 
   subscribe(['plan', 'weather', 'planBVisible', 'resultsView', 'results', 'search', 'today'], render);
   render();
-  const element = h('section', { class: 'plan', 'aria-label': () => t('plan.title') }, controls, undo, live, content);
+  const element = h('section', { class: 'plan', 'aria-label': () => t('plan.title') }, content, status, adjust);
   return { element, refresh: render };
 }

@@ -72,3 +72,7 @@ Nagłówek karty to pierwszy człon prawdziwego tytułu (do „ | ” albo „ �
 ## Znajomi w profilu: tryb pokazowy — 2026-12-02 (do akceptacji zespołu)
 
 Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój profil” pokazuje dwie przykładowe osoby (Janina, 62 lata; Maciek, 29 lat) jako symulację funkcji. Są stałymi w kodzie (`ui/pages/profileFriends.js`), wyraźnie oznaczone „Przykład”, nie trafiają do zapisu i można je usunąć przyciskiem. „Na co chce iść” nie zmyśla wydarzeń: pokazuje prawdziwe wydarzenia na dziś z `/api/activities` według zainteresowań znajomego, z linkiem do źródła. Znajomi dodani przez użytkownika zapisują się tylko w tej przeglądarce (imię, kategoria wieku, zainteresowania; bez liczby lat).
+
+## Minimalistyczny plan dnia — 2026-12-02
+
+Plan dnia pokazuje tylko dwa ostrzeżenia z prognozy: deszcz (reguła MET ≥ 50%) i silny mróz, gdy najniższa temperatura w oknie planu wynosi −15 °C lub mniej (próg 1. stopnia ostrzeżenia IMGW). Pozostałe ostrzeżenia API nie są wyświetlane w planie, krótkie przerwy-bufory nie mają osobnych wierszy, a polecenia zmiany planu są schowane pod przyciskiem „Zmień plan”.
