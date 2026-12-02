@@ -369,7 +369,6 @@ export const messages = {
 
     // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
     'calendar.title': 'Kalendarz',
-    'calendar.text': 'Wydarzenia są zapisane tylko w tej przeglądarce.',
     'calendar.empty': 'Nie masz jeszcze zapisanych wydarzeń. Dodasz je przyciskiem na karcie wydarzenia.',
     'calendar.past': 'Termin minął',
     'calendar.sourceLink': 'Otwórz stronę wydarzenia',
@@ -806,7 +805,6 @@ export const messages = {
 
     // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
     'calendar.title': 'Календар',
-    'calendar.text': 'Події збережені лише в цьому браузері.',
     'calendar.empty': 'У вас ще немає збережених подій. Додайте їх кнопкою на картці події.',
     'calendar.past': 'Дата минула',
     'calendar.sourceLink': 'Відкрити сторінку події',
@@ -1233,7 +1231,6 @@ export const messages = {
 
     // Strona kalendarza: ui/pages/calendarPage.js. Tu dodawaj klucze „calendar.…”.
     'calendar.title': 'Calendar',
-    'calendar.text': 'Events are saved only in this browser.',
     'calendar.empty': 'You have no saved events yet. Add them with the button on an event card.',
     'calendar.past': 'This date has passed',
     'calendar.sourceLink': 'Open event page',

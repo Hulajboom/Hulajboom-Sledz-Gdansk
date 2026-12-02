@@ -38,9 +38,10 @@ export function createCalendarPage() {
     button({ label: () => t('calendar.download'), icon: 'calendar', on: { click: download } }),
   );
   const { element, heading } = createPageShell({
-    name: 'calendar', title: () => t('calendar.title'), text: () => t('calendar.text'),
+    name: 'calendar', title: () => t('calendar.title'), text: () => '',
   }, status, week, selectedHeading, empty, emptyDay, list, save);
   element.classList.add('calendar-page');
+  element.querySelector('.page-title + p')?.remove();
 
   function moveWeek(amount) {
     weekStart = addDays(weekStart, amount);
