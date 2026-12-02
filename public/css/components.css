@@ -1036,7 +1036,7 @@ body[data-simple-mode='true'] .control {
   border-bottom: var(--border) solid var(--control-line);
 }
 
-.calendar-page .saved-event__title { grid-column: 1; font-size: var(--text-sm); line-height: var(--leading-snug); }
+.calendar-page .saved-event__title { grid-column: 1; font-size: var(--text-md); font-weight: var(--weight-bold); line-height: var(--leading-snug); }
 .calendar-page .saved-event__when { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .calendar-page .saved-event__past { color: var(--ink-2); font-size: var(--text-marker); }
 .calendar-page .calendar-event__place { grid-column: 1; font-size: var(--text-sm); }
