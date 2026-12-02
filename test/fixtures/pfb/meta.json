@@ -1,0 +1,20 @@
+{
+  "source": "pfb",
+  "notes": "Próbki pobrane raz przez server/core/http.js (GET, robots.txt sprawdzony) do testów parsera. Pliki bez zmian.",
+  "files": [
+    {
+      "file": "rss.xml",
+      "url": "https://filharmonia.gda.pl/repertuar?format=feed&type=rss",
+      "fetchedAt": "2026-12-02T18:43:15Z",
+      "httpStatus": 200,
+      "contentType": "application/rss+xml; charset=utf-8"
+    },
+    {
+      "file": "event-koncert-symfoniczny.html",
+      "url": "https://filharmonia.gda.pl/repertuar/2014-koncert-symfoniczny-laureat-i-nagrody-konkursu-wieniawskiego",
+      "fetchedAt": "2026-12-02T18:46:00Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

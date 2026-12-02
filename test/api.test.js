@@ -63,9 +63,23 @@ test('GET /api/sources ma pola z kontraktu i bezpieczny komunikat błędu', asyn
     lastUpdated: time,
     sources: [{
       id: 'a', name: 'Źródło A', homepage: 'https://a.example/', ok: false, lastSuccess: time, lastAttempt: time,
-      count: 1, rejected: 0, lastError: 'Nie udało się przetworzyć danych z tego źródła.',
+      count: 1, rejected: 0, lastError: 'Nie udało się przetworzyć danych z tego źródła.', enabled: true,
     }],
   });
+});
+
+test('GET /api/sources pokazuje wyłączone źródło z powodem, a jego dawny status ukrywa', async (t) => {
+  const sources = {
+    adapters: [],
+    disabled: [{ id: 'a', name: 'Źródło A', homepage: 'https://a.example/', reason: 'czeka na zgodę' }],
+    errors: [],
+  };
+  const get = await startApp(t, { store: await makeStore([makeActivity()]), sources });
+  const body = await (await get('/api/sources')).json();
+  assert.deepEqual(body.sources, [{
+    id: 'a', name: 'Źródło A', homepage: 'https://a.example/', enabled: false, disabledReason: 'czeka na zgodę',
+    ok: null, count: 0, lastSuccess: null, lastAttempt: null, lastError: null,
+  }]);
 });
 
 test('GET /api/activities: filtry, odległość, limit i total', async (t) => {

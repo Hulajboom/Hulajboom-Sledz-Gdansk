@@ -59,6 +59,38 @@ test('discoverSources: sortuje po id i pomija niepoprawne pliki bez zatrzymywani
   assert.match(errors[3].message, /awaria importu/);
 });
 
+test('discoverSources: adapter z enabled: false jest odłożony z powodem i nie trafia do pobierania', async (t) => {
+  const dir = await makeTempDir(t);
+  const add = (name, code) => writeFile(path.join(dir, name), code);
+  await add('package.json', '{"type":"module"}');
+  await add('a.js', "export default { id: 'a', name: 'A', homepage: 'https://a.example/', fetch() {}, parse() {} };");
+  await add('b.js', "export default { id: 'b', name: 'B', homepage: 'https://b.example/', enabled: false, disabledReason: 'czeka na zgodę', fetch() { throw new Error('nie wolno wołać'); }, parse() {} };");
+  await add('c.js', "export default { id: 'c', name: 'C', homepage: 'https://c.example/', enabled: 'nie', fetch() {}, parse() {} };");
+  await add('d.js', "export default { id: 'b', name: 'B2', homepage: 'https://b.example/', fetch() {}, parse() {} };");
+
+  const sources = await discoverSources(dir);
+  assert.deepEqual(sources.adapters.map(({ id }) => id), ['a']);
+  assert.deepEqual(sources.disabled, [{ id: 'b', name: 'B', homepage: 'https://b.example/', reason: 'czeka na zgodę' }]);
+  assert.deepEqual(sources.errors.map(({ file }) => file), ['c.js', 'd.js'], 'zły typ enabled i powtórzone id wyłączonego');
+
+  // Ani pełne pobieranie, ani prośba o samo wyłączone źródło nie wywołują jego fetch().
+  const store = createStore();
+  const all = await run({ store, sources });
+  assert.deepEqual(all.results.map(({ source }) => source.id), ['a']);
+  const onlyOff = await run({ store, sources, only: 'b' });
+  assert.equal(onlyOff.status, 'no-adapters');
+});
+
+test('odświeżanie w tle pilnuje tylko włączonych źródeł', () => {
+  let staleIds = null;
+  const store = { isStale: (ids) => { staleIds = ids; return false; }, reloadIfChanged: async () => {} };
+  const sources = { adapters: [{ id: 'a' }], disabled: [{ id: 'b' }], errors: [] };
+  const scheduler = createDataScheduler({ store, sources, run: async () => ({ status: 'done' }) });
+  scheduler.start({ autoRefresh: true });
+  scheduler.stop();
+  assert.deepEqual(staleIds, ['a']);
+});
+
 test('pobiera, normalizuje i liczy odrzucone rekordy z powodami', async () => {
   const store = createStore();
   const broken = { source: { url: 'https://x.example/x' }, get title() { throw new Error('zły rekord'); } };

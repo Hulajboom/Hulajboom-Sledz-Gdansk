@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-02T07:55:33+01:00",
+  "savedAt": "2026-12-02T19:47:16+01:00",
   "sources": {
     "gak": {
       "status": {
@@ -3448,6 +3448,465 @@
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7297/auty-biografia-rysunki-kasi-mazur-wystawa",
             "fetchedAt": "2026-12-02T07:53:21+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
+    "pfb": {
+      "status": {
+        "id": "pfb",
+        "name": "Polska Filharmonia Bałtycka",
+        "homepage": "https://filharmonia.gda.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-02T19:47:16+01:00",
+        "lastAttempt": "2026-12-02T19:47:16+01:00",
+        "count": 10,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "a8144f4921455e781a2f",
+          "kind": "event",
+          "title": "Luca Minnelli i Orkiestra Symfoniczna – Najpiękniejsze włoskie piosenki",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-02T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-02",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2078-luca-minnelli-i-orkiestra-symfoniczna-najpiekniejsze-wloskie-piosenki",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "cd6fbe796b6410499392",
+          "kind": "event",
+          "title": "Aleksander Dębicz – 12 Dreams for Piano",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-02T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-02",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2181-aleksander-debicz-12-dreams-for-piano",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "09300a4a173e223d9a76",
+          "kind": "event",
+          "title": "International Grand Ballet – Dziadek do orzechów",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-03T19:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-03",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/1889-international-grand-ballet-dziadek-do-orzechow-3",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "85e5131e004c18269ac5",
+          "kind": "event",
+          "title": "Koncert symfoniczny – Bohdan Luts – laureat I Nagrody Konkursu Wieniawskiego",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert symfoniczny"
+          ],
+          "start": "2026-12-04T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-04",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2014-koncert-symfoniczny-laureat-i-nagrody-konkursu-wieniawskiego",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b53ff155e11a0c3295c0",
+          "kind": "event",
+          "title": "Warsztaty muzyczne – Logorytmika – rytm, słowo, zabawa!",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Warsztaty muzyczne"
+          ],
+          "start": "2026-12-05T10:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Sala Biała",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 39,
+            "max": 39,
+            "currency": "PLN",
+            "raw": "39 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2081-warsztaty-muzyczne-logorytmika-rytm-slowo-zabawa-3",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "20f33c39f5c88371bec6",
+          "kind": "event",
+          "title": "Warsztaty muzyczno-integracyjne dla seniorów – Muzyka nie zna wieku",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Warsztaty muzyczne"
+          ],
+          "start": "2026-12-05T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Sala Dębowa",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": false,
+            "min": 19,
+            "max": 19,
+            "currency": "PLN",
+            "raw": "19 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2107-warsztaty-muzyczno-integracyjne-dla-seniorow-muzyka-nie-zna-wieku-16",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "63a25f7eee10dd3c061c",
+          "kind": "event",
+          "title": "Michał Bajor – Piosenki, które lubię",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-05T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2115-michal-bajor-piosenki-ktore-lubie-2",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2d952167bc7f8ce8beaf",
+          "kind": "event",
+          "title": "Koncert familijny – Elfik Zwiadowca komponuje Święta",
+          "description": null,
+          "category": "rodzina_dzieci",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert familijny"
+          ],
+          "start": "2026-12-06T12:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": false,
+            "min": 33,
+            "max": 90,
+            "currency": "PLN",
+            "raw": "33-90 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2032-koncert-familijny-elfik-zwiadowca-komponuje-swieta-2",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "7861f051edfa02a72feb",
+          "kind": "event",
+          "title": "Dziadek do orzechów – spektakl baletowy",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-06T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2196-dziadek-do-orzechow-spektakl-baletowy-4",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "19a431f9f20d809c9beb",
+          "kind": "event",
+          "title": "Dziadek do orzechów – spektakl baletowy",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-06T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2144-dziadek-do-orzechow-spektakl-baletowy",
+            "fetchedAt": "2026-12-02T19:47:04+01:00"
           },
           "alsoIn": []
         }

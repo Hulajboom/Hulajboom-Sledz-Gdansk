@@ -59,4 +59,4 @@ Na Głównej nie ma już przycisku „Plan dnia”, widoku planu ani linii planu
 1. Przed zadaniem sprawdź Issues i `git status`; pracuj na osobnym branchu od aktualnego `main`.
 2. PR do `main` opisuje zakres, wyniki sprawdzeń i rzeczy niezweryfikowane. Issue zamykaj dopiero po scaleniu i aktualizacji statusu.
 3. Nie publikuj sekretów. Przed `agent:setup` sprawdź `docs/agent.md`, lokalny `.env`, ID obecnego agenta i dokładny zakres zmian. Scraperów ani żądań do innych zewnętrznych źródeł nie uruchamiaj, dopóki nie spełniono warunków z odpowiedniego Issue i `docs/sources.md`.
-4. Lokalnie: Node.js 22+, `npm ci`, utwórz `.env` tylko jeśli go nie ma, ustaw `AUTO_REFRESH=off`, potem `npm run dev`. Klucze ElevenLabs nie są potrzebne do pracy tekstowej.
+4. Lokalnie: Node.js 22+, `npm ci`, utwórz `.env` tylko jeśli go nie ma (z `.env.example`, gdzie `AUTO_REFRESH=off` jest już domyślne), potem `npm run dev`. Adapter z `enabled: false` (teraz `wbpg`) nie jest wywoływany ani przez `npm run scrape`, ani w tle. Klucze ElevenLabs nie są potrzebne do pracy tekstowej.

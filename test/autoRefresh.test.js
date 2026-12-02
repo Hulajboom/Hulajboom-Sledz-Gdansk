@@ -20,10 +20,11 @@ test('AUTO_REFRESH: tylko „off” wyłącza pobieranie, brak lub puste działa
   }
 });
 
-test('AUTO_REFRESH jest w .env.example i pusta wartość oznacza działanie jak dotąd', () => {
+test('AUTO_REFRESH w .env.example to off (lokalnie bez pobierania w tle), a pusta wartość nadal oznacza „włączone”', () => {
   const env = parseEnv(readFileSync(path.join(ROOT, '.env.example'), 'utf8'));
-  assert.equal(env.AUTO_REFRESH, '');
-  assert.equal(readAutoRefresh(env.AUTO_REFRESH), true);
+  assert.equal(env.AUTO_REFRESH, 'off');
+  assert.equal(readAutoRefresh(env.AUTO_REFRESH), false);
+  assert.equal(readAutoRefresh(''), true);
 });
 
 /** Czeka na warunek zamiast na stały czas, żeby wynik nie zależał od szybkości komputera. */

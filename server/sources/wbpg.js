@@ -141,6 +141,10 @@ function soonUrls(boxes, now) {
  */
 export default {
   id: 'wbpg',
+  // Odłożone poza v1: pobieranie jest niestabilne, a biblioteka nie potwierdziła zgody.
+  // Włączenie (usunięcie tych dwóch pól) tylko w osobnym PR, po zgodzie.
+  enabled: false,
+  disabledReason: 'czeka na zgodę biblioteki (Issue #4)',
   name: 'Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku',
   homepage: `${HOST}/`,
 

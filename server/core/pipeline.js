@@ -18,6 +18,11 @@ const SOURCE_TIMEOUT_MS = 15 * 60_000;
  * @property {string} homepage
  * @property {(ctx: { http: import('./http.js').Http, now: Date }) => Promise<import('./normalize.js').RawActivity[]>} fetch
  * @property {(payload: any, ctx: { now: Date }) => any} parse
+ * @property {boolean} [enabled] `false`: adapter zostaje w repozytorium, ale nic go nie wywołuje
+ *   (ani `npm run scrape`, ani odświeżanie w tle). Domyślnie `true`.
+ * @property {string} [disabledReason] krótki powód wyłączenia, pokazywany w `/api/sources`
+ *
+ * @typedef {{ id: string, name: string, homepage: string, reason: string | null }} DisabledSource
  *
  * @typedef {{ file: string, message: string }} AdapterError
  *
@@ -29,27 +34,37 @@ const SOURCE_TIMEOUT_MS = 15 * 60_000;
 /**
  * Wczytuje `server/sources/*.js` (bez podkatalogów) i sortuje adaptery według id.
  * Niepoprawny plik trafia do `errors`, a pozostałe działają. Przy powtórzonym id zostaje
- * pierwszy plik według nazwy.
+ * pierwszy plik według nazwy. Adapter z `enabled: false` trafia do `disabled`: nie ma go
+ * w `adapters`, więc nie wywołuje go ani pobieranie z CLI, ani odświeżanie w tle.
  *
  * @param {string} [dir]
- * @returns {Promise<{ adapters: Adapter[], errors: AdapterError[] }>}
+ * @returns {Promise<{ adapters: Adapter[], disabled: DisabledSource[], errors: AdapterError[] }>}
  */
 export async function discoverSources(dir = SOURCES_DIR) {
   const files = (await readdir(dir)).filter((name) => name.endsWith('.js')).sort(compareText);
   const adapters = [];
+  const disabled = [];
   const errors = [];
 
   for (const file of files) {
     try {
       const { default: adapter } = await import(pathToFileURL(path.join(dir, file)).href);
       checkAdapter(adapter);
-      if (adapters.some(({ id }) => id === adapter.id)) throw new Error(`id „${adapter.id}” jest już używane`);
-      adapters.push(adapter);
+      if ([...adapters, ...disabled].some(({ id }) => id === adapter.id)) {
+        throw new Error(`id „${adapter.id}” jest już używane`);
+      }
+      if (adapter.enabled === false) {
+        const { id, name, homepage, disabledReason = null } = adapter;
+        disabled.push({ id, name, homepage, reason: disabledReason });
+      } else {
+        adapters.push(adapter);
+      }
     } catch (err) {
       errors.push({ file, message: err?.message ?? String(err) });
     }
   }
-  return { adapters: adapters.sort((a, b) => compareText(a.id, b.id)), errors };
+  const byId = (a, b) => compareText(a.id, b.id);
+  return { adapters: adapters.sort(byId), disabled: disabled.sort(byId), errors };
 }
 
 function checkAdapter(adapter) {
@@ -59,6 +74,8 @@ function checkAdapter(adapter) {
     [isHttpUrl(adapter?.homepage), 'homepage (adres http lub https)'],
     [typeof adapter?.fetch === 'function', 'fetch()'],
     [typeof adapter?.parse === 'function', 'parse()'],
+    [adapter?.enabled === undefined || typeof adapter.enabled === 'boolean', 'enabled (true albo false)'],
+    [adapter?.disabledReason === undefined || typeof adapter.disabledReason === 'string', 'disabledReason (tekst)'],
   ];
   const missing = requirements.filter(([ok]) => !ok).map(([, field]) => field);
   if (missing.length > 0) throw new Error(`brak lub niepoprawne pole: ${missing.join(', ')}`);
