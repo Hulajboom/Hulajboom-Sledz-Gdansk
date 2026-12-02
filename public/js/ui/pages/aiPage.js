@@ -12,6 +12,7 @@ import {
   createOnboardingFlow,
   extractProfilePatchFromUtterance,
   isOffTopicRequest,
+  parseYesNo,
   splitStructuredReply,
   toneProfileForUser,
 } from '../../onboarding.js';
@@ -230,6 +231,12 @@ export function createAiPage() {
   };
   let enabled = null;
   let userScrolledUp = false;
+  /** Czas ostatniego przewinięcia przez użytkownika; zdarzenie `scroll` liczymy jako jego tylko krótko po nim. */
+  let lastUserScrollAt = 0;
+  const USER_SCROLL_WINDOW_MS = 800;
+  const markUserScroll = () => { lastUserScrollAt = Date.now(); };
+  /** Liczba wypowiedzi przy ostatnim rysowaniu; nowa wypowiedź zawsze przewija na dół. */
+  let shownMessageCount = 0;
   let hintsDismissed = false;
   let pendingProposal = null;
   /** Propozycja zmiany języka: najwyżej raz na rozmowę dla danego języka. */
@@ -247,36 +254,40 @@ export function createAiPage() {
     'aria-relevant': 'additions text',
     'aria-label': () => t('ai.transcript'),
     on: {
+      // Tylko ruch użytkownika (kółko, palec, klawisze) może zatrzymać przewijanie na dół.
+      // Zdarzenia `scroll` z naszego przewijania albo zmiany układu (np. okienko wyboru) tego nie robią.
+      wheel: () => markUserScroll(),
+      touchmove: () => markUserScroll(),
+      keydown: (event) => {
+        if (['ArrowUp', 'PageUp', 'Home'].includes(event.key)) markUserScroll();
+      },
       scroll: () => {
         const distanceFromBottom = transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight;
-        userScrolledUp = distanceFromBottom > 24;
+        // Powrót na dół zawsze wznawia śledzenie rozmowy.
+        if (distanceFromBottom <= 24) userScrolledUp = false;
+        else if (Date.now() - lastUserScrollAt < USER_SCROLL_WINDOW_MS) userScrolledUp = true;
       },
     },
   });
+  /** Przewija rozmowę na sam dół od razu, bez animacji, żeby nic nie wyglądało na ruch użytkownika. */
+  const scrollTranscriptToEnd = () => {
+    if (typeof transcript.scrollTo === 'function') transcript.scrollTo({ top: transcript.scrollHeight, behavior: 'instant' });
+    else transcript.scrollTop = transcript.scrollHeight;
+  };
 
   const proposalMessage = h('p', { class: 'ai-proposal__text' });
   const proposalOpen = button({
     label: () => t(PROPOSAL_OPEN_KEYS[pendingProposal?.view] ?? 'ai.proposal.openMap'),
     variant: 'primary',
     on: {
-      click: () => {
-        const chosen = pendingProposal;
-        if (!chosen) return;
-        clearProposal();
-        assistant.setPaused(true);
-        actions.openResults(chosen.view, chosen.id);
-      },
+      click: () => acceptProposal(),
     },
   });
   const proposalStay = button({
     label: () => t('ai.proposal.stay'),
     variant: 'secondary',
     on: {
-      click: () => {
-        if (!pendingProposal) return;
-        clearProposal();
-        assistant.sendContext('user_stayed_in_chat');
-      },
+      click: () => declineProposal(),
     },
   });
   const proposalCard = h(
@@ -292,13 +303,7 @@ export function createAiPage() {
     label: () => (languageOffer ? translate(languageOffer, 'ai.language.switch') : ''),
     variant: 'primary',
     on: {
-      click: () => {
-        const lang = languageOffer;
-        if (!lang) return;
-        clearLanguageOffer();
-        chooseLanguage(lang);
-        assistant.sendContext(`ui_language: ${lang}`);
-      },
+      click: () => acceptLanguageOffer(),
     },
   });
   const languageDismiss = button({
@@ -495,9 +500,10 @@ export function createAiPage() {
     pillHerring.classList.toggle('is-talking', agentSpeaking);
     chatBox.hidden = rows.length === 0 && !pendingProposal && !languageOffer;
     scrollHint.hidden = rows.length <= 2;
-    if (rows.length > 0 && !userScrolledUp) {
-      transcript.scrollTop = transcript.scrollHeight;
-    }
+    // Nowa wypowiedź (Twoja albo AI, także ta dopiero mówiona) zawsze pokazuje bieżącą rozmowę.
+    if (rows.length > shownMessageCount) userScrolledUp = false;
+    shownMessageCount = rows.length;
+    if (rows.length > 0 && !userScrolledUp) scrollTranscriptToEnd();
   }
 
   const onboardingTalk = button({
@@ -587,6 +593,13 @@ export function createAiPage() {
     bind(proposalOpen.querySelector('span'), 'text', () => t(PROPOSAL_OPEN_KEYS[pendingProposal.view] ?? 'ai.proposal.openMap'));
     proposalCard.hidden = false;
     chatBox.hidden = false;
+    keepConversationInView(proposalCard);
+  }
+
+  /** Po pokazaniu okienka: rozmowa na dole, a okienko w widoku strony. */
+  function keepConversationInView(card) {
+    if (!userScrolledUp) scrollTranscriptToEnd();
+    card.scrollIntoView?.({ block: 'nearest' });
   }
 
   function showProposal(proposal) {
@@ -610,12 +623,58 @@ export function createAiPage() {
     bind(languageDismiss.querySelector('span'), 'text', translate(lang, 'ai.language.dismiss'));
     languageCard.hidden = false;
     chatBox.hidden = false;
+    keepConversationInView(languageCard);
     announce(question);
   }
 
   function clearLanguageOffer() {
     languageOffer = null;
     languageCard.hidden = true;
+    chatBox.hidden = transcript.childElementCount === 0 && !pendingProposal;
+  }
+
+  function acceptProposal() {
+    const chosen = pendingProposal;
+    if (!chosen) return;
+    clearProposal();
+    assistant.setPaused(true);
+    actions.openResults(chosen.view, chosen.id);
+  }
+
+  function declineProposal() {
+    if (!pendingProposal) return;
+    clearProposal();
+    assistant.sendContext('user_stayed_in_chat');
+  }
+
+  function acceptLanguageOffer() {
+    const lang = languageOffer;
+    if (!lang) return;
+    clearLanguageOffer();
+    chooseLanguage(lang);
+    assistant.sendContext(`ui_language: ${lang}`);
+  }
+
+  /**
+   * Okienko wyboru czeka tylko na najbliższą odpowiedź użytkownika. „Tak” (powiedziane albo
+   * wpisane) robi to samo co przycisk, „nie” je zamyka, a każda inna wypowiedź oznacza zmianę
+   * tematu, więc okienko też znika i nie wisi nad dalszą rozmową.
+   * @param {string} text kolejna wypowiedź użytkownika (po pokazaniu okienka)
+   * @returns {boolean} czy wypowiedź była odpowiedzią „tak” albo „nie” na okienko
+   */
+  function resolveChoiceCards(text) {
+    if (!pendingProposal && !languageOffer) return false;
+    const answer = parseYesNo(text);
+    if (pendingProposal) {
+      if (answer === true) acceptProposal();
+      else if (answer === false) declineProposal();
+      else clearProposal();
+    }
+    if (languageOffer) {
+      if (answer === true) acceptLanguageOffer();
+      else clearLanguageOffer();
+    }
+    return answer !== null;
   }
 
   /**
@@ -625,6 +684,8 @@ export function createAiPage() {
   function checkSpokenLanguage(messages) {
     if (messages.length < checkedMessages) checkedMessages = 0;
     for (const { role, text } of messages.slice(checkedMessages)) {
+      // Najpierw odpowiedź na okienko pokazane wcześniej, potem ewentualna nowa propozycja języka.
+      if (role === 'user') resolveChoiceCards(text);
       const lang = role === 'user' ? detectSpeechLanguage(text) : null;
       if (!lang || lang === getLanguage() || offeredLanguages.has(lang)) continue;
       offeredLanguages.add(lang);
@@ -904,6 +965,10 @@ export function createAiPage() {
       assistant.startWithText(trimmed, voice);
       return;
     }
+
+    // Poza rozmową z agentem wypowiedź nie trafia do transkrypcji, więc okienko rozstrzygamy tutaj.
+    // „Tak” albo „nie” na okienko to odpowiedź, a nie nowe pytanie o wydarzenia.
+    if (resolveChoiceCards(trimmed)) return;
 
     const flowBefore = onboarding.getState();
     if (flowBefore.active) {

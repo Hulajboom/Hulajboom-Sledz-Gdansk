@@ -125,3 +125,7 @@ Plan z pytania ma do 6 punktów, a nieznana cena nie blokuje punktu (większoś�
 ## Tryb uproszczony, plan na szkle i ciągła rozmowa głosowa — 2026-12-02
 
 Od 60 lat wywiad (tekstowy i agent głosowy) po wieku pyta o tryb uproszczony i włącza go po „tak”. Tryb uproszczony powiększa cały interfejs (rozmiar bazowy na <html>) i chowa „Profil” w menu. Plan dnia jest szklaną kartą jak pozostałe kafelki. Wypowiedź z dyktowania nie wycisza już mikrofonu agenta, a mikrofon w trakcie rozmowy wznawia słuchanie, więc po przerwie rozmowa dalej idzie głosem bez klikania „Wyślij”.
+
+## Okienka wyboru w AI znikają po odpowiedzi — 2026-12-02
+
+Okienka „Przejdź na mapę” i „Przełączyć język?” czekają tylko na najbliższą wypowiedź użytkownika: „tak” (głosem albo pisemnie) działa jak przycisk, „nie” zamyka okienko, a każda inna wypowiedź oznacza zmianę tematu i też je zamyka. Rozmowa w AI zawsze przewija się do bieżącej wypowiedzi: zatrzymuje ją tylko przewinięcie przez użytkownika (kółko, palec, klawisze), a każda nowa wypowiedź wraca na dół.
