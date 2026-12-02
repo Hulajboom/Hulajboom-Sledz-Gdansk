@@ -4,7 +4,7 @@
  *    aby każde odświeżenie imitowało całkowicie nowego użytkownika.
  * 2. Modal powitalny: „Chcesz pogadać czy popisać?” (tryb głosowy albo tekstowy).
  * 3. Wywiad profilowy z 3 pytań (imię → wiek → co lubisz robić), aktualizujący profil
- *    po każdej odpowiedzi.
+ *    po każdej odpowiedzi. Od 60 lat po wieku pada jeszcze pytanie o tryb uproszczony.
  * 4. Dopiero po wywiadzie pytanie „Co chcesz dzisiaj robić?” i przejście do propozycji wydarzeń.
  */
 import { t } from './i18n.js';
@@ -56,6 +56,23 @@ function foldAscii(text) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[\u0141\u0142]/g, 'l');
+}
+
+const UNSURE = /\b(nie wiem|nie jestem pew\w*|moze|не знаю|можливо|don.?t know|not sure|maybe)\b/u;
+const YES = /(^|[^\p{L}])(tak|jasne|pewnie|chetnie|poprosze|oczywiscie|wlacz\w*|prosze|так|звичайно|увімкн\w*|yes|yeah|sure|please|turn it on)([^\p{L}]|$)/u;
+const NO = /(^|[^\p{L}])(nie|niepotrzebn\w*|ні|не треба|no|nope|not needed)([^\p{L}]|$)/u;
+
+/**
+ * Odpowiedź „tak” albo „nie” na pytanie o tryb uproszczony (PL, UK, EN).
+ * @param {string} text
+ * @returns {boolean | null} `null`, gdy odpowiedź jest niejasna albo zawiera oba słowa
+ */
+export function parseYesNo(text) {
+  const clean = foldAscii(text).toLowerCase().trim();
+  if (!clean || UNSURE.test(clean)) return null;
+  const yes = YES.test(clean);
+  const no = NO.test(clean);
+  return yes === no ? null : yes;
 }
 
 /** Wykrywa wątki poboczne spoza celu aplikacji (np. przepisy kulinarne, przepis na kebaba, zadania domowe). */
@@ -310,7 +327,8 @@ export function splitStructuredReply(text) {
 
 /**
  * Maszyna stanów wdrożenia nowego użytkownika:
- * `choice` (modal) → `name` (Pytanie 1) → `age` (Pytanie 2) → `interests` (Pytanie 3) → `today` („Co chcesz dzisiaj robić?”) → `done`.
+ * `choice` (modal) → `name` (Pytanie 1) → `age` (Pytanie 2) → [`simple`, tylko od 60 lat] → `interests` (Pytanie 3)
+ * → `today` („Co chcesz dzisiaj robić?”) → `done`.
  *
  * @param {{
  *   getProfile?: () => import('./profile.js').Profile,
@@ -325,7 +343,7 @@ export function createOnboardingFlow({
   translateFn = t,
   initialComplete = Boolean(getProfile()?.setupComplete),
 } = {}) {
-  /** @type {'choice' | 'name' | 'age' | 'interests' | 'today' | 'done'} */
+  /** @type {'choice' | 'name' | 'age' | 'simple' | 'interests' | 'today' | 'done'} */
   let step = initialComplete ? 'done' : 'choice';
   /** @type {'voice' | 'text' | null} */
   let mode = null;
@@ -365,6 +383,7 @@ export function createOnboardingFlow({
   function currentQuestionText() {
     if (step === 'name') return translateFn('ai.onboarding.q1');
     if (step === 'age') return translateFn('ai.onboarding.q2', { name: getProfile()?.preferredName ?? '' });
+    if (step === 'simple') return translateFn('ai.onboarding.simpleQuestion');
     if (step === 'interests') return translateFn('ai.onboarding.q3');
     if (step === 'today') return translateFn('ai.onboarding.q4');
     return '';
@@ -415,8 +434,24 @@ export function createOnboardingFlow({
       }
       ageYears = years;
       persistProfile({ ...EMPTY_PROFILE, ...getProfile(), ageGroup });
+      // Od 60 lat pytamy, czy włączyć tryb uproszczony (większy tekst, mniej opcji).
+      step = ageGroup === 'seniorzy' ? 'simple' : 'interests';
+      const reply = translateFn(step === 'simple' ? 'ai.onboarding.simpleQuestion' : 'ai.onboarding.q3');
+      push('agent', reply);
+      return { state: snapshot(), handoff: false, reply };
+    }
+
+    if (step === 'simple') {
+      const answer = parseYesNo(clean);
+      if (answer === null) {
+        const reply = translateFn('ai.onboarding.simpleRetry');
+        push('agent', reply);
+        return { state: snapshot(), handoff: false, reply };
+      }
+      if (answer) persistProfile({ ...EMPTY_PROFILE, ...getProfile(), simpleMode: true });
       step = 'interests';
-      const reply = translateFn('ai.onboarding.q3');
+      const question = translateFn('ai.onboarding.q3');
+      const reply = answer ? `${translateFn('ai.onboarding.simpleOn')} ${question}` : question;
       push('agent', reply);
       return { state: snapshot(), handoff: false, reply };
     }

@@ -20,6 +20,12 @@ const SHORT_LABELS = {
   settings: () => t('menu.settingsShort'),
 };
 
+/**
+ * Sekcje ukryte w trybie uproszczonym: zostaje to, co najważniejsze dla osoby, która rzadko
+ * korzysta z internetu (AI, Mapa, Terminy, Opcje). Profil uzupełnia wywiad z Inspektorem Śledziem.
+ */
+const HIDDEN_IN_SIMPLE = new Set(['profile']);
+
 /** Menu główne: lista przycisków, bo adres strony się nie zmienia. @returns {HTMLElement} */
 export function createMenu() {
   const items = SECTIONS.map((section) => {
@@ -66,11 +72,15 @@ export function createMenu() {
       toggle.focus();
     });
   }
-  return h(
-    'ul',
-    { class: 'menu__list', role: 'list' },
-    items.map(({ element }) => h('li', {}, element)),
-  );
+  const rows = items.map(({ section, element }) => ({ section, row: h('li', {}, element) }));
+  const applySimple = () => {
+    const isSimple = Boolean(state.profile.simpleMode);
+    // Chowamy tylko pozycję w menu: kto właśnie jest w Profilu, nie zostaje z niego wyrzucony.
+    for (const { section, row } of rows) row.hidden = isSimple && HIDDEN_IN_SIMPLE.has(section);
+  };
+  applySimple();
+  subscribe(['profile'], applySimple);
+  return h('ul', { class: 'menu__list', role: 'list' }, rows.map(({ row }) => row));
 }
 
 /**

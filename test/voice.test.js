@@ -840,6 +840,11 @@ test('rozmowa: start z tekstu wycisza mikrofon, a setMicMuted przełącza mówie
   assert.equal(await assistant.startWithText('A jednak wolę napisać'), true);
   assert.equal(assistant.snapshot.micMuted, true);
   assert.deepEqual(mutedCalls, [true, false, true]);
+
+  // Wiadomość powiedziana (z dyktowania) włącza mikrofon z powrotem, więc rozmowa dalej idzie głosem.
+  assert.equal(await assistant.startWithText('Powiedziane po przerwie', { muted: false }), true);
+  assert.equal(assistant.snapshot.micMuted, false);
+  assert.deepEqual(mutedCalls, [true, false, true, false]);
 });
 
 test('dyktowanie: wpisuje słowa na bieżąco do pola, zatrzymuje się i obsługuje brak wsparcia', () => {

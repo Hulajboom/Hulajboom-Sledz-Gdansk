@@ -107,6 +107,9 @@ function onboardingDirective(onboardingState) {
   if (onboardingState.step === 'age') {
     return `onboarding_complete: false; onboarding_step: age. Ask ONLY: "${t('ai.onboarding.q2', { name: onboardingState.name })}". Do NOT suggest events yet.`;
   }
+  if (onboardingState.step === 'simple') {
+    return `onboarding_complete: false; onboarding_step: simple_mode. The user is 60+. Ask ONLY: "${t('ai.onboarding.simpleQuestion')}". If the user says yes, call update_profile with simpleMode: true. Do NOT suggest events yet.`;
+  }
   if (onboardingState.step === 'interests') {
     return `onboarding_complete: false; onboarding_step: interests. Ask ONLY: "${t('ai.onboarding.q3')}". Do NOT suggest events yet.`;
   }
@@ -328,6 +331,22 @@ export function createAiPage() {
     h('li', { text: () => t('ai.prompt3') }),
   );
 
+  /**
+   * `true`, gdy dyktowanie zatrzymał użytkownik (klik w mikrofon, pisanie, „Wyślij”, „Zakończ”).
+   * Gdy przeglądarka sama kończy nasłuch po przerwie w mówieniu, powiedziany tekst wysyłamy od razu,
+   * tak jak po 1 s ciszy, żeby rozmowa nie utknęła na przycisku „Wyślij”.
+   */
+  let dictationStoppedByUser = false;
+  const stopDictationByUser = () => {
+    if (!dictation.active) return;
+    dictationStoppedByUser = true;
+    dictation.stop();
+  };
+  const startDictation = (initial = '') => {
+    dictationStoppedByUser = false;
+    return dictation.start(initial);
+  };
+
   const textInput = h('textarea', {
     id: 'ai-text',
     class: 'ai-composer__input',
@@ -336,13 +355,13 @@ export function createAiPage() {
     autocomplete: 'off',
     on: {
       pointerdown: () => {
-        if (dictation.active) dictation.stop();
+        stopDictationByUser();
       },
       focus: () => {
-        if (dictation.active) dictation.stop();
+        stopDictationByUser();
       },
       input: () => {
-        if (dictation.active) dictation.stop();
+        stopDictationByUser();
         syncComposer();
         if (isConversationActive() && !snapshot.micMuted) {
           assistant.setMicMuted(true);
@@ -496,7 +515,7 @@ export function createAiPage() {
         if (enabled !== false) {
           assistant.start({ muted: false });
         } else if (!dictation.active) {
-          dictation.start('');
+          startDictation('');
         }
       },
     },
@@ -640,13 +659,14 @@ export function createAiPage() {
     if (nextDictation.error && nextDictation.error !== prevError) {
       announce(t(ERROR_KEYS[nextDictation.error] ?? ERROR_KEYS.dictation));
     }
+    const endedOnItsOwn = nextDictation.autoSubmitted || !dictationStoppedByUser;
     if (wasActive && !nextDictation.active && !nextDictation.error
-      && (nextDictation.autoSubmitted || onboarding.getState().active)) {
+      && (endedOnItsOwn || onboarding.getState().active)) {
       const spoken = textInput.value.trim();
       if (spoken) {
         textInput.value = '';
         syncComposer();
-        handleUserSubmit(spoken);
+        handleUserSubmit(spoken, { spoken: true });
       }
     }
   }
@@ -862,7 +882,12 @@ export function createAiPage() {
     }
   }
 
-  async function handleUserSubmit(text) {
+  /**
+   * @param {string} text
+   * @param {{ spoken?: boolean }} [options] `spoken`: tekst z dyktowania, więc rozmowa ma zostać głosowa
+   */
+  async function handleUserSubmit(text, { spoken = false } = {}) {
+    const voice = { muted: !spoken };
     const trimmed = String(text ?? '').trim();
     if (!trimmed) return;
     userScrolledUp = false;
@@ -876,7 +901,7 @@ export function createAiPage() {
       pendingTypedText = trimmed;
       syncVoiceUtteranceToProfile(trimmed);
       if (!isOffTopicRequest(trimmed)) captureFromMessage(trimmed);
-      assistant.startWithText(trimmed);
+      assistant.startWithText(trimmed, voice);
       return;
     }
 
@@ -900,7 +925,7 @@ export function createAiPage() {
       renderOnboardingMessages();
       if (!result.handoff) {
         if (result.state.mode === 'voice' && !isConversationActive() && enabled === false) {
-          dictation.start('');
+          startDictation('');
         }
         return;
       }
@@ -908,7 +933,7 @@ export function createAiPage() {
       pendingTypedText = trimmed;
       await captureFromMessage(trimmed);
       if (enabled && canUseElevenLabs(state.profile?.ageGroup)) {
-        assistant.startWithText(trimmed);
+        assistant.startWithText(trimmed, voice);
       } else {
         await showLocalProposals(trimmed);
       }
@@ -918,7 +943,7 @@ export function createAiPage() {
     pendingTypedText = trimmed;
     if (!isOffTopicRequest(trimmed)) captureFromMessage(trimmed);
     if (enabled && canUseElevenLabs(state.profile?.ageGroup)) {
-      assistant.startWithText(trimmed);
+      assistant.startWithText(trimmed, voice);
     } else {
       onboarding.appendUserMessage(trimmed);
       renderOnboardingMessages();
@@ -928,14 +953,20 @@ export function createAiPage() {
 
   talkButton.addEventListener('click', () => {
     if (dictation.active) {
-      dictation.stop();
+      stopDictationByUser();
+      return;
+    }
+    // W trakcie rozmowy z wyciszonym mikrofonem (np. po pisaniu) mikrofon wznawia słuchanie głosem,
+    // więc dalej wystarczy mówić, bez klikania „Wyślij”.
+    if (isConversationActive() && snapshot.micMuted && !textInput.value.trim()) {
+      assistant.setMicMuted(false);
       return;
     }
     if (isConversationActive() && !snapshot.micMuted) assistant.setMicMuted(true);
-    dictation.start(textInput.value);
+    startDictation(textInput.value);
   });
   stopButton.addEventListener('click', () => {
-    if (dictation.active) dictation.stop();
+    stopDictationByUser();
     assistant.stop();
   });
 
@@ -946,7 +977,7 @@ export function createAiPage() {
       on: {
         submit: (event) => {
           event.preventDefault();
-          if (dictation.active) dictation.stop();
+          stopDictationByUser();
           const text = textInput.value.trim();
           if (!text) return;
           textInput.value = '';

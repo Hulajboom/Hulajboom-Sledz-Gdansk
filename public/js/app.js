@@ -115,7 +115,12 @@ function start() {
   update({ ...saved, today, dayNotice: hasNewDay ? { type: 'rollover' } : null });
 
   loadUserData();
-  const applySimpleMode = () => { document.body.dataset.simpleMode = String(Boolean(state.profile.simpleMode)); };
+  const applySimpleMode = () => {
+    const value = String(Boolean(state.profile.simpleMode));
+    // Na <html> powiększa rozmiar bazowy (rem), na <body> zostaje dla dotychczasowych reguł CSS.
+    document.documentElement.dataset.simpleMode = value;
+    document.body.dataset.simpleMode = value;
+  };
   applySimpleMode();
   subscribe(['profile'], applySimpleMode);
   watchUserData();

@@ -418,7 +418,8 @@ export function createResultsView() {
         isPartial() && h('span', { class: 'hint', text: partialText }),
       ),
       h('div', { class: 'cards event-rows' }, [...cards.values()].map((card) => card.element)),
-      more,
+      // `replaceChildren` wstawiłby `false` jako tekst „false”, więc przycisk dodajemy tylko, gdy jest.
+      ...(more ? [more] : []),
     );
   }
 
