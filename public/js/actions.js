@@ -98,8 +98,11 @@ export async function buildSavedPlan({ date, ids, force = false }) {
   }
 }
 
-/** @param {{ params?: import('./query.js').Params, navigate?: boolean }} [input] */
-export async function buildPlan({ params, navigate: shouldNavigate = true } = {}) {
+/**
+ * @param {{ params?: import('./query.js').Params, navigate?: boolean, selectedIds?: string[] }} [input]
+ *   `selectedIds`: wydarzenia, które asystent wybrał do planu
+ */
+export async function buildPlan({ params, navigate: shouldNavigate = true, selectedIds = [] } = {}) {
   const selectedParams = currentParams(params);
   const queryId = state.search?.id ?? null;
   const controller = beginRequest('plan');
