@@ -5,12 +5,9 @@
 .plan__heading { margin-block: 0 var(--space-2); font-size: var(--text-lg); }
 .plan__date { color: var(--ink-2); }
 .plan__total { font-size: var(--text-md); font-weight: var(--weight-bold); }
-.plan__weather { padding: var(--space-3); border: var(--border) solid var(--control-line); border-radius: var(--radius-card); background: var(--gold); color: var(--ink); }
-.plan__weather p { margin-block: 0 var(--space-2); }
-.plan__forecast { margin-block: var(--space-3); }
-.plan__forecast-summary { color: var(--ink-2); }
-.plan__hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--select-min)), 1fr)); gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
-.plan__hours li { padding: var(--space-2); border-bottom: var(--border) solid var(--line); font-variant-numeric: tabular-nums; }
+.plan__weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); width: fit-content; max-width: 100%; margin-block: var(--space-2); padding: var(--space-1) var(--space-2); border: var(--border) solid var(--control-line); border-radius: var(--radius-control); background: var(--gold); color: var(--ink); font-size: var(--text-sm); }
+.plan__weather p { margin: 0; }
+.plan__weather .button { min-height: var(--target); }
 .plan__notices { padding-inline-start: var(--space-5); }
 .plan__notices li + li { margin-block-start: var(--space-1); }
 .plan__timeline { list-style: none; margin: var(--space-4) 0 0; padding: 0 0 0 var(--space-5); border-left: var(--border-strong) solid var(--red); }
@@ -39,5 +36,4 @@
   .plan__source, .plan__route { overflow-wrap: anywhere; }
   .plan__source::after { content: attr(href); }
   .plan > .button { display: none !important; }
-  .plan__hours { display: none; }
 }

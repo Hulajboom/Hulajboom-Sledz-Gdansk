@@ -98,13 +98,6 @@ function noticeText(notice, kind) {
   return t(translated.messageKey ?? key, translated);
 }
 
-function hourText(hour) {
-  const time = typeof hour?.time === 'string' ? hour.time : t('fact.noData');
-  const temperature = Number.isFinite(hour?.temp) ? t('plan.temperature', { value: hour.temp }) : t('fact.noData');
-  const probability = Number.isFinite(hour?.precipProb) ? t('plan.probability', { value: hour.precipProb }) : t('fact.noData');
-  return t('plan.forecastHour', { time, temperature, probability });
-}
-
 /** @param {{ navigate?: boolean }} [options] */
 export function createPlanView({ navigate = true } = {}) {
   let previous = null;
@@ -162,22 +155,13 @@ export function createPlanView({ navigate = true } = {}) {
   }
 
   function renderWeather(forecast, hasBackup) {
-    if (!forecast || forecast.rainRisk === null || !Array.isArray(forecast.hours) || forecast.hours.length === 0) {
-      return h('p', { class: 'plan__weather-empty hint', text: () => t('plan.weatherUnknown') });
-    }
-    const rainFrom = typeof forecast.rainFrom === 'string' ? forecast.rainFrom : t('fact.noData');
-    const banner = forecast.rainRisk === true
-      ? h('aside', { class: 'plan__weather', role: 'status' },
-        h('p', { text: () => t(hasBackup ? 'plan.rain' : 'plan.rainNoBackup', { time: rainFrom }) }),
-        hasBackup && button({ label: () => t(state.planBVisible ? 'plan.mainPlan' : 'plan.toggleB'), on: {
-          click: () => update({ planBVisible: !state.planBVisible }),
-        } }),
-        hasBackup && state.planBVisible && h('p', { text: () => t('plan.planB') }))
-      : h('p', { class: 'plan__forecast-summary', text: () => t('plan.weatherSummary', { count: forecast.hours.length }) });
-    return h('section', { class: 'plan__forecast', 'aria-label': () => t('plan.forecastLabel') },
-      banner,
-      h('ol', { class: 'plan__hours' }, forecast.hours.map((hour) => h('li', { text: () => hourText(hour) }))),
-    );
+    if (!forecast || forecast.rainRisk !== true || typeof forecast.rainFrom !== 'string') return null;
+    return h('aside', { class: 'plan__weather', role: 'status' },
+      h('p', { text: () => t(hasBackup ? 'plan.rain' : 'plan.rainNoBackup', { time: forecast.rainFrom }) }),
+      hasBackup && button({ label: () => t(state.planBVisible ? 'plan.mainPlan' : 'plan.toggleB'), on: {
+        click: () => update({ planBVisible: !state.planBVisible }),
+      } }),
+      hasBackup && state.planBVisible && h('p', { text: () => t('plan.planB') }));
   }
 
   function render() {
