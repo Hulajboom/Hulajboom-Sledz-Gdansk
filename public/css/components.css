@@ -1,6 +1,6 @@
 /* Kontrolki, komunikaty, karty i mapa. */
 
-/* Inspektor Śledź (ui/herring.js): zdjęcie śledzia w kapeluszu; logo w nagłówku. Nazwa jest obok, więc czytniki go pomijają. */
+/* Inspektor Śledź (ui/herring.js): kreskówkowy śledź w kapeluszu; małe logo w nagłówku. Nazwa jest obok, więc czytniki go pomijają. */
 .brand__mark {
   flex: none;
   width: var(--brand-width);
@@ -13,17 +13,86 @@
   stroke-linejoin: round;
 }
 
+.herring__body {
+  fill: var(--herring-side);
+}
+
+.herring__back {
+  fill: var(--herring-back);
+}
+
+.herring__belly {
+  fill: var(--herring-belly);
+}
+
+.herring__fin {
+  fill: var(--herring-fin);
+  stroke: var(--herring-outline);
+  stroke-width: 3;
+}
+
+.herring__fin--side {
+  stroke-width: 2.4;
+}
+
+.herring__scales,
+.herring__line {
+  fill: none;
+  stroke: var(--herring-outline);
+  stroke-width: 2;
+  opacity: 0.45;
+}
+
+.herring__line {
+  stroke-width: 2.6;
+  opacity: 0.8;
+}
+
+.herring__outline {
+  fill: none;
+  stroke: var(--herring-outline);
+  stroke-width: 3.4;
+}
+
+.herring__cheek {
+  fill: var(--herring-cheek);
+  opacity: 0.85;
+}
+
 .herring__mouth {
   fill: var(--herring-mouth);
+  stroke: var(--herring-outline);
+  stroke-width: 2.4;
 }
 
-/* Maska zdjęcia: tułów bez wyciętej szczęki (szczęka jest osobno i się rusza). */
-.herring__mask-keep {
-  fill: var(--mask-keep);
+.herring__tongue {
+  fill: var(--herring-tongue);
 }
 
-.herring__mask-cut {
-  fill: var(--mask-cut);
+.herring__jaw-shape {
+  fill: var(--herring-belly);
+  stroke: var(--herring-outline);
+  stroke-width: 3;
+}
+
+.herring__eye {
+  fill: var(--herring-eye);
+  stroke: var(--herring-outline);
+  stroke-width: 2.6;
+}
+
+.herring__pupil {
+  fill: var(--herring-pupil);
+}
+
+.herring__glint {
+  fill: var(--herring-eye);
+}
+
+.herring__brow {
+  fill: none;
+  stroke: var(--herring-outline);
+  stroke-width: 3.2;
 }
 
 .herring__tweed {
@@ -36,18 +105,18 @@
 
 .herring__hat-part {
   stroke: var(--hat-edge);
-  stroke-width: 1.6;
+  stroke-width: 2.6;
 }
 
 .herring__hat-flap {
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .herring__hat-seam {
   fill: none;
   stroke: var(--hat-edge);
-  stroke-width: 1.2;
-  opacity: 0.75;
+  stroke-width: 1.8;
+  opacity: 0.8;
 }
 
 .herring__hat-button {
@@ -55,13 +124,13 @@
 }
 
 /*
- * Pysk lekko otwarty, a w trakcie odpowiedzi AI szczęka rusza się jak przy mówieniu.
- * Przy ograniczonym ruchu szczęka zostaje lekko otwarta.
+ * Pysk lekko otwarty. Gdy AI odpowiada (`is-talking`), szczęka szeroko się rusza jak przy
+ * mówieniu. Przy ograniczonym ruchu szczęka zostaje lekko otwarta.
  */
 .herring__jaw {
-  transform: rotate(5deg);
+  transform: rotate(6deg);
   transform-box: view-box;
-  transform-origin: 446px 100px;
+  transform-origin: 164px 66px;
 }
 
 .herring.is-talking .herring__jaw {
@@ -70,14 +139,18 @@
 
 @keyframes herring-talk {
   0% { transform: rotate(0deg); }
-  45% { transform: rotate(11deg); }
-  70% { transform: rotate(4deg); }
-  100% { transform: rotate(13deg); }
+  40% { transform: rotate(24deg); }
+  65% { transform: rotate(9deg); }
+  100% { transform: rotate(28deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .herring.is-talking .herring__jaw {
     animation: none;
+  }
+
+  .herring {
+    transition: none;
   }
 }
 
@@ -1579,7 +1652,12 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
 .assistant__herring {
   flex: none;
   width: var(--herring-avatar);
-  aspect-ratio: 492 / 138;
+  aspect-ratio: 194 / 98;
+  transition: width var(--herring-grow) var(--ease);
+}
+
+.assistant__herring.is-talking {
+  width: var(--herring-avatar-talking);
 }
 
 /* Tytuł nie łamie się w środku słowa: przy braku miejsca „Zakończ” przechodzi niżej. */
@@ -1841,7 +1919,13 @@ body[data-view='profile'] .footer {
 .ai-speaker__herring {
   flex: none;
   width: var(--herring-speaker);
-  aspect-ratio: 492 / 138;
+  aspect-ratio: 194 / 98;
+  transition: width var(--herring-grow) var(--ease);
+}
+
+/* Mówi: śledź rośnie i widać, jak rusza pyskiem. */
+.ai-speaker__herring.is-talking {
+  width: var(--herring-speaker-talking);
 }
 
 .ai-speaker__name {
@@ -2780,7 +2864,12 @@ body[data-simple-mode='true'] .choice-line__value {
 .voice-pill__logo {
   flex: none;
   width: var(--herring-pill);
-  aspect-ratio: 492 / 138;
+  aspect-ratio: 194 / 98;
+  transition: width var(--herring-grow) var(--ease);
+}
+
+.voice-pill__logo.is-talking {
+  width: var(--herring-pill-talking);
 }
 
 .voice-pill__text {
