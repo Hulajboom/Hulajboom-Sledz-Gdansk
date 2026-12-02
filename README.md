@@ -1,4 +1,4 @@
-# Śledź Gdańsk
+# Hulajboom – Śledź Gdańsk
 
 Codzienny pomocnik mieszkańca Gdańska, który odpowiada na pytanie: **„Mam trochę wolnego czasu. Co ciekawego mogę dziś zrobić w Gdańsku?”** Aplikacja pokazuje prawdziwe wydarzenia z instytucji kultury i układa z nich plan dnia z godzinami, dojściami, kosztami i planem B na deszcz.
 
@@ -7,6 +7,13 @@ Jest dla każdego mieszkańca, a szczególnie dla osób 60+, osób o niższych k
 ## Uruchomienie krok po kroku
 
 Wymagany jest Node.js 22 lub nowszy.
+
+Najpierw pobierz repozytorium:
+
+```bash
+git clone https://github.com/Hulajboom/Hulajboom-Sledz-Gdansk.git
+cd Hulajboom-Sledz-Gdansk
+```
 
 macOS / Linux:
 
@@ -24,7 +31,9 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev
 ```
 
-Po starcie otwórz adres wypisany przez serwer (domyślnie `http://localhost:3000`). Serwer od razu ma dane z zapisanego snapshotu `data/cache/activities.json` i odświeża je w tle. Zatrzymanie: **Ctrl+C**. Klucze ElevenLabs są opcjonalne — bez nich aplikacja działa w pełni tekstowo.
+Po starcie otwórz adres wypisany przez serwer (domyślnie `http://localhost:3000`). Serwer od razu ma dane z zapisanego snapshotu `data/cache/activities.json` i odświeża je w tle. Zatrzymanie: **Ctrl+C**.
+
+**Klucze ElevenLabs** (asystent głosowy) przekazujemy jury osobno, na Discordzie na kanale drużyny. Wpisz je do pliku `.env` jako `ELEVENLABS_API_KEY` i `ELEVENLABS_AGENT_ID`, a potem uruchom serwer ponownie. Bez kluczy aplikacja działa w pełni tekstowo, a przycisk rozmowy głosowej jest ukryty.
 
 ## Co robi aplikacja
 
