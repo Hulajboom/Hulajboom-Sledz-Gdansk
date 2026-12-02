@@ -19,7 +19,7 @@ const WARNING_KEYS = {
   UNKNOWN_PRICE: 'plan.warning.price', STEP_FREE_UNCONFIRMED: 'plan.warning.access',
   WEATHER_UNKNOWN: 'plan.warning.weather', ALREADY_INDOOR: 'plan.warning.indoor',
   NO_INDOOR_ALTERNATIVE: 'plan.warning.noIndoor', OUTDOOR_TRAVEL: 'plan.warning.outdoorTravel',
-  EMPTY_PLAN: 'plan.warning.empty',
+  EMPTY_PLAN: 'plan.warning.empty', NO_MEAL_TIME: 'plan.warning.noMeal',
 };
 
 const CHANGE_KEYS = {

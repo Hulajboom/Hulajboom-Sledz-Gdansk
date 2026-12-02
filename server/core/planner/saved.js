@@ -25,7 +25,8 @@ export const NOT_PLACED_REASONS = /** @type {const} */ (['unknown', 'noLocation'
  * Kolejność: najpierw wydarzenia z godziną według początku; potem każde miejsce i wydarzenie
  * bez godziny wstawiamy tam, gdzie plan kończy się najwcześniej (przy remisie wcześniej w planie).
  * Punkt, który się nie mieści, trafia do `notPlaced` z powodem `conflict`; przy kolizji zostaje
- * wcześniejszy.
+ * wcześniejszy. Posiłek dodajemy, gdy się mieści, ale nigdy nie wypycha on zapisanego punktu:
+ * wtedy plan jest bez posiłku i z ostrzeżeniem `NO_MEAL_TIME`.
  *
  * @param {object} input
  * @param {import('../normalize.js').Activity[]} input.activities wszystkie rekordy
@@ -67,6 +68,8 @@ export function buildSavedPlan({ activities, ids, params, now, weather = null })
   // Ostrzeżenia o treści liczymy z prawdziwą potrzebą „bez schodów”, której nie używał filtr.
   const main = summarize(plan, { ...day, params: { ...dayParams, stepFree: params.stepFree } });
   const warnings = [...main.warnings];
+  // Zwykłe reguły wymagałyby tu posiłku, na który zabrakło czasu między wybranymi punktami.
+  if (plan && sequence.length > 1 && !schedule(sequence, day)) warnings.push({ code: 'NO_MEAL_TIME', data: {} });
   if (!dayParams.start) warnings.push({ code: 'NO_START', data: { maxKmIgnored: false } });
   if ((weather?.rainRisk ?? null) === null) {
     warnings.push({ code: 'WEATHER_UNKNOWN', data: { reason: weather?.message?.code ?? null } });
@@ -79,7 +82,7 @@ function bestInsertion(sequence, candidate, day) {
   let best = null;
   for (let position = 0; position <= sequence.length; position += 1) {
     const next = sequence.toSpliced(position, 0, candidate);
-    const plan = schedule(next, day);
+    const plan = schedule(next, day, { mealsOptional: true });
     if (plan && (!best || plan.end < best.plan.end)) best = { sequence: next, plan };
   }
   return best;
