@@ -132,7 +132,7 @@ Elementy planu:
 
 ## 5. Projekt UI
 
-Tryb Operate: najważniejsze są szybkość, czytelność i zaufanie. Używamy w telefonie, często na zewnątrz i w świetle dziennym, dlatego motyw jest jasny.
+Tryb Operate: najważniejsze są szybkość, czytelność i zaufanie. Używamy w telefonie, często na zewnątrz i w świetle dziennym, dlatego motyw jest jasny domyślnie, a ciemny do wyboru (przełącznik w menu; bez wyboru decyduje ustawienie systemu).
 
 ### Motyw przewodni: plan jako linia tramwajowa
 
@@ -159,10 +159,30 @@ Nie używamy herbu, logo ani identyfikacji wizualnej miasta: aplikacja nie może
 | `--sea` / `--sea-bright` / `--sea-strong` | `#0A58A8` / `#1470D6` / `#084482` | główna akcja, linki, odcinki komunikacją, fokus / górna część niebieskiego szkła / hover i kliknięcie |
 | `--ok` | `#1F6B45` | stany pozytywne, zawsze z tekstem |
 
+- Motyw ciemny: te same tokeny nadpisane w `:root[data-theme="dark"]` (tylko na ekranie; druk zostaje jasny). Kontrast sprawdza ten sam test, tymi samymi parami i progami. Złoto i aqua są ciemniejsze, bo tekst na nich jest jasny, a `--on-dark` to w tym motywie granat (tekst na jasnoniebieskich i czerwonych tłach). Kafelki OSM są tylko przygaszone filtrem `--map-tiles`; znaczniki i podpisy bez filtra.
+
+  | Token (ciemny) | Wartość |
+  |---|---|
+  | --bg | #0B1729 |
+  | --surface | #13243B |
+  | --surface-2 | #1B3150 |
+  | --glow-aqua / --glow-blue / --glow-mint | #0F3242 / #172C57 / #0F3533 |
+  | --bubble | #1C4260 |
+  | --ink | #EAF2FB |
+  | --ink-2 | #A9BED6 |
+  | --line | #2B4664 |
+  | --control-line | #7F9DBB |
+  | --red / --red-strong | #FFA5AC / #FFC7CB |
+  | --gold | #8A5F12 |
+  | --aqua | #1E6377 |
+  | --sea / --sea-bright / --sea-strong | #7DB9FF / #A3CDFF / #B9DAFF |
+  | --ok | #6EDBA6 |
+  | --tile / --tile-hover / --tile-selected | #163E50 / #1D4C62 / #22607A |
+  | --on-dark | #0B1729 |
 - Kontrast par kolorów sprawdza test (`test/contrast.test.js`): tekst ≥ 4,5:1, kontrolki, fokus i grafika znacząca ≥ 3:1. Jeśli para nie przechodzi, zmień wartość tokenu, nie próg.
 - Tło: miękki gradient i nieruchome bańki, zawsze pod treścią. Na szerokim ekranie bańki są po bokach formularza, na węższym bledsze i tylko z prawej, a w wynikach ich nie ma. Tekst na tle strony musi mieć wymagany kontrast także na kolorach `--glow-*` i `--bubble`. Ozdób nie ma w druku ani przy wymuszonych kolorach.
 - Szkło: przyciski, menu i przełączniki są półprzezroczyste, z rozmyciem, jasną krawędzią i miękkim cieniem. Karty są prawie białe i bez rozmycia. Główny przycisk i wybrana pozycja menu to nieprzezroczyste niebieskie szkło. Test sprawdza tekst i fokus na szklanych przyciskach i w menu także nad czarnym i białym tłem. Przy `prefers-reduced-transparency`, `prefers-contrast: more` i bez `backdrop-filter` szkło jest białe i nieprzezroczyste.
-- Układ: nie ma górnego paska. Od 1024 px (i 600 px wysokości) nazwa i menu są w pływającym panelu z lewej. Na węższym ekranie menu to pływający pasek na dole, a nazwa jest nad treścią. Język wybiera się w Ustawieniach. Bez zapisanego wyboru bierzemy język przeglądarki, jeśli go obsługujemy.
+- Układ: nie ma górnego paska. Od 1024 px (i 600 px wysokości) nazwa i menu są w pływającym panelu z lewej. Na węższym ekranie menu to pływający pasek na dole, a nazwa jest nad treścią. Przełącznik motywu („Tryb ciemny”, `aria-pressed`, słońce/księżyc) jest na telefonie po lewej stronie dolnego paska jako sama ikona, a na komputerze na dole bocznego panelu z tekstem. Wybór zapisuje się w `localStorage` (`sledz-gdansk.theme`), osobno od profilu, więc „Wyczyść dane” go nie usuwa; `theme-init.js` w `<head>` ustawia motyw przed narysowaniem strony. Język wybiera się w Ustawieniach. Bez zapisanego wyboru bierzemy język przeglądarki, jeśli go obsługujemy.
 - Wysokość: zwykłe przyciski i pola 52 px, główne przyciski 64 px, przyciski języka 52 px.
 - Odstępy: 4, 8, 12, 16, 24, 32, 48, 64 px. Promienie: pola 20 px, przyciski 32 px, karty, panele i pole pytania 28 px, chipy w pełni zaokrąglone. Miękkie cienie: mocniejszy dla warstw nad treścią, delikatny dla kart i pól.
 - Font: rodzina jest jedna. Najpierw sprawdź w metadanych pakietu, czy Atkinson Hyperlegible Next ma cyrylicę. Jeśli nie, użyj Noto Sans (pakiet npm z podzbiorami latin, latin-ext, cyrillic i cyrillic-ext). Fallback `system-ui, sans-serif`. Skala w rem: 0,875 / 1 / 1,125 / 1,375 / 1,75 / 2,25 / 3,25 (tytuł startowy od 1024 px), a podpisy menu mają 0,8125 poniżej 430 px i 0,75 poniżej 380 px; tekst podstawowy 1,0625 rem, interlinia 1,55. Godziny i ceny: `tabular-nums`.

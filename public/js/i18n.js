@@ -255,6 +255,7 @@ export const messages = {
     'menu.calendarShort': 'Terminy',
     'menu.settings': 'Ustawienia',
     'menu.settingsShort': 'Opcje',
+    'theme.dark': 'Tryb ciemny',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Wróć do głównej',
@@ -702,6 +703,7 @@ export const messages = {
     'menu.calendarShort': 'Події',
     'menu.settings': 'Опції',
     'menu.settingsShort': 'Опції',
+    'theme.dark': 'Темний режим',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Повернутися на головну',
@@ -1139,6 +1141,7 @@ export const messages = {
     'menu.calendarShort': 'Dates',
     'menu.settings': 'Settings',
     'menu.settingsShort': 'Settings',
+    'theme.dark': 'Dark mode',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Back to home',

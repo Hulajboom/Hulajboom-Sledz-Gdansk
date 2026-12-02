@@ -2,6 +2,7 @@ import { showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { SECTIONS, sectionOf } from '../sections.js';
 import { state, subscribe } from '../state.js';
+import { getTheme, onThemeChange, setTheme } from '../theme.js';
 import { bind, h } from './dom.js';
 import { icon } from './icons.js';
 
@@ -43,4 +44,27 @@ export function createMenu() {
     { class: 'menu__list', role: 'list' },
     items.map(({ element }) => h('li', {}, element)),
   );
+}
+
+/**
+ * Przełącznik motywu w menu: na telefonie sama ikona po lewej stronie paska (nazwę czyta czytnik),
+ * na komputerze ikona z tekstem na dole bocznego panelu. Słońce w jasnym, księżyc w ciemnym.
+ * @returns {HTMLElement}
+ */
+export function createThemeToggle() {
+  const element = h(
+    'button',
+    {
+      type: 'button',
+      class: 'menu__item menu__theme',
+      on: { click: () => setTheme(getTheme() === 'dark' ? 'light' : 'dark') },
+    },
+    h('span', { class: 'menu__theme-icons', 'aria-hidden': 'true' }, icon('sun'), icon('moon')),
+    h('span', { class: 'menu__theme-label', text: () => t('theme.dark') }),
+  );
+  // Nowy motyw przychodzi w argumencie, bo przy przenikaniu atrybut na <html> zmienia się chwilę później.
+  const render = (theme = getTheme()) => bind(element, 'aria-pressed', String(theme === 'dark'));
+  render();
+  onThemeChange(render);
+  return element;
 }
