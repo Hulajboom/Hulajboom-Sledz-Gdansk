@@ -1,13 +1,13 @@
 import { formatDays } from '../dates.js';
 import { runShortcut, search } from '../actions.js';
-import { searchFromProfile } from '../flow.js';
+import { searchFromProfile, showSection } from '../flow.js';
 import { getLanguage, t } from '../i18n.js';
 import { MAX_TEXT_LENGTH, SHORTCUTS } from '../query.js';
 import { state, subscribe, updateForm } from '../state.js';
 import { dayPicker } from './dayPicker.js';
 import { announce, bind, button, h } from './dom.js';
 import { message } from './messages.js';
-import { createProfileSetup } from './profileSetup.js';
+import { needsSetup } from './pages/profilePage.js';
 import { startPicker } from './startPicker.js';
 
 /** Licznik znaków pokazujemy dopiero wtedy, gdy zbliża się limit. */
@@ -170,25 +170,26 @@ export function createStartView() {
   );
   const root = h('section', { class: 'view view--form' },
     dayNotice(),
-    createProfileSetup(() => {
-      editing = false;
-      render();
-      searchFromProfile();
-    }),
     home,
     details,
   );
 
   function render() {
-    const isSetup = !state.profile.setupComplete;
     const name = state.profile.preferredName;
     bind(greeting, 'text', () => (name ? t('home.greeting', { name }) : t('home.genericGreeting')));
-    const setup = root.querySelector('.setup');
-    setup.hidden = !isSetup;
-    home.hidden = isSetup || editing;
-    details.hidden = isSetup || !editing;
+    home.hidden = editing;
+    details.hidden = !editing;
   }
   subscribe(['profile'], render);
   render();
+
+  // Pierwsze uruchomienie (profil nieskonfigurowany) zaczyna się od strony „Mój profil”.
+  // Sprawdzamy raz, po pierwszym pokazaniu widoku, i tylko gdy aplikacja startuje od ekranu głównego.
+  let checkedFirstRun = false;
+  subscribe(['visits'], () => {
+    if (checkedFirstRun) return;
+    checkedFirstRun = true;
+    if (needsSetup(state.profile) && state.view === 'start') queueMicrotask(() => showSection('profile'));
+  });
   return root;
 }

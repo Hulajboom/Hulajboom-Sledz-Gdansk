@@ -48,3 +48,7 @@ Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osoba
 ## Profil i pierwsze uruchomienie — 2026-12-02
 
 Użytkownik wpisuje wiek, a aplikacja zapisuje wyłącznie kategorię: dzieci 0–12, młodzież 13–17, dorośli 18–59, seniorzy 60+. Liczba wieku nie trafia do profilu ani do ElevenLabs. Rozmowa ElevenLabs jest dostępna wyłącznie po lokalnym potwierdzeniu pełnoletności; osoby poniżej 18 lat konfigurują profil ręcznie. Profil zachowuje dotychczasowe preferencje i zapisuje też preferowane imię, zainteresowania, dzielnicę, tryb uproszczony i język.
+
+## Znajomi w profilu: tryb pokazowy — 2026-12-02 (do akceptacji zespołu)
+
+Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój profil” pokazuje dwie przykładowe osoby (Janina, 62 lata; Maciek, 29 lat) jako symulację funkcji. Są stałymi w kodzie (`ui/pages/profileFriends.js`), wyraźnie oznaczone „Przykład”, nie trafiają do zapisu i można je usunąć przyciskiem. „Na co chce iść” nie zmyśla wydarzeń: pokazuje prawdziwe wydarzenia na dziś z `/api/activities` według zainteresowań znajomego, z linkiem do źródła. Znajomi dodani przez użytkownika zapisują się tylko w tej przeglądarce (imię, kategoria wieku, zainteresowania; bez liczby lat).
