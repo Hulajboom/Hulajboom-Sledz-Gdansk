@@ -91,13 +91,12 @@ export function parseProfile(json) {
 
 /**
  * Znajomi dodani przez użytkownika. Zapisujemy tylko imię, kategorię wieku i zainteresowania.
- * `showDemo` mówi, czy pokazywać przykładowych znajomych z trybu pokazowego.
  * @typedef {{ id: string, name: string, ageGroup: string | null, interests: string[] }} Friend
- * @typedef {{ showDemo: boolean, friends: Friend[] }} Friends
+ * @typedef {{ friends: Friend[] }} Friends
  */
 
 /** @type {Readonly<Friends>} */
-export const EMPTY_FRIENDS = Object.freeze({ showDemo: true, friends: [] });
+export const EMPTY_FRIENDS = Object.freeze({ friends: [] });
 
 /** Odczytuje zapis znajomych. Niepoprawny pomija w całości. @param {string | null} json @returns {Friends} */
 export function parseFriends(json) {
@@ -108,15 +107,14 @@ export function parseFriends(json) {
     return EMPTY_FRIENDS;
   }
   if (data === null || typeof data !== 'object') return EMPTY_FRIENDS;
-  const { showDemo = true, friends = [] } = data;
+  const { friends = [] } = data;
   const isFriend = (friend) => friend !== null && typeof friend === 'object'
     && typeof friend.id === 'string' && friend.id !== ''
     && typeof friend.name === 'string' && friend.name.trim() !== '' && friend.name.trim().length <= 60
     && (friend.ageGroup === null || AGE_GROUPS.includes(friend.ageGroup))
     && Array.isArray(friend.interests) && friend.interests.every((name) => INTERESTS.includes(name));
-  if (typeof showDemo !== 'boolean' || !Array.isArray(friends) || !friends.every(isFriend)) return EMPTY_FRIENDS;
+  if (!Array.isArray(friends) || !friends.every(isFriend)) return EMPTY_FRIENDS;
   return {
-    showDemo,
     friends: friends.map(({ id, name, ageGroup, interests }) => ({ id, name: name.trim(), ageGroup, interests })),
   };
 }

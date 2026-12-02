@@ -345,8 +345,8 @@ function inspectorMark() {
 
 /**
  * „Mój profil” jako lista ustawień: na górze Inspektor Śledź (rozmowa z asystentem), pod nim
- * „Lata”, a dalej wiersze pozostałych kategorii. Przy pierwszym wejściu (brak `setupComplete`)
- * widać tylko Inspektora i „Lata”; wybór „Zapytaj Śledzia” albo „Ustal profil ręcznie”
+ * „Wiek”, a dalej wiersze pozostałych kategorii. Przy pierwszym wejściu (brak `setupComplete`)
+ * widać tylko Inspektora i „Wiek”; wybór „Zapytaj Śledzia” albo „Ustal profil ręcznie”
  * odsłania resztę, a „Zapisz profil” kończy konfigurację.
  * @returns {{ element: HTMLElement }}
  */
@@ -361,7 +361,7 @@ export function createProfilePage() {
     render();
   }
 
-  // --- Lata: poprawny wiek zapisujemy od razu; pusta albo błędna liczba nie usuwa kategorii. ---
+  // --- Wiek: poprawny wiek zapisujemy od razu; pusta albo błędna liczba nie usuwa kategorii. ---
   const age = ageField({
     id: 'profile-age',
     read: () => state.profile.ageGroup,

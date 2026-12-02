@@ -19,25 +19,116 @@
 }
 
 .fish-hat {
-  fill: var(--gold);
+  fill: var(--fish-brown);
 }
 
 .fish-eye {
   fill: var(--ink);
 }
 
-.fish-line,
+.fish-line {
+  stroke: var(--fish-brown-dark);
+}
+
 .fish--outlined,
 .fish-light--outlined {
   stroke: var(--ink);
 }
 
 .fish-detail {
-  stroke: var(--sea);
+  stroke: var(--fish-accent-blue);
 }
 
 .fish-rim {
-  stroke: var(--gold);
+  stroke: var(--fish-brown);
+}
+
+/* Prostokąt logo jako statyczny kafelek otwierający boczne menu na desktopie (bez animacji). */
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--leading-tight);
+}
+
+.menu-toggle,
+.menu-toggle__hint {
+  display: none;
+}
+
+.menu-toggle__hint {
+  font-size: var(--text-marker);
+  font-weight: var(--weight-semibold);
+  color: var(--sea);
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border) solid var(--glass-edge);
+    border-radius: var(--radius-control);
+    background: var(--glass);
+    box-shadow: var(--glass-rim);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    transition:
+      background-color var(--motion-fast) var(--ease),
+      border-color var(--motion-fast) var(--ease);
+  }
+
+  .brand:hover,
+  .brand:focus-within {
+    border-color: var(--sea);
+  }
+
+  .brand.is-menu-open {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .menu-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .brand.is-menu-hint .menu-toggle__hint {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand {
+    background: Canvas;
+    border: var(--border) solid ButtonText;
+  }
+}
+
+/* Wielki półprzezroczysty napis powitalny na ekranie początkowym AI — znika wraz z interakcją. */
+.ai-hero {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-tight);
+  text-align: center;
+  opacity: 0.38;
+  user-select: none;
+}
+
+.ai-hero[hidden] {
+  display: none;
 }
 
 .title--start {
@@ -2378,26 +2469,8 @@ body[data-simple-mode='true'] .choice-line__value {
   font-weight: var(--weight-semibold);
 }
 
-.friends__badge {
-  display: inline-block;
-  margin-inline-start: var(--space-2);
-  padding: 0 var(--space-2);
-  border: var(--border) solid var(--sea);
-  border-radius: var(--radius-full);
-  color: var(--sea);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.friends__demo > p,
 .friends__output > p {
   margin: 0;
-}
-
-@media (forced-colors: active) {
-  .friends__badge {
-    border-color: ButtonText;
-  }
 }
 
 /* Suwak budżetu: wybrana wartość obok etykiety, skrajne wartości pod suwakiem. */
@@ -3350,6 +3423,12 @@ body[data-view='results'] .footer {
   .view--results {
     height: 100vh;
     height: 100dvh;
+  }
+
+  /* Zwinięte menu: nad treścią jest pasek z logo (layout.css), więc mapa jest o niego niższa. */
+  .page.is-menu-collapsed .view--results {
+    height: calc(100vh - var(--rail-brand));
+    height: calc(100dvh - var(--rail-brand));
   }
 
   .view--results[data-panel='open'] .results__bar {

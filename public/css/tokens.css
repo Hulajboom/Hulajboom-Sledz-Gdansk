@@ -34,6 +34,9 @@
   --on-dark: #FFFFFF;
   /* Tylko ryba w logo. */
   --fish: #7FD3E6;
+  --fish-brown: #6E472B;
+  --fish-brown-dark: #4A2E1A;
+  --fish-accent-blue: #1470D6;
 
   /*
    * Szkło. Test kontrastu sprawdza tekst na --glass i --glass-clear oraz fokus na --glass nad dowolnym tłem,
@@ -142,7 +145,7 @@
   --gutter: var(--space-4);
   --header: 4rem;
   --switch: 4.875rem;
-  --rail: 13.25rem;
+  --rail: 13.75rem;
   --menu-item: 3.5rem;
   --menu-gap: var(--space-3);
   --bar: 4.25rem;
@@ -249,6 +252,10 @@
     --tile-selected: #22607A;
     /* Tekst na jasnoniebieskim i czerwonym tle oraz obwódka znaczników: tu ciemny granat. */
     --on-dark: #0B1729;
+    /* Logo w motywie ciemnym: ciepły brąz i jasnoniebieski akcent. */
+    --fish-brown: #B07A4F;
+    --fish-brown-dark: #D6A57A;
+    --fish-accent-blue: #7DB9FF;
 
     --glass: rgb(19 36 59 / 0.82);
     --glass-clear: rgb(19 36 59 / 0.7);

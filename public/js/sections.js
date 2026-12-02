@@ -18,6 +18,11 @@ export function sectionOf(view) {
   return HOME_VIEWS.includes(view) ? 'home' : view;
 }
 
+/** Domyślny widok startowy aplikacji: ekran Asystenta AI. @returns {Entry} */
+export function defaultEntry() {
+  return { view: 'ai', home: 'start', id: null, from: null };
+}
+
 /** @param {string} [view] @param {string | null} [id] @param {string | null} [from] @returns {Entry} */
 export function homeEntry(view = 'start', id = null, from = null) {
   return { view, home: view, id, from };
@@ -30,7 +35,7 @@ export function homeEntry(view = 'start', id = null, from = null) {
  */
 export function readEntry(value) {
   const { view, home, id, from } = value ?? {};
-  if (!VIEWS.includes(view)) return homeEntry();
+  if (!VIEWS.includes(view)) return defaultEntry();
   const homeView = HOME_VIEWS.includes(view) ? view : home;
   return {
     view,

@@ -6,6 +6,7 @@ import {
 import { t } from './i18n.js';
 import { onLanguageChange, startLanguage } from './language.js';
 import { OSM_COPYRIGHT_URL } from './map.js';
+import { lastDay } from './query.js';
 import { startRouter } from './router.js';
 import { loadSaved, state, subscribe, update } from './state.js';
 import {
@@ -93,8 +94,9 @@ function startViews() {
     }
     // Po odświeżeniu strony wyników nie ma w pamięci, więc pobieramy je ponownie.
     if (view === 'results' && state.results.status === 'idle') loadResults();
-    // „Mapa” bez żadnego wyszukiwania od razu pokazuje punkty na dziś (gdy znamy już dzielnice).
-    if (view === 'start' && !search && !pending && state.districts.status !== 'loading') exploreToday();
+    // „Mapa” bez wyszukiwania (albo z takim, którego dzień minął) od razu pokazuje punkty na dziś.
+    const hasCurrentSearch = search !== null && lastDay(search.params) >= state.today;
+    if (view === 'start' && !hasCurrentSearch && !pending && state.districts.status !== 'loading') exploreToday();
   };
   subscribe(['visits'], showView);
 
@@ -140,9 +142,12 @@ function start() {
   });
   startSkipLink();
   startRouter();
-  // Mapa jest głównym ekranem: po wejściu od razu pokazuje punkty na dziś.
+  // Aplikacja startuje na AI; gdy jednak startuje na pytaniu (np. stary wpis historii),
+  // Mapa od razu pokazuje punkty na dziś. Po wejściu na Mapę robi to showView.
   loadDistricts().then(() => {
-    if (!state.search && state.view === 'start') exploreToday();
+    const { search } = state;
+    const hasCurrentSearch = search !== null && lastDay(search.params) >= state.today;
+    if (!hasCurrentSearch && state.view === 'start') exploreToday();
   });
 
   setInterval(syncToday, CLOCK_INTERVAL_MS);
