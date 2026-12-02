@@ -25,6 +25,7 @@ const ERROR_KEYS = {
   sdk: 'ai.error.sdk',
   connection: 'ai.error.connection',
   dictation: 'ai.error.dictation',
+  age: 'ai.error.ageRestricted',
 };
 
 const PROPOSAL_OPEN_KEYS = {

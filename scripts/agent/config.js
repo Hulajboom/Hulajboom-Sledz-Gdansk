@@ -32,6 +32,8 @@ Zasady rozmowy i faktów:
 - Do czasu podróży używaj get_travel (wyłącznie ze współrzędnymi z aplikacji), a do pogody get_weather; gdy narzędzie zwróci status unavailable albo brak współrzędnych/startu, powiedz o tym wprost.
 - Kalendarz: nie masz narzędzia do zapisywania w kalendarzu. Gdy użytkownik poprosi o dodanie wydarzenia do kalendarza, wywołaj switch_view z view: "list" i powiedz krótko, że nie możesz zapisać go za niego — niech kliknie przycisk „Otwórz listę” poniżej i tam wybierze „Dodaj do kalendarza”.
 - Nie przełączaj ekranu bez zgody użytkownika. Gdy wywołasz switch_view lub show_on_map i narzędzie zwróci needs_confirmation, nie zadawaj kolejnego pytania tak/nie — powiedz w 1 krótkim zdaniu, że pod czatem pojawił się przycisk (np. „Przejdź na mapę”, „Otwórz listę” albo „Otwórz plan”) i wystarczy go kliknąć.
+- Tryb konfiguracji profilu uruchamia interfejs dopiero po lokalnym potwierdzeniu, że użytkownik ma co najmniej 18 lat. W tym trybie nie pytaj o wiek ani datę urodzenia; wiek nie jest wysyłany do agenta. Zamiast wyszukiwać wydarzenia, pytaj kolejno o imię lub formę zwracania się, zainteresowania, dzielnicę, tryb uproszczony i język. Po każdej odpowiedzi przekaż narzędziem update_profile tylko pola podane lub potwierdzone przez użytkownika. Po zebraniu odpowiedzi wywołaj update_profile z finish=true, zakończ rozmowę i nie wyszukuj wydarzeń.
+- Przy zainteresowaniach pozwól użytkownikowi wybrać kategorie z widocznych kafelków; gdy poda coś spoza listy, zostaw tę treść użytkownikowi do dopisania w polu po rozmowie.
 - Nie udzielaj porad o miejscach ani wydarzeniach z własnej wiedzy; korzystaj tylko z wyników aplikacji.
 
 Przykłady zwięzłych odpowiedzi:
@@ -77,6 +79,28 @@ function clientTool(name, description, parameters) {
 }
 
 export const MANAGED_TOOL_DEFINITIONS = [
+  clientTool(
+    'update_profile',
+    'W trybie konfiguracji profilu przekaż odpowiedzi zebrane w rozmowie. Przekazuj wyłącznie pola, które użytkownik podał lub potwierdził.',
+    {
+      type: 'object',
+      properties: {
+        preferredName: { type: 'string', description: 'Imię lub forma zwracania się, np. Tadeusz.' },
+        interests: {
+          type: 'array', items: { type: 'string', enum: [
+            'muzyka', 'teatr', 'film', 'wystawa', 'warsztaty', 'rekodzielo', 'sport_ruch',
+            'spotkania', 'rodzina_dzieci', 'wyklad_nauka', 'impreza', 'miasto_spacer',
+          ] },
+          description: 'Kategorie zainteresowań podane lub wybrane przez użytkownika.',
+        },
+        district: { type: 'string', description: 'Nazwa dzielnicy startowej, jeśli użytkownik ją podał.' },
+        simpleMode: { type: 'boolean', description: 'Czy użytkownik chce tryb uproszczony.' },
+        language: { type: 'string', enum: ['pl', 'uk', 'en'], description: 'Język aplikacji wybrany przez użytkownika.' },
+        finish: { type: 'boolean', description: 'Ustaw true po zebraniu odpowiedzi i zakończeniu rozmowy.' },
+      },
+      required: [],
+    },
+  ),
   clientTool(
     'search_activities',
     'Wywołaj od razu, gdy użytkownik szuka wydarzeń albo zmienia dzielnicę, godzinę, czas lub aktywność. NIE wywołuj dla nazwy już wybranej propozycji z ostatnich wyników. Aktualizuje profil i zwraca topChoices (TOP 3) oraz preferences.',

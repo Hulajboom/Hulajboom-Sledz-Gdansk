@@ -448,6 +448,7 @@ function setupAssistant({ micDenied = false, token = async () => 'tok_1', sdk } 
   };
   const tools = { search_activities: () => '{}' };
   const assistant = createVoiceAssistant({ onChange: (value) => snapshots.push(value) }, {
+    canStart: () => true,
     load: async () => fakeSdk,
     getToken: token,
     tools,
@@ -529,6 +530,7 @@ test('rozmowa: brak mikrofonu, tokenu albo biblioteki to zrozumiały błąd', as
   assert.equal(noToken.assistant.snapshot.error, 'connection');
 
   const brokenSdk = createVoiceAssistant({ onChange() {} }, {
+    canStart: () => true,
     load: async () => { throw new Error('404'); },
     getToken: async () => 'tok',
     tools: {},
@@ -538,7 +540,7 @@ test('rozmowa: brak mikrofonu, tokenu albo biblioteki to zrozumiały błąd', as
   await brokenSdk.start();
   assert.equal(brokenSdk.snapshot.error, 'sdk');
 
-  const noMedia = createVoiceAssistant({ onChange() {} }, { media: () => undefined, tools: {} });
+  const noMedia = createVoiceAssistant({ onChange() {} }, { canStart: () => true, media: () => undefined, tools: {} });
   await noMedia.start();
   assert.equal(noMedia.snapshot.error, 'microphone');
 });
@@ -563,6 +565,7 @@ test('rozmowa: transkrypcja na bieżąco, korekta po przerwaniu, lokalny konteks
   const assistant = createVoiceAssistant(
     { onChange() {}, context: () => 'Persona: Inspektor Śledź' },
     {
+      canStart: () => true,
       load: async () => ({
         stripAudioTags: (text) => text.replace(/\s*\[[a-z]+\]/g, '').trim(),
         Conversation: {
@@ -646,6 +649,7 @@ test('rozmowa: liveUser podczas mówienia, odsłanianie agenta słowo po słowie
   const assistant = createVoiceAssistant(
     { onChange() {} },
     {
+      canStart: () => true,
       load: async () => ({
         Conversation: {
           async startSession(given) {
@@ -705,6 +709,7 @@ test('rozmowa: lokalny limit czasu automatycznie kończy sesję i chroni kredyty
   const assistant = createVoiceAssistant(
     { onChange() {} },
     {
+      canStart: () => true,
       load: async () => ({
         Conversation: {
           async startSession(given) {
@@ -800,6 +805,7 @@ test('rozmowa: start z tekstu wycisza mikrofon, a setMicMuted przełącza mówie
   const assistant = createVoiceAssistant(
     { onChange() {} },
     {
+      canStart: () => true,
       load: async () => ({
         Conversation: {
           async startSession(given) {
@@ -1038,4 +1044,65 @@ test('preferencje rozmowy: 4 kluczowe pola, automatyczna aktualizacja profilu, T
   assert.equal(fromParseApi.preferences.district, 'Wrzeszcz');
   assert.equal(parsedProfile.start?.kind, 'district');
   assert.equal(parsedProfile.start?.id, 'wrzeszcz');
+});
+
+test('rozmowa: bez potwierdzonej pełnoletności nie ma mikrofonu, tokenu ani zaległej wiadomości', async () => {
+  const calls = [];
+  const sent = [];
+  let allowed = false;
+  const assistant = createVoiceAssistant({ onChange() {} }, {
+    canStart: () => allowed,
+    load: async () => {
+      calls.push('sdk');
+      return {
+        Conversation: {
+          async startSession() {
+            return {
+              sendUserMessage: (text) => sent.push(text),
+              endSession: async () => {},
+            };
+          },
+        },
+      };
+    },
+    getToken: async () => { calls.push('token'); return 'tok'; },
+    tools: {},
+    language: () => 'pl',
+    media: () => {
+      calls.push('microphone');
+      return { getUserMedia: async () => ({ getTracks: () => [] }) };
+    },
+  });
+
+  await assistant.startWithText('koncert');
+  assert.equal(assistant.snapshot.status, 'error');
+  assert.equal(assistant.snapshot.error, 'age');
+  assert.deepEqual(calls, []);
+
+  allowed = true;
+  await assistant.start();
+  assert.equal(assistant.snapshot.status, 'connected');
+  assert.deepEqual(sent, []);
+  await assistant.stop();
+});
+
+test('update_profile: sprawdza dane i przekazuje do kreatora tylko poprawne pola', () => {
+  const updates = [];
+  const tools = createClientTools({
+    getState: () => ({ districts: { items: [{ id: 'wrzeszcz', name: 'Wrzeszcz', lat: 54.38, lon: 18.6 }] } }),
+    onProfileUpdate: (...args) => updates.push(args),
+  });
+  assert.equal(parse(tools.update_profile({ interests: ['nieznane'] })).reason, 'INVALID_INTERESTS');
+  assert.deepEqual(updates, []);
+
+  const result = parse(tools.update_profile({
+    preferredName: ' Tadeusz ', interests: ['muzyka'], district: 'wrzeszcz', age: 40, finish: true,
+  }));
+  assert.equal(result.status, 'ok');
+  assert.deepEqual(updates, [[{
+    preferredName: 'Tadeusz',
+    interests: ['muzyka'],
+    start: { kind: 'district', id: 'wrzeszcz', label: 'Wrzeszcz', lat: 54.38, lon: 18.6 },
+  }, true]]);
+  assert.equal(parse(createClientTools().update_profile({})).reason, 'PROFILE_SETUP_UNAVAILABLE');
 });

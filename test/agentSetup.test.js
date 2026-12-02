@@ -160,7 +160,7 @@ test('--dry-run wypisuje konfigurację i nie wysyła żądań', async () => {
   assert.deepEqual(JSON.parse(printed), dryRunConfiguration());
 });
 
-test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 narzędziami', async () => {
+test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 8 narzędziami', async () => {
   const api = makeApi();
   const output = capture();
   const code = await runAgentSetup({
@@ -172,7 +172,7 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 nar
 
   assert.equal(code, 0);
   assert.equal(api.agents.size, 1);
-  assert.equal(api.tools.size, 7);
+  assert.equal(api.tools.size, 8);
   assert.match(output.out.join('\n'), /Wpisz do \.env: ELEVENLABS_AGENT_ID=agent_1/);
   assert.doesNotMatch([...output.out, ...output.err].join('\n'), new RegExp(TEST_KEY));
 
@@ -181,6 +181,7 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 7 nar
   const agent = body.conversation_config.agent;
   const expectedNames = [
     'build_day_plan', 'get_travel', 'get_weather', 'modify_plan', 'search_activities', 'show_on_map', 'switch_view',
+    'update_profile',
   ];
   const attachedTools = [...api.tools.values()];
 
@@ -243,7 +244,7 @@ test('z podanym ID aktualizuje agenta i ponowne uruchomienie nie tworzy duplikat
 
   assert.equal(secondCode, 0);
   assert.equal(api.agents.size, 1);
-  assert.equal(api.tools.size, 7);
+  assert.equal(api.tools.size, 8);
   assert.match(secondOutput.out.join('\n'), /Zaktualizowano agenta agent_1/);
   assert.doesNotMatch([...firstOutput.out, ...secondOutput.out, ...secondOutput.err].join('\n'), new RegExp(TEST_KEY));
   assert.ok(api.calls.some(({ url, options }) => options.method === 'PATCH' && url.pathname === '/v1/convai/agents/agent_1'));
@@ -263,9 +264,9 @@ test('drugie tworzenie bez zapisanego ID używa ponownie własnych narzędzi', a
     assert.equal(code, 0);
   }
 
-  assert.equal(api.tools.size, 7);
+  assert.equal(api.tools.size, 8);
   assert.equal(api.agents.size, 2);
-  assert.equal(api.calls.filter(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/tools').length, 7);
+  assert.equal(api.calls.filter(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/tools').length, 8);
 });
 
 test('zgodne współdzielone narzędzie jest ponownie użyte, a nie duplikowane ani zmieniane', async () => {
@@ -285,7 +286,7 @@ test('zgodne współdzielone narzędzie jest ponownie użyte, a nie duplikowane 
   });
 
   assert.equal(code, 0);
-  assert.equal(api.tools.size, 7);
+  assert.equal(api.tools.size, 8);
   assert.ok(api.calls.some(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/agents/create'));
   assert.equal(api.calls.some(({ url, options }) => options.method === 'PATCH' && url.pathname === '/v1/convai/tools/tool_shared'), false);
   const body = JSON.parse(api.calls.find(({ url, options }) => options.method === 'POST' && url.pathname === '/v1/convai/agents/create').options.body);

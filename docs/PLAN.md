@@ -20,7 +20,7 @@ Po włączeniu pracy z `michu/dokonczenie` do `main` wspólna gałąź zawiera w
 | 9 | Query parser | careful | 3 | ☑ |
 | 10 | Planner and weather: plan jest; prognoza niedostępna z powodu robots.txt źródła | careful | 3 | ◐ |
 | 11 | Frontend and CSS: wyszukiwanie, mapa, plan, profil, kalendarz i ustawienia; brak trybu prostego | careful | A: pierwszy adapter; B: 9, 10 | ◐ |
-| 12 | Voice assistant: etap wyszukiwania jest; zespół zaakceptował integrację, plan tools pozostają wyłączone do sprawdzenia funkcji | careful | 11 | ◐ |
+| 12 | Voice assistant: odświeżona strona, dyktowanie, potwierdzanie widoku i narzędzia planowania są na `main` (PR #27; limit 180 s); pozostałe poprawki i sprawdzenie rozmowy są w #23 | careful | 11 | ◐ |
 | 13 | README and docs | light | 12 | ☑ |
 **1. Scaffold.** `package.json` (ESM, `engines >= 22`; skrypty `dev`, `start`, `test`, `lint`, `scrape`, `agent:setup`), zależności: express, cheerio, leaflet i font według SPEC §5; ESLint jako devDependency. `createApp()` i nasłuch według SPEC §2, katalogi, `.env.example` (`PORT`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID` bez wartości), `.env` wczytywany przez wbudowaną obsługę w Node (brak pliku nie może być błędem). Skrypty, które dopiero powstaną w innych zadaniach, kończą się jasnym komunikatem i kodem ≠ 0. Trasa `GET /api/health`, strona z samą nazwą aplikacji i test dymny. Pliku `index.html` z głównego katalogu nie ruszamy, aplikacja jest w `public/`. Weryfikacja: `npm install`, `npm test`, `npm run lint`, start serwera i `curl /api/health`.
 
