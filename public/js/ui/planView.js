@@ -325,9 +325,9 @@ export function createPlanView({ navigate = true, saved = false, retry = null, o
         timeline.append(h('li', { class: 'plan__stop', 'data-plan-id': item.id },
           h('p', { class: 'plan__time tabular' },
             h('time', { class: 'plan__time-start', datetime: item.start ?? null, text: () => formattedTime(item.start) }),
+            // „do 11:30” zamiast „–11:30”: myślnik wyglądał jak minus.
             item.end && h('span', { class: 'plan__time-end' },
-              h('span', { 'aria-hidden': 'true', text: '–' }),
-              h('span', { class: 'visually-hidden', text: ' – ' }),
+              h('span', { text: () => `${t('plan.until')} ` }),
               h('time', { datetime: item.end, text: () => formattedTime(item.end) })),
             item.end && item.endEstimated && h('span', { class: 'plan__time-note', text: () => t('plan.estimated') })),
           h('span', { class: 'plan__number', 'aria-hidden': 'true', text: String(stopNumber) }),

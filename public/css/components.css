@@ -1772,11 +1772,6 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
 
 /* --- Asystent głosowy (ui/pages/aiPage.js) --- */
 
-body[data-view='ai'] .footer,
-body[data-view='profile'] .footer {
-  display: none;
-}
-
 .view--ai {
   flex: 1;
   display: flex;
@@ -3069,12 +3064,8 @@ body[data-simple-mode='true'] .menu__theme {
 /*
  * Mapa wypełnia cały obszar treści, a pasek wyszukiwania, panel z listą, kafelek i przyciski
  * pływają nad nią jak w Google Maps. Strona się nie przewija; przewija się tylko lista w panelu.
- * Podpis OSM jest w rogu mapy, więc stopka jest tu zbędna.
+ * Podpis OSM jest w rogu mapy.
  */
-body[data-view='results'] .footer {
-  display: none;
-}
-
 .view--results {
   position: relative;
   isolation: isolate;
