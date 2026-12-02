@@ -20,7 +20,7 @@ Agent ma włączone uwierzytelnianie podpisanym tokenem (`platform_settings.auth
 
 ## Język, rola i zasady odpowiedzi
 
-Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraiński i angielski; systemowe narzędzie `language_detection` przełącza język rozmowy. Pierwsze zdanie agenta brzmi: „Skąd ruszasz i ile masz wolnego czasu?”.
+Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraiński i angielski; systemowe narzędzie `language_detection` przełącza język rozmowy. Pierwsze zdanie agenta brzmi: „Jak się do ciebie zwracać?”.
 
 ### Zasady stylu i faktów
 - **Zwięzłość i mowa naturalna:** maksymalnie 2–3 krótkie zdania w trybie głosowym, jedno pytanie naraz.
@@ -32,6 +32,15 @@ Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraińsk
 - Agent ma **bezwzględny zakaz** automatycznego wywoływania narzędzia zmieniającego sekcję/ekran aplikacji (`show_on_map`, `switch_view`) bez wcześniejszej wyraźnej zgody użytkownika.
 - Gdy użytkownik pyta o dojazd lub wybiera konkretne miejsce, agent najpierw przedstawia propozycję i pyta wprost: *„Czy przełączyć Cię teraz na mapę, żebym mógł pokazać Ci dokładną trasę dojazdu?”*.
 - Dopiero po wyraźnym potwierdzeniu użytkownika („tak”, „przełącz”, „pokaż”) agent wywołuje `show_on_map(id)` lub `switch_view(view)`. Dodatkowo ekran AI (`public/js/ui/pages/aiPage.js` w trybie `confirmView`) nie zmienia sekcji w tle bez kliknięcia — zwraca `needs_confirmation` i pokazuje przycisk potwierdzenia pod czatem.
+
+### Przepływ nowego użytkownika (wywiad → „Co dziś porobimy?” → propozycje)
+- Przy świeżym wejściu nowego użytkownika (w środowisku lokalnym `localhost` / `127.0.0.1` stan resetuje się przy każdym odświeżeniu, chyba że podano `?keepProfile=1`) aplikacja pokazuje modal **„Chcesz pogadać czy popisać?”** z wyborem trybu głosowego (z zachowaniem dotychczasowego głosu agenta ElevenLabs) lub tekstowego.
+- Następnie asystent przeprowadza krótki wywiad z 3 pytań po kolei, aktualizując profil po każdej odpowiedzi: (1) „Jak się do ciebie zwracać?”, (2) „{imię}, ile masz lat?”, (3) „Co lubisz robić?”.
+- Dopiero po ukończeniu wywiadu pada pytanie **„Co dziś porobimy?”**, a dopiero po odpowiedzi na nie asystent przedstawia propozycje wydarzeń dopasowane do uzupełnionego profilu i dzisiejszej odpowiedzi (z pytaniem o zgodę przed przejściem na mapę w sekcji Główna).
+
+### Zakres tematyczny i wyciąganie esencji do profilu
+- **Zakaz tematów pobocznych:** gdy użytkownik prosi o przepis kulinarny (np. przepis na kebaba), gotowanie, zadania domowe lub losowe poradniki spoza zakresu aplikacji, agent odmawia rozwijania tematu i uprzejmie przekierowuje rozmowę na odkrywanie wydarzeń/miejsc w Gdańsku i planowanie dnia.
+- **Esencja do profilu:** z wypowiedzi użytkownika trafiają do profilu wyłącznie syntetyczne, czyste wartości (imię, wiek/kategoria, dzielnica, godziny, wiele kategorii zainteresowań naraz) — bez kopiowania całych zdań i bez dopisywania wątków pobocznych jako cech profilu.
 
 ### Tryb konfiguracji profilu (18+)
 Interfejs wymaga lokalnego wpisania wieku przed uruchomieniem ElevenLabs i udostępnia rozmowę wyłącznie kategoriom pełnoletnim. Wiek i kategoria nie są wysyłane do agenta. W trybie konfiguracji agent pyta zamiast wyszukiwać wydarzenia o imię lub formę zwracania się, zainteresowania, dzielnicę, tryb uproszczony i język; przekazuje wyłącznie potwierdzone odpowiedzi narzędziem `update_profile`. Po rozmowie użytkownik może zaznaczyć dodatkowe kategorie i wpisać własne zainteresowania. Osoby niepełnoletnie konfigurują profil ręcznie.

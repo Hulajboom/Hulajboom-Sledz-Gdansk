@@ -186,7 +186,7 @@ test('bez ID tworzy agenta prywatnego z polską konfiguracją i wszystkimi 8 nar
   const attachedTools = [...api.tools.values()];
 
   assert.equal(agent.language, 'pl');
-  assert.equal(agent.first_message, 'Skąd ruszasz i ile masz wolnego czasu?');
+  assert.equal(agent.first_message, 'Jak się do ciebie zwracać?');
   assert.match(agent.prompt.prompt, /Nie zgaduj położenia ani odległości/);
   assert.match(agent.prompt.prompt, /dataMissing: true/);
   assert.match(agent.prompt.prompt, /next\.date/);
