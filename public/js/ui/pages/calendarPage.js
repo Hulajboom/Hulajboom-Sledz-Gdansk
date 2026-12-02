@@ -1,12 +1,11 @@
-import { buildPlan } from '../../actions.js';
+import { buildSavedPlan } from '../../actions.js';
 import { eventsOnDay, finalDay, toIcs } from '../../calendar.js';
-import { addDays, formatDays, formatWeekday, listDays } from '../../dates.js';
-import { whenText } from '../../facts.js';
+import { addDays, formatDays, formatMonth, formatWeekday, monthGrid } from '../../dates.js';
+import { shortTitle, whenText } from '../../facts.js';
 import { getLanguage, t } from '../../i18n.js';
 import { state, subscribe } from '../../state.js';
 import { removeEvent } from '../../userData.js';
 import { bind, button, externalLink, focusQuietly, h } from '../dom.js';
-import { icon } from '../icons.js';
 import { createPageShell } from './pageShell.js';
 import { createPlanView } from '../planView.js';
 
@@ -20,49 +19,70 @@ function download() {
 
 /** @returns {{ element: HTMLElement }} */
 export function createCalendarPage() {
-  let weekStart = state.today;
+  /** Dowolny dzień pokazywanego miesiąca. */
+  let monthDay = state.today;
   let selectedDay = state.today;
   const status = h('p', { class: 'page-status', role: 'status' });
-  const rangeLabel = h('p', { class: 'calendar-week__range', 'aria-live': 'polite' });
-  const dayButtons = h('div', { class: 'calendar-week__days', role: 'group', 'aria-label': () => t('calendar.chooseDay') });
-  const week = h(
-    'div', { class: 'calendar-week' },
-    button({ label: () => t('calendar.previousWeek'), icon: 'back', class: 'button button--secondary calendar-week__nav', 'aria-label': () => t('calendar.previousWeek'), on: { click: () => moveWeek(-7) } }),
-    rangeLabel,
-    button({ label: () => t('calendar.nextWeek'), icon: 'forward', class: 'button button--secondary calendar-week__nav', 'aria-label': () => t('calendar.nextWeek'), on: { click: () => moveWeek(7) } }),
+  const rangeLabel = h('h3', { class: 'calendar-month__title', 'aria-live': 'polite' });
+  // Nagłówek dni tygodnia jest tylko dla oka; pełną datę czytnik dostaje z etykiety dnia.
+  const weekdays = h('div', { class: 'calendar-month__weekdays', 'aria-hidden': 'true' });
+  const dayButtons = h('div', { class: 'calendar-month__days', role: 'group', 'aria-label': () => t('calendar.chooseDay') });
+  const month = h(
+    'div', { class: 'calendar-month' },
+    h('div', { class: 'calendar-month__bar' },
+      button({ label: () => t('calendar.previousMonth'), icon: 'back', class: 'button button--secondary calendar-month__nav', 'aria-label': () => t('calendar.previousMonth'), on: { click: () => moveMonth(-1) } }),
+      rangeLabel,
+      button({ label: () => t('calendar.nextMonth'), icon: 'forward', class: 'button button--secondary calendar-month__nav', 'aria-label': () => t('calendar.nextMonth'), on: { click: () => moveMonth(1) } }),
+    ),
+    weekdays,
     dayButtons,
   );
   const selectedHeading = h('h3', { class: 'calendar-day-heading', 'aria-live': 'polite' });
+  // Minione dni nie mają planu, więc tylko dla nich zostaje zwykła lista zapisanych wydarzeń.
   const list = h('ul', { class: 'calendar-event-list', role: 'list' });
   const empty = h('p', { class: 'calendar-empty', text: () => t('calendar.empty') });
   const emptyDay = h('p', { class: 'calendar-empty', text: () => t('calendar.emptyDay') });
-  const calendarTab = viewButton('calendar.title', 'calendar', true, () => showView('calendar'));
-  const planTab = viewButton('plan.title', 'distance', false, () => showView('plan'));
-  const viewSwitch = h('div', {
-    class: 'layout-switch calendar-view-switch',
-    role: 'group',
-    'aria-label': () => t('calendar.view'),
-  }, calendarTab, planTab);
-  const plan = createPlanView({ navigate: false });
+  // Wydarzenia wybranego dnia pokazuje plan dnia; „Usuń” jest przy każdym przystanku.
+  const plan = createPlanView({ navigate: false, saved: true, retry: () => requestPlan(true), onRemove: (id) => remove(id) });
   plan.element.classList.add('calendar-page__plan');
-  plan.element.hidden = true;
+  const planSection = h(
+    'section', { class: 'calendar-plan', 'aria-labelledby': 'calendar-plan-heading' },
+    h('h3', { id: 'calendar-plan-heading', class: 'calendar-plan__heading', text: () => t('plan.title') }),
+    plan.element,
+  );
   const save = h(
     'div', { class: 'stack stack--tight calendar-download' },
     button({ label: () => t('calendar.download'), icon: 'calendar', on: { click: download } }),
   );
-  const calendarContent = h('div', { class: 'calendar-page__content' }, week, selectedHeading, empty, emptyDay, list, save);
+  const calendarContent = h('div', { class: 'calendar-page__content' }, empty, month, selectedHeading, emptyDay, list, planSection, save);
   const { element, heading } = createPageShell({
     name: 'calendar', title: () => t('calendar.title'), text: () => '',
-  }, status, viewSwitch, calendarContent, plan.element);
+  }, status, calendarContent);
   element.classList.add('calendar-page');
   element.querySelector('.page-title + p')?.remove();
 
-  function moveWeek(amount) {
-    weekStart = addDays(weekStart, amount);
-    selectedDay = weekStart;
+  /** Przechodzi o miesiąc i zaznacza jego pierwszy dzień, a w bieżącym miesiącu dziś. */
+  function moveMonth(amount) {
+    const first = `${monthDay.slice(0, 8)}01`;
+    const target = amount > 0 ? addDays(first, 31) : addDays(first, -1);
+    monthDay = `${target.slice(0, 8)}01`;
+    selectedDay = monthDay.slice(0, 7) === state.today.slice(0, 7) ? state.today : monthDay;
     render();
   }
 
+  function selectDay(date) {
+    selectedDay = date;
+    // Dzień z sąsiedniego miesiąca przełącza siatkę na jego miesiąc.
+    if (date.slice(0, 7) !== monthDay.slice(0, 7)) {
+      monthDay = date;
+      render();
+      dayButtons.querySelector(`[data-date="${date}"]`)?.focus();
+      return;
+    }
+    renderSelection();
+  }
+
+  /** Usuwa z kalendarza i przenosi fokus na kolejny „Usuń” albo na wybrany dzień, bo plan się przebudowuje. */
   function remove(id) {
     const index = shownEvents().findIndex((event) => event.id === id);
     const isRemoved = removeEvent(id);
@@ -78,14 +98,17 @@ export function createCalendarPage() {
     return eventsOnDay(state.calendar, selectedDay);
   }
 
-  function showView(view) {
-    const showPlan = view === 'plan';
-    calendarTab.setAttribute('aria-pressed', String(!showPlan));
-    planTab.setAttribute('aria-pressed', String(showPlan));
-    calendarContent.hidden = showPlan;
-    plan.element.hidden = !showPlan;
-    const hasPlanContext = state.search && state.results.status === 'ready' && state.results.items.length > 0;
-    if (showPlan && hasPlanContext && state.plan.status === 'idle') buildPlan({ navigate: false }).catch(() => {});
+  /**
+   * Plan układa serwer z wydarzeń zapisanych na wybrany dzień (`/api/plan/saved`).
+   * Dni, które minęły, i dni bez wydarzeń nie mają planu, więc nie pytamy o nie serwera.
+   */
+  function requestPlan(force = false) {
+    const ids = shownEvents().map(({ id }) => id);
+    const hasPlan = ids.length > 0 && selectedDay >= state.today;
+    planSection.hidden = !hasPlan;
+    // Plan ma własny nagłówek z datą, więc drugi nad nim byłby powtórzeniem.
+    selectedHeading.hidden = hasPlan;
+    if (hasPlan) buildSavedPlan({ date: selectedDay, ids, force }).catch(() => {});
   }
 
   /** Zwięzły, dostępny link do strony wydarzenia; niepoprawne adresy są pomijane. */
@@ -117,23 +140,26 @@ export function createCalendarPage() {
   }
 
   function renderDays() {
-    const days = listDays(weekStart, addDays(weekStart, 6));
-    bind(rangeLabel, 'text', () => formatDays({ date: days[0], dateTo: days.at(-1) }, getLanguage(), { today: state.today, weekday: null }));
+    const days = monthGrid(monthDay);
+    const shownMonth = monthDay.slice(0, 7);
+    bind(rangeLabel, 'text', () => formatMonth(monthDay, getLanguage()));
+    weekdays.replaceChildren(...days.slice(0, 7).map((date) => h('span', {
+      class: 'calendar-month__weekday', text: () => formatWeekday(date, getLanguage()),
+    })));
     dayButtons.replaceChildren(...days.map((date) => {
-      const count = eventsOnDay(state.calendar, date).length;
+      const events = eventsOnDay(state.calendar, date);
       const isToday = date === state.today;
+      const classes = ['calendar-day'];
+      if (date.slice(0, 7) !== shownMonth) classes.push('calendar-day--outside');
+      if (date < state.today) classes.push('calendar-day--past');
+      if (isToday) classes.push('calendar-day--today');
       return h('button', {
-        type: 'button', class: 'calendar-day', 'data-date': date, 'aria-pressed': date === selectedDay ? 'true' : 'false',
-        'aria-label': () => t('calendar.dayLabel', { date: formatDays({ date, dateTo: null }, getLanguage(), { today: state.today, weekday: 'long' }), count, today: isToday ? `, ${t('calendar.today')}` : '' }),
-        on: { click: () => { selectedDay = date; renderSelection(); } },
+        type: 'button', class: classes.join(' '), 'data-date': date, 'aria-pressed': date === selectedDay ? 'true' : 'false',
+        'aria-label': () => t('calendar.dayLabel', { date: formatDays({ date, dateTo: null }, getLanguage(), { today: state.today, weekday: 'long' }), count: events.length, today: isToday ? `, ${t('calendar.today')}` : '' }),
+        on: { click: () => selectDay(date) },
       },
-      h('span', { class: 'calendar-day__name', text: () => formatWeekday(date, getLanguage()) }),
       h('span', { class: 'calendar-day__date tabular', text: date.slice(-2).replace(/^0/, '') }),
-      isToday && h('span', { class: 'calendar-day__today', text: () => t('calendar.today') }),
-      count > 0 && h('span', { class: 'calendar-day__events' },
-        h('span', { class: 'calendar-day__dot', 'aria-hidden': 'true' }),
-        h('span', { class: 'calendar-day__count', text: count }),
-      ));
+      events.length > 0 && dayTitles(events));
     }));
   }
 
@@ -145,14 +171,14 @@ export function createCalendarPage() {
     }
     bind(selectedHeading, 'text', () => formatDays({ date: selectedDay, dateTo: null }, getLanguage(), { today: state.today, weekday: 'long' }));
     const events = shownEvents();
-    list.replaceChildren(...events.map(createItem));
+    const isPast = selectedDay < state.today;
+    list.replaceChildren(...(isPast ? events.map(createItem) : []));
     const hasEvents = state.calendar.length > 0;
     empty.hidden = hasEvents;
-    week.hidden = false;
-    selectedHeading.hidden = false;
     emptyDay.hidden = !hasEvents || events.length > 0;
-    list.hidden = !hasEvents || events.length === 0;
+    list.hidden = !isPast || events.length === 0;
     save.hidden = !hasEvents;
+    requestPlan();
   }
 
   function render() {
@@ -160,17 +186,31 @@ export function createCalendarPage() {
     renderSelection();
   }
   subscribe(['calendar'], render);
-  subscribe(['today'], () => { weekStart = state.today; selectedDay = state.today; render(); });
+  subscribe(['today'], () => { monthDay = state.today; selectedDay = state.today; render(); });
   subscribe(['visits'], () => bind(status, 'text', ''));
+  // Start, tempo i „bez schodów” pochodzą z profilu, więc po jego zmianie plan liczymy od nowa.
+  subscribe(['profile'], () => requestPlan(true));
   render();
   return { element, refresh: plan.refresh };
 }
 
-function viewButton(labelKey, iconName, selected, onClick) {
-  return h('button', {
-    type: 'button',
-    class: 'toggle',
-    'aria-pressed': String(selected),
-    on: { click: onClick },
-  }, icon('check'), icon(iconName), h('span', { text: () => t(labelKey) }));
+/** Ile tytułów mieści dzień w siatce; resztę streszcza „+N”. */
+const DAY_TITLES = 3;
+
+/**
+ * Krótkie tytuły zapisanych wydarzeń w kafelku dnia. Datę i liczbę wydarzeń czytnik dostaje
+ * z `aria-label` przycisku, więc tytuły są dla niego ukryte.
+ * Na wąskim ekranie tytuły się nie mieszczą, więc CSS pokazuje zamiast nich sam licznik („--narrow”).
+ * @param {import('../../calendar.js').SavedEvent[]} events
+ */
+function dayTitles(events) {
+  const shown = events.slice(0, DAY_TITLES);
+  const rest = events.length - shown.length;
+  return h('span', { class: 'calendar-day__events', 'aria-hidden': 'true' },
+    ...shown.map((event) => h('span', {
+      class: 'calendar-day__event', lang: 'pl', text: shortTitle(event.title) ?? event.title,
+    })),
+    rest > 0 && h('span', { class: 'calendar-day__more calendar-day__more--wide tabular', text: `+${rest}` }),
+    h('span', { class: 'calendar-day__more calendar-day__more--narrow tabular', text: String(events.length) }),
+  );
 }

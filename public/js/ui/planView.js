@@ -113,8 +113,47 @@ function noticeText(notice, kind) {
   return t(translated.messageKey ?? key, translated);
 }
 
-/** @param {{ navigate?: boolean }} [options] */
-export function createPlanView({ navigate = true } = {}) {
+const NOT_PLACED_KEYS = {
+  unknown: 'calendar.notPlaced.unknown', noLocation: 'calendar.notPlaced.noLocation',
+  unavailable: 'calendar.notPlaced.unavailable', conflict: 'calendar.notPlaced.conflict',
+};
+
+/** Przycisk „Usuń” dla zapisanego wydarzenia; `describedBy` to id elementu z jego tytułem. */
+function removeButton(id, describedBy, onRemove) {
+  return onRemove && button({
+    label: () => t('calendar.remove'), icon: 'close',
+    class: 'button button--secondary button--small plan__remove',
+    'aria-describedby': describedBy, on: { click: () => onRemove(id) },
+  });
+}
+
+/**
+ * Zapisane wydarzenia, których nie ma w planie, z powodem. Tytuł bierzemy z kalendarza.
+ * @param {{ id: string, reason: string }[]} notPlaced
+ * @param {((id: string) => void) | null} onRemove
+ */
+function renderNotPlaced(notPlaced, onRemove) {
+  if (!Array.isArray(notPlaced) || notPlaced.length === 0) return null;
+  return h('div', { class: 'plan__not-placed' },
+    h('p', { class: 'plan__not-placed-title', text: () => t('calendar.notPlaced.title') }),
+    h('ul', { role: 'list' }, ...notPlaced.map(({ id, reason }) => {
+      const title = state.calendar.find((event) => event.id === id)?.title;
+      const titleId = `not-placed-${id}`;
+      return h('li', { class: 'plan__not-placed-item' },
+        h('p', {},
+          h('span', { id: titleId, class: 'plan__not-placed-name', lang: title ? 'pl' : null, text: safeTitle(title) }),
+          h('span', { text: () => ` — ${t(NOT_PLACED_KEYS[reason] ?? 'calendar.notPlaced.unavailable')}` })),
+        removeButton(id, titleId, onRemove));
+    })));
+}
+
+/**
+ * @param {{ navigate?: boolean, saved?: boolean, retry?: (() => void) | null,
+ *   onRemove?: ((id: string) => void) | null }} [options]
+ *   `saved`: pokazuje plan z zapisanych wydarzeń (`state.savedPlan`) bez poleceń zmiany i zamiany;
+ *   `retry` ponawia go po błędzie, a `onRemove` usuwa wydarzenie z kalendarza (przycisk „Usuń”)
+ */
+export function createPlanView({ navigate = true, saved = false, retry = null, onRemove = null } = {}) {
   let previous = null;
   let previousSearchId = state.search?.id ?? null;
   let changeVersion = 0;
@@ -200,18 +239,19 @@ export function createPlanView({ navigate = true } = {}) {
     // Funkcja w `text` odświeża się tylko przy zmianie języka, a komunikat zmienia się też po każdej akcji.
     const liveText = liveMessage ? t(liveMessage.key, liveMessage.params) : '';
     if (live.textContent !== liveText) live.textContent = liveText;
-    const { plan } = state;
+    const plan = saved ? state.savedPlan : state.plan;
     const isReady = plan.status === 'ready' && Boolean(plan.data);
-    adjust.hidden = !isReady;
+    adjust.hidden = !isReady || saved;
     undo.hidden = previous === null;
     status.hidden = !liveText && previous === null;
     for (const control of controls.querySelectorAll('button')) control.disabled = plan.status === 'loading';
     undo.disabled = plan.status === 'loading';
 
-    if (!state.search || state.results.status !== 'ready' || state.results.items.length === 0) {
+    if (!saved && (!state.search || state.results.status !== 'ready' || state.results.items.length === 0)) {
       content.replaceChildren(h('p', { text: () => t('plan.needsSearch') }));
       return;
     }
+    if (plan.status === 'idle' && saved) { content.replaceChildren(); return; }
     if (plan.status === 'idle') {
       content.replaceChildren(
         h('p', { text: () => t('plan.empty') }),
@@ -223,7 +263,7 @@ export function createPlanView({ navigate = true } = {}) {
     if (plan.status === 'error') {
       content.replaceChildren(
         h('p', { role: 'alert', text: () => t('plan.error') }),
-        button({ label: () => t('plan.retry'), on: { click: () => (retryAction
+        button({ label: () => t('plan.retry'), on: { click: () => (saved ? retry?.() : retryAction
           ? change(retryAction.command, retryAction.itemId)
           : buildPlan({ navigate }).catch(() => {})) } }),
       );
@@ -253,7 +293,9 @@ export function createPlanView({ navigate = true } = {}) {
       renderWeather(data.weather, hasBackup),
     ].filter(Boolean);
 
-    if (activePlan.items.length === 0) {
+    if (activePlan.items.length === 0 && saved) {
+      nodes.push(h('p', { class: 'plan__empty', role: 'status', text: () => t('calendar.planNothingFits') }));
+    } else if (activePlan.items.length === 0) {
       const hasVisibleResults = state.results.items.length > 0;
       const hasAnyCoordinates = state.results.items.some(hasPoint);
       nodes.push(h('p', { class: 'plan__empty', role: 'status', text: () => t('plan.emptyHint') }));
@@ -273,10 +315,13 @@ export function createPlanView({ navigate = true } = {}) {
         const source = activity.source?.url
           ? externalLink(activity.source.url, { class: 'link plan__source' }, h('span', { text: () => t('plan.source') }))
           : null;
-        const replaceButton = button({
-          label: () => t('plan.replace'), variant: 'plain', class: 'button button--plain plan__replace',
-          on: { click: () => change(t('plan.command.swap'), item.id) },
-        });
+        const titleId = `plan-title-${item.id}`;
+        const replaceButton = saved
+          ? removeButton(item.id, titleId, onRemove)
+          : button({
+            label: () => t('plan.replace'), variant: 'plain', class: 'button button--plain plan__replace',
+            on: { click: () => change(t('plan.command.swap'), item.id) },
+          });
         timeline.append(h('li', { class: 'plan__stop', 'data-plan-id': item.id },
           h('p', { class: 'plan__time tabular' },
             h('time', { class: 'plan__time-start', datetime: item.start ?? null, text: () => formattedTime(item.start) }),
@@ -288,7 +333,7 @@ export function createPlanView({ navigate = true } = {}) {
           h('span', { class: 'plan__number', 'aria-hidden': 'true', text: String(stopNumber) }),
           h('div', { class: 'plan__body' },
             h('p', { class: 'plan__stop-label visually-hidden', text: () => t('plan.stopNumber', { number: stopNumber }) }),
-            h('h3', { class: 'plan__title', lang: activity.title ? 'pl' : null, text: title }),
+            h('h3', { id: titleId, class: 'plan__title', lang: activity.title ? 'pl' : null, text: title }),
             h('p', { class: 'plan__meta' },
               h('span', { class: 'plan__location', lang: activity.venueName || activity.address ? 'pl' : null, text: location }),
               h('span', { class: 'plan__price tabular', text: () => priceText(activity.price ?? {}, getLanguage()) })),
@@ -321,10 +366,14 @@ export function createPlanView({ navigate = true } = {}) {
       }
     }
     if (activePlan.items.length > 0) nodes.push(timeline);
+    const notPlaced = saved && renderNotPlaced(data.notPlaced, onRemove);
+    if (notPlaced) nodes.push(notPlaced);
     content.replaceChildren(...nodes);
   }
 
-  subscribe(['plan', 'weather', 'planBVisible', 'resultsView', 'results', 'search', 'today'], render);
+  subscribe(saved
+    ? ['savedPlan', 'calendar', 'planBVisible', 'today']
+    : ['plan', 'weather', 'planBVisible', 'resultsView', 'results', 'search', 'today'], render);
   render();
   const element = h('section', { class: 'plan', 'aria-label': () => t('plan.title') }, content, status, adjust);
   return { element, refresh: render };

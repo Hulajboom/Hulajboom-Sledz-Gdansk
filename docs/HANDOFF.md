@@ -50,6 +50,7 @@ Na Głównej nie ma już przycisku „Plan dnia”, widoku planu ani linii planu
 - `map.js` nadal umie rysować plan: `setData` przyjmuje opcjonalne `planNumbers` i `planSegments` (Główna ich nie podaje). Linie planu muszą mieć opis „Schemat, nie dokładna trasa”. Klucze `plan.tab` i `plan.mapNote` usunęliśmy z `i18n.js`, bo nic ich nie używało (test nieużywanych kluczy); przy przenoszeniu dodaj je z powrotem: PL „Plan dnia” / „Schemat, nie dokładna trasa”, UK „План дня” / „Схема, не точний маршрут”, EN „Day plan” / „Schematic, not an exact route”.
 - Asystent (strona AI) nadal może ułożyć plan (`build_day_plan`) i zaproponować widok planu; do czasu przeniesienia Główna pokazuje wtedy listę.
 - Punkty planu z #25 (zamiana, „Coś bliżej”, plan rodzinny, koszty, pogoda) dotyczą teraz planu w Kalendarzu.
+- Przeniesione: Kalendarz i plan to jeden widok (`ui/pages/calendarPage.js`), plan stoi pod wydarzeniami wybranego dnia. Plan w Kalendarzu powstaje z wydarzeń zapisanych na wybrany dzień (`POST /api/plan/saved`, `server/core/planner/saved.js`, `state.savedPlan`, `planView` z `saved: true`). Plan z wyszukiwania (`/api/plan`, `state.plan`, polecenia zmiany) nie ma teraz miejsca w UI.
 
 ## Reguły pracy i uruchomienia
 

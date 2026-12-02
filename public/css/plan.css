@@ -10,9 +10,11 @@
 .plan__total { margin: 0; color: var(--ink-2); font-weight: var(--weight-semibold); }
 .plan__print { min-height: var(--target); margin-inline-start: auto; font-size: var(--text-sm); }
 
-.plan__weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-4); border: var(--border) solid var(--control-line); border-radius: var(--radius-control); background: var(--gold); color: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.plan__weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); width: fit-content; max-width: 100%; padding: var(--space-2) var(--space-4); border: var(--border) solid var(--control-line); border-radius: var(--radius-control); background: var(--sea-strong); color: var(--on-dark); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
 .plan__weather p { margin: 0; }
 .plan__weather .button { min-height: var(--target); }
+/* Ostrzeżenie jest granatowe, więc fokus musi być jasny. */
+.plan__weather .button:focus-visible { outline: var(--focus-width) solid var(--on-dark); outline-offset: var(--focus-gap); }
 
 .plan__timeline { list-style: none; margin: 0; padding: 0; }
 .plan__stop,
@@ -77,3 +79,12 @@
   .plan__source::after { content: attr(href); }
   .plan > .button { display: none !important; }
 }
+
+/* Zapisane wydarzenia, których nie ma w planie (plan z kalendarza). */
+.plan__not-placed { margin-top: var(--space-3); color: var(--ink-2); font-size: var(--text-sm); }
+.plan__not-placed-title { margin: 0 0 var(--space-1); font-weight: var(--weight-semibold); }
+.plan__not-placed ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.plan__not-placed-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.plan__not-placed-item p { margin: 0; }
+.plan__not-placed-name { color: var(--ink); font-weight: var(--weight-semibold); }
+.plan__remove { flex: none; }

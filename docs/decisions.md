@@ -86,3 +86,7 @@ Propozycje na Głównej są wierszami `choice-line` jak w Profilu (wspólne `row
 Motyw ciemny to te same tokeny nadpisane w `:root[data-theme="dark"]` (tylko `@media screen`, więc druk zostaje jasny); domyślnie decyduje system, a wybór z menu zapisuje się na urządzeniu osobno od profilu. Złoto, aqua i `--on-dark` mają w ciemnym motywie odwrócone role jasności (jasny tekst na ciemniejszym złocie, granatowy tekst na jasnoniebieskich przyciskach), żeby te same pary przechodziły test kontrastu. Kafelki OSM tylko przygaszamy filtrem, bo zmiana dostawcy jest zakazana, a odwrócenie kolorów zniekształcałoby mapę.
 
 Rozwinięty wiersz nie pokazuje długiego opisu wydarzenia (pole `description` zostaje w danych i API): zajmował większość wiersza, a pełny opis jest pod „Źródło ↗”.
+
+## Kalendarz i plan dnia w jednym widoku — 2026-12-02
+
+Kalendarz nie ma już przełącznika „Kalendarz / Plan dnia”: tytuły zapisanych wydarzeń stoją w kafelkach dni, a plan z dojazdami jest pod wybranym dniem. Plan układa nowe `POST /api/plan/saved` z wydarzeń zapisanych na ten dzień: niczego nie dobiera, filtry wyszukiwania i limity zestawu nie obowiązują, przy kolizji zostaje wcześniejsze wydarzenie, a pominięte mają powód. Kalendarz to siatka miesiąca, wydarzenia wybranego dnia są tylko w planie, a ostrzeżenia pogodowe w planie są granatowe zamiast żółtych.

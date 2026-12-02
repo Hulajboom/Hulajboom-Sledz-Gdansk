@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { modifyPlan } from '../core/modifyPlan.js';
 import { invalidParam, validateParams } from '../core/params.js';
 import { buildPlan } from '../core/planner.js';
+import { buildSavedPlan } from '../core/planner/saved.js';
 import {
   MAX_COMMAND_LENGTH, MAX_CURRENT_ITEMS, MAX_EXCLUDED, MAX_ID_LENGTH,
 } from '../core/planner/constants.js';
@@ -28,6 +29,27 @@ router.post('/', async (req, res) => {
   const excludeIds = readIds(body, 'excludeIds', MAX_EXCLUDED) ?? [];
   const weather = await prepareWeather({ http, now, params });
   res.json(buildPlan({ activities: store.getActivities(now), params, now, weather, excludeIds }));
+});
+
+/**
+ * Plan z punktów zapisanych w kalendarzu. Treść: `Params` jednego dnia i `ids` (od 1 do
+ * `MAX_CURRENT_ITEMS`), bez poziomu `params`. `dateTo` nie jest dozwolone.
+ */
+router.post('/saved', async (req, res) => {
+  const { store, http, now: getNow } = req.app.locals.services;
+  const now = getNow();
+  const body = readBody(req);
+  if (body.params !== undefined) {
+    throw invalidParam('Parametry planu podaj bezpośrednio w treści, a nie w polu „params”.');
+  }
+  if (body.dateTo !== undefined && body.dateTo !== null) {
+    throw invalidParam('Plan z kalendarza dotyczy jednego dnia, więc „dateTo” nie jest dozwolone.');
+  }
+  const params = validateParams(body, { now });
+  const ids = readIds(body, 'ids', MAX_CURRENT_ITEMS);
+  if (!ids || ids.length === 0) throw invalidParam('Pole „ids” musi zawierać co najmniej jedno id.');
+  const forecast = await prepareWeather({ http, now, params });
+  res.json(buildSavedPlan({ activities: store.getActivities(now), ids, params, now, weather: forecast(params) }));
 });
 
 /** Treść: `{ params, command, itemId?, currentItemIds?, excludeIds? }`. `null` znaczy to samo co brak pola. */

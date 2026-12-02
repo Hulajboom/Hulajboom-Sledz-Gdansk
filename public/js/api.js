@@ -158,6 +158,20 @@ export function buildDayPlan(params, signal) {
   return request('/api/plan', { signal, body: params, isValid: isPlan });
 }
 
+const NOT_PLACED_REASONS = ['unknown', 'noLocation', 'unavailable', 'conflict'];
+const isNotPlaced = (value) => Array.isArray(value) && value.every((entry) => typeof entry?.id === 'string'
+  && NOT_PLACED_REASONS.includes(entry.reason));
+
+/**
+ * Plan z wydarzeń zapisanych w kalendarzu na jeden dzień.
+ * @param {{ date: string, ids: string[], start?: { label: string | null, lat: number, lon: number } | null,
+ *   speedKmh?: number, stepFree?: boolean }} body
+ * @param {AbortSignal} [signal]
+ */
+export function buildSavedDayPlan(body, signal) {
+  return request('/api/plan/saved', { signal, body, isValid: (data) => isPlan(data) && isNotPlaced(data.notPlaced) });
+}
+
 /** @param {{ params: import('./query.js').Params, command: string, itemId?: string | null,
  * currentItemIds?: string[], excludeIds?: string[] }} input @param {AbortSignal} [signal] */
 export function modifyDayPlan(input, signal) {

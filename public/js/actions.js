@@ -4,6 +4,7 @@
  */
 import * as api from './api.js';
 import * as flow from './flow.js';
+import { SLOW_SPEED_KMH } from './profile.js';
 import { navigate } from './router.js';
 import { state, subscribe, update, updateForm } from './state.js';
 
@@ -59,6 +60,42 @@ function currentParams(params, { preferPlan = false } = {}) {
   const value = state.results.params ?? state.search?.params;
   if (!value) throw new TypeError('Najpierw wyszukaj propozycje albo podaj params.');
   return value;
+}
+
+/**
+ * Plan z wydarzeń zapisanych w kalendarzu na wybrany dzień. Start, tempo i potrzebę „bez schodów”
+ * bierzemy z profilu, a bez dzielnicy w profilu ze startu ostatniego wyszukiwania.
+ * Nie przełącza widoku. Dla tego samego dnia i zestawu wydarzeń nie pyta serwera ponownie.
+ * @param {{ date: string, ids: string[], force?: boolean }} input
+ */
+export async function buildSavedPlan({ date, ids, force = false }) {
+  const key = `${date}:${[...ids].sort().join(',')}`;
+  if (!force && state.savedPlan.key === key && ['loading', 'ready'].includes(state.savedPlan.status)) return state.savedPlan.data;
+  const controller = beginRequest('savedPlan');
+  if (ids.length === 0) {
+    update({ savedPlan: { status: 'idle', data: null, error: null, key } });
+    return null;
+  }
+  const { profile } = state;
+  const point = profile.start ?? state.search?.params?.start ?? null;
+  const start = point && { label: point.label ?? null, lat: point.lat, lon: point.lon };
+  const body = {
+    date, ids, start,
+    ...(profile.slow && { speedKmh: SLOW_SPEED_KMH }),
+    ...(profile.stepFree && { stepFree: true }),
+  };
+  update({ savedPlan: { status: 'loading', data: null, error: null, key } });
+  try {
+    const plan = await api.buildSavedDayPlan(body, controller.signal);
+    if (!isCurrent('savedPlan', controller)) return null;
+    update({ savedPlan: { status: 'ready', data: plan, error: null, key } });
+    return plan;
+  } catch (error) {
+    if (!isCurrent('savedPlan', controller)) return null;
+    const kind = error instanceof api.RequestError ? error.kind : 'network';
+    update({ savedPlan: { status: 'error', data: null, error: kind, key } });
+    return null;
+  }
 }
 
 /** @param {{ params?: import('./query.js').Params, navigate?: boolean }} [input] */
