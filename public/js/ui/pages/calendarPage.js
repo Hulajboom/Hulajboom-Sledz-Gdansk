@@ -1,6 +1,6 @@
 import { buildSavedPlan } from '../../actions.js';
 import { eventsOnDay, finalDay, toIcs } from '../../calendar.js';
-import { addDays, formatDays, formatMonth, formatWeekday, monthGrid } from '../../dates.js';
+import { addDays, formatDays, formatWeekday, weekGrid } from '../../dates.js';
 import { shortTitle, whenText } from '../../facts.js';
 import { getLanguage, t } from '../../i18n.js';
 import { state, subscribe } from '../../state.js';
@@ -19,8 +19,8 @@ function download() {
 
 /** @returns {{ element: HTMLElement }} */
 export function createCalendarPage() {
-  /** Dowolny dzień pokazywanego miesiąca. */
-  let monthDay = state.today;
+  /** Dowolny dzień pokazywanego tygodnia (od poniedziałku do niedzieli). */
+  let weekDay = state.today;
   let selectedDay = state.today;
   const status = h('p', { class: 'page-status', role: 'status' });
   const rangeLabel = h('h3', { class: 'calendar-month__title', 'aria-live': 'polite' });
@@ -30,9 +30,9 @@ export function createCalendarPage() {
   const month = h(
     'div', { class: 'calendar-month' },
     h('div', { class: 'calendar-month__bar' },
-      button({ label: () => t('calendar.previousMonth'), icon: 'back', class: 'button button--secondary calendar-month__nav', 'aria-label': () => t('calendar.previousMonth'), on: { click: () => moveMonth(-1) } }),
+      button({ label: () => t('calendar.previousWeek'), icon: 'back', class: 'button button--secondary calendar-month__nav', 'aria-label': () => t('calendar.previousWeek'), on: { click: () => moveWeek(-1) } }),
       rangeLabel,
-      button({ label: () => t('calendar.nextMonth'), icon: 'forward', class: 'button button--secondary calendar-month__nav', 'aria-label': () => t('calendar.nextMonth'), on: { click: () => moveMonth(1) } }),
+      button({ label: () => t('calendar.nextWeek'), icon: 'forward', class: 'button button--secondary calendar-month__nav', 'aria-label': () => t('calendar.nextWeek'), on: { click: () => moveWeek(1) } }),
     ),
     weekdays,
     dayButtons,
@@ -61,24 +61,15 @@ export function createCalendarPage() {
   element.classList.add('calendar-page');
   element.querySelector('.page-title + p')?.remove();
 
-  /** Przechodzi o miesiąc i zaznacza jego pierwszy dzień, a w bieżącym miesiącu dziś. */
-  function moveMonth(amount) {
-    const first = `${monthDay.slice(0, 8)}01`;
-    const target = amount > 0 ? addDays(first, 31) : addDays(first, -1);
-    monthDay = `${target.slice(0, 8)}01`;
-    selectedDay = monthDay.slice(0, 7) === state.today.slice(0, 7) ? state.today : monthDay;
+  /** Przechodzi o tydzień i zaznacza jego poniedziałek, a w bieżącym tygodniu dziś. */
+  function moveWeek(amount) {
+    weekDay = weekGrid(addDays(weekDay, amount * 7))[0];
+    selectedDay = weekGrid(weekDay).includes(state.today) ? state.today : weekDay;
     render();
   }
 
   function selectDay(date) {
     selectedDay = date;
-    // Dzień z sąsiedniego miesiąca przełącza siatkę na jego miesiąc.
-    if (date.slice(0, 7) !== monthDay.slice(0, 7)) {
-      monthDay = date;
-      render();
-      dayButtons.querySelector(`[data-date="${date}"]`)?.focus();
-      return;
-    }
     renderSelection();
   }
 
@@ -140,9 +131,8 @@ export function createCalendarPage() {
   }
 
   function renderDays() {
-    const days = monthGrid(monthDay);
-    const shownMonth = monthDay.slice(0, 7);
-    bind(rangeLabel, 'text', () => formatMonth(monthDay, getLanguage()));
+    const days = weekGrid(weekDay);
+    bind(rangeLabel, 'text', () => formatDays({ date: days[0], dateTo: days[6] }, getLanguage(), { today: state.today, weekday: null }));
     weekdays.replaceChildren(...days.slice(0, 7).map((date) => h('span', {
       class: 'calendar-month__weekday', text: () => formatWeekday(date, getLanguage()),
     })));
@@ -150,7 +140,6 @@ export function createCalendarPage() {
       const events = eventsOnDay(state.calendar, date);
       const isToday = date === state.today;
       const classes = ['calendar-day'];
-      if (date.slice(0, 7) !== shownMonth) classes.push('calendar-day--outside');
       if (date < state.today) classes.push('calendar-day--past');
       if (isToday) classes.push('calendar-day--today');
       return h('button', {
@@ -186,7 +175,7 @@ export function createCalendarPage() {
     renderSelection();
   }
   subscribe(['calendar'], render);
-  subscribe(['today'], () => { monthDay = state.today; selectedDay = state.today; render(); });
+  subscribe(['today'], () => { weekDay = state.today; selectedDay = state.today; render(); });
   subscribe(['visits'], () => bind(status, 'text', ''));
   // Start, tempo i „bez schodów” pochodzą z profilu, więc po jego zmianie plan liczymy od nowa.
   subscribe(['profile'], () => requestPlan(true));
@@ -194,8 +183,8 @@ export function createCalendarPage() {
   return { element, refresh: plan.refresh };
 }
 
-/** Ile tytułów mieści dzień w siatce; resztę streszcza „+N”. */
-const DAY_TITLES = 3;
+/** Ile tytułów mieści dzień w tygodniu; resztę streszcza „+N”. */
+const DAY_TITLES = 5;
 
 /**
  * Krótkie tytuły zapisanych wydarzeń w kafelku dnia. Datę i liczbę wydarzeń czytnik dostaje

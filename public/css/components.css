@@ -974,7 +974,7 @@ select.control {
 
 /* --- Kalendarz --- */
 
-/* Siatka miesiąca na karcie: pasek z nazwą miesiąca, dni tygodnia i duże pola dni. */
+/* Tydzień na karcie: pasek z zakresem dat, dni tygodnia i wysokie pola dni (pon.–niedz.). */
 .calendar-page .calendar-month {
   margin-block: var(--space-4);
   padding: var(--space-4);
@@ -1030,7 +1030,7 @@ select.control {
 .calendar-page .calendar-day {
   display: flex;
   min-width: 0;
-  min-height: calc(var(--target) * 2.25);
+  min-height: calc(var(--target) * 3.5);
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-1);
@@ -1045,7 +1045,6 @@ select.control {
 }
 
 .calendar-page .calendar-day:hover { background: var(--surface-2); }
-.calendar-page .calendar-day--outside { color: var(--ink-2); background: var(--bg); }
 .calendar-page .calendar-day--past .calendar-day__date { color: var(--ink-2); }
 
 .calendar-page .calendar-day[aria-pressed="true"] {

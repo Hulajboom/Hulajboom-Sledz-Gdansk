@@ -91,6 +91,10 @@ Rozwinięty wiersz nie pokazuje długiego opisu wydarzenia (pole `description` z
 
 Kalendarz nie ma już przełącznika „Kalendarz / Plan dnia”: tytuły zapisanych wydarzeń stoją w kafelkach dni, a plan z dojazdami jest pod wybranym dniem. Plan układa nowe `POST /api/plan/saved` z wydarzeń zapisanych na ten dzień: niczego nie dobiera, filtry wyszukiwania i limity zestawu nie obowiązują, przy kolizji zostaje wcześniejsze wydarzenie, a pominięte mają powód. Kalendarz to siatka miesiąca, wydarzenia wybranego dnia są tylko w planie, a ostrzeżenia pogodowe w planie są granatowe zamiast żółtych.
 
+## Mapa domyślnie rozwinięta, kalendarz tygodniowy — 2026-12-02
+
+Na Głównej mapa wyników jest domyślnie rozwinięta (`state.layout === 'map'` po każdym wyszukiwaniu), a „Zwiń mapę” składa ją do następnego wyszukiwania; rozwinięta jest o 20% mniejsza (`--map-open-scale: 0.8`: szerokość na komputerze, wysokość na telefonie). Kalendarz pokazuje jeden tydzień od poniedziałku do niedzieli ze strzałkami „Poprzedni / Następny tydzień” zamiast siatki miesiąca, więc kafelek dnia jest wyższy i mieści do 5 tytułów.
+
 ## Mapa jako główny ekran — 2026-12-02
 
-Zakładka „Główna” to teraz „Mapa”: mapa na cały ekran od razu pokazuje punkty na dziś według profilu (bez profilu: bez filtrów i bez startu, środek w Śródmieściu), a lista jest dodatkiem w wysuwanym panelu (z lewej na komputerze, z dołu na telefonie), domyślnie zamkniętym. Znacznik otwiera kwadratowy kafelek (`ui/mapTile.js`) z faktami z wiersza listy i pierwszym zdaniem opisu ze źródła, bez zdjęć: w danych ich nie ma, a zdjęcia ze stron źródeł to cudze utwory bez licencji.
+Zakładka „Główna” to teraz „Mapa”: mapa na cały ekran od razu pokazuje punkty na dziś według profilu (bez profilu: bez filtrów i bez startu, środek w Śródmieściu), a lista jest dodatkiem w wysuwanym panelu (z lewej na komputerze, z dołu na telefonie), domyślnie zamkniętym. Znacznik otwiera kwadratowy kafelek (`ui/mapTile.js`) z faktami z wiersza listy i pierwszym zdaniem opisu ze źródła, bez zdjęć: w danych ich nie ma, a zdjęcia ze stron źródeł to cudze utwory bez licencji. Złożona mapa i `--map-open-scale` z poprzedniego wpisu zniknęły.
