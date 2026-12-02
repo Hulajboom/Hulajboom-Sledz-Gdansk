@@ -229,6 +229,86 @@ export function extractProfilePatchFromUtterance(text, currentProfile = EMPTY_PR
 }
 
 /**
+ * Wyznacza profil tonu i sposobu mówienia agenta na podstawie wieku z profilu:
+ * - osoby młode (≤ 30 lat / młodzież): swobodny, naturalny, luźny ton,
+ * - osoby starsze (60+ / seniorzy): pełen szacunku, spokojny, uprzejmy, wyważony ton i pełne brzmienie,
+ * - pozostali dorośli: naturalny, przyjazny, uprzejmy ton.
+ * @param {string | null | undefined} ageGroup
+ * @param {number | null | undefined} [ageYears]
+ * @returns {{ style: 'young' | 'senior' | 'adult', directive: string }}
+ */
+export function toneProfileForUser(ageGroup, ageYears = null) {
+  if (ageGroup === 'seniorzy' || (typeof ageYears === 'number' && ageYears >= 60)) {
+    return {
+      style: 'senior',
+      directive: 'user_tone: senior (60+). Speak with full respect, calm, warm and polite phrasing (use respectful form), unhurried pacing and fuller, clear, steady voice tone.',
+    };
+  }
+  if (ageGroup === 'młodzież' || ageGroup === 'dzieci' || (typeof ageYears === 'number' && ageYears <= 30)) {
+    return {
+      style: 'young',
+      directive: 'user_tone: young (~18-30). Use a relaxed, friendly, natural and casual tone, concise and upbeat while keeping facts strictly accurate.',
+    };
+  }
+  return {
+    style: 'adult',
+    directive: 'user_tone: adult. Use a friendly, clear, natural and polite tone.',
+  };
+}
+
+/**
+ * Rozpoznaje listę propozycji/punktów w odpowiedzi agenta (wieloliniowe lub „1) ...; 2) ...; 3) ...”),
+ * aby czat mógł wyświetlić je jako przejrzystą listę wypunktowaną bez użycia innerHTML.
+ * @param {string} text
+ * @returns {{ lead: string, items: string[], tail: string } | null}
+ */
+export function splitStructuredReply(text) {
+  const raw = String(text ?? '').trim();
+  if (!raw) return null;
+
+  // Wariant 1: osobne linie zaczynające się od „1.”, „1)”, „•” lub „- ”
+  const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const bulletRe = /^(?:(?:\d+[.)])|[•–—-])\s+(.+)$/;
+  const bulletIndices = lines.reduce((acc, line, index) => (bulletRe.test(line) ? [...acc, index] : acc), []);
+  if (bulletIndices.length >= 2) {
+    const first = bulletIndices[0];
+    const last = bulletIndices.at(-1);
+    const lead = lines.slice(0, first).join(' ').trim();
+    const items = lines.slice(first, last + 1).map((line) => {
+      const match = bulletRe.exec(line);
+      return (match ? match[1] : line).trim();
+    }).filter(Boolean);
+    const tail = lines.slice(last + 1).join(' ').trim();
+    if (items.length >= 2) return { lead, items, tail };
+  }
+
+  // Wariant 2: jednoliniowa numeracja w zdaniu, np. „Mam trzy propozycje: 1) Kino...; 2) Teatr...; 3) Wystawa... Którą wybierasz?”
+  const inlineStart = /(?:^|\s)1[.)]\s+/.exec(raw);
+  if (inlineStart && /\s2[.)]\s+/.test(raw)) {
+    const lead = raw.slice(0, inlineStart.index).trim();
+    const rest = raw.slice(inlineStart.index).trim();
+    const chunks = rest.split(/(?:^|\s)\d+[.)]\s+/).map((part) => part.trim()).filter(Boolean);
+    if (chunks.length >= 2) {
+      let tail = '';
+      const items = chunks.map((chunk, idx) => {
+        const cleaned = chunk.replace(/[;]\s*$/, '').trim();
+        if (idx === chunks.length - 1) {
+          const splitTail = /^(.+?[.!])\s+([^.!?\n]+\?)$/.exec(cleaned);
+          if (splitTail) {
+            tail = splitTail[2].trim();
+            return splitTail[1].trim();
+          }
+        }
+        return cleaned;
+      }).filter(Boolean);
+      if (items.length >= 2) return { lead, items, tail };
+    }
+  }
+
+  return null;
+}
+
+/**
  * Maszyna stanów wdrożenia nowego użytkownika:
  * `choice` (modal) → `name` (Pytanie 1) → `age` (Pytanie 2) → `interests` (Pytanie 3) → `today` („Co dziś porobimy?”) → `done`.
  *

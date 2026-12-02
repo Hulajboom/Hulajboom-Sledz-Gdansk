@@ -583,16 +583,39 @@ export function createClientTools({
         const summarized = results.items.slice(0, MAX_TOOL_ITEMS).map(summarizeActivity);
         const dataMissing = results.isDataMissing === true;
         const noResults = results.total === 0 && !dataMissing;
+        let weatherSummary = null;
+        const weatherDate = results.params?.date ?? activeParams?.date ?? current.today ?? null;
+        if (!dataMissing && typeof act.weather === 'function' && weatherDate) {
+          try {
+            const forecast = await act.weather({
+              date: weatherDate,
+              ...(results.params?.from && { from: results.params.from }),
+              ...(results.params?.to && { to: results.params.to }),
+            });
+            weatherSummary = summarizeWeather(forecast);
+          } catch {
+            weatherSummary = null;
+          }
+        }
+        const rainDetected = weatherSummary?.rainRisk === true;
+        const indoorSummarized = rainDetected ? summarized.filter((item) => item.indoor === true) : summarized;
+        const chosenItems = rainDetected ? indoorSummarized : summarized;
         return reply({
           status: 'ok',
           total: results.total,
-          shown: summarized.length,
-          topChoices: summarized.slice(0, TOP_CHOICES_COUNT),
-          items: summarized,
+          shown: chosenItems.length,
+          topChoices: chosenItems.slice(0, TOP_CHOICES_COUNT),
+          items: chosenItems,
           preferences,
           missingPreferences: missingPreferences(preferences),
           noResults,
           ...(noResults && { askToChange: ['hours', 'district', 'activity'] }),
+          ...(weatherSummary && { weather: weatherSummary }),
+          ...(rainDetected && {
+            rainDetected: true,
+            indoorOnlyRecommended: true,
+            ...(indoorSummarized.length === 0 && { noIndoorMatches: true }),
+          }),
           notUnderstood: query?.notUnderstood ?? [],
           dataMissing,
           ...(noResults && { next: await findNext(results.params) }),
@@ -1117,8 +1140,24 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
           },
           onIncomingEvent: (event) => {
             try {
+              if (event?.type === 'interruption') {
+                stopReveal();
+                liveAgentBuffer = '';
+                snapshot.liveAgent = '';
+                snapshot.agentReveal = null;
+                set({ mode: 'listening' });
+                return;
+              }
               if (event?.type !== 'tentative_user_transcript') return;
-              setLive('liveUser', event.tentative_user_transcription_event?.user_transcript);
+              const userPartial = event.tentative_user_transcription_event?.user_transcript;
+              if (typeof userPartial === 'string' && userPartial.trim() && snapshot.mode === 'speaking') {
+                stopReveal();
+                liveAgentBuffer = '';
+                snapshot.liveAgent = '';
+                snapshot.agentReveal = null;
+                snapshot.mode = 'listening';
+              }
+              setLive('liveUser', userPartial);
             } catch {
               // Nie przerywamy obsługi zdarzeń SDK.
             }
@@ -1234,6 +1273,12 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
     sendText(text) {
       const clean = typeof text === 'string' ? text.trim().slice(0, MAX_TEXT) : '';
       if (!clean || !conversation) return false;
+      if (snapshot.mode === 'speaking' || snapshot.liveAgent) {
+        finishReveal({ silent: true });
+        liveAgentBuffer = '';
+        snapshot.liveAgent = '';
+        snapshot.mode = 'listening';
+      }
       conversation.sendUserMessage(clean);
       addMessage('user', clean);
       return true;
@@ -1314,17 +1359,26 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
   };
 }
 
+/** Pauza ciszy (ms), po której dyktowana wypowiedź zostaje automatycznie wysłana. */
+export const DICTATION_SILENCE_MS = 1000;
+const SPEECH_ACTIVE_LEVEL = 0.12;
+
 /**
  * Lokalne dyktowanie głosem do pola tekstowego (przed zatwierdzeniem i wysłaniem wiadomości).
- * Nie wysyła niczego do ElevenLabs — tylko wpisuje na żywo słowa do chmurki użytkownika
- * i mierzy poziom głośności mikrofonu dla wskaźnika na przycisku.
+ * Nie wysyła niczego do ElevenLabs — tylko wpisuje na żywo słowa do chmurki użytkownika,
+ * mierzy poziom głośności mikrofonu i automatycznie zatwierdza wypowiedź po 1 s pauzy ciszy.
  *
  * @param {object} options
- * @param {(state: { active: boolean, text: string, level: number, error: 'microphone' | 'dictation' | null }) => void} options.onChange
+ * @param {(state: { active: boolean, text: string, level: number, error: 'microphone' | 'dictation' | null, autoSubmitted?: boolean }) => void} options.onChange
+ * @param {(text: string) => void} [options.onAutoSubmit]
  * @param {() => string} [options.language]
+ * @param {number} [options.silenceMs] próg ciszy do automatycznego wysłania (domyślnie 1000 ms)
  * @param {object} [deps] podmieniane w testach
  */
-export function createDictation({ onChange, language = getLanguage } = {}, deps = {}) {
+export function createDictation(
+  { onChange, onAutoSubmit, language = getLanguage, silenceMs = DICTATION_SILENCE_MS } = {},
+  deps = {},
+) {
   const {
     recognition = () => globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition,
     media = () => globalThis.navigator?.mediaDevices,
@@ -1337,13 +1391,41 @@ export function createDictation({ onChange, language = getLanguage } = {}, deps 
   let stream = null;
   let ctx = null;
   let meterId = null;
+  let silenceTimer = null;
+  let hasSpeech = false;
   let prefix = '';
   let text = '';
   let level = 0;
 
-  const emit = (error = null) => onChange({ active, text, level, error });
+  const emit = (error = null, { autoSubmitted = false } = {}) => onChange({
+    active,
+    text,
+    level,
+    error,
+    ...(autoSubmitted && { autoSubmitted: true }),
+  });
+
+  function clearSilenceTimer() {
+    if (silenceTimer !== null) timer.clear(silenceTimer);
+    silenceTimer = null;
+  }
+
+  function armSilenceTimer() {
+    clearSilenceTimer();
+    if (!active || !(silenceMs > 0) || !hasSpeech) return;
+    silenceTimer = timer.set(() => {
+      silenceTimer = null;
+      if (!active) return;
+      const finalText = text.trim();
+      if (!finalText) return;
+      finish(null, { autoSubmitted: true });
+      onAutoSubmit?.(finalText);
+    }, silenceMs);
+    silenceTimer?.unref?.();
+  }
 
   function cleanupAudio() {
+    clearSilenceTimer();
     if (meterId !== null) timer.clear(meterId);
     meterId = null;
     if (stream) {
@@ -1384,6 +1466,9 @@ export function createDictation({ onChange, language = getLanguage } = {}, deps 
         }
         const rms = Math.sqrt(sum / samples.length);
         const nextLevel = Math.round(Math.min(1, rms * 4.5) * 20) / 20;
+        if (hasSpeech && nextLevel >= SPEECH_ACTIVE_LEVEL) {
+          armSilenceTimer();
+        }
         if (Math.abs(nextLevel - level) >= 0.04 || (nextLevel === 0 && level !== 0)) {
           level = nextLevel;
           emit();
@@ -1398,9 +1483,10 @@ export function createDictation({ onChange, language = getLanguage } = {}, deps 
     }
   }
 
-  function finish(error = null) {
+  function finish(error = null, { autoSubmitted = false } = {}) {
     const wasActive = active;
     active = false;
+    hasSpeech = false;
     const currentRec = rec;
     rec = null;
     cleanupAudio();
@@ -1414,7 +1500,7 @@ export function createDictation({ onChange, language = getLanguage } = {}, deps 
         // Rozpoznawanie mogło już się zakończyć.
       }
     }
-    if (wasActive || error) emit(error);
+    if (wasActive || error) emit(error, { autoSubmitted });
   }
 
   return {
@@ -1432,6 +1518,7 @@ export function createDictation({ onChange, language = getLanguage } = {}, deps 
       prefix = typeof initialText === 'string' ? initialText.trim() : '';
       text = prefix;
       active = true;
+      hasSpeech = false;
       level = 0;
 
       const instance = new Ctor();
@@ -1450,6 +1537,10 @@ export function createDictation({ onChange, language = getLanguage } = {}, deps 
         }
         const spoken = parts.join(' ').trim();
         text = [prefix, spoken].filter(Boolean).join(' ').slice(0, MAX_TEXT);
+        if (spoken) {
+          hasSpeech = true;
+          armSilenceTimer();
+        }
         emit();
       };
 

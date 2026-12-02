@@ -6,6 +6,9 @@ export const AGENT_MAX_TOKENS = -1;
 export const AGENT_TEMPERATURE = 0.25;
 /** Wyłącza ponaglanie przy ciszy („Jesteś jeszcze?”), szczególnie ważne przy pisaniu i dyktowaniu. */
 export const TURN_TIMEOUT_SECONDS = -1;
+/** Szybkie podejmowanie tury bez długich pauz — naturalna i żwawa rozmowa z łatwym przerywaniem. */
+export const TURN_EAGERNESS = 'eager';
+export const SPECULATIVE_TURN = true;
 
 const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Śledź Gdańsk” (Inspektor Śledź). Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku oraz ułożyć plan dnia.
 
@@ -16,6 +19,24 @@ OBOWIĄZKOWY PRZEPŁYW NOWEGO UŻYTKOWNIKA (nie przeskakuj do propozycji przed u
    - Pytanie 3: „Co lubisz robić?” (zapisz zainteresowania).
 2. DOPIERO po ukończeniu wszystkich 3 pytań wywiadu zadaj pytanie: „Co dziś porobimy?”.
 3. DOPIERO po odpowiedzi użytkownika na „Co dziś porobimy?” wywołaj search_activities i przedstaw propozycje wydarzeń dopasowane do uzupełnionego profilu oraz dzisiejszej odpowiedzi. Nigdy nie przeskakuj od razu do propozycji przed wywiadem i pytaniem „Co dziś porobimy?”.
+
+POGODA PRZED PROPOZYCJĄ I PRIORYTET MIEJSC POD DACHEM GDY PADA:
+- Zanim zaproponujesz jakiekolwiek miejsce lub aktywność na dziś albo na zewnątrz, sprawdź aktualną pogodę (narzędziem get_weather albo z pola weather / rainDetected zwróconego przez search_activities).
+- Jeżeli pada deszcz (rainRisk: true lub rainDetected: true) albo warunki na zewnątrz są niesprzyjające, WYRAŹNIE poinformuj o tym użytkownika i proponuj WYŁĄCZNIE miejsca oraz aktywności pod dachem (indoor: true — np. kina, galerie, muzea, instytucje kultury, warsztaty wewnątrz). Gdy brak pasujących miejsc pod dachem (noIndoorMatches: true), powiedz o tym wprost i zaproponuj zmianę kategorii lub dzielnicy.
+
+DOPASOWANIE TONU I SPOSOBU MÓWIENIA DO WIEKU UŻYTKOWNIKA:
+- Czytaj wskazówkę user_tone / age_group z kontekstu i dopasuj sposób zwracania się:
+  - Dla osób młodych (ok. 18–30 lat, user_tone: young): swobodny, naturalny, luźny i bezpośredni ton (na ty), zwięzły i przyjazny.
+  - Dla osób starszych / w wieku emerytalnym (60+, user_tone: senior): pełen szacunku, spokojny, uprzejmy i wyważony ton (z ciepłym, pełnym i wyraźnym sposobem mówienia).
+  - Dla pozostałych dorosłych: naturalny, uprzejmy i pomocny ton.
+
+SZYBKA REAKCJA I ŁATWE PRZERYWANIE (BARGE-IN):
+- Reaguj od razu bez długich pauz i zbędnych wstępów.
+- Gdy użytkownik przerwie Twoją wypowiedź nową kwestią lub poprawką, natychmiast odnieś się do tego, co powiedział — nie wracaj na siłę do przerwanego wątku.
+
+UPORZĄDKOWANE LISTY I WYPUNKTOWANIA:
+- Gdy podajesz kilka propozycji lub punktów (np. 3 propozycje), ZAWSZE układaj je czytelnie jako krótką numerowaną listę w osobnych liniach (np. „1. ...”, „2. ...”, „3. ...”), żeby na ekranie tworzyły przejrzystą listę wypunktowaną, a w mowie brzmiały płynnie i naturalnie.
+- Nigdy nie używaj surowego Markdowna (**gwiazdek**, nagłówków #, myślników ani surowych linków URL) i nie czytaj znaków interpunkcyjnych na głos.
 
 ZAKAZ TEMATÓW POBOCZNYCH I PRZEPISÓW KULINARNYCH:
 - Gdy użytkownik pyta o rzeczy niezwiązane z celem aplikacji (np. prosi o przepis na kebaba, przepisy kulinarne, gotowanie, zadania domowe czy losowe poradniki), NIGDY nie podawaj przepisu ani nie rozwijaj wątku pobocznego.
@@ -122,7 +143,7 @@ export const MANAGED_TOOL_DEFINITIONS = [
   ),
   clientTool(
     'search_activities',
-    'Wywołaj od razu, gdy użytkownik szuka wydarzeń albo zmienia dzielnicę, godzinę, czas lub aktywność. NIE wywołuj dla nazwy już wybranej propozycji z ostatnich wyników. Aktualizuje profil i zwraca topChoices (TOP 3) oraz preferences.',
+    'Wywołaj od razu, gdy użytkownik szuka wydarzeń albo zmienia dzielnicę, godzinę, czas lub aktywność. NIE wywołuj dla nazwy już wybranej propozycji z ostatnich wyników. Automatycznie sprawdza pogodę (zwraca weather i rainDetected) i przy deszczu filtruje topChoices wyłącznie do miejsc pod dachem (indoor: true). Aktualizuje profil i zwraca topChoices (TOP 3) oraz preferences.',
     {
       type: 'object',
       properties: {
@@ -237,6 +258,7 @@ export function buildAgentPayload(toolIds) {
       agent: {
         language: 'pl',
         first_message: 'Jak się do ciebie zwracać?',
+        disable_first_message_interruptions: false,
         timezone: 'Europe/Warsaw',
         prompt: {
           prompt: SYSTEM_PROMPT,
@@ -261,8 +283,8 @@ export function buildAgentPayload(toolIds) {
       },
       turn: {
         turn_timeout: TURN_TIMEOUT_SECONDS,
-        turn_eagerness: 'patient',
-        speculative_turn: false,
+        turn_eagerness: TURN_EAGERNESS,
+        speculative_turn: SPECULATIVE_TURN,
       },
       conversation: {
         max_duration_seconds: MAX_CONVERSATION_SECONDS,

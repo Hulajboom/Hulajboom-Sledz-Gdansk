@@ -3762,3 +3762,17 @@ body[data-simple-mode='true'] .menu__theme {
 .ai-onboarding__actions .button {
   flex: 1 1 10rem;
 }
+
+/* Czytelne listy wypunktowane w odpowiedziach asystenta w czacie. */
+.transcript__part {
+  margin: 0;
+}
+
+.transcript__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+  padding-inline-start: var(--space-5);
+  list-style: disc;
+}
