@@ -161,6 +161,9 @@
   --select-min: 14rem;
   --date-width: 14rem;
   --map-min: 28rem;
+  /* Złożona mapa na wynikach: niski pasek z podglądem (desktop i telefon). */
+  --map-peek: 13rem;
+  --map-peek-narrow: 8.5rem;
   --textarea-min: 9.5rem;
   --brand-width: 3.375rem;
   --brand-height: 2.875rem;

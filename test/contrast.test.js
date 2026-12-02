@@ -74,6 +74,7 @@ const PAIRS = [
   ['tekst na turkusowym kafelku, także po najechaniu i zaznaczeniu', 'ink', ['tile', 'tile-hover', 'tile-selected'], TEXT],
   ['tekst pomocniczy na turkusowym kafelku', 'ink-2', ['tile', 'tile-hover'], TEXT],
   ['linki na turkusowym kafelku', 'sea', ['tile', 'tile-hover'], TEXT],
+  ['potwierdzone udogodnienie w rozwiniętym wierszu propozycji', 'ok', ['tile', 'tile-hover'], TEXT],
   ['obramowanie turkusowego kafelka', 'control-line', ['tile', 'tile-hover'], GRAPHICS],
   ['obramowanie zaznaczonego kafelka i fokus na kafelku', 'sea', ['tile', 'tile-hover', 'tile-selected'], GRAPHICS],
 ];

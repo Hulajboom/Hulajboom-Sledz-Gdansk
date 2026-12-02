@@ -241,22 +241,33 @@ body {
   container-type: inline-size;
 }
 
-/* `isolation` przycina obraz mapy do zaokrąglonych rogów także w Safari. */
+/*
+ * `isolation` przycina obraz mapy do zaokrąglonych rogów także w Safari. Mapa jest domyślnie
+ * złożona do niskiego paska (`data-map="collapsed"`) i rozwija się wysokością; Leaflet dopasowuje
+ * się sam (ResizeObserver w map.js), a środek widoku zostaje na miejscu.
+ */
 .results__map {
+  position: relative;
   display: flex;
   flex-direction: column;
+  height: var(--map-peek);
   isolation: isolate;
   overflow: hidden;
   border: var(--border) solid var(--glass-edge);
   border-radius: var(--radius-card);
   background: var(--panel);
   box-shadow: var(--shadow-card);
+  transition: height var(--motion) var(--ease);
 }
 
 .cards {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.cards.event-rows {
+  gap: var(--space-2);
 }
 
 .card {
@@ -306,28 +317,141 @@ body {
     display: none;
   }
 
-  .view--results:not([data-layout='map']) .results__map,
-  .view--results[data-layout='map'] .results__list,
-  .view--results[data-layout='map'] .results__ask {
-    display: none;
+  /*
+   * Na telefonie złożona mapa to niski pasek pod podsumowaniem, nad listą (zamiast przełącznika
+   * Lista/Mapa). `display: contents` pozwala ustawić ją między nagłówkiem a listą bez zmiany DOM,
+   * w którym na szerokim ekranie jest drugą kolumną.
+   */
+  .results__content {
+    display: contents;
   }
 
-  .view--results[data-layout='map'] .results__content {
-    flex: none;
+  /* Rosnąca mapa nie może zepchnąć widoku: przeglądarka nie „kotwiczy” przewinięcia na liście. */
+  .view--results {
+    overflow-anchor: none;
   }
 
-  /* Na telefonie mapa jest pod rozmową, żeby było widać miejsca, o których mówi asystent. */
-  .view--results[data-assistant='open'] .results__map {
-    display: flex;
-    height: var(--map-min);
-    margin-bottom: var(--space-5);
+  .results__head {
+    order: 0;
   }
 
   .results__map {
-    height: calc(100vh - var(--switch) - var(--bar-space));
-    height: calc(100dvh - var(--switch) - var(--bar-space));
-    min-height: var(--map-min);
+    order: 1;
+    flex: none;
+    height: var(--map-peek-narrow);
+    margin-block: var(--space-2) var(--space-3);
+    scroll-margin-top: var(--space-2);
   }
+
+  .results__content > :not(.results__head) {
+    order: 2;
+  }
+
+  .after-map {
+    order: 3;
+  }
+
+  .results__map:not([data-map='collapsed']) {
+    height: max(var(--map-min), calc(100dvh - var(--bar-space) - var(--switch) - var(--space-5)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .results__map:not([data-map='collapsed']) {
+    height: calc(100vh - 2 * var(--space-3));
+    height: calc(100dvh - 2 * var(--space-3));
+  }
+}
+
+/* Przyciski złożonej mapy: cały pasek rozwija mapę, a „Zwiń mapę” stoi w rogu rozwiniętej. */
+.map-toggle {
+  position: absolute;
+  z-index: var(--z-corner);
+}
+
+.map-toggle--expand {
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.map-toggle__chip,
+.map-toggle--collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: var(--space-1) var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.map-toggle--collapse {
+  bottom: var(--space-3);
+  left: var(--space-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.map-toggle--expand:focus-visible {
+  outline: none;
+}
+
+.map-toggle--expand:focus-visible .map-toggle__chip,
+.map-toggle--collapse:focus-visible {
+  outline: var(--focus-width) solid var(--sea);
+  outline-offset: var(--focus-gap);
+}
+
+.results__map:not([data-map='collapsed']) .map-toggle--expand,
+.results__map[data-map='collapsed'] .map-toggle--collapse {
+  display: none;
+}
+
+/* Złożony podgląd tylko pokazuje miejsca; przyciski mapy pojawiają się po rozwinięciu. */
+.results__map[data-map='collapsed'] .leaflet-control-container {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .map-toggle--expand:hover .map-toggle__chip,
+  .map-toggle--collapse:hover {
+    border-color: var(--ink);
+  }
+}
+
+/* Tryb prosty: domyślnie bez mapy, tylko przycisk „Pokaż mapę”. */
+body[data-simple-mode='true'] .results__map[data-map='collapsed'] {
+  height: auto;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-panel {
+  display: none;
+}
+
+body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--expand {
+  position: static;
+  justify-content: flex-start;
+  padding: 0;
 }
 
 @media (min-width: 1024px) {
@@ -367,10 +491,10 @@ body {
     padding: var(--space-5) var(--gutter) 0;
   }
 
+  /* Złożona mapa ma wysokość paska (--map-peek), rozwinięta wypełnia okno (wyżej). */
   .results__map {
-    height: 100vh;
-    height: 100dvh;
-    min-height: var(--map-min);
+    align-self: start;
+    margin: var(--space-3) var(--space-3) var(--space-3) 0;
   }
 
   .after-map {
@@ -460,8 +584,12 @@ body {
   .results__map {
     position: sticky;
     top: var(--space-3);
-    height: calc(100vh - 2 * var(--space-3));
-    height: calc(100dvh - 2 * var(--space-3));
     margin: var(--space-3) var(--space-3) var(--space-3) 0;
   }
+}
+
+body[data-simple-mode='true'] .map-toggle__chip,
+body[data-simple-mode='true'] .map-toggle--collapse {
+  min-height: var(--menu-item);
+  font-size: var(--text-base);
 }

@@ -76,3 +76,7 @@ Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój pr
 ## Minimalistyczny plan dnia — 2026-12-02
 
 Plan dnia pokazuje tylko dwa ostrzeżenia z prognozy: deszcz (reguła MET ≥ 50%) i silny mróz, gdy najniższa temperatura w oknie planu wynosi −15 °C lub mniej (próg 1. stopnia ostrzeżenia IMGW). Pozostałe ostrzeżenia API nie są wyświetlane w planie, krótkie przerwy-bufory nie mają osobnych wierszy, a polecenia zmiany planu są schowane pod przyciskiem „Zmień plan”.
+
+## Główna jak Profil, mapa złożona — 2026-12-02
+
+Propozycje na Głównej są wierszami `choice-line` jak w Profilu (wspólne `rowIcon` i `chevron` w `ui/choiceLine.js`); wszystkie pola karty są w rozwinięciu. Mapa jest domyślnie niskim paskiem z podglądem i rozwija się po najechaniu (200 ms, tylko mysz), fokusie albo kliknięciu wydarzenia; zastąpiła przełącznik „Lista / Mapa”, bo jeden pasek nad listą jest prostszy niż dwa widoki, a mapa jest stale widoczna.

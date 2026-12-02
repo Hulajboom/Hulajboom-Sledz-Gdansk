@@ -2750,3 +2750,87 @@ body[data-simple-mode='true'] .choice-line__value {
     display: none;
   }
 }
+
+/* --- Główna: propozycje jako wiersze jak w Profilu --- */
+
+.event-row {
+  max-width: none;
+  scroll-margin-top: var(--space-2);
+}
+
+/* Wybrany wiersz (np. ze znacznika mapy) ma morską ramkę jak zaznaczony kafelek. */
+.event-row.is-selected {
+  border-color: var(--sea);
+  box-shadow: 0 0 0 var(--border) var(--sea);
+}
+
+.event-row__title {
+  margin: 0;
+}
+
+.event-row__title > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+/* Treść pod nazwą, wyrównana do tekstu nagłówka (za ikoną). */
+.event-row__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) * 2 + var(--icon));
+}
+
+.event-row__full-title {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.event-row__source {
+  margin: 0;
+}
+
+.event-row .card__actions {
+  justify-content: flex-start;
+  padding-top: var(--space-3);
+}
+
+.event-row .button {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.event-row--skeleton .choice-line__summary {
+  cursor: default;
+}
+
+.event-row--skeleton .skeleton--title {
+  width: 60%;
+}
+
+.skeleton--icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 36rem) {
+  .event-row__body {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* Podsumowanie pytania jako jeden spokojny kafelek, w tym samym stylu co wiersze. */
+.results__summary {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--tile);
+}
+
+@media (max-width: 36rem) {
+  .event-row__title {
+    font-size: var(--text-base);
+  }
+}
