@@ -35,6 +35,7 @@ const DAY_MINUTES = DAY_MS / MINUTE_MS;
  * @property {import('../normalize.js').Activity[]} activities
  * @property {Date} now
  * @property {string[]} [excludeIds]
+ * @property {string[]} [selectedIds] gdy podane, plan układamy wyłącznie z tych wybranych pozycji
  *
  * @typedef {object} Day wszystko, czego potrzebuje wyszukiwanie planu na jeden dzień
  * @property {import('../params.js').Params} params
@@ -54,7 +55,7 @@ const DAY_MINUTES = DAY_MS / MINUTE_MS;
  *   `unknownCostIds`: gdy podane, tylko te pozycje mogą mieć nieznaną cenę
  * @returns {Day}
  */
-export function createDay({ activities, now, excludeIds = [] }, params, options = {}) {
+export function createDay({ activities, now, excludeIds = [], selectedIds = [] }, params, options = {}) {
   const { rain = false, keepIds = [], unknownCostIds = null } = options;
   const day = {
     params,
@@ -71,10 +72,12 @@ export function createDay({ activities, now, excludeIds = [] }, params, options 
   // Najpierw tanie reguły planera, żeby wspólny filtr dostał tylko pozycje możliwe tego dnia.
   // Kolejność nie ma wpływu na wynik, bo pozycja i tak musi spełnić wszystkie reguły.
   const excluded = new Set(excludeIds);
+  const selected = selectedIds.length > 0 ? new Set(selectedIds) : null;
   const readTiming = createTimingReader(params.date, day.window);
   const possible = new Map();
   for (const activity of activities) {
     if (!isPoint(activity) || excluded.has(activity.id)) continue;
+    if (selected && !selected.has(activity.id)) continue;
     if (unknownCostIds && activityCost(activity) === null && !unknownCostIds.includes(activity.id)) continue;
     const timing = readTiming(activity);
     if (timing) possible.set(activity.id, { activity, timing });

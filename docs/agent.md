@@ -28,10 +28,11 @@ Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraińsk
 - **Wyłącznie fakty z narzędzi i bazy wiedzy:** agent nie wymyśla cen, godzin, adresów, dostępności ani tras. Brak wartości nazywa „brak danych”.
 - **Parametry ElevenLabs (`scripts/agent/config.js`):** `temperature: 0.25`, `max_tokens: -1` (brak ucinania wypowiedzi w połowie zdania), `turn_timeout: -1` (brak ponaglania przy ciszy), `turn_eagerness: "patient"`, `speculative_turn: false`, `max_duration_seconds: 180`.
 
-### Twarda zasada przełączania widoków i mapy (Client Tools)
+### Twarda zasada przełączania widoków, mapy i pauzy (Client Tools)
 - Agent ma **bezwzględny zakaz** automatycznego wywoływania narzędzia zmieniającego sekcję/ekran aplikacji (`show_on_map`, `switch_view`) bez wcześniejszej wyraźnej zgody użytkownika.
 - Gdy użytkownik pyta o dojazd lub wybiera konkretne miejsce, agent najpierw przedstawia propozycję i pyta wprost: *„Czy przełączyć Cię teraz na mapę, żebym mógł pokazać Ci dokładną trasę dojazdu?”*.
 - Dopiero po wyraźnym potwierdzeniu użytkownika („tak”, „przełącz”, „pokaż”) agent wywołuje `show_on_map(id)` lub `switch_view(view)`. Dodatkowo ekran AI (`public/js/ui/pages/aiPage.js` w trybie `confirmView`) nie zmienia sekcji w tle bez kliknięcia — zwraca `needs_confirmation` i pokazuje przycisk potwierdzenia pod czatem.
+- **Automatyczna pauza na widoku mapy:** po przejściu z ekranu AI na mapę (lub inny widok) `aiPage.js` automatycznie wywołuje `assistant.setPaused(true)` (wycisza mikrofon i audio agenta oraz wysyła `user_browsing_map`), dzięki czemu agent nie przerywa przeglądania pytaniami o ciszę. Po powrocie na ekran AI `assistant.setPaused(false)` wznawia sesję i wysyła `user_returned_to_chat`.
 
 ### Przepływ nowego użytkownika (wywiad → „Co dziś porobimy?” → propozycje)
 - Przy świeżym wejściu nowego użytkownika (w środowisku lokalnym `localhost` / `127.0.0.1` stan resetuje się przy każdym odświeżeniu, chyba że podano `?keepProfile=1`) aplikacja pokazuje modal **„Chcesz pogadać czy popisać?”** z wyborem trybu głosowego (z zachowaniem dotychczasowego głosu agenta ElevenLabs) lub tekstowego.
@@ -55,11 +56,11 @@ Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowie
 
 | Narzędzie | Parametry | Akcja interfejsu i zasada wywołania |
 |---|---|---|
-| `update_profile` | `preferredName?`, `interests?`, `district?`, `simpleMode?`, `language?`, `finish?` | Uzupełnia bieżący kreator profilu; zapis następuje po potwierdzeniu przez użytkownika |
+| `update_profile` | `preferredName?`, `interests?`, `district?`, `simpleMode?`, `language?`, `finish?` | Aktualizuje profil na żywo (kumuluje unikalne `interests` bez nadpisywania wcześniejszych; HUD w lewym dolnym rogu odświeża się natychmiast) |
 | `search_activities` | `text: string` (wymagany) | `search({ text })`; zwraca `topChoices` (TOP 3), `preferences`, a przy braku wyników także `next` (`found`/`none`/`unavailable`); nie wywoływać ponownie dla nazwy wybranej już pozycji |
 | `show_on_map` | `id: string` (wymagany) | Wywołaj **dopiero po wyraźnej zgodzie użytkownika**; wywołuje `showOnMap(id)` (na ekranie AI przez przycisk potwierdzenia `confirmView`) |
 | `switch_view` | `view: "list" \| "map" \| "plan"` (wymagany) | Wywołaj **dopiero po wyraźnej zgodzie użytkownika** (z wyjątkiem prośby o dodanie do kalendarza → `list`); wywołuje `switchView(view)` (na ekranie AI przez `confirmView`) |
-| `build_day_plan` | bez parametrów | `buildPlan()`; po udanym ułożeniu planu na ekranie AI pokazuje przycisk „Otwórz plan” (`viewProposalShown: "plan"`) |
+| `build_day_plan` | `selected_event_ids?: string[]`, `selected_titles?: string[]` | `buildPlan({ selectedIds })`; gdy podano wybrane wydarzenia, układa harmonogram wyłącznie z nich (bez podmieniania na inne) i na ekranie AI pokazuje przycisk „Otwórz plan” (`viewProposalShown: "plan"`) |
 | `modify_plan` | `command: string` (wymagany), `itemId?: string` | `modifyPlan({ command, itemId })`; używać wyłącznie przy istniejącym planie (zwraca `NO_ACTIVE_PLAN`, gdy plan jest pusty) |
 | `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })` |
 | `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; prognoza MET Norway |

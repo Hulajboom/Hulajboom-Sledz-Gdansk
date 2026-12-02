@@ -27,8 +27,9 @@ router.post('/', async (req, res) => {
   }
   const params = validateParams(body, { now });
   const excludeIds = readIds(body, 'excludeIds', MAX_EXCLUDED) ?? [];
+  const selectedIds = readIds(body, 'selectedIds', MAX_CURRENT_ITEMS) ?? [];
   const weather = await prepareWeather({ http, now, params });
-  res.json(buildPlan({ activities: store.getActivities(now), params, now, weather, excludeIds }));
+  res.json(buildPlan({ activities: store.getActivities(now), params, now, weather, excludeIds, selectedIds }));
 });
 
 /**

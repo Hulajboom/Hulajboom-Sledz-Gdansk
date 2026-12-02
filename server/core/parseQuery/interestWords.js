@@ -25,9 +25,9 @@ export const INTERESTS = createMatcher([
   `],
   [['wystawa'], `
     wystaw|wystawa|wystawy|wystawę|wystawie|wystawą|wystawach; galeria|galerii|galerię|galerie !handlow*;
-    muze*; wernisaż*;
-    exhibition|exhibitions; exhibit|exhibits; gallery|galleries; museum|museums;
-    виставк*; виставок; виставці; галере*; музе*
+    muze*; wernisaż*; sztuka|sztuki|sztukę|sztuką|sztuce;
+    exhibition|exhibitions; exhibit|exhibits; gallery|galleries; museum|museums; art;
+    виставк*; виставок; виставці; галере*; музе*; мистецтв*
   `],
   [['warsztaty'], `
     warsztat|warsztacie|warsztaty|warsztatów|warsztatach|warsztatami|warsztatowe !samochodow*; kurs|kursie|kursy|kursu|kursów|kursach;

@@ -241,8 +241,8 @@ export function createAiPage() {
         const chosen = pendingProposal;
         if (!chosen) return;
         clearProposal();
+        assistant.setPaused(true);
         actions.openResults(chosen.view, chosen.id);
-        assistant.sendContext(`user_switched_view: ${chosen.view}`);
       },
     },
   });
@@ -413,7 +413,11 @@ export function createAiPage() {
   }
 
   function syncPillVisibility() {
-    pill.hidden = !isConversationActive() || state.view === 'ai';
+    const onAiView = state.view === 'ai';
+    pill.hidden = !isConversationActive() || onAiView;
+    if (!isConversationActive()) return;
+    if (!onAiView && !snapshot.paused) assistant?.setPaused(true);
+    else if (onAiView && snapshot.paused) assistant?.setPaused(false);
   }
 
   subscribe(['view'], syncPillVisibility);

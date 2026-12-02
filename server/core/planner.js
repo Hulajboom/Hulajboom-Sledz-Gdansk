@@ -78,8 +78,8 @@ export const WARNING_CODES = /** @type {const} */ ({
  * }} input `params` po `validateParams`
  * @returns {Plan}
  */
-export function buildPlan({ activities, params, now, weather = null, excludeIds = [] }) {
-  const request = { activities, now, excludeIds };
+export function buildPlan({ activities, params, now, weather = null, excludeIds = [], selectedIds = [] }) {
+  const request = { activities, now, excludeIds, selectedIds };
   const choice = chooseDay(request, params);
   const dayWeather = weatherFor(weather, choice.params);
   const day = createDay(request, choice.params, { rain: dayWeather?.rainRisk === true });
