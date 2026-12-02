@@ -259,6 +259,7 @@ export function createCard(activity, context) {
         sourceText(short ?? activity.title),
       ),
       valueLine,
+      !hasPoint(activity) && h('span', { class: 'event-row__no-point', text: () => t('card.noPoint') }),
     ),
     chevron(),
   );

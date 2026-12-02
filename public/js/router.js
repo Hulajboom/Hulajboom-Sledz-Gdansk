@@ -4,10 +4,12 @@
  * wyniki zastępują, więc od ekranu startowego do wyników prowadzi zawsze jeden wpis.
  */
 import { lastDay } from './query.js';
-import { canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf } from './sections.js';
+import {
+  canGoBackToStart, chooseSection, defaultEntry, homeEntry, readEntry, sectionOf,
+} from './sections.js';
 import { state, update } from './state.js';
 
-let current = homeEntry();
+let current = defaultEntry();
 /** Chroni przed drugim `history.back()`, zanim przeglądarka obsłuży pierwsze. */
 let isGoingBack = false;
 
@@ -36,11 +38,18 @@ export function navigate(view, { id = null, replace = false } = {}) {
   show(entry);
 }
 
-/** Otwiera sekcję z menu. Ponowny wybór sekcji głównej wraca do pytania. @param {string} section */
+/**
+ * Otwiera sekcję z menu. Ponowny wybór tej samej sekcji niczego nie zmienia. „Mapa” prowadzi
+ * na mapę z ostatnim wyszukiwaniem (także z pytania i po starcie na AI), a nie do pytania.
+ * @param {string} section
+ */
 export function openSection(section) {
-  const next = chooseSection(section, current);
-  if (next === 'question') goToStart();
-  else if (next) push(resolve(next));
+  let next = chooseSection(section, current);
+  const opensQuestion = next === null ? current.view !== 'results' : next.view === 'start';
+  if (section === 'home' && opensQuestion && state.search) {
+    next = homeEntry('results', state.search.id, current.view);
+  }
+  if (next) push(resolve(next));
 }
 
 /** Pokazuje ekran startowy. Cofa się w historii tylko wtedy, gdy na pewno tam prowadzi. */

@@ -153,8 +153,7 @@ summary,
   outline: none;
 }
 
-.title:focus-visible,
-.after-map:focus-visible {
+.title:focus-visible {
   outline-offset: var(--space-1);
   border-radius: var(--radius-control);
 }

@@ -34,6 +34,9 @@
   --on-dark: #FFFFFF;
   /* Tylko ryba w logo. */
   --fish: #7FD3E6;
+  --fish-brown: #6E472B;
+  --fish-brown-dark: #4A2E1A;
+  --fish-accent-blue: #1470D6;
 
   /*
    * Szkło. Test kontrastu sprawdza tekst na --glass i --glass-clear oraz fokus na --glass nad dowolnym tłem,
@@ -142,7 +145,7 @@
   --gutter: var(--space-4);
   --header: 4rem;
   --switch: 4.875rem;
-  --rail: 13.25rem;
+  --rail: 13.75rem;
   --menu-item: 3.5rem;
   --menu-gap: var(--space-3);
   --bar: 4.25rem;
@@ -161,9 +164,16 @@
   --select-min: 14rem;
   --date-width: 14rem;
   --map-min: 28rem;
-  /* Złożona mapa na wynikach: wąski pasek przy prawej krawędzi (komputer) albo niski nad listą (telefon). */
-  --map-peek-width: 5rem;
-  --map-peek-narrow: 8.5rem;
+  /* Mapa na cały ekran: odstęp pływających elementów, panel z listą, kafelek punktu i pasek wyszukiwania. */
+  --map-inset: var(--space-3);
+  --map-screen-min: 22rem;
+  --panel-width: 25rem;
+  --panel-tab-width: 1.75rem;
+  --panel-tab-height: 3.5rem;
+  --sheet-height: 72%;
+  --tile-size: 22rem;
+  --tile-badge: 3rem;
+  --search-width: 18rem;
   /* Filtr kafelków OSM; w ciemnym motywie przyciemnia tylko obraz mapy (znaczniki i podpisy bez zmian). */
   --map-tiles: none;
   --textarea-min: 9.5rem;
@@ -242,6 +252,10 @@
     --tile-selected: #22607A;
     /* Tekst na jasnoniebieskim i czerwonym tle oraz obwódka znaczników: tu ciemny granat. */
     --on-dark: #0B1729;
+    /* Logo w motywie ciemnym: ciepły brąz i jasnoniebieski akcent. */
+    --fish-brown: #B07A4F;
+    --fish-brown-dark: #D6A57A;
+    --fish-accent-blue: #7DB9FF;
 
     --glass: rgb(19 36 59 / 0.82);
     --glass-clear: rgb(19 36 59 / 0.7);

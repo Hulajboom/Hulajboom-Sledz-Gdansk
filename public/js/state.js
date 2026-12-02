@@ -43,7 +43,7 @@ const START_KINDS = ['district', 'location', 'text'];
  * @property {{ status: 'loading' | 'ready' | 'error', items: { id: string, name: string, lat: number, lon: number }[] }} districts
  * @property {Results} results
  * @property {'list' | 'map'} layout widok wyników na wąskim ekranie
- * @property {'plan' | 'list' | 'map'} resultsView aktywna zakładka wyników
+ * @property {'plan' | 'list' | 'map'} resultsView `list`: panel z listą otwarty, `map`: sama mapa
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null }} plan
  * @property {boolean} planBVisible czy widoczny jest wariant planu B
  * @property {{ status: 'idle' | 'loading' | 'ready' | 'error', data: object | null, error: string | null, key: string | null }} savedPlan
@@ -78,8 +78,8 @@ export const state = {
   location: { status: 'idle', error: null },
   districts: { status: 'loading', items: [] },
   results: NO_RESULTS,
-  layout: 'list',
-  resultsView: 'list',
+  layout: 'map',
+  resultsView: 'map',
   plan: { status: 'idle', data: null, error: null },
   planBVisible: false,
   savedPlan: { status: 'idle', data: null, error: null, key: null },

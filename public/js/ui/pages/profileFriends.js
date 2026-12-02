@@ -1,9 +1,7 @@
 /**
- * Sekcja „Znajomi” w „Mój profil”. To symulacja: dwie przykładowe osoby z trybu pokazowego
- * (wyraźnie oznaczone, do usunięcia jednym przyciskiem) i znajomi dodani przez użytkownika.
+ * Sekcja „Znajomi” w „Mój profil”. Pokazuje znajomych dodanych przez użytkownika.
  * „Na co chce iść” pokazuje prawdziwe wydarzenia z naszego API dobrane według zainteresowań
- * znajomego, zawsze z linkiem do źródła. Wyjątek od zasady „tylko prawdziwe dane” opisuje
- * docs/decisions.md.
+ * znajomego, zawsze z linkiem do źródła.
  */
 import { getActivities } from '../../api.js';
 import { t } from '../../i18n.js';
@@ -17,21 +15,15 @@ import { chevron, choiceSummary, interestsLine, rowIcon } from './profilePage.js
 /** Ile wydarzeń pokazujemy przy znajomym. */
 const MAX_PICKS = 3;
 
-/** Przykładowi znajomi trybu pokazowego. Nie są prawdziwymi osobami i nie trafiają do zapisu. */
-export const DEMO_FRIENDS = Object.freeze([
-  Object.freeze({ id: 'demo-janina', name: 'Janina', age: 62, ageGroup: 'seniorzy', interests: ['muzyka', 'wystawa'], demo: true }),
-  Object.freeze({ id: 'demo-maciek', name: 'Maciek', age: 29, ageGroup: 'dorośli', interests: ['sport_ruch', 'impreza'], demo: true }),
-]);
-
-/** Znajomi do pokazania: najpierw przykłady (jeśli włączone), potem dodani przez użytkownika. */
-export function visibleFriends({ showDemo, friends }) {
-  return [...(showDemo ? DEMO_FRIENDS : []), ...friends];
+/** Znajomi dodani przez użytkownika. */
+export function visibleFriends({ friends }) {
+  return [...friends];
 }
 
-/** Opis wieku: przy przykładach liczba lat, przy dodanych tylko kategoria (liczby nie zapisujemy). */
+/** Opis wieku na karcie znajomego (np. „Wiek: Dorośli”). */
 function ageText(friend) {
-  if (typeof friend.age === 'number') return t('friends.age', { count: friend.age });
-  return friend.ageGroup ? t(`profile.age.${friend.ageGroup}`) : '';
+  if (typeof friend.age === 'number') return t('friends.age', { value: friend.age });
+  return friend.ageGroup ? t('friends.age', { value: t(`profile.age.${friend.ageGroup}`) }) : '';
 }
 
 /**
@@ -87,13 +79,12 @@ export function createFriendsSection({ onChange } = {}) {
           h('span', { class: 'choice-line__text' },
             h('span', { class: 'friends__name', text: friend.name }),
             ' ',
-            h('span', { class: 'choice-line__value', text: ageText(friend) }),
-            friend.demo && h('span', { class: 'friends__badge', text: () => t('friends.demoBadge') })),
+            h('span', { class: 'choice-line__value', text: ageText(friend) })),
           chevron()),
         h('div', { class: 'choice-line__body stack' },
           h('p', { class: 'hint', text: () => t('friends.interests', { list: choiceSummary(interests) }) }),
           h('div', { class: 'button-row' }, trigger,
-            !friend.demo && button({
+            button({
               label: () => t('friends.remove', { name: friend.name }), icon: 'close',
               on: { click: () => store({ ...data, friends: data.friends.filter((item) => item.id !== friend.id) }) },
             })),
@@ -148,16 +139,12 @@ export function createFriendsSection({ onChange } = {}) {
       if (adding) nameInput.focus();
     } },
   });
-  const demoNote = h('div', { class: 'friends__demo stack' },
-    h('p', { class: 'hint', text: () => t('friends.demoNote') }),
-    button({ label: () => t('friends.removeDemo'), icon: 'close', on: { click: () => store({ ...data, showDemo: false }) } }));
   const empty = h('p', { class: 'hint', text: () => t('friends.empty') });
 
   function render() {
     const friends = visibleFriends(data);
     list.replaceChildren(...friends.map(friendItem));
     empty.hidden = friends.length > 0;
-    demoNote.hidden = !data.showDemo;
     form.hidden = !adding;
     bind(addButton, 'aria-expanded', String(adding));
     interestsChoice.render();
@@ -165,7 +152,7 @@ export function createFriendsSection({ onChange } = {}) {
 
   // Nagłówkiem ekranu jest tytuł strony („Znajomi”), więc sekcja nie ma własnego.
   const element = h('section', { class: 'stack friends' },
-    demoNote, list, empty, addButton, form, status);
+    list, empty, addButton, form, status);
   // Po „Usuń profil i kalendarz” w Ustawieniach znajomi też znikają.
   subscribe(['profile'], () => {
     data = loadFriends();

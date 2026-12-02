@@ -19,25 +19,116 @@
 }
 
 .fish-hat {
-  fill: var(--gold);
+  fill: var(--fish-brown);
 }
 
 .fish-eye {
   fill: var(--ink);
 }
 
-.fish-line,
+.fish-line {
+  stroke: var(--fish-brown-dark);
+}
+
 .fish--outlined,
 .fish-light--outlined {
   stroke: var(--ink);
 }
 
 .fish-detail {
-  stroke: var(--sea);
+  stroke: var(--fish-accent-blue);
 }
 
 .fish-rim {
-  stroke: var(--gold);
+  stroke: var(--fish-brown);
+}
+
+/* Prostokąt logo jako statyczny kafelek otwierający boczne menu na desktopie (bez animacji). */
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--leading-tight);
+}
+
+.menu-toggle,
+.menu-toggle__hint {
+  display: none;
+}
+
+.menu-toggle__hint {
+  font-size: var(--text-marker);
+  font-weight: var(--weight-semibold);
+  color: var(--sea);
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border) solid var(--glass-edge);
+    border-radius: var(--radius-control);
+    background: var(--glass);
+    box-shadow: var(--glass-rim);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    transition:
+      background-color var(--motion-fast) var(--ease),
+      border-color var(--motion-fast) var(--ease);
+  }
+
+  .brand:hover,
+  .brand:focus-within {
+    border-color: var(--sea);
+  }
+
+  .brand.is-menu-open {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .menu-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .brand.is-menu-hint .menu-toggle__hint {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand {
+    background: Canvas;
+    border: var(--border) solid ButtonText;
+  }
+}
+
+/* Wielki półprzezroczysty napis powitalny na ekranie początkowym AI — znika wraz z interakcją. */
+.ai-hero {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-2);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-tight);
+  text-align: center;
+  opacity: 0.38;
+  user-select: none;
+}
+
+.ai-hero[hidden] {
+  display: none;
 }
 
 .title--start {
@@ -974,7 +1065,7 @@ select.control {
 
 /* --- Kalendarz --- */
 
-/* Siatka miesiąca na karcie: pasek z nazwą miesiąca, dni tygodnia i duże pola dni. */
+/* Tydzień na karcie: pasek z zakresem dat, dni tygodnia i wysokie pola dni (pon.–niedz.). */
 .calendar-page .calendar-month {
   margin-block: var(--space-4);
   padding: var(--space-4);
@@ -1030,7 +1121,7 @@ select.control {
 .calendar-page .calendar-day {
   display: flex;
   min-width: 0;
-  min-height: calc(var(--target) * 2.25);
+  min-height: calc(var(--target) * 3.5);
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-1);
@@ -1045,7 +1136,6 @@ select.control {
 }
 
 .calendar-page .calendar-day:hover { background: var(--surface-2); }
-.calendar-page .calendar-day--outside { color: var(--ink-2); background: var(--bg); }
 .calendar-page .calendar-day--past .calendar-day__date { color: var(--ink-2); }
 
 .calendar-page .calendar-day[aria-pressed="true"] {
@@ -1427,55 +1517,6 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.map-popup .leaflet-popup-content-wrapper,
-.map-popup .leaflet-popup-tip {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-}
-
-.map-popup .leaflet-popup-content-wrapper {
-  border-radius: var(--radius-card);
-}
-
-.map-popup .leaflet-popup-content {
-  margin: var(--space-3) var(--space-4);
-  font-size: var(--text-base);
-  line-height: var(--leading-snug);
-}
-
-.map-popup .leaflet-popup-content p {
-  margin: 0;
-}
-
-.popup,
-.popup__list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
-/* Miejsce na obwódkę fokusu, którą obcięłoby przewijane okienko. */
-.popup {
-  padding: var(--space-1) var(--space-2) var(--space-1) calc(var(--focus-gap) + var(--focus-width));
-}
-
-.popup__item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.popup__heading {
-  font-weight: var(--weight-bold);
-}
-
-.popup__title {
-  font-weight: var(--weight-semibold);
-}
-
 /* --- Rozmowa z asystentem na Głównej --- */
 
 .assistant {
@@ -1658,7 +1699,9 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
   .button--ask,
   .message,
   .marker-start__body,
-  .map-popup .leaflet-popup-content-wrapper {
+  .map-tile,
+  .results__bar,
+  .results__panel {
     border: var(--border-strong) solid ButtonText;
   }
 
@@ -2426,26 +2469,8 @@ body[data-simple-mode='true'] .choice-line__value {
   font-weight: var(--weight-semibold);
 }
 
-.friends__badge {
-  display: inline-block;
-  margin-inline-start: var(--space-2);
-  padding: 0 var(--space-2);
-  border: var(--border) solid var(--sea);
-  border-radius: var(--radius-full);
-  color: var(--sea);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.friends__demo > p,
 .friends__output > p {
   margin: 0;
-}
-
-@media (forced-colors: active) {
-  .friends__badge {
-    border-color: ButtonText;
-  }
 }
 
 /* Suwak budżetu: wybrana wartość obok etykiety, skrajne wartości pod suwakiem. */
@@ -2862,15 +2887,6 @@ body[data-simple-mode='true'] .choice-line__value {
   }
 }
 
-/* Podsumowanie pytania jako jeden spokojny kafelek, w tym samym stylu co wiersze. */
-.results__summary {
-  width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: var(--border) solid var(--control-line);
-  border-radius: var(--radius-control);
-  background: var(--tile);
-}
-
 @media (max-width: 36rem) {
   .event-row__title {
     font-size: var(--text-base);
@@ -2978,4 +2994,554 @@ body[data-simple-mode='true'] .menu__theme {
 ::view-transition-new(root) {
   animation-duration: var(--motion);
   animation-timing-function: var(--ease);
+}
+
+/* --- Mapa na cały ekran (zakładka „Mapa”, ui/resultsView.js i ui/mapTile.js) --- */
+
+/*
+ * Mapa wypełnia cały obszar treści, a pasek wyszukiwania, panel z listą, kafelek i przyciski
+ * pływają nad nią jak w Google Maps. Strona się nie przewija; przewija się tylko lista w panelu.
+ * Podpis OSM jest w rogu mapy, więc stopka jest tu zbędna.
+ */
+body[data-view='results'] .footer {
+  display: none;
+}
+
+.view--results {
+  position: relative;
+  isolation: isolate;
+  height: calc(100vh - var(--header) - var(--bar-space));
+  height: calc(100dvh - var(--header) - var(--bar-space));
+  min-height: var(--map-screen-min);
+  padding: 0;
+  /* `clip`, a nie `hidden`: przewinięcie do wiersza listy nie może przesunąć całej mapy. */
+  overflow: clip;
+}
+
+.results__map {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* Pasek nad mapą: „Czego szukasz?” i filtry jako chipy. Puste miejsca przepuszczają kliknięcia do mapy. */
+.results__bar {
+  position: absolute;
+  z-index: var(--z-sticky);
+  top: var(--map-inset);
+  right: var(--map-inset);
+  left: var(--map-inset);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+  transition: left var(--motion) var(--ease);
+}
+
+.results__bar > *,
+.results__chips > * {
+  pointer-events: auto;
+}
+
+.results__search,
+.results__chip,
+.results__handle,
+.results__summary .summary__item,
+.results__profile .button--plain {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border: var(--border) solid var(--glass-edge);
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  box-shadow: var(--glass-rim), var(--shadow-card);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.results__search {
+  min-width: min(100%, var(--search-width));
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.results__chip,
+.results__handle {
+  cursor: pointer;
+}
+
+.results__search:hover,
+.results__chip:hover,
+.results__handle:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.results__chips,
+.results__summary .summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.results__summary .summary__item {
+  padding-inline: var(--space-3);
+  pointer-events: auto;
+}
+
+.results__profile:empty {
+  display: none;
+}
+
+.results__profile .button--plain {
+  margin: 0;
+  padding-inline: var(--space-3);
+  color: var(--sea-strong);
+  font-weight: var(--weight-semibold);
+}
+
+.results__chip--status {
+  font-weight: var(--weight-semibold);
+}
+
+:is(.results__search, .results__chip, .results__handle, .results__panel-tab, .results__sheet-close, .map-tile__icon-button):focus-visible {
+  outline: var(--focus-width) solid var(--sea);
+  outline-offset: var(--focus-gap);
+}
+
+/* --- Panel z listą: z lewej na komputerze, z dołu na telefonie --- */
+
+.results__panel {
+  position: absolute;
+  z-index: var(--z-header);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--panel-width), 100%);
+  border-inline-end: var(--border) solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform var(--motion) var(--ease), visibility 0s linear var(--motion);
+}
+
+.view--results[data-panel='open'] .results__panel {
+  visibility: visible;
+  transform: none;
+  transition: transform var(--motion) var(--ease);
+}
+
+.results__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-2);
+}
+
+.results__panel-title {
+  font-size: var(--text-lg);
+}
+
+.results__panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.results__notices:not(:empty) {
+  margin-bottom: var(--space-3);
+}
+
+.results__grabber,
+.results__sheet-close {
+  display: none;
+}
+
+/* Zakładka ze strzałką przy lewej krawędzi mapy; po otwarciu stoi przy krawędzi panelu. */
+.results__panel-tab {
+  position: absolute;
+  z-index: var(--z-header);
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--panel-tab-width);
+  height: var(--panel-tab-height);
+  border: var(--border) solid var(--line);
+  border-inline-start: 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: left var(--motion) var(--ease);
+}
+
+.results__panel-tab .icon {
+  transform: rotate(-90deg);
+  transition: transform var(--motion) var(--ease);
+}
+
+.view--results[data-panel='open'] .results__panel-tab {
+  left: min(var(--panel-width), 100%);
+}
+
+.view--results[data-panel='open'] .results__panel-tab .icon {
+  transform: rotate(90deg);
+}
+
+.results__panel-tab:hover {
+  background: var(--surface-2);
+}
+
+/* Na dole: uchwyt listy (telefon) i „Zapytaj Śledzia”. */
+.results__floating {
+  position: absolute;
+  z-index: var(--z-sticky);
+  right: var(--map-inset);
+  bottom: var(--map-inset);
+  left: var(--map-inset);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+  transition: left var(--motion) var(--ease);
+}
+
+.results__floating > * {
+  pointer-events: auto;
+}
+
+.results__ask > .button--ask {
+  width: auto;
+}
+
+/* Przy otwartym panelu i kafelku zostaje mało miejsca, a kafelek zasłoniłby przycisk. */
+.view--results[data-tile='open'][data-panel='open'] .results__ask {
+  visibility: hidden;
+}
+
+.results__handle {
+  display: none;
+  font-weight: var(--weight-semibold);
+}
+
+/* --- Kafelek punktu --- */
+
+.map-tile {
+  position: absolute;
+  z-index: var(--z-header);
+  bottom: var(--map-inset);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: var(--tile-size);
+  max-width: calc(100% - 2 * var(--map-inset));
+  height: var(--tile-size);
+  max-height: calc(100% - 2 * var(--map-inset) - var(--target) - var(--space-2));
+  padding: var(--space-2) var(--space-3) var(--space-3) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transform: translateX(-50%);
+}
+
+.map-tile[hidden] {
+  display: none;
+}
+
+.map-tile__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+}
+
+.map-tile__top > .map-tile__icon-button {
+  margin-inline-start: auto;
+}
+
+.map-tile__source-slot {
+  flex: none;
+  font-size: var(--text-sm);
+}
+
+.map-tile__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.map-tile__place {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-tile__pager {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.map-tile__pager[hidden] {
+  display: none;
+}
+
+.map-tile__icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.map-tile__icon-button:hover {
+  background: var(--surface-2);
+}
+
+.map-tile__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline-end: var(--space-1);
+}
+
+.map-tile__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tile-badge);
+  height: var(--tile-badge);
+  border-radius: var(--radius-control);
+  background: var(--tile);
+  color: var(--sea-strong);
+}
+
+.map-tile__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--text-md);
+  line-height: var(--leading-tight);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.map-tile__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-end: var(--space-1);
+}
+
+.map-tile__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.map-tile__fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.map-tile__fact > .icon {
+  flex: none;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  color: var(--ink-2);
+}
+
+.map-tile__description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.map-tile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: auto;
+}
+
+.map-tile__actions > .map-tile__icon-button {
+  margin-inline-start: auto;
+  color: var(--sea-strong);
+}
+
+.event-row__no-point {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+/* Komputer: pasek, przyciski i kafelek omijają otwarty panel. */
+@media (min-width: 1024px) {
+  .view--results {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* Zwinięte menu: nad treścią jest pasek z logo (layout.css), więc mapa jest o niego niższa. */
+  .page.is-menu-collapsed .view--results {
+    height: calc(100vh - var(--rail-brand));
+    height: calc(100dvh - var(--rail-brand));
+  }
+
+  .view--results[data-panel='open'] .results__bar {
+    left: calc(min(var(--panel-width), 100%) + var(--panel-tab-width) + var(--map-inset));
+  }
+
+  .view--results[data-panel='open'] .results__floating {
+    left: calc(min(var(--panel-width), 100%) + var(--map-inset));
+  }
+
+  .view--results[data-panel='open'] .map-tile {
+    left: calc(min(var(--panel-width), 100%) + (100% - min(var(--panel-width), 100%)) / 2);
+  }
+}
+
+/* Telefon: lista w dolnym panelu, uchwyt „Lista (N)” nad menu, kafelek nad uchwytem. */
+@media (max-width: 1023.98px) {
+  .results__panel-tab {
+    display: none;
+  }
+
+  .results__handle {
+    display: inline-flex;
+  }
+
+  .results__chips {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+
+  .results__summary .summary {
+    flex-wrap: nowrap;
+  }
+
+  .results__search {
+    flex: 1;
+  }
+
+  .results__panel {
+    top: auto;
+    right: 0;
+    width: auto;
+    height: var(--sheet-height);
+    border: var(--border) solid var(--line);
+    border-bottom: 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    transform: translateY(100%);
+  }
+
+  .view--results[data-panel='open'] .results__panel {
+    transform: translateY(var(--drag, 0px));
+  }
+
+  .results__panel-head {
+    position: relative;
+    padding-top: var(--space-5);
+    touch-action: none;
+  }
+
+  .results__grabber {
+    position: absolute;
+    top: var(--space-2);
+    left: 50%;
+    display: block;
+    width: var(--space-7);
+    height: var(--space-1);
+    border-radius: var(--radius-full);
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+
+  .results__sheet-close {
+    display: grid;
+    place-items: center;
+    width: var(--target);
+    height: var(--target);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .map-tile {
+    right: var(--map-inset);
+    bottom: calc(2 * var(--map-inset) + var(--target-primary));
+    left: var(--map-inset);
+    width: auto;
+    height: auto;
+    max-height: calc(100% - 3 * var(--map-inset) - var(--target-primary) - var(--target) - var(--space-5));
+    transform: none;
+  }
+
+  /* Na telefonie „Zapytaj Śledzia” jest też w dolnym menu, więc przy kafelku chowamy go. */
+  .view--results[data-tile='open'] .results__ask {
+    visibility: hidden;
+  }
+
+  /* Przybliżanie i podpis mapy nad uchwytem listy. */
+  .view--results .leaflet-bottom {
+    bottom: calc(var(--map-inset) + var(--target-primary));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results__panel,
+  .results__panel-tab,
+  .results__panel-tab .icon,
+  .results__bar,
+  .results__floating {
+    transition: none;
+  }
 }

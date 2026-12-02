@@ -18,6 +18,11 @@ export function sectionOf(view) {
   return HOME_VIEWS.includes(view) ? 'home' : view;
 }
 
+/** Domyślny widok startowy aplikacji: ekran Asystenta AI. @returns {Entry} */
+export function defaultEntry() {
+  return { view: 'ai', home: 'start', id: null, from: null };
+}
+
 /** @param {string} [view] @param {string | null} [id] @param {string | null} [from] @returns {Entry} */
 export function homeEntry(view = 'start', id = null, from = null) {
   return { view, home: view, id, from };
@@ -30,7 +35,7 @@ export function homeEntry(view = 'start', id = null, from = null) {
  */
 export function readEntry(value) {
   const { view, home, id, from } = value ?? {};
-  if (!VIEWS.includes(view)) return homeEntry();
+  if (!VIEWS.includes(view)) return defaultEntry();
   const homeView = HOME_VIEWS.includes(view) ? view : home;
   return {
     view,
@@ -41,16 +46,17 @@ export function readEntry(value) {
 }
 
 /**
- * Wpis, który otwiera wybór w menu.
+ * Wpis, który otwiera wybór w menu. Ponowny wybór tej samej sekcji niczego nie zmienia: na mapie
+ * pytanie otwiera pasek „Czego szukasz?”.
  * @param {string} section
  * @param {Entry} current
- * @returns {Entry | 'question' | null} `question` wraca do pytania, a `null` niczego nie zmienia
+ * @returns {Entry | null} `null` niczego nie zmienia
  */
 export function chooseSection(section, current) {
   const { view, home, id } = current;
   if (!SECTIONS.includes(section)) return null;
   if (sectionOf(view) !== section) return { view: section === 'home' ? home : section, home, id, from: view };
-  return section === 'home' && view !== 'start' ? 'question' : null;
+  return null;
 }
 
 /**

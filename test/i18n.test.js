@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import {
   addDays, formatDays, formatTime, formatWeekday, isValidDate, listDays, parseInstant, resolveDay, thisWeekRange,
-  todayInWarsaw, toWarsaw, weekdayOf, weekendRange,
+  todayInWarsaw, toWarsaw, weekdayOf, weekendRange, weekGrid,
 } from '../public/js/dates.js';
 import {
   ACCESS_FIELDS, AUDIENCES, distanceText, extraDistrict, hasPoint, hoursText, needsRawPrice, priceText, safeHref,
@@ -25,7 +25,7 @@ import {
   toActivityQuery,
 } from '../public/js/query.js';
 import {
-  canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf, SECTIONS,
+  canGoBackToStart, chooseSection, defaultEntry, homeEntry, readEntry, sectionOf, SECTIONS,
 } from '../public/js/sections.js';
 import { AGE_GROUPS } from '../public/js/profile.js';
 import { parseSaved } from '../public/js/state.js';
@@ -291,6 +291,14 @@ test('podstawowe działania na datach', () => {
   }
   assert.equal(parseInstant('2026-12-01T18:00:00+01:00'), Date.parse('2026-12-01T17:00:00Z'));
   for (const value of ['2026-12-01T18:00:00', '2026-12-01', 'jutro', null]) assert.equal(parseInstant(value), null);
+});
+
+test('tydzień kalendarza: zawsze od poniedziałku do niedzieli, także na przełomie roku', () => {
+  const week = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'];
+  for (const day of week) assert.deepEqual(weekGrid(day), week, day);
+  assert.deepEqual(weekGrid('2027-01-01'), listDays('2026-12-28', '2027-01-03'));
+  // Tydzień ze zmianą czasu na zimowy.
+  assert.deepEqual(weekGrid('2026-10-25'), listDays('2026-10-19', '2026-10-25'));
 });
 
 test('weekend i „ten tydzień” w każdym dniu tygodnia', () => {
@@ -612,7 +620,7 @@ test('każda sekcja ma ikonę, teksty i stronę', () => {
 
 test('wpis historii ma tylko znane nazwy i id', () => {
   for (const value of [null, 5, {}, { view: 'home' }, { view: 'toString' }, { view: ['ai'] }]) {
-    assert.deepEqual(readEntry(value), homeEntry(), JSON.stringify(value));
+    assert.deepEqual(readEntry(value), defaultEntry(), JSON.stringify(value));
   }
   // Wpis sprzed dodania menu.
   assert.deepEqual(readEntry({ view: 'results', id: 'a' }), homeEntry('results', 'a'));
@@ -626,7 +634,7 @@ test('wpis historii ma tylko znane nazwy i id', () => {
   );
 });
 
-test('menu: powrót do ostatniego widoku i bezpieczne „Zmień pytanie”', () => {
+test('menu: powrót do ostatniego widoku, a ponowny wybór „Mapy” zostawia mapę', () => {
   const results = homeEntry('results', 'a', 'start');
   assert.equal(canGoBackToStart(results), true);
   const ai = chooseSection('ai', results);
@@ -638,7 +646,7 @@ test('menu: powrót do ostatniego widoku i bezpieczne „Zmień pytanie”', () 
 
   // Przed tymi wynikami w historii jest kalendarz, więc „Wstecz” nie prowadzi do pytania.
   assert.equal(canGoBackToStart(back), false);
-  assert.equal(chooseSection('home', back), 'question');
+  assert.equal(chooseSection('home', back), null);
   assert.equal(chooseSection('home', homeEntry()), null);
   assert.equal(chooseSection('ai', ai), null);
   assert.equal(chooseSection('obca', ai), null);

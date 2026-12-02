@@ -152,8 +152,11 @@ export function runShortcut(id) {
   return begin(paramsFromShortcut(id, state.form, state.today), {}, new Set(Object.keys(SHORTCUTS[id])));
 }
 
-/** Wyszukuje wydarzenia na dziś, uzupełniając kryteria zapisanym profilem. */
-export function searchFromProfile() {
+/**
+ * Wyszukuje wydarzenia na dziś, uzupełniając kryteria zapisanym profilem.
+ * @param {{ askStart?: boolean, replace?: boolean }} [options] przekazywane do `begin`
+ */
+export function searchFromProfile(options = {}) {
   if (!state.profile.setupComplete) return null;
   if (state.profile.otherInterests?.length) {
     const text = state.profile.otherInterests.join(', ');
@@ -163,18 +166,36 @@ export function searchFromProfile() {
         const merged = mergeTextWithForm(parsed, form, state.today);
         if (merged.error) return null;
         const stated = new Set(parsed.understood.map(({ field }) => field));
-        return begin(merged, { notUnderstood: parsed.notUnderstood }, stated);
+        return begin(merged, { notUnderstood: parsed.notUnderstood }, stated, options);
       })
       .catch(() => begin(
         { params: makeParams({ date: state.today }) },
         { notUnderstood: [text], unclear: [text] },
+        new Set(),
+        options,
       ));
   }
-  return begin({ params: makeParams({ date: state.today }) });
+  return begin({ params: makeParams({ date: state.today }) }, {}, new Set(), options);
 }
 
-/** Pokazuje wyniki, a gdy nie ma punktu startu, najpierw pyta „Skąd ruszasz?”. */
-function begin({ params, error, unclear }, notes = {}, stated = new Set(), { navigate: shouldNavigate = true } = {}) {
+/**
+ * Mapa po wejściu do aplikacji: punkty na dziś. Z profilem według profilu, bez profilu bez
+ * jego filtrów i bez punktu startu (środek mapy to Śródmieście). Nie pyta „Skąd ruszasz?”,
+ * a wpis historii zastępuje ekran startowy.
+ */
+export function exploreToday() {
+  const options = { askStart: false, replace: true };
+  if (state.profile.setupComplete) return searchFromProfile(options);
+  return begin({ params: makeParams({ date: state.today }) }, {}, new Set(), options);
+}
+
+/**
+ * Pokazuje wyniki, a gdy nie ma punktu startu, najpierw pyta „Skąd ruszasz?” (chyba że
+ * `askStart` jest wyłączone: wtedy szuka bez startu).
+ */
+function begin({ params, error, unclear }, notes = {}, stated = new Set(), {
+  navigate: shouldNavigate = true, askStart = true, replace = false,
+} = {}) {
   cancelQuestion();
   update({
     dayError: error ?? null,
@@ -186,8 +207,8 @@ function begin({ params, error, unclear }, notes = {}, stated = new Set(), { nav
   cancelLocation();
   const applied = applyProfile(params, state.profile, stated);
   const query = makeQuery(applied.params, { ...notes, unclear, base: applied.profileUsed ? params : null });
-  if (query.params.start) {
-    search(query, { navigate: shouldNavigate });
+  if (query.params.start || !askStart) {
+    search(query, { navigate: shouldNavigate, replace });
     return query;
   }
   update({ pending: query });
@@ -219,8 +240,9 @@ export function search(query, { replace = false, navigate: shouldNavigate = true
     pending: null,
     selectedId: null,
     reveal: null,
-    layout: 'list',
-    resultsView: 'list',
+    // Mapa jest główna: panel z listą jest po nowym wyszukiwaniu zamknięty.
+    layout: 'map',
+    resultsView: 'map',
     plan: { status: 'idle', data: null, error: null },
     weather: { status: 'idle', data: null, error: null },
     travel: { status: 'idle', data: null, error: null },

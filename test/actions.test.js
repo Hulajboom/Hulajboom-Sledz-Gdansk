@@ -3,7 +3,9 @@ import { test } from 'node:test';
 import {
   buildPlan, modifyPlan, search, showOnMap, switchView, travel, weather,
 } from '../public/js/actions.js';
-import { runShortcut, searchWithoutProfile, showInList } from '../public/js/flow.js';
+import {
+  exploreToday, runShortcut, searchWithoutProfile, showInList,
+} from '../public/js/flow.js';
 import { EMPTY_PROFILE } from '../public/js/profile.js';
 import { state, update } from '../public/js/state.js';
 import { makeParams } from '../public/js/query.js';
@@ -209,4 +211,27 @@ test('profil uzupełnia wyszukiwanie, nie zmienia „0 zł” ze skrótu i możn
   assert.equal(state.search.base, null);
   assert.equal(state.profile.budget, 50, 'zapisany profil się nie zmienia');
   assert.equal(searchWithoutProfile(), null);
+});
+
+test('mapa po wejściu: punkty na dziś bez pytania o start, a panel z listą jest zamknięty', async (t) => {
+  setupState(t, { text: '', day: 'today', customDate: '', start: null });
+  const urls = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    urls.push(String(url));
+    return Response.json(activitiesResponse({ date: TODAY }));
+  });
+  update({ profile: EMPTY_PROFILE, resultsView: 'list', view: 'start' });
+
+  await exploreToday();
+  assert.equal(state.pending, null, 'bez kroku „Skąd ruszasz?”');
+  assert.equal(state.search.params.date, TODAY);
+  assert.equal(state.search.params.start, null, 'startu nie zgadujemy');
+  assert.equal(state.resultsView, 'map', 'lista schowana do kliknięcia strzałki');
+  assert.equal(urls.length, 1);
+  assert.doesNotMatch(urls[0], /lat=|lon=/);
+
+  switchView('list');
+  assert.equal(state.resultsView, 'list');
+  switchView('map');
+  assert.equal(state.resultsView, 'map');
 });

@@ -47,7 +47,17 @@ export class FakeElement extends FakeNode {
   get id() { return this.getAttribute('id') ?? ''; }
   get className() { return this.getAttribute('class') ?? ''; }
   get classList() {
-    return { contains: (name) => this.className.split(/\s+/).includes(name) };
+    const names = () => this.className.split(/\s+/).filter(Boolean);
+    const set = (list) => this.setAttribute('class', list.join(' '));
+    return {
+      contains: (name) => names().includes(name),
+      add: (...added) => set([...new Set([...names(), ...added])]),
+      remove: (...removed) => set(names().filter((name) => !removed.includes(name))),
+      toggle: (name, force = !names().includes(name)) => {
+        set(force ? [...new Set([...names(), name])] : names().filter((entry) => entry !== name));
+        return force;
+      },
+    };
   }
 
   get value() { return this._value; }
@@ -158,6 +168,7 @@ export function installFakeDom({ fetch } = {}) {
     head: null,
     body: null,
     querySelectorAll: () => [],
+    getElementById: (id) => [...document.body.descendants()].find((element) => element.id === id) ?? null,
   };
   document.head = document.createElement('head');
   document.body = document.createElement('body');

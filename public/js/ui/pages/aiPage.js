@@ -377,9 +377,12 @@ export function createAiPage() {
 
   subscribe(['view'], syncPillVisibility);
 
+  const hero = h('p', { class: 'ai-hero', text: () => t('ai.hero') });
+
   function syncComposer() {
     const hasText = textInput.value.length > 0;
     hints.hidden = hintsDismissed || hasText;
+    hero.hidden = hintsDismissed || hasText || dictation.active || isConversationActive();
     bind(textInput, 'placeholder', hintsDismissed ? () => t('ai.placeholder') : null);
     sendButton.disabled = textInput.value.trim().length === 0;
     composerField.classList.toggle('ai-composer__field--has-text', hasText);
@@ -568,8 +571,8 @@ export function createAiPage() {
 
     if (!hintsDismissed && (next.liveUser || next.transcript.some(({ role }) => role === 'user'))) {
       hintsDismissed = true;
-      syncComposer();
     }
+    syncComposer();
 
     const userTurns = next.transcript.filter(({ role }) => role === 'user');
     if (userTurns.length < parsedUserTurns) parsedUserTurns = userTurns.length;
@@ -684,6 +687,7 @@ export function createAiPage() {
   const panel = h(
     'div',
     { class: 'voice-panel ai-stage', hidden: true },
+    hero,
     chatBox,
     form,
     talkRow,
