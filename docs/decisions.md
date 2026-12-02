@@ -128,4 +128,4 @@ Od 60 lat wywiad (tekstowy i agent głosowy) po wieku pyta o tryb uproszczony i 
 
 ## Okienka wyboru w AI znikają po odpowiedzi — 2026-12-02
 
-Okienka „Przejdź na mapę” i „Przełączyć język?” czekają tylko na najbliższą wypowiedź użytkownika: „tak” (głosem albo pisemnie) działa jak przycisk, „nie” zamyka okienko, a każda inna wypowiedź oznacza zmianę tematu i też je zamyka.
+Okienka „Przejdź na mapę” i „Przełączyć język?” czekają tylko na najbliższą wypowiedź użytkownika: „tak” (głosem albo pisemnie) działa jak przycisk, „nie” zamyka okienko, a każda inna wypowiedź oznacza zmianę tematu i też je zamyka. Rozmowa w AI zawsze przewija się do bieżącej wypowiedzi: zatrzymuje ją tylko przewinięcie przez użytkownika (kółko, palec, klawisze), a każda nowa wypowiedź wraca na dół.

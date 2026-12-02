@@ -1964,7 +1964,6 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
   max-height: 14rem;
   overflow-y: auto;
   padding: var(--space-4) var(--space-1) var(--space-1);
-  scroll-behavior: smooth;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, var(--ink) 24%, var(--ink) 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, var(--ink) 24%, var(--ink) 100%);
 }

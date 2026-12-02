@@ -231,6 +231,12 @@ export function createAiPage() {
   };
   let enabled = null;
   let userScrolledUp = false;
+  /** Czas ostatniego przewinięcia przez użytkownika; zdarzenie `scroll` liczymy jako jego tylko krótko po nim. */
+  let lastUserScrollAt = 0;
+  const USER_SCROLL_WINDOW_MS = 800;
+  const markUserScroll = () => { lastUserScrollAt = Date.now(); };
+  /** Liczba wypowiedzi przy ostatnim rysowaniu; nowa wypowiedź zawsze przewija na dół. */
+  let shownMessageCount = 0;
   let hintsDismissed = false;
   let pendingProposal = null;
   /** Propozycja zmiany języka: najwyżej raz na rozmowę dla danego języka. */
@@ -248,12 +254,26 @@ export function createAiPage() {
     'aria-relevant': 'additions text',
     'aria-label': () => t('ai.transcript'),
     on: {
+      // Tylko ruch użytkownika (kółko, palec, klawisze) może zatrzymać przewijanie na dół.
+      // Zdarzenia `scroll` z naszego przewijania albo zmiany układu (np. okienko wyboru) tego nie robią.
+      wheel: () => markUserScroll(),
+      touchmove: () => markUserScroll(),
+      keydown: (event) => {
+        if (['ArrowUp', 'PageUp', 'Home'].includes(event.key)) markUserScroll();
+      },
       scroll: () => {
         const distanceFromBottom = transcript.scrollHeight - transcript.scrollTop - transcript.clientHeight;
-        userScrolledUp = distanceFromBottom > 24;
+        // Powrót na dół zawsze wznawia śledzenie rozmowy.
+        if (distanceFromBottom <= 24) userScrolledUp = false;
+        else if (Date.now() - lastUserScrollAt < USER_SCROLL_WINDOW_MS) userScrolledUp = true;
       },
     },
   });
+  /** Przewija rozmowę na sam dół od razu, bez animacji, żeby nic nie wyglądało na ruch użytkownika. */
+  const scrollTranscriptToEnd = () => {
+    if (typeof transcript.scrollTo === 'function') transcript.scrollTo({ top: transcript.scrollHeight, behavior: 'instant' });
+    else transcript.scrollTop = transcript.scrollHeight;
+  };
 
   const proposalMessage = h('p', { class: 'ai-proposal__text' });
   const proposalOpen = button({
@@ -480,9 +500,10 @@ export function createAiPage() {
     pillHerring.classList.toggle('is-talking', agentSpeaking);
     chatBox.hidden = rows.length === 0 && !pendingProposal && !languageOffer;
     scrollHint.hidden = rows.length <= 2;
-    if (rows.length > 0 && !userScrolledUp) {
-      transcript.scrollTop = transcript.scrollHeight;
-    }
+    // Nowa wypowiedź (Twoja albo AI, także ta dopiero mówiona) zawsze pokazuje bieżącą rozmowę.
+    if (rows.length > shownMessageCount) userScrolledUp = false;
+    shownMessageCount = rows.length;
+    if (rows.length > 0 && !userScrolledUp) scrollTranscriptToEnd();
   }
 
   const onboardingTalk = button({
@@ -572,6 +593,13 @@ export function createAiPage() {
     bind(proposalOpen.querySelector('span'), 'text', () => t(PROPOSAL_OPEN_KEYS[pendingProposal.view] ?? 'ai.proposal.openMap'));
     proposalCard.hidden = false;
     chatBox.hidden = false;
+    keepConversationInView(proposalCard);
+  }
+
+  /** Po pokazaniu okienka: rozmowa na dole, a okienko w widoku strony. */
+  function keepConversationInView(card) {
+    if (!userScrolledUp) scrollTranscriptToEnd();
+    card.scrollIntoView?.({ block: 'nearest' });
   }
 
   function showProposal(proposal) {
@@ -595,6 +623,7 @@ export function createAiPage() {
     bind(languageDismiss.querySelector('span'), 'text', translate(lang, 'ai.language.dismiss'));
     languageCard.hidden = false;
     chatBox.hidden = false;
+    keepConversationInView(languageCard);
     announce(question);
   }
 
