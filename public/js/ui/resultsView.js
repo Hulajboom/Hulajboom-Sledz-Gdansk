@@ -7,7 +7,7 @@ import { state, subscribe } from '../state.js';
 import { addToCalendar } from './calendarButton.js';
 import { createCard, createSaveControl } from './card.js';
 import {
-  announce, bind, button, focusQuietly, h,
+  announce, bind, button, h,
 } from './dom.js';
 import { icon } from './icons.js';
 import { createEmpty, createError, createLoading } from './resultStates.js';
@@ -16,6 +16,8 @@ import { createHomeAssistant } from './homeAssistant.js';
 
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
+/** Opóźnienie rozwinięcia mapy po najechaniu; przypadkowe przejechanie kursorem jej nie rozwija. */
+const HOVER_DELAY_MS = 200;
 /** Śródmieście to środek mapy. */
 const CENTRE_DISTRICT = 'srodmiescie';
 
@@ -85,16 +87,69 @@ export function createResultsView() {
     on: { click: openAssistant },
   });
 
-  // Tylko na węższym ekranie: lista albo mapa. Na szerokim mapa jest obok listy.
-  // Plan dnia przenosimy do Kalendarza, więc na Głównej go nie ma.
-  const viewButtons = {
-    list: viewButton('list', 'list', () => t('results.list')),
-    map: viewButton('map', 'map', () => t('results.map')),
-  };
-  const layoutSwitch = h(
+  /*
+   * Mapa jest domyślnie złożona: niski pasek z prawdziwym podglądem. Rozwija się na chwilę po
+   * najechaniu kursorem albo fokusie, a na stałe po kliknięciu (wtedy `state.layout === 'map'`).
+   */
+  const mapId = 'results-map';
+  /** @type {'collapsed' | 'peek' | 'open'} */
+  let mapState = 'collapsed';
+  let peekTimer = 0;
+  /** Element, który rozwinął mapę kliknięciem; po zwinięciu wraca na niego fokus. */
+  let mapOpener = null;
+  const expandMap = h(
+    'button',
+    {
+      type: 'button',
+      class: 'map-toggle map-toggle--expand',
+      'aria-expanded': 'false',
+      'aria-controls': mapId,
+      on: { click: () => pinMap() },
+    },
+    // Cały pasek jest przyciskiem, a etykieta wygląda jak mały przycisk na dole podglądu.
+    h('span', { class: 'map-toggle__chip' }, icon('map'), h('span', { text: () => t('map.expand') })),
+  );
+  const collapseMap = h(
+    'button',
+    {
+      type: 'button',
+      class: 'map-toggle map-toggle--collapse',
+      'aria-expanded': 'true',
+      'aria-controls': mapId,
+      on: { click: () => unpinMap() },
+    },
+    icon('close'),
+    h('span', { text: () => t('map.collapse') }),
+  );
+  const mapBox = h(
     'div',
-    { class: 'layout-switch', role: 'group', 'aria-label': () => t('results.layout') },
-    Object.values(viewButtons),
+    {
+      id: mapId,
+      class: 'results__map',
+      'data-map': 'collapsed',
+      on: {
+        pointerenter: onMapEnter,
+        pointerleave: onMapLeave,
+        pointerdown: (event) => {
+          // Kliknięcie w rozwiniętą na chwilę mapę zostawia ją otwartą.
+          if (mapState === 'peek' && !event.target.closest('.map-toggle')) pinMap({ focusOpener: false });
+        },
+        focusin: () => { if (mapState === 'collapsed' && !isSimple()) setMapState('peek'); },
+        focusout: (event) => {
+          if (mapState === 'peek' && !mapBox.contains(event.relatedTarget)) setMapState('collapsed');
+        },
+        keydown: (event) => {
+          // Okienko znacznika zamyka się pierwsze (map.js zatrzymuje wtedy Esc).
+          if (event.key === 'Escape' && mapState !== 'collapsed') {
+            event.preventDefault();
+            unpinMap();
+          }
+        },
+      },
+    },
+    mapPanel.element,
+    expandMap,
+    collapseMap,
   );
   const jump = h('button', {
     type: 'button',
@@ -121,34 +176,82 @@ export function createResultsView() {
         notices,
       ),
       jump,
-      layoutSwitch,
       list,
       assistant.element,
       h('div', { class: 'results__ask' }, ask),
     ),
-    h('div', { class: 'results__map' }, mapPanel.element),
+    mapBox,
     afterMap,
   );
 
-  function viewButton(view, iconName, label) {
-    return h(
-      'button',
-      { type: 'button', class: 'toggle', on: { click: () => openView(view) } },
-      icon('check'),
-      icon(iconName),
-      h('span', { text: label }),
-    );
-  }
-
-  /** Rozmowa zastępuje listę; mapa zostaje widoczna, także na telefonie (pod rozmową). */
+  /** Rozmowa zastępuje listę; mapa zostaje widoczna, także na telefonie (nad rozmową). */
   function openAssistant() {
     if (state.resultsView !== 'list') switchView('list');
     element.dataset.assistant = 'open';
     assistant.open();
   }
 
-  function openView(view) {
-    switchView(view);
+  // --- Mapa: złożona, na chwilę albo na stałe ---
+
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+  function isSimple() {
+    return document.body.dataset.simpleMode === 'true';
+  }
+
+  function onMapEnter() {
+    if (!canHover.matches || isSimple() || mapState !== 'collapsed') return;
+    clearTimeout(peekTimer);
+    // Krótkie opóźnienie: przypadkowe przejechanie kursorem nie rozwija mapy.
+    peekTimer = setTimeout(() => { if (mapState === 'collapsed') setMapState('peek'); }, HOVER_DELAY_MS);
+  }
+
+  function onMapLeave() {
+    clearTimeout(peekTimer);
+    if (mapState === 'peek' && !mapBox.contains(document.activeElement)) setMapState('collapsed');
+  }
+
+  function pinMap({ focusOpener = true } = {}) {
+    mapOpener = focusOpener ? document.activeElement : null;
+    if (state.layout !== 'map') switchView('map');
+    else setMapState('open');
+  }
+
+  function unpinMap() {
+    const opener = mapOpener;
+    mapOpener = null;
+    if (state.layout === 'map') switchView('list');
+    else setMapState('collapsed');
+    if (opener?.isConnected && opener !== expandMap) opener.focus({ preventScroll: true });
+    else if (mapBox.contains(document.activeElement)) expandMap.focus({ preventScroll: true });
+  }
+
+  /** @param {'collapsed' | 'peek' | 'open'} next */
+  function setMapState(next) {
+    if (next === mapState) return;
+    const wasExpanded = mapState !== 'collapsed';
+    mapState = next;
+    mapBox.dataset.map = next;
+    const isExpanded = next !== 'collapsed';
+    bind(expandMap, 'aria-expanded', String(isExpanded));
+    if (wasExpanded !== isExpanded) announce(t(isExpanded ? 'map.expanded' : 'map.collapsed'));
+  }
+
+  /** Czeka, aż mapa skończy się rozwijać, żeby znacznik wylądował na środku nowego widoku. */
+  function afterMapResize() {
+    const duration = parseFloat(getComputedStyle(mapBox).transitionDuration) || 0;
+    if (duration === 0) return Promise.resolve();
+    return new Promise((resolve) => {
+      const finish = () => {
+        mapBox.removeEventListener('transitionend', onEnd);
+        resolve();
+      };
+      // Przejścia elementów w środku (np. przycisków) też wysyłają transitionend; liczy się tylko mapa.
+      const onEnd = (event) => {
+        if (event.target === mapBox && ['width', 'height'].includes(event.propertyName)) finish();
+      };
+      mapBox.addEventListener('transitionend', onEnd);
+      setTimeout(finish, duration * 1000 + 100);
+    });
   }
 
   // --- Wyniki ---
@@ -182,7 +285,8 @@ export function createResultsView() {
       range: { date, dateTo },
       today,
       hasStart: start !== null,
-      onShowOnMap: showOnMap,
+      onShowOnMap: openOnMap,
+      onOpen: onOpenRow,
       onBackToMarker: (id) => mapPanel.focusMarker(id),
       ...saveContext(),
     };
@@ -194,7 +298,7 @@ export function createResultsView() {
         h('span', { text: countText }),
         isPartial() && h('span', { class: 'hint', text: partialText }),
       ),
-      h('div', { class: 'cards' }, [...cards.values()].map((card) => card.element)),
+      h('div', { class: 'cards event-rows' }, [...cards.values()].map((card) => card.element)),
     );
   }
 
@@ -222,28 +326,29 @@ export function createResultsView() {
 
   // --- Lista i mapa ---
 
-  /** Bez wyników nie ma czego przełączać, więc zostaje lista. */
+  /**
+   * `state.layout === 'map'` znaczy: mapa rozwinięta kliknięciem. Bez wyników zostaje złożona.
+   * Na telefonie po rozwinięciu przewijamy do mapy, a po zwinięciu wracamy do listy.
+   */
   function renderLayout() {
     const { results, layout } = state;
-    const canSwitch = results.status === 'loading' || results.items.length > 0;
-    if (!canSwitch && layoutSwitch.contains(document.activeElement)) focusQuietly(heading);
-    layoutSwitch.hidden = !canSwitch;
-
-    const next = canSwitch ? layout : 'list';
+    const hasItems = results.status === 'loading' || results.items.length > 0;
+    const next = hasItems && layout === 'map' ? 'map' : 'list';
     // Wyniki mogą się wczytać w tle, gdy otwarta jest inna strona, a jej nie wolno przewijać.
     const canScroll = next !== shownLayout && state.view === 'results' && !wide.matches;
     if (canScroll && next === 'map') listScroll = scrollY;
     shownLayout = next;
     element.dataset.layout = next;
-    for (const [name, control] of Object.entries(viewButtons)) {
-      bind(control, 'aria-pressed', String(name === next));
+    if (next === 'map') setMapState('open');
+    else if (mapState === 'open') setMapState('collapsed');
+    if (canScroll && next === 'map') {
+      mapBox.scrollIntoView({ block: 'start', behavior: 'instant' });
+      // Po rozwinięciu jeszcze raz, bo okienko znacznika mogło przesunąć stronę.
+      afterMapResize().then(() => {
+        if (mapState === 'open') mapBox.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
     }
-    if (canScroll) scrollTo({ top: next === 'list' ? listScroll : mapTop(), behavior: 'instant' });
-  }
-
-  /** Przełącznik zostaje na górze okna, a mapa zajmuje resztę. */
-  function mapTop() {
-    return element.querySelector('.results__head').getBoundingClientRect().bottom + scrollY;
+    if (canScroll && next === 'list') scrollTo({ top: listScroll, behavior: 'instant' });
   }
 
   function renderSelection() {
@@ -259,6 +364,7 @@ export function createResultsView() {
   async function reveal() {
     const { target, id } = state.reveal ?? {};
     if (target === 'map') {
+      await afterMapResize();
       // Na szerokim ekranie lista zostaje widoczna, więc fokus nie musi jej opuszczać.
       const isShown = await mapPanel.reveal(id, { focus: !wide.matches });
       if (isShown && wide.matches && state.view === 'results') announce(t('card.selected'));
@@ -267,9 +373,25 @@ export function createResultsView() {
     if (!card) return;
     returnId = id;
     renderSelection();
-    focusQuietly(card.element);
-    // Lista bywa długa, więc płynne przewijanie trwałoby kilka sekund.
-    card.element.scrollIntoView({ block: 'start', behavior: 'instant' });
+    card.reveal();
+  }
+
+  /**
+   * Rozwinięcie wiersza to kliknięcie wydarzenia: na szerokim ekranie rozwija mapę i pokazuje
+   * znacznik. Na telefonie mapa jest nad listą, więc tylko zaznaczamy znacznik, żeby nie
+   * przewijać strony spod palca; „Pokaż na mapie” rozwija ją wprost.
+   */
+  function onOpenRow(id) {
+    const item = state.results.items.find((entry) => entry.id === id);
+    if (!item) return;
+    if (wide.matches && hasPoint(item)) openOnMap(id);
+    else selectActivity(id);
+  }
+
+  /** Rozwija mapę na wydarzeniu; po „Zwiń mapę” albo Esc fokus wraca tam, skąd przyszło polecenie. */
+  function openOnMap(id) {
+    mapOpener = document.activeElement;
+    showOnMap(id);
   }
 
   subscribe(['search', 'results', 'today'], renderHead);

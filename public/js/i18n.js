@@ -111,9 +111,6 @@ export const messages = {
     },
     'results.partial': 'Pokazujemy {shown} z {total}',
     'results.none': 'Brak propozycji.',
-    'results.layout': 'Widok wyników',
-    'results.list': 'Lista',
-    'results.map': 'Mapa',
 
     'summary.label': 'Twoje pytanie',
     'summary.days': 'Kiedy:',
@@ -178,7 +175,6 @@ export const messages = {
     'fact.yes': 'tak',
     'fact.no': 'nie',
     'fact.noData': 'brak danych',
-    'fact.description': 'Opis',
 
     'when.startsAt': '{day}, początek {time}',
     'when.fromTo': 'od: {from}, do: {to}',
@@ -213,7 +209,6 @@ export const messages = {
     'audience.parents': 'rodzice',
     'audience.families': 'rodziny',
 
-    'card.details': 'Szczegóły',
     'card.source': 'Źródło',
     'card.alsoIn': 'Także w:',
     'card.showOnMap': 'Pokaż na mapie',
@@ -248,6 +243,7 @@ export const messages = {
     },
     'map.showInList': 'Pokaż na liście',
     'map.close': 'Zamknij',
+    'map.expand': 'Pokaż mapę', 'map.collapse': 'Zwiń mapę', 'map.expanded': 'Mapa rozwinięta.', 'map.collapsed': 'Mapa zwinięta.',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Menu główne',
@@ -258,6 +254,7 @@ export const messages = {
     'menu.calendarShort': 'Terminy',
     'menu.settings': 'Ustawienia',
     'menu.settingsShort': 'Opcje',
+    'theme.dark': 'Tryb ciemny',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Wróć do głównej',
@@ -561,9 +558,6 @@ export const messages = {
     },
     'results.partial': 'Показуємо {shown} із {total}',
     'results.none': 'Пропозицій немає.',
-    'results.layout': 'Вигляд результатів',
-    'results.list': 'Список',
-    'results.map': 'Мапа',
 
     'summary.label': 'Ваш запит',
     'summary.days': 'Коли:',
@@ -628,7 +622,6 @@ export const messages = {
     'fact.yes': 'так',
     'fact.no': 'ні',
     'fact.noData': 'немає даних',
-    'fact.description': 'Опис',
 
     'when.startsAt': '{day}, початок о {time}',
     'when.fromTo': 'від: {from}, до: {to}',
@@ -663,7 +656,6 @@ export const messages = {
     'audience.parents': 'батьки',
     'audience.families': 'родини',
 
-    'card.details': 'Деталі',
     'card.source': 'Джерело',
     'card.alsoIn': 'Також у:',
     'card.showOnMap': 'Показати на мапі',
@@ -698,6 +690,7 @@ export const messages = {
     },
     'map.showInList': 'Показати у списку',
     'map.close': 'Закрити',
+    'map.expand': 'Показати мапу', 'map.collapse': 'Згорнути мапу', 'map.expanded': 'Мапу розгорнуто.', 'map.collapsed': 'Мапу згорнуто.',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Головне меню',
@@ -708,6 +701,7 @@ export const messages = {
     'menu.calendarShort': 'Події',
     'menu.settings': 'Опції',
     'menu.settingsShort': 'Опції',
+    'theme.dark': 'Темний режим',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Повернутися на головну',
@@ -1007,9 +1001,6 @@ export const messages = {
     },
     'results.partial': 'Showing {shown} of {total}',
     'results.none': 'No suggestions.',
-    'results.layout': 'Results view',
-    'results.list': 'List',
-    'results.map': 'Map',
 
     'summary.label': 'Your question',
     'summary.days': 'When:',
@@ -1072,7 +1063,6 @@ export const messages = {
     'fact.yes': 'yes',
     'fact.no': 'no',
     'fact.noData': 'no data',
-    'fact.description': 'Description',
 
     'when.startsAt': '{day}, starts at {time}',
     'when.fromTo': 'from: {from}, until: {to}',
@@ -1107,7 +1097,6 @@ export const messages = {
     'audience.parents': 'parents',
     'audience.families': 'families',
 
-    'card.details': 'Details',
     'card.source': 'Source',
     'card.alsoIn': 'Also in:',
     'card.showOnMap': 'Show on map',
@@ -1138,6 +1127,7 @@ export const messages = {
     },
     'map.showInList': 'Show in list',
     'map.close': 'Close',
+    'map.expand': 'Show map', 'map.collapse': 'Collapse map', 'map.expanded': 'Map expanded.', 'map.collapsed': 'Map collapsed.',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Main menu',
@@ -1148,6 +1138,7 @@ export const messages = {
     'menu.calendarShort': 'Dates',
     'menu.settings': 'Settings',
     'menu.settingsShort': 'Settings',
+    'theme.dark': 'Dark mode',
 
     // Wspólne dla stron z menu: ui/pages/pageShell.js.
     'page.back': 'Back to home',

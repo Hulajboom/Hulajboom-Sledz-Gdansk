@@ -161,6 +161,11 @@
   --select-min: 14rem;
   --date-width: 14rem;
   --map-min: 28rem;
+  /* Złożona mapa na wynikach: wąski pasek przy prawej krawędzi (komputer) albo niski nad listą (telefon). */
+  --map-peek-width: 5rem;
+  --map-peek-narrow: 8.5rem;
+  /* Filtr kafelków OSM; w ciemnym motywie przyciemnia tylko obraz mapy (znaczniki i podpisy bez zmian). */
+  --map-tiles: none;
   --textarea-min: 9.5rem;
   --brand-width: 3.375rem;
   --brand-height: 2.875rem;
@@ -200,6 +205,74 @@
   --z-sticky: 10;
   --z-header: 20;
   --z-skip: 30;
+}
+
+/*
+ * Motyw ciemny (wybór w menu, domyślnie według systemu). Te same nazwy tokenów, inne wartości:
+ * granat i morze, ciemne niebieskie szkło, jaśniejsza czerwień i złoto jako akcenty. W druku
+ * zostaje motyw jasny, bo blok działa tylko na ekranie. Pary kontrastu sprawdza test dla obu motywów.
+ */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --bg: #0B1729;
+    --surface: #13243B;
+    --surface-2: #1B3150;
+    /* Najjaśniejsze miejsca gradientu i baniek. Tekst musi być na nich czytelny. */
+    --glow-aqua: #0F3242;
+    --glow-blue: #172C57;
+    --glow-mint: #0F3533;
+    --bubble: #1C4260;
+    --ink: #EAF2FB;
+    --ink-2: #A9BED6;
+    --line: #2B4664;
+    --control-line: #7F9DBB;
+    --red: #FFA5AC;
+    --red-strong: #FFC7CB;
+    /* Złoto i aqua są ciemniejsze, bo tekst na nich jest jasny (--ink). */
+    --gold: #8A5F12;
+    --aqua: #1E6377;
+    --sea: #7DB9FF;
+    --sea-bright: #A3CDFF;
+    --sea-strong: #B9DAFF;
+    --ok: #6EDBA6;
+    --tile: #163E50;
+    --tile-hover: #1D4C62;
+    --tile-selected: #22607A;
+    /* Tekst na jasnoniebieskim i czerwonym tle oraz obwódka znaczników: tu ciemny granat. */
+    --on-dark: #0B1729;
+
+    --glass: rgb(19 36 59 / 0.82);
+    --glass-clear: rgb(19 36 59 / 0.7);
+    --panel: rgb(19 36 59 / 0.9);
+    --glass-edge: rgb(255 255 255 / 0.12);
+    --gloss: radial-gradient(90% 55% at 50% 0, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 100%);
+    --glass-rim:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 1px rgb(255 255 255 / 0.14),
+      inset 0 -12px 16px -10px rgb(125 185 255 / 0.18),
+      0 10px 24px -10px rgb(0 0 0 / 0.6);
+    --glass-rim-sea: var(--glass-rim-sea-inner), 0 14px 30px -10px rgb(0 0 0 / 0.6);
+
+    --ai-glass: rgb(255 255 255 / 0.05);
+    --ai-glass-hi: rgb(125 185 255 / 0.08);
+    --ai-glass-bubble: rgb(255 255 255 / 0.04);
+    --ai-glass-bubble-user: rgb(125 185 255 / 0.08);
+    --ai-glass-pill: rgb(19 36 59 / 0.8);
+    --ai-glass-edge: rgb(255 255 255 / 0.14);
+    --ai-glass-rim:
+      inset 0 1px 1px rgb(255 255 255 / 0.12),
+      inset 0 -10px 18px -12px rgb(75 214 255 / 0.2),
+      0 12px 30px -14px rgb(0 0 0 / 0.5);
+
+    --bubbles-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 720' width='224' height='720'%3E%3Cdefs%3E%3CradialGradient id='b' cx='.42' cy='.38' r='.62'%3E%3Cstop offset='.3' stop-color='%2313243B' stop-opacity='.2'/%3E%3Cstop offset='.78' stop-color='%231C4260' stop-opacity='.45'/%3E%3Cstop offset='1' stop-color='%231C4260'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='translate(128 150) scale(72)'%3E%3Ccircle r='1' fill='url(%23b)'/%3E%3Cellipse cx='-.38' cy='-.46' rx='.26' ry='.13' transform='rotate(-38 -.38 -.46)' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='.5' cy='.5' r='.07' fill='%23fff' fill-opacity='.18'/%3E%3C/g%3E%3Cg transform='translate(52 300) scale(22)'%3E%3Ccircle r='1' fill='url(%23b)'/%3E%3Cellipse cx='-.38' cy='-.46' rx='.26' ry='.13' transform='rotate(-38 -.38 -.46)' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='.5' cy='.5' r='.07' fill='%23fff' fill-opacity='.18'/%3E%3C/g%3E%3Cg transform='translate(160 380) scale(34)'%3E%3Ccircle r='1' fill='url(%23b)'/%3E%3Cellipse cx='-.38' cy='-.46' rx='.26' ry='.13' transform='rotate(-38 -.38 -.46)' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='.5' cy='.5' r='.07' fill='%23fff' fill-opacity='.18'/%3E%3C/g%3E%3Cg transform='translate(70 500) scale(46)'%3E%3Ccircle r='1' fill='url(%23b)'/%3E%3Cellipse cx='-.38' cy='-.46' rx='.26' ry='.13' transform='rotate(-38 -.38 -.46)' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='.5' cy='.5' r='.07' fill='%23fff' fill-opacity='.18'/%3E%3C/g%3E%3Cg transform='translate(172 600) scale(16)'%3E%3Ccircle r='1' fill='url(%23b)'/%3E%3Cellipse cx='-.38' cy='-.46' rx='.26' ry='.13' transform='rotate(-38 -.38 -.46)' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='.5' cy='.5' r='.07' fill='%23fff' fill-opacity='.18'/%3E%3C/g%3E%3Cg transform='translate(120 670) scale(26)'%3E%3Ccircle r='1' fill='url(%23b)'/%3E%3Cellipse cx='-.38' cy='-.46' rx='.26' ry='.13' transform='rotate(-38 -.38 -.46)' fill='%23fff' fill-opacity='.22'/%3E%3Ccircle cx='.5' cy='.5' r='.07' fill='%23fff' fill-opacity='.18'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* Kafelki OSM zostają; ciemny motyw tylko je przygasza. */
+    --map-tiles: brightness(0.72) contrast(1.08) saturate(0.85);
+
+    --shadow: 0 16px 40px -12px rgb(0 0 0 / 0.55);
+    --shadow-card: 0 12px 32px -18px rgb(0 0 0 / 0.6);
+  }
 }
 
 /* Pięć podpisów menu musi zmieścić się bez dzielenia słów. */
@@ -244,7 +317,8 @@
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :root {
+  :root,
+  :root[data-theme='dark'] {
     --glass: var(--surface);
     --glass-clear: var(--surface);
     --panel: var(--surface);
@@ -259,7 +333,8 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root {
+  :root,
+  :root[data-theme='dark'] {
     --glass: var(--surface);
     --glass-clear: var(--surface);
     --panel: var(--surface);
