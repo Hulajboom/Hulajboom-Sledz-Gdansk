@@ -294,6 +294,17 @@ test('narzędzie modify_plan: walidacja parametrów, przekazanie do actions.modi
 
   currentState = { view: 'where', search: null, results: { params: null } };
   assert.deepEqual(parse(await tools.modify_plan({ command: 'bliżej' })), { status: 'need_start' });
+
+  currentState = {
+    view: 'ai',
+    search: { id: 'q1', params: PARAMS },
+    results: { params: PARAMS },
+    plan: { status: 'idle', data: null, error: null },
+  };
+  assert.deepEqual(parse(await tools.modify_plan({ command: 'bliżej' })), {
+    status: 'error',
+    reason: 'NO_ACTIVE_PLAN',
+  });
 });
 
 test('narzędzie get_travel: walidacja współrzędnych, start z wyszukiwania, brak startu, anulowanie i błąd', async () => {
@@ -769,7 +780,9 @@ test('przepływ planu głosowego na atrapach: plan, modyfikacja, propozycja wido
 
   const built = parse(await tools.build_day_plan());
   assert.equal(built.status, 'ok');
+  assert.equal(built.viewProposalShown, 'plan');
   assert.deepEqual(actionsCalls[0], ['buildPlan', { navigate: false }]);
+  assert.deepEqual(proposals, [{ view: 'plan', id: null, title: null }]);
 
   const modified = parse(await tools.modify_plan({ command: 'taniej' }));
   assert.equal(modified.status, 'ok');
@@ -777,7 +790,7 @@ test('przepływ planu głosowego na atrapach: plan, modyfikacja, propozycja wido
   assert.deepEqual(actionsCalls[1], ['modifyPlan', { command: 'taniej', navigate: false }]);
 
   assert.deepEqual(parse(tools.switch_view({ view: 'plan' })), { status: 'needs_confirmation', view: 'plan' });
-  assert.deepEqual(proposals, [{ view: 'plan', id: null, title: null }]);
+  assert.equal(proposals.length, 2);
 
   assert.deepEqual(parse(await tools.get_travel({ to: { lat: null, lon: null } })), {
     status: 'error', reason: 'INVALID_TO',
@@ -1009,6 +1022,28 @@ test('preferencje rozmowy: 4 kluczowe pola, automatyczna aktualizacja profilu, T
   assert.equal(liveProfile.budget, 50);
   assert.equal(liveProfile.indoorOnly, true);
   assert.deepEqual(liveProfile.interests, ['muzyka']);
+
+  // 6. Prawdziwy kształt startu z `/api/parse` (`{ label, lat, lon }` bez `kind` i `id`) dopasowuje się do listy dzielnic i zapisuje w profilu.
+  let parsedProfile = { start: null, budget: null, interests: [], slow: false, stepFree: false, indoorOnly: false };
+  const districtList = [{ id: 'wrzeszcz', name: 'Wrzeszcz', lat: 54.383, lon: 18.615 }];
+  const fromParseApi = mergeParsedPreferences(
+    {
+      params: { start: { label: 'Wrzeszcz', lat: 54.383, lon: 18.615 }, from: '18:00', to: '23:59', interests: ['sport_ruch'] },
+      understood: [{ field: 'start', text: 'z Wrzeszcza' }, { field: 'from', text: '18:00' }, { field: 'interests', text: 'na rowerze' }],
+      missing: ['budget'],
+    },
+    {
+      currentPrefs: null,
+      currentProfile: parsedProfile,
+      text: 'Chcę dzisiaj pojechać na rowerze od 18:00 z Wrzeszcza',
+      persistProfile: (next) => { parsedProfile = next; return true; },
+      districts: districtList,
+    },
+  );
+  assert.equal(fromParseApi.changed, true);
+  assert.equal(fromParseApi.preferences.district, 'Wrzeszcz');
+  assert.equal(parsedProfile.start?.kind, 'district');
+  assert.equal(parsedProfile.start?.id, 'wrzeszcz');
 });
 
 test('rozmowa: bez potwierdzonej pełnoletności nie ma mikrofonu, tokenu ani zaległej wiadomości', async () => {
