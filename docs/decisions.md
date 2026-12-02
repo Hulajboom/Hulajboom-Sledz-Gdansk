@@ -48,3 +48,15 @@ Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osoba
 ## Profil i pierwsze uruchomienie — 2026-12-02
 
 Użytkownik wpisuje wiek, a aplikacja zapisuje wyłącznie kategorię: dzieci 0–12, młodzież 13–17, dorośli 18–59, seniorzy 60+. Liczba wieku nie trafia do profilu ani do ElevenLabs. Rozmowa ElevenLabs jest dostępna wyłącznie po lokalnym potwierdzeniu pełnoletności; osoby poniżej 18 lat konfigurują profil ręcznie. Profil zachowuje dotychczasowe preferencje i zapisuje też preferowane imię, zainteresowania, dzielnicę, tryb uproszczony i język.
+
+## Główna: prostszy start — 2026-12-02
+
+Osoba z profilem trafia od razu na propozycje, a formularz ma jeden nagłówek „Co chcesz dziś zrobić?” bez drobnych opisów; podpowiedzi zostały tylko dla czytników ekranu. Przykład w polu skróciliśmy, bo długi wyglądał jak wpisane pytanie i ktoś wysyłał puste pole, dostając same wyniki z profilu (po ukraińsku bez „напр.”, bo parser tego słowa nie zna).
+
+## Główna: zwarte wyniki i mapa — 2026-12-02
+
+Karta pokazuje tylko kiedy, gdzie, cenę i odległość; reszta faktów jest pod „Szczegóły”, a źródło to mały link, ale „brak danych” nadal widać po rozwinięciu. Podpisu OpenStreetMap nie usuwamy, bo wymaga go licencja i zasady kafelków OSM: na mapie jest mała ikonka „i”, która go rozwija, a pełny podpis zostaje w stopce. Dodawanie do kalendarza przeniosło się z rogu mapy do okienka znacznika.
+
+## Główna: rozmowa z asystentem obok mapy — 2026-12-02
+
+Panel rozmowy korzysta z publicznych `createVoiceAssistant` i `createClientTools` z `voice.js` (bez zmian w nim) i opakowuje narzędzia, żeby z ich odpowiedzi wziąć tylko id rekordów; nazwy, godziny i miejsca bierzemy z wyników API. Narzędzia działają z `confirmView`, więc nie przełączają ekranu, a rozmowa, tak jak na stronie AI, może zapisać w profilu dzielnicę i zainteresowania.

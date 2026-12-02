@@ -341,6 +341,23 @@ test('skróty: dokładne parametry i wybrany dzień', () => {
   }));
 });
 
+test('przykład w polu pytania jest krótki i parser rozumie go w całości w każdym języku', async () => {
+  const districts = await loadDistricts();
+  for (const lang of LANGUAGES) {
+    const example = messages[lang]['start.placeholder'];
+    // Długi przykład wyglądał jak wpisane pytanie, więc ktoś wysyłał puste pole.
+    assert.ok(example.length <= 60, `${lang}: ${example}`);
+    const { params, understood, notUnderstood } = parseQuery(example, { lang, now: NOW, districts });
+    assert.deepEqual(notUnderstood, [], lang);
+    assert.deepEqual(new Set(understood.map(({ field }) => field)), new Set(['interests', 'start', 'from', 'budget']), lang);
+    assert.deepEqual(
+      [params.start.label, params.from, params.budget, params.interests],
+      ['Wrzeszcz', '18:00', 30, ['muzyka']],
+      lang,
+    );
+  }
+});
+
 test('tekst wygrywa z ustawieniami tylko tam, gdzie o czymś mówi (prawdziwy parser)', async () => {
   const districts = await loadDistricts();
   const merge = (text, values = {}, lang = 'pl') => (
@@ -349,7 +366,8 @@ test('tekst wygrywa z ustawieniami tylko tam, gdzie o czymś mówi (prawdziwy pa
   const oliwa = { ...ZASPA, id: 'oliwa', label: 'Oliwa' };
 
   // Przykład z regulaminu nie podaje dnia, więc dzień pochodzi z ustawień, a start z tekstu.
-  const { params, unclear } = merge(messages.pl['start.placeholder'], { day: 'tomorrow', start: oliwa });
+  const example = 'Mieszkam na Zaspie, mam wolne od 12 do 20, chcę wydać maksymalnie 50 zł, lubię muzykę i chcę się trochę poruszyć.';
+  const { params, unclear } = merge(example, { day: 'tomorrow', start: oliwa });
   assert.deepEqual(unclear, []);
   assert.deepEqual(params, makeParams({
     date: '2026-12-02', from: '12:00', to: '20:00', budget: 50, interests: ['muzyka', 'sport_ruch'], speedKmh: 4.5,

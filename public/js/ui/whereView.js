@@ -46,7 +46,8 @@ export function createWhereView() {
     'section',
     { class: 'view view--form', 'aria-labelledby': 'where-title' },
     h('h2', { id: 'where-title', class: 'title', tabindex: '-1', text: () => t('where.title') }),
-    h('p', { text: () => t('where.help') }),
+    // Wyjaśnienie zostaje dla czytnika ekranu; na ekranie wystarczy pytanie.
+    h('p', { class: 'visually-hidden', text: () => t('where.help') }),
     h(
       'form',
       { class: 'form', novalidate: true, on: { submit } },

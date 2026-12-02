@@ -191,8 +191,13 @@ body {
   min-width: 0;
 }
 
-/* Ma własne miejsce pod listą, więc po przewinięciu nie zasłania ostatniej karty. */
+/*
+ * Ma własne miejsce pod listą, więc po przewinięciu nie zasłania ostatniej karty. Jest zwarty
+ * i stoi z prawej, bo przyciski kart są z lewej.
+ */
 .results__ask {
+  display: flex;
+  justify-content: flex-end;
   margin: auto 0 0;
   padding-block: var(--space-3);
   /* Obok zaokrąglonego przycisku można kliknąć w kartę pod nim. */
@@ -201,6 +206,10 @@ body {
 
 .results__ask > * {
   pointer-events: auto;
+}
+
+.results__ask > .button--ask {
+  width: auto;
 }
 
 .results__head {
@@ -283,17 +292,13 @@ body {
   min-width: 0;
 }
 
-/* Poniżej przycisków powiększenia. Nad linkiem do OpenStreetMap, który ma wysokość pola dotyku. */
-.map-panel__corner {
-  position: absolute;
-  top: var(--zoom-space);
-  right: var(--space-2);
-  bottom: calc(var(--target) + var(--space-2));
-  display: flex;
-  align-items: flex-end;
-  pointer-events: none;
-  z-index: var(--z-corner);
-  max-width: calc(100% - 2 * var(--space-2));
+/* Rozmowa z asystentem zastępuje listę, przełączniki i przycisk „Zapytaj AI”. */
+.view--results[data-assistant='open'] :is(.results__list, .layout-switch, .results__ask, .plan) {
+  display: none;
+}
+
+.view--results[data-assistant='open'] .assistant {
+  margin-block: var(--space-2) var(--space-5);
 }
 
 @media (max-width: 1023.98px) {
@@ -309,6 +314,13 @@ body {
 
   .view--results[data-layout='map'] .results__content {
     flex: none;
+  }
+
+  /* Na telefonie mapa jest pod rozmową, żeby było widać miejsca, o których mówi asystent. */
+  .view--results[data-assistant='open'] .results__map {
+    display: flex;
+    height: var(--map-min);
+    margin-bottom: var(--space-5);
   }
 
   .results__map {
@@ -337,7 +349,8 @@ body {
     gap: var(--space-1);
   }
 
-  .layout-switch {
+  /* Mapa jest obok listy, więc przełącznik ma tylko listę i plan. */
+  .layout-switch .toggle--map {
     display: none;
   }
 
@@ -382,6 +395,13 @@ body {
     position: sticky;
     bottom: var(--bar-space);
     z-index: var(--z-sticky);
+  }
+}
+
+/* Na telefonie przycisk zasłaniałby karty, a AI jest też w dolnym menu, więc stoi pod listą. */
+@media (max-width: 1023.98px) {
+  .results__ask {
+    position: static;
   }
 }
 

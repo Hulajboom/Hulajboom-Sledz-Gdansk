@@ -1,17 +1,18 @@
 import { hasPoint } from '../facts.js';
-import { showOnMap, switchView } from '../actions.js';
+import { buildPlan, showOnMap, switchView } from '../actions.js';
 import { selectActivity, showInList, showQuestion, showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
 import { state, subscribe } from '../state.js';
-import { addToCalendar, createCalendarButton } from './calendarButton.js';
-import { createCard } from './card.js';
+import { addToCalendar } from './calendarButton.js';
+import { createCard, createSaveControl } from './card.js';
 import {
   announce, bind, button, focusQuietly, h,
 } from './dom.js';
 import { icon } from './icons.js';
 import { createEmpty, createError, createLoading } from './resultStates.js';
-import { createNotices, createSummary } from './summary.js';
+import { createNotices, createProfileLink, createSummary } from './summary.js';
+import { createHomeAssistant } from './homeAssistant.js';
 import { createPlanView } from './planView.js';
 import { planMapSegments, planStopNumbers } from './planHelpers.js';
 
@@ -22,6 +23,16 @@ const CENTRE_DISTRICT = 'srodmiescie';
 
 const countText = () => t('results.count', { count: state.results.total });
 const partialText = () => t('results.partial', { shown: state.results.items.length, total: state.results.total });
+
+/** Zapis do kalendarza z karty i z okienka mapy działa tak samo. */
+function saveContext() {
+  return {
+    today: state.today,
+    isSaved: (id) => state.calendar.some((event) => event.id === id),
+    onSave: addToCalendar,
+    onOpenCalendar: () => showSection('calendar'),
+  };
+}
 
 function isPartial() {
   return state.results.total > state.results.items.length;
@@ -41,40 +52,59 @@ export function createResultsView() {
   let listScroll = 0;
 
   const heading = h('h2', { id: 'results-title', class: 'title', tabindex: '-1', text: () => t('results.title') });
-  const summary = h('div');
+  const summary = h('div', { class: 'results__summary' });
   const notices = h('div', { class: 'stack' });
   const list = h('div', { class: 'results__list' });
   const planView = createPlanView();
   const plan = planView.element;
   const mapPlanNote = h('p', { class: 'plan-map-note', text: () => t('plan.mapNote') });
-  const planTab = h('button', { type: 'button', class: 'toggle', 'aria-pressed': 'false', text: () => t('plan.tab'), on: { click: () => {
-    switchView('plan');
-    if (state.plan.status === 'idle') import('../actions.js').then(({ buildPlan }) => buildPlan().catch(() => {}));
-  } } });
-  const listTab = h('button', { type: 'button', class: 'toggle', 'aria-pressed': 'true', text: () => t('results.title'), on: { click: () => switchView('list') } });
   const afterMap = h('div', { tabindex: '-1', class: 'after-map' });
-  const calendar = createCalendarButton({
-    getActivity: () => state.results.items.find(({ id }) => id === state.selectedId) ?? null,
-    // Komunikat i okienko mapy mogłyby się zasłaniać, więc widać tylko jedno z nich.
-    onOpen: () => mapPanel.closePopup(),
-  });
   const mapPanel = createMapPanel({
-    corner: calendar.element,
-    onPopupOpen: calendar.close,
     isWide: () => wide.matches,
     onSelect: selectActivity,
     onShowInList: showInList,
     onSkip: () => afterMap.focus(),
+    // W okienku znacznika można od razu dodać wydarzenie do kalendarza.
+    popupActions: (item) => {
+      const save = createSaveControl(item, saveContext(), { describedBy: `popup-title-${item.id}` });
+      return save ? [save.button, save.note] : [];
+    },
   });
 
-  const layoutButtons = {
-    list: layoutButton('list', () => t('results.list')),
-    map: layoutButton('map', () => t('results.map')),
+  const assistant = createHomeAssistant({
+    onClose: () => {
+      delete element.dataset.assistant;
+      // Po wyjściu z Głównej fokus zostaje tam, gdzie przeniósł go nowy widok.
+      if (state.view === 'results') ask.focus();
+    },
+    onFocus: (id) => {
+      selectActivity(id);
+      mapPanel.reveal(id, { focus: false });
+    },
+    onShowPlan: () => {
+      assistant.close();
+      switchView('plan');
+    },
+    saveContext,
+  });
+  const ask = button({
+    label: () => t('results.askAi'),
+    icon: 'ai',
+    variant: 'ask',
+    on: { click: openAssistant },
+  });
+
+  // Jeden rząd: lista, mapa (tylko na węższym ekranie, bo na szerokim mapa jest obok) i plan.
+  const viewButtons = {
+    list: viewButton('list', 'list', () => t('results.list')),
+    map: viewButton('map', 'map', () => t('results.map')),
+    plan: viewButton('plan', 'distance', () => t('plan.tab')),
   };
+  viewButtons.map.classList.add('toggle--map');
   const layoutSwitch = h(
     'div',
     { class: 'layout-switch', role: 'group', 'aria-label': () => t('results.layout') },
-    Object.values(layoutButtons),
+    Object.values(viewButtons),
   );
   const jump = h('button', {
     type: 'button',
@@ -82,6 +112,8 @@ export function createResultsView() {
     text: () => t('map.jump'),
     on: { click: () => mapPanel.focus() },
   });
+  const change = button({ label: () => t('results.change'), icon: 'edit', on: { click: showQuestion } });
+  change.classList.add('button--small');
 
   const element = h(
     'section',
@@ -92,43 +124,41 @@ export function createResultsView() {
       h(
         'div',
         { class: 'results__head' },
-        h(
-          'div',
-          { class: 'results__title' },
-          heading,
-          button({ label: () => t('results.change'), icon: 'edit', on: { click: showQuestion } }),
-        ),
+        h('div', { class: 'results__title' }, heading, change),
         summary,
         notices,
       ),
       jump,
       layoutSwitch,
-      h('div', { class: 'plan__tabs', role: 'group', 'aria-label': () => t('results.layout') }, listTab, planTab),
       plan,
       list,
-      h(
-        'div',
-        { class: 'results__ask' },
-        button({
-          label: () => t('results.askAi'),
-          icon: 'ai',
-          variant: 'ask',
-          on: { click: () => showSection('ai') },
-        }),
-      ),
+      assistant.element,
+      h('div', { class: 'results__ask' }, ask),
     ),
     h('div', { class: 'results__map' }, mapPlanNote, mapPanel.element),
     afterMap,
   );
 
-  function layoutButton(layout, label) {
+  function viewButton(view, iconName, label) {
     return h(
       'button',
-      { type: 'button', class: 'toggle', on: { click: () => switchView(layout) } },
+      { type: 'button', class: 'toggle', on: { click: () => openView(view) } },
       icon('check'),
-      icon(layout),
+      icon(iconName),
       h('span', { text: label }),
     );
+  }
+
+  /** Rozmowa zastępuje listę; mapa zostaje widoczna, także na telefonie (pod rozmową). */
+  function openAssistant() {
+    if (state.resultsView !== 'list') switchView('list');
+    element.dataset.assistant = 'open';
+    assistant.open();
+  }
+
+  function openView(view) {
+    switchView(view);
+    if (view === 'plan' && state.plan.status === 'idle') buildPlan().catch(() => {});
   }
 
   // --- Wyniki ---
@@ -138,7 +168,7 @@ export function createResultsView() {
     if (!search) return;
     const { start } = search.params;
     const params = results.params ?? search.params;
-    summary.replaceChildren(createSummary(params, start, today));
+    summary.replaceChildren(createSummary(params, start, today), search.base ? createProfileLink() : '');
     notices.replaceChildren(...createNotices(search, params));
   }
 
@@ -163,8 +193,7 @@ export function createResultsView() {
       hasStart: start !== null,
       onShowOnMap: showOnMap,
       onBackToMarker: (id) => mapPanel.focusMarker(id),
-      isSaved: (id) => state.calendar.some((event) => event.id === id),
-      onSave: addToCalendar,
+      ...saveContext(),
     };
     cards = new Map(results.items.map((item) => [item.id, createCard(item, context)]));
     list.replaceChildren(
@@ -226,10 +255,10 @@ export function createResultsView() {
     plan.hidden = !showPlan;
     // Na wąskim ekranie listę ukrywa CSS, a na szerokim ma być widoczna obok mapy.
     list.hidden = showPlan;
-    planTab.setAttribute('aria-pressed', String(showPlan));
-    listTab.setAttribute('aria-pressed', String(!showPlan));
-    for (const [name, control] of Object.entries(layoutButtons)) {
-      bind(control, 'aria-pressed', String(name === next));
+    // Na szerokim ekranie mapa jest zawsze obok listy, więc zaznaczona zostaje „Lista”.
+    const pressed = showPlan ? 'plan' : (wide.matches ? 'list' : next);
+    for (const [name, control] of Object.entries(viewButtons)) {
+      bind(control, 'aria-pressed', String(name === pressed));
     }
     if (canScroll) scrollTo({ top: next === 'list' ? listScroll : mapTop(), behavior: 'instant' });
   }
@@ -277,7 +306,14 @@ export function createResultsView() {
     for (const card of cards.values()) card.refreshSaved();
   });
   subscribe(['reveal'], reveal);
-  wide.addEventListener('change', renderSelection);
+  // Rozmowa kończy się po wyjściu z Głównej.
+  subscribe(['visits'], () => {
+    if (state.view !== 'results') assistant.close();
+  });
+  wide.addEventListener('change', () => {
+    renderSelection();
+    renderLayout();
+  });
 
   return { element, refresh: () => { mapPanel.refresh(); planView.refresh(); } };
 }
