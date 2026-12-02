@@ -1,5 +1,5 @@
 import { hasPoint, pointsFirst } from '../facts.js';
-import { switchView } from '../actions.js';
+import { buildPlan, switchView } from '../actions.js';
 import { selectActivity, showInList, showQuestion, showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
@@ -14,6 +14,8 @@ import { createEmpty, createError, createLoading } from './resultStates.js';
 import { createNotices, createProfileLink, createSummary } from './summary.js';
 import { createHomeAssistant } from './homeAssistant.js';
 import { createMapTile } from './mapTile.js';
+import { planMapSegments, planStopNumbers } from './planHelpers.js';
+import { createPlanView } from './planView.js';
 
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
@@ -39,8 +41,16 @@ function isPartial() {
   return state.results.total > state.results.items.length;
 }
 
-/** Panel z listą jest otwarty, gdy aktywną zakładką wyników jest lista. */
-const isPanelOpen = () => state.resultsView === 'list';
+/** Panel jest otwarty, gdy aktywną zakładką wyników jest lista albo plan dnia. */
+const isPanelOpen = () => state.resultsView === 'list' || state.resultsView === 'plan';
+const isPlanView = () => state.resultsView === 'plan';
+
+/** Plan widoczny na mapie: główny albo plan B, jeśli użytkownik go włączył. */
+function shownPlan() {
+  const { plan, planBVisible } = state;
+  if (!isPlanView() || plan.status !== 'ready' || !plan.data) return null;
+  return planBVisible && Array.isArray(plan.data.planB?.items) ? plan.data.planB : plan.data;
+}
 
 /**
  * Zakładka „Mapa”: mapa na cały ekran z punktami, pływający pasek wyszukiwania, kafelek
@@ -114,6 +124,15 @@ export function createResultsView() {
     h('span', { class: 'results__search-text', text: () => t('map.searchBar') }),
   );
   const profileSlot = h('div', { class: 'results__profile' });
+  const planChip = h('button', {
+    type: 'button',
+    class: 'results__chip results__chip--plan',
+    hidden: true,
+    'aria-controls': 'results-panel',
+    on: { click: () => openView('plan') },
+  }, icon('calendar'), h('span', { text: () => t('plan.title') }));
+  // Linie planu na mapie to tylko schemat (wymóg z docs/HANDOFF.md).
+  const mapNote = h('p', { class: 'results__chip results__chip--note', hidden: true, text: () => t('plan.mapNote') });
   const statusChip = h('button', {
     type: 'button',
     class: 'results__chip results__chip--status',
@@ -131,12 +150,22 @@ export function createResultsView() {
     'div',
     { class: 'results__bar' },
     search,
-    h('div', { class: 'results__chips' }, summary, profileSlot, statusChip, noPointChip),
+    h('div', { class: 'results__chips' }, summary, profileSlot, statusChip, noPointChip, planChip, mapNote),
   );
 
   // --- Panel z listą ---
 
   const panelTitle = h('h3', { id: 'results-panel-title', class: 'results__panel-title', tabindex: '-1', text: () => t('results.title') });
+  // Zakładki panelu: lista propozycji albo plan dnia ułożony z tego samego wyszukiwania.
+  const tab = (view, label) => h('button', {
+    type: 'button', class: 'toggle', 'aria-pressed': 'false', 'aria-controls': 'results-panel',
+    on: { click: () => openView(view) },
+  }, h('span', { text: label }));
+  const tabs = { list: tab('list', () => t('results.title')), plan: tab('plan', () => t('plan.title')) };
+  const viewTabs = h('div', { class: 'layout-switch results__tabs', role: 'group', 'aria-label': () => t('results.layout') },
+    tabs.list, tabs.plan);
+  const planView = createPlanView({ navigate: false });
+  const listBox = h('div', { class: 'stack results__list-box' }, notices, list);
   const sheetClose = h(
     'button',
     {
@@ -160,7 +189,7 @@ export function createResultsView() {
     'section',
     { id: 'results-panel', class: 'results__panel', 'aria-labelledby': 'results-panel-title' },
     panelHead,
-    h('div', { class: 'results__panel-body' }, notices, list, assistant.element),
+    h('div', { class: 'results__panel-body' }, viewTabs, listBox, planView.element, assistant.element),
   );
   // Komputer: mała zakładka ze strzałką przy lewej krawędzi mapy (jak w Google Maps).
   const panelTab = h(
@@ -216,6 +245,17 @@ export function createResultsView() {
     focusQuietly(panelTitle);
   }
 
+  /** Otwiera panel na liście albo na planie dnia; plan układa się od razu, jeśli go jeszcze nie ma. */
+  function openView(view) {
+    if (!wide.matches) tile.close();
+    switchView(view);
+    const { plan, results } = state;
+    if (view === 'plan' && plan.status === 'idle' && results.status === 'ready' && results.items.length > 0) {
+      buildPlan({ navigate: false }).catch(() => {});
+    }
+    focusQuietly(panelTitle);
+  }
+
   function closePanel({ focus }) {
     switchView('map');
     if (focus) (wide.matches ? panelTab : handle).focus();
@@ -227,6 +267,12 @@ export function createResultsView() {
     panel.inert = !isOpen;
     bind(panelTab, 'aria-expanded', String(isOpen));
     bind(handle, 'aria-expanded', String(isOpen));
+    const isPlan = isPlanView();
+    listBox.hidden = isPlan;
+    planView.element.hidden = !isPlan;
+    bind(tabs.list, 'aria-pressed', String(!isPlan));
+    bind(tabs.plan, 'aria-pressed', String(isPlan));
+    bind(panelTitle, 'text', () => t(isPlan ? 'plan.title' : 'results.title'));
     const tabLabel = () => t(isOpen ? 'panel.close' : 'panel.open');
     bind(panelTab, 'aria-label', tabLabel);
     bind(panelTab, 'title', tabLabel);
@@ -315,6 +361,7 @@ export function createResultsView() {
       return countText();
     });
     statusChip.hidden = status === 'idle';
+    planChip.hidden = status !== 'ready' || items.length === 0;
     noPointChip.hidden = withoutPoint === 0;
     bind(noPointChip, 'text', () => t('map.noPointCount', { count: withoutPoint }));
     bind(handle.lastElementChild, 'text', () => t('panel.handle', { count: items.length }));
@@ -378,13 +425,33 @@ export function createResultsView() {
     const { results, search: query, districts } = state;
     const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
     tile.close();
+    // Na zakładce „Plan dnia” mapa pokazuje numery przystanków i schematyczne dojścia.
+    const plan = shownPlan();
+    const planItems = plan?.items ?? [];
+    const shown = results.items.filter(hasPoint);
+    const extra = planItems
+      .filter((item) => item.type === 'activity' && item.activity && hasPoint(item.activity)
+        && !shown.some(({ id }) => id === item.id))
+      .map((item) => item.activity);
+    const segments = plan ? planMapSegments(planItems) : [];
+    mapNote.hidden = segments.length === 0;
     mapPanel.setData({
       viewKey: query?.id ?? null,
       isReady: districts.status !== 'loading',
       centre,
       start: query?.params.start ?? null,
-      items: results.items.filter(hasPoint),
+      items: [...shown, ...extra],
+      ...(plan && { planNumbers: planStopNumbers(planItems), planSegments: segments }),
     });
+  }
+
+  /** Mapę rysujemy od nowa tylko wtedy, gdy zmienił się pokazywany plan, a nie przy każdym otwarciu panelu. */
+  let drawnPlan = null;
+  function updatePlanOnMap() {
+    const plan = shownPlan();
+    if (plan === drawnPlan) return;
+    drawnPlan = plan;
+    updateMap();
   }
 
   function renderSelection() {
@@ -438,6 +505,7 @@ export function createResultsView() {
   subscribe(['resultsView'], renderPanel);
   subscribe(['results', 'selectedId'], renderSelection);
   subscribe(['results', 'search', 'districts'], updateMap);
+  subscribe(['plan', 'planBVisible', 'resultsView'], updatePlanOnMap);
   subscribe(['calendar'], () => {
     for (const card of cards.values()) card.refreshSaved();
     tile.refreshSaved();
