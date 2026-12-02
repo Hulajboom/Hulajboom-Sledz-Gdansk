@@ -175,7 +175,6 @@ export const messages = {
     'fact.yes': 'tak',
     'fact.no': 'nie',
     'fact.noData': 'brak danych',
-    'fact.description': 'Opis',
 
     'when.startsAt': '{day}, początek {time}',
     'when.fromTo': 'od: {from}, do: {to}',
@@ -623,7 +622,6 @@ export const messages = {
     'fact.yes': 'так',
     'fact.no': 'ні',
     'fact.noData': 'немає даних',
-    'fact.description': 'Опис',
 
     'when.startsAt': '{day}, початок о {time}',
     'when.fromTo': 'від: {from}, до: {to}',
@@ -1065,7 +1063,6 @@ export const messages = {
     'fact.yes': 'yes',
     'fact.no': 'no',
     'fact.noData': 'no data',
-    'fact.description': 'Description',
 
     'when.startsAt': '{day}, starts at {time}',
     'when.fromTo': 'from: {from}, until: {to}',

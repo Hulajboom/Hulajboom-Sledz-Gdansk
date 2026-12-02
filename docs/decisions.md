@@ -84,3 +84,5 @@ Propozycje na Głównej są wierszami `choice-line` jak w Profilu (wspólne `row
 ## Tryb ciemny — 2026-12-02
 
 Motyw ciemny to te same tokeny nadpisane w `:root[data-theme="dark"]` (tylko `@media screen`, więc druk zostaje jasny); domyślnie decyduje system, a wybór z menu zapisuje się na urządzeniu osobno od profilu. Złoto, aqua i `--on-dark` mają w ciemnym motywie odwrócone role jasności (jasny tekst na ciemniejszym złocie, granatowy tekst na jasnoniebieskich przyciskach), żeby te same pary przechodziły test kontrastu. Kafelki OSM tylko przygaszamy filtrem, bo zmiana dostawcy jest zakazana, a odwrócenie kolorów zniekształcałoby mapę.
+
+Rozwinięty wiersz nie pokazuje długiego opisu wydarzenia (pole `description` zostaje w danych i API): zajmował większość wiersza, a pełny opis jest pod „Źródło ↗”.

@@ -132,10 +132,6 @@ function phoneFact({ phone }) {
   return fact('phone', () => t('fact.phone'), h('a', { class: 'link link--phone', href: telHref(phone), text: phone }));
 }
 
-function descriptionFact({ description }) {
-  return fact('info', () => t('fact.description'), h('p', { class: 'details__text', lang: 'pl', text: description }), { wide: true });
-}
-
 /** Mały link „Źródło ↗” do strony, z której pochodzi rekord. */
 function sourceLink({ source }) {
   return externalLink(
@@ -300,7 +296,6 @@ export function createCard(activity, context) {
         accessFact(activity),
         activity.audience.length > 0 && audienceFact(activity),
         telHref(activity.phone) && phoneFact(activity),
-        activity.description && descriptionFact(activity),
       ),
       alsoInLinks(activity),
       h('p', { class: 'event-row__source' }, sourceLink(activity)),

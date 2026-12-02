@@ -241,12 +241,16 @@ export function createResultsView() {
     const duration = parseFloat(getComputedStyle(mapBox).transitionDuration) || 0;
     if (duration === 0) return Promise.resolve();
     return new Promise((resolve) => {
-      const done = () => {
-        mapBox.removeEventListener('transitionend', done);
+      const finish = () => {
+        mapBox.removeEventListener('transitionend', onEnd);
         resolve();
       };
-      mapBox.addEventListener('transitionend', done);
-      setTimeout(done, duration * 1000 + 100);
+      // Przejścia elementów w środku (np. przycisków) też wysyłają transitionend; liczy się tylko mapa.
+      const onEnd = (event) => {
+        if (event.target === mapBox && ['width', 'height'].includes(event.propertyName)) finish();
+      };
+      mapBox.addEventListener('transitionend', onEnd);
+      setTimeout(finish, duration * 1000 + 100);
     });
   }
 

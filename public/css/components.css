@@ -884,10 +884,6 @@ select.control {
   color: var(--sea-strong);
 }
 
-.details__text {
-  padding-bottom: var(--space-2);
-  white-space: pre-line;
-}
 
 /* Główne przyciski na dole karty, pośrodku. */
 .card__actions {
