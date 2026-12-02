@@ -2,6 +2,7 @@ import { getSources } from '../../api.js';
 import { formatDays, formatTime, parseInstant, toWarsaw } from '../../dates.js';
 import { getLanguage, LANGUAGE_NAMES, LANGUAGES, t } from '../../i18n.js';
 import { chooseLanguage } from '../../language.js';
+import { OSM_COPYRIGHT_URL } from '../../map.js';
 import { state, subscribe } from '../../state.js';
 import { clearUserData } from '../../userData.js';
 import { bind, button, externalLink, h } from '../dom.js';
@@ -135,6 +136,7 @@ function createSources() {
     h('h3', { class: 'legend', text: () => t('settings.sources') }),
     content,
     credit('settings.addresses', PRG_URL, () => t('settings.prg')),
+    credit('footer.map', OSM_COPYRIGHT_URL, () => t('osm.attribution')),
   );
 }
 
@@ -146,7 +148,5 @@ export function createSettingsPage() {
     createDataControls(),
     createSources(),
   );
-  // Zastrzeżenie małym drukiem na samym dole Ustawień.
-  element.append(h('p', { class: 'hint settings-disclaimer', text: () => t('footer.disclaimer') }));
   return { element };
 }
