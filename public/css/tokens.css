@@ -32,19 +32,30 @@
   --tile-selected: #5CCBDB;
   /* Tekst i fokus na ciemnym tle oraz obwódka znaczników. */
   --on-dark: #FFFFFF;
-  /* Inspektor Śledź (ui/herring.js): wnętrze pyska, kapelusz z tweedu i tempo ruchu szczęki. */
-  --herring-mouth: #3A1C24;
-  --hat-tweed: #8B6B45;
-  --hat-check: #5C4229;
-  --hat-edge: #3E2A17;
-  --herring-talk: 170ms;
-  /* Maska SVG: biel zostawia zdjęcie, czerń je wycina (to nie są kolory interfejsu). */
-  --mask-keep: #FFFFFF;
-  --mask-cut: #000000;
+  /* Inspektor Śledź (ui/herring.js): kreskówkowy śledź, kapelusz z tweedu i tempo ruchu szczęki. */
+  --herring-back: #3A7DB4;
+  --herring-side: #C3DCEA;
+  --herring-belly: #F3F8FB;
+  --herring-fin: #8FC6E3;
+  --herring-outline: #15314A;
+  --herring-mouth: #5B1F2C;
+  --herring-tongue: #F08C9D;
+  --herring-cheek: #F7A9B7;
+  --herring-eye: #FFFFFF;
+  --herring-pupil: #0E1B27;
+  --hat-tweed: #9A7349;
+  --hat-check: #5E4229;
+  --hat-edge: #3B2814;
+  --herring-talk: 160ms;
   /* Szerokość śledzia w rozmowie: wskaźnik, nagłówek rozmowy na mapie i nad rozmową na stronie AI. */
-  --herring-pill: 4rem;
-  --herring-avatar: 5.5rem;
-  --herring-speaker: 9rem;
+  --herring-pill: 3.5rem;
+  --herring-avatar: 4.5rem;
+  --herring-speaker: 7rem;
+  /* Gdy AI mówi, śledź rośnie, żeby było widać ruch pyska. */
+  --herring-pill-talking: 5rem;
+  --herring-avatar-talking: 8rem;
+  --herring-speaker-talking: 13rem;
+  --herring-grow: 260ms;
   --assistant-title-min: 11rem;
 
   /*
@@ -189,9 +200,9 @@
   --brand-space: 17.5rem;
   --search-width: 18rem;
   --textarea-min: 9.5rem;
-  /* Logo: zdjęcie śledzia z kapeluszem jest wydłużone (pole 492 × 138). */
-  --brand-width: 6.75rem;
-  --brand-height: 1.9rem;
+  /* Logo: mały kreskówkowy śledź z kapeluszem (pole 194 × 98). */
+  --brand-width: 4.25rem;
+  --brand-height: 2.15rem;
   /* Miejsce w bocznym panelu na nazwę. */
   --rail-brand: 5rem;
   /* Plan dnia: kolumna godzin i kolumna linii z numerami przystanków. */

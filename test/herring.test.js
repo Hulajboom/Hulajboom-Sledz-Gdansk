@@ -24,23 +24,20 @@ const IDLE = {
   status: 'idle', mode: null, error: null, transcript: [], liveUser: '', liveAgent: '', agentReveal: null,
 };
 
-test('śledź: zdjęcie z ruchomą szczęką, a każdy ma własny wzór tweedu i własne maski', () => {
+test('śledź: kreskówka z ruchomą szczęką, a każdy ma własny wzór tweedu na kapeluszu', () => {
   const first = ui.createHerring({ className: 'brand__mark' });
   const second = ui.createHerring();
   assert.equal(first.tagName, 'SVG');
   assert.equal(first.getAttribute('aria-hidden'), 'true');
   assert.equal(first.getAttribute('class'), 'herring brand__mark');
-  assert.ok(first.querySelector('.herring__jaw'), 'szczęka jest osobną grupą');
-  // Tułów i szczęka to to samo zdjęcie: tułów z wyciętą szczęką, szczęka przycięta do niej.
-  const images = first.querySelectorAll('image');
-  assert.equal(images.length, 2);
-  for (const image of images) assert.equal(image.getAttribute('href'), ui.HERRING_PHOTO);
-  assert.match(ui.HERRING_PHOTO, /^\/img\/[\w-]+\.webp$/, 'zdjęcie jest w aplikacji, a nie na cudzym serwerze');
-  const [body, jaw] = images;
-  assert.equal(body.getAttribute('mask'), `url(#${first.querySelector('mask').getAttribute('id')})`);
-  assert.equal(jaw.getAttribute('clip-path'), `url(#${first.querySelector('clipPath').getAttribute('id')})`);
-  assert.notEqual(first.querySelector('mask').getAttribute('id'), second.querySelector('mask').getAttribute('id'));
-  assert.ok(first.querySelector('.herring__hat'), 'kapelusz detektywa');
+  // Rysunek, nie zdjęcie: nic nie jest pobierane z zewnątrz.
+  assert.equal(first.querySelectorAll('image').length, 0);
+  const jaw = first.querySelector('.herring__jaw');
+  assert.ok(jaw, 'szczęka jest osobną grupą');
+  assert.ok(jaw.querySelector('.herring__jaw-shape'));
+  for (const part of ['.herring__mouth', '.herring__tongue', '.herring__eye', '.herring__brow', '.herring__hat']) {
+    assert.ok(first.querySelector(part), part);
+  }
 
   const patternId = (svg) => svg.querySelector('pattern').getAttribute('id');
   assert.notEqual(patternId(first), patternId(second));

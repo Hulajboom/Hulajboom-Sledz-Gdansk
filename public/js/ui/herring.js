@@ -1,21 +1,15 @@
 /**
- * Inspektor Śledź: prawdziwe zdjęcie śledzia atlantyckiego (bez tła, głową w prawo) w rysowanym
- * kapeluszu detektywa (deerstalker z tweedu w kratkę). Zdjęcie: U.S. FDA, J. Deeds, domena
- * publiczna (Wikimedia Commons, „Clupea harengus (FDA 204).jpg”); tło usunięte, czerwień skrzeli
- * złagodzona. To samo SVG jest logo i „mówiącym” śledziem przy rozmowie z AI: dolna szczęka to
- * wycinek zdjęcia w osobnej grupie, którą CSS obraca, gdy element ma klasę `is-talking`.
- * Śledź jest ozdobą (`aria-hidden`), bo obok zawsze stoi nazwa albo tekst rozmowy.
+ * Inspektor Śledź: kreskówkowy śledź z boku (głową w prawo) w kapeluszu detektywa
+ * (deerstalker z tweedu w kratkę, z daszkami z przodu i z tyłu i nausznikiem podwiązanym do
+ * góry). Duże oko, brew, rumieniec i wyraźny pysk z językiem. To samo SVG jest małym logo
+ * i „mówiącym” śledziem przy rozmowie z AI: dolna szczęka to osobna grupa, którą CSS porusza,
+ * gdy element ma klasę `is-talking` (wtedy śledź też się powiększa). Śledź jest ozdobą
+ * (`aria-hidden`), bo obok zawsze stoi nazwa albo tekst rozmowy.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-export const HERRING_PHOTO = '/img/inspektor-sledz.webp';
-/** Zdjęcie ma 480 × 128 px; nad nim jest miejsce na kapelusz. */
-const PHOTO = { width: 480, height: 128, top: 28 };
-const VIEW_BOX = '0 20 492 138';
-/** Dolna szczęka (w układzie SVG): od zawiasu za pyskiem do czubka i wzdłuż podbródka. */
-const JAW = '446,100 479.5,89 470,98 460,108 452,116 444,111';
-/** Wnętrze pyska widoczne, gdy szczęka opada. */
-const MOUTH = '446,100 479.5,89 478,97 461,104';
+/** Pole widzenia: ryba z kapeluszem i miejscem na opadającą szczękę. */
+const VIEW_BOX = '4 4 194 98';
 
 let nextId = 0;
 
@@ -29,39 +23,31 @@ function svg(tag, attrs = {}, ...children) {
 
 const path = (className, d) => svg('path', { class: className, d });
 
-const photo = (attrs = {}) => svg('image', {
-  href: HERRING_PHOTO,
-  x: 0,
-  y: PHOTO.top,
-  width: PHOTO.width,
-  height: PHOTO.height,
-  preserveAspectRatio: 'none',
-  ...attrs,
-});
-
-/** Tweed w kratkę (pepitka) na kapeluszu. Id jest osobne dla każdego śledzia na stronie. */
+/** Tweed w dużą kratkę (pepitka), czytelny także w małym logo. Id jest osobne dla każdego śledzia. */
 function tweed(id) {
   return svg(
     'pattern',
-    { id, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
-    svg('rect', { class: 'herring__tweed', width: 5, height: 5 }),
-    svg('path', { class: 'herring__check', d: 'M0 0h2.5v2.5H0zM2.5 2.5H5V5H2.5z' }),
+    { id, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
+    svg('rect', { class: 'herring__tweed', width: 7, height: 7 }),
+    svg('path', { class: 'herring__check', d: 'M0 0h3.5v3.5H0zM3.5 3.5H7V7H3.5z' }),
   );
 }
 
-/** Kapelusz detektywa: daszki z przodu i z tyłu, nausznik podwiązany do góry i guzik na czubku. */
+/** Kapelusz detektywa na czubku głowy, lekko przekrzywiony. */
 function hat(fill) {
   return svg(
     'g',
-    // Rysowany wokół (162, 63); siedzi na czubku głowy i pochyla się razem z jej linią.
-    { class: 'herring__hat', transform: 'translate(424 67) rotate(14) scale(1.3) translate(-162 -63)' },
-    svg('path', { class: 'herring__hat-part', fill, d: 'M150 60 C141 58 132 60 127 65 C136 67 145 66 154 63 Z' }),
-    svg('path', { class: 'herring__hat-part', fill, d: 'M174 60 C183 58 192 60 197 65 C188 67 179 66 170 63 Z' }),
-    svg('path', { class: 'herring__hat-part', fill, d: 'M144 63 C144 45 152 36 162 36 C172 36 180 45 180 63 C168 65.5 156 65.5 144 63 Z' }),
-    path('herring__hat-seam', 'M162 36.5 C161 45 161 54 162 64 M153 39.5 C150 47 149.5 55 150.5 63.5 M171 39.5 C174 47 174.5 55 173.5 63.5'),
-    svg('path', { class: 'herring__hat-part herring__hat-flap', fill, d: 'M154 61 C152 53 154 47 159 45 C163 49 164 56 162 62 Z' }),
-    path('herring__hat-seam', 'M158 45.5 C160 41 162 38.5 162 36.5 C163 39 165 41 167 43'),
-    svg('circle', { class: 'herring__hat-button', cx: 162, cy: 35.5, r: 2.6 }),
+    { class: 'herring__hat', transform: 'rotate(8 150 36)' },
+    // Tylny i przedni daszek.
+    svg('path', { class: 'herring__hat-part', fill, d: 'M132 36 C122 34 112 37 107 43 C118 45 129 43 138 39 Z' }),
+    svg('path', { class: 'herring__hat-part', fill, d: 'M166 36 C176 34 186 37 191 43 C180 45 169 43 160 39 Z' }),
+    // Główka kapelusza.
+    svg('path', { class: 'herring__hat-part', fill, d: 'M127 40 C126 20 137 9 149 9 C161 9 172 20 171 40 C156 43.5 142 43.5 127 40 Z' }),
+    path('herring__hat-seam', 'M149 9.5 C148 19 148 30 149 42 M138 13 C134.5 21 133.5 31 134.5 41 M160 13 C163.5 21 164.5 31 163.5 41'),
+    // Nausznik podwiązany do góry i kokardka.
+    svg('path', { class: 'herring__hat-part herring__hat-flap', fill, d: 'M138 39 C135 30 138 23 144 21 C149 26 150 33 147 40 Z' }),
+    path('herring__hat-seam', 'M143 21.5 C146 16 148.5 12 149 9.5 C150.5 12.5 153 15 156 17'),
+    svg('circle', { class: 'herring__hat-button', cx: 149, cy: 8.5, r: 3.2 }),
   );
 }
 
@@ -72,11 +58,13 @@ function hat(fill) {
  */
 export function createHerring({ className = '' } = {}) {
   nextId += 1;
-  const ids = {
-    tweed: `herring-tweed-${nextId}`,
-    jaw: `herring-jaw-${nextId}`,
-    body: `herring-body-${nextId}`,
-  };
+  const tweedId = `herring-tweed-${nextId}`;
+
+  const jaw = svg(
+    'g',
+    { class: 'herring__jaw' },
+    path('herring__jaw-shape', 'M164 66 C171 68.5 181 68.5 189.5 66.5 C190.5 73 184 80.5 173 80 C167.5 79 164.5 73.5 164 66 Z'),
+  );
 
   return svg(
     'svg',
@@ -86,22 +74,30 @@ export function createHerring({ className = '' } = {}) {
       'aria-hidden': 'true',
       focusable: 'false',
     },
-    svg(
-      'defs',
-      {},
-      tweed(ids.tweed),
-      svg('clipPath', { id: ids.jaw }, svg('polygon', { points: JAW })),
-      // Tułów bez szczęki: szczęka jest osobno, żeby mogła się ruszać.
-      svg(
-        'mask',
-        { id: ids.body, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 500, height: 170 },
-        svg('rect', { class: 'herring__mask-keep', x: 0, y: 0, width: 500, height: 170 }),
-        svg('polygon', { class: 'herring__mask-cut', points: JAW }),
-      ),
-    ),
-    svg('polygon', { class: 'herring__mouth', points: MOUTH }),
-    photo({ mask: `url(#${ids.body})` }),
-    svg('g', { class: 'herring__jaw' }, photo({ 'clip-path': `url(#${ids.jaw})` })),
-    hat(`url(#${ids.tweed})`),
+    svg('defs', {}, tweed(tweedId)),
+    // Ogon i płetwa grzbietowa za tułowiem.
+    path('herring__fin', 'M36 63 C28 53 19 44 9 40 C13 50 15 57 15 63 C15 69 13 76 9 86 C19 82 28 73 36 63 Z'),
+    path('herring__fin', 'M88 35 C93 22 103 15 114 16 C111 22 111 29 115 35 Z'),
+    // Wnętrze pyska z językiem; widać je, gdy szczęka opada.
+    path('herring__mouth', 'M164 66 L190 59 L191 79 L170 81 Z'),
+    svg('ellipse', { class: 'herring__tongue', cx: 178, cy: 74, rx: 8, ry: 3.6 }),
+    // Pulchny tułów: grzbiet, srebrne boki i jasny brzuch.
+    path('herring__body', 'M32 63 C44 42 78 31 116 32 C148 33 172 44 190 59 L164 66 L166 73 C152 84 128 91 102 92 C72 93 44 84 32 63 Z'),
+    path('herring__back', 'M32 63 C44 42 78 31 116 32 C148 33 172 44 190 59 C170 54 146 51 116 52 C84 53 56 57 32 63 Z'),
+    path('herring__belly', 'M38 70 C60 78 86 82 110 82 C134 82 152 78 166 72 L166 73 C152 84 128 91 102 92 C72 93 50 85 38 70 Z'),
+    // Łuski, pokrywa skrzelowa, płetwa piersiowa, rumieniec.
+    path('herring__scales', 'M66 58 q5 5 0 10 M80 56 q5 5 0 10 M94 55 q5 5 0 10 M108 55 q5 5 0 10'),
+    path('herring__line', 'M138 44 C130 55 130 71 139 82'),
+    path('herring__fin herring__fin--side', 'M124 70 C118 79 108 84 98 84 C104 77 110 70 116 65 Z'),
+    svg('ellipse', { class: 'herring__cheek', cx: 155, cy: 71, rx: 5.5, ry: 3.4 }),
+    path('herring__outline', 'M32 63 C44 42 78 31 116 32 C148 33 172 44 190 59 L164 66 L166 73 C152 84 128 91 102 92 C72 93 44 84 32 63 Z'),
+    jaw,
+    // Duże oko z odblaskami i brew detektywa.
+    svg('circle', { class: 'herring__eye', cx: 156, cy: 52, r: 10.5 }),
+    svg('circle', { class: 'herring__pupil', cx: 159, cy: 53, r: 5.8 }),
+    svg('circle', { class: 'herring__glint', cx: 161.2, cy: 50.4, r: 2 }),
+    svg('circle', { class: 'herring__glint', cx: 157.2, cy: 56.2, r: 1 }),
+    path('herring__brow', 'M145 39.5 Q155 35 165 40'),
+    hat(`url(#${tweedId})`),
   );
 }

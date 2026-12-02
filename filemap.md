@@ -29,7 +29,7 @@
 - `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
 - `public/js/ui/choiceLine.js` — wspólny wiersz jak w liście ustawień (ikona, strzałka) dla Profilu i listy propozycji na Mapie
 - `public/js/ui/resultsView.js` — zakładka „Mapa”: mapa na cały ekran, pasek „Czego szukasz?” z chipami, wysuwany panel z listą
-- `public/js/ui/herring.js` — Inspektor Śledź: zdjęcie śledzia (`public/img/inspektor-sledz.webp`, domena publiczna) z rysowanym kapeluszem; logo i mówiący śledź przy rozmowie z AI (ruchoma szczęka)
+- `public/js/ui/herring.js` — Inspektor Śledź: kreskówkowy śledź w kapeluszu detektywa (SVG z kodu); małe logo i mówiący śledź przy rozmowie z AI (rośnie i rusza szczęką)
 - `public/js/ui/mapTile.js` — kwadratowy kafelek ze szczegółami punktu na mapie (zamiast okienka Leaflet)
 - `public/js/map.js` — mapa Leaflet: znaczniki, wspólne znaczniki dla jednego miejsca, kontrolki
 - `public/js/theme.js`, `public/js/theme-init.js` — motyw jasny/ciemny (zapis wyboru, przełącznik w menu, ustawienie przed narysowaniem strony)
