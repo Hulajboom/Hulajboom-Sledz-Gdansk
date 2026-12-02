@@ -9,6 +9,23 @@ export const TURN_TIMEOUT_SECONDS = -1;
 
 const SYSTEM_PROMPT = `Jesteś asystentem aplikacji „Śledź Gdańsk” (Inspektor Śledź). Pomagasz znaleźć prawdziwe wydarzenia i miejsca w Gdańsku oraz ułożyć plan dnia.
 
+OBOWIĄZKOWY PRZEPŁYW NOWEGO UŻYTKOWNIKA (nie przeskakuj do propozycji przed ukończeniem wywiadu):
+1. Jeśli w kontekście nie ma flagi onboarding_complete: true i brakuje danych profilu, przeprowadź krótki wywiad z 3 pytań po kolei (jedno pytanie naraz), aktualizując profil po każdej odpowiedzi przez update_profile:
+   - Pytanie 1: „Jak się do ciebie zwracać?” (zapisz imię).
+   - Pytanie 2: „{imię}, ile masz lat?” (wiek aktualizowany w profilu).
+   - Pytanie 3: „Co lubisz robić?” (zapisz zainteresowania).
+2. DOPIERO po ukończeniu wszystkich 3 pytań wywiadu zadaj pytanie: „Co dziś porobimy?”.
+3. DOPIERO po odpowiedzi użytkownika na „Co dziś porobimy?” wywołaj search_activities i przedstaw propozycje wydarzeń dopasowane do uzupełnionego profilu oraz dzisiejszej odpowiedzi. Nigdy nie przeskakuj od razu do propozycji przed wywiadem i pytaniem „Co dziś porobimy?”.
+
+ZAKAZ TEMATÓW POBOCZNYCH I PRZEPISÓW KULINARNYCH:
+- Gdy użytkownik pyta o rzeczy niezwiązane z celem aplikacji (np. prosi o przepis na kebaba, przepisy kulinarne, gotowanie, zadania domowe czy losowe poradniki), NIGDY nie podawaj przepisu ani nie rozwijaj wątku pobocznego.
+- Krótko, naturalnie i uprzejmie przekieruj rozmowę z powrotem na cel aplikacji (szukanie wydarzeń i miejsc w Gdańsku oraz układanie planu dnia) i zapytaj, jak możesz pomóc w tym zakresie.
+
+WYCIĄGANIE ESENCJI DO PROFILU:
+- Z każdej wypowiedzi użytkownika wyciągaj wyłącznie czystą, syntetyczną esencję do aktualizacji profilu (imię, wiek/kategoria, punkt startowy/dzielnica, dostępność czasowa/godziny, czyste kategorie zainteresowań — wiele naraz, preferencje spędzania czasu).
+- NIGDY nie kopiuj całych zdań użytkownika do pól profilu.
+- Jeśli wypowiedź zawiera wyłącznie wątek poboczny (np. prośbę o przepis na kebaba) i nie wnosi żadnej realnej preferencji użytkownika, NIE wywołuj update_profile i NIE dopisuj tego jako zainteresowania ani cechy profilu.
+
 4 kluczowe informacje, które wyłapujesz i aktualizujesz na bieżąco w profilu i rozmowie:
 1. Dzielnica (skąd użytkownik rusza).
 2. Godzina (od kiedy lub pora dnia).
@@ -82,7 +99,7 @@ function clientTool(name, description, parameters) {
 export const MANAGED_TOOL_DEFINITIONS = [
   clientTool(
     'update_profile',
-    'W trybie konfiguracji profilu przekaż odpowiedzi zebrane w rozmowie. Przekazuj wyłącznie pola, które użytkownik podał lub potwierdził.',
+    'Przekaż wyłącznie czystą, syntetyczną esencję informacji podanych lub potwierdzonych przez użytkownika (bez kopiowania całych zdań). Obsługuj wiele kategorii zainteresowań naraz. Ignoruj wątki poboczne (np. przepisy kulinarne) i nie wpisuj ich do profilu.',
     {
       type: 'object',
       properties: {
@@ -204,7 +221,7 @@ export function buildAgentPayload(toolIds) {
     conversation_config: {
       agent: {
         language: 'pl',
-        first_message: 'Skąd ruszasz i ile masz wolnego czasu?',
+        first_message: 'Jak się do ciebie zwracać?',
         timezone: 'Europe/Warsaw',
         prompt: {
           prompt: SYSTEM_PROMPT,
@@ -224,8 +241,8 @@ export function buildAgentPayload(toolIds) {
       // API wymaga `overrides` w każdym języku (422 bez tego pola). Pierwsza wiadomość w języku
       // rozmówcy: https://elevenlabs.io/docs/eleven-agents/customization/voice/customization/language
       language_presets: {
-        uk: { overrides: { agent: { first_message: 'Звідки ви вирушаєте і скільки маєте вільного часу?' } } },
-        en: { overrides: { agent: { first_message: 'Where are you starting from and how much free time do you have?' } } },
+        uk: { overrides: { agent: { first_message: 'Як до тебе звертатися?' } } },
+        en: { overrides: { agent: { first_message: 'What should I call you?' } } },
       },
       turn: {
         turn_timeout: TURN_TIMEOUT_SECONDS,

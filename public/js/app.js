@@ -5,6 +5,7 @@ import {
 } from './flow.js';
 import { t } from './i18n.js';
 import { onLanguageChange, startLanguage } from './language.js';
+import { isLocalTestHost, resetNewUserState } from './onboarding.js';
 import { lastDay } from './query.js';
 import { startRouter } from './router.js';
 import { loadSaved, state, subscribe, update } from './state.js';
@@ -106,6 +107,7 @@ function startSkipLink() {
 }
 
 function start() {
+  if (isLocalTestHost()) resetNewUserState();
   const today = todayInWarsaw(new Date());
   const saved = loadSaved();
   // „Dziś” albo „jutro” zapisane wczoraj oznaczają teraz inny dzień.

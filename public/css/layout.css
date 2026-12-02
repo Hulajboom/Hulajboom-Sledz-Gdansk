@@ -232,6 +232,10 @@ body {
     padding-top: var(--rail-brand);
   }
 
+  body[data-view='ai'] .page.is-menu-collapsed .main {
+    padding-top: var(--space-3);
+  }
+
   .menu.is-collapsed {
     display: none;
   }

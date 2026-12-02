@@ -990,7 +990,7 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
 
   return {
     /** Prosi o mikrofon (po kliknięciu użytkownika), pobiera token i zaczyna rozmowę. */
-    async start({ muted = false } = {}) {
+    async start({ muted = false, firstMessage = null } = {}) {
       if (conversation || snapshot.status === 'connecting') return;
       if (!canStart()) {
         pendingText = '';
@@ -1015,12 +1015,15 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
         const captionOf = (message) => (
           typeof message === 'string' && sdk.stripAudioTags ? sdk.stripAudioTags(message) : message
         );
+        const overrideFirstMessage = typeof firstMessage === 'string' && firstMessage.trim()
+          ? firstMessage.trim()
+          : (profileMode ? translate(language(), 'setup.firstMessage') : null);
         const session = await sdk.Conversation.startSession({
           conversationToken,
           connectionType: 'webrtc',
           clientTools: tools,
-          ...(profileMode && { overrides: { agent: {
-            firstMessage: translate(language(), 'setup.firstMessage'),
+          ...(overrideFirstMessage && { overrides: { agent: {
+            firstMessage: overrideFirstMessage,
           } } }),
           libsampleratePath: LIBSAMPLERATE_URL,
           onConnect: () => {

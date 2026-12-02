@@ -8,8 +8,15 @@ import { getAgentConfig, parseQuestion } from '../../api.js';
 import { showSection } from '../../flow.js';
 import { formatPrice, getLanguage, t, translate } from '../../i18n.js';
 import { chooseLanguage } from '../../language.js';
+import {
+  createOnboardingFlow,
+  extractProfilePatchFromUtterance,
+  isOffTopicRequest,
+} from '../../onboarding.js';
+import { canUseElevenLabs, EMPTY_PROFILE } from '../../profile.js';
 import { detectSpeechLanguage } from '../../speechLanguage.js';
 import { state, subscribe } from '../../state.js';
+import { saveProfile } from '../../userData.js';
 import {
   computeDurationMinutes, createClientTools, createDictation, createVoiceAssistant,
   extractPreferences, formatPreferencesContext, mergeParsedPreferences, REVEAL_CHAR_MS,
@@ -44,17 +51,29 @@ function formatDuration(minutes) {
 }
 
 /** Buduje listę widocznych, półprzezroczystych wierszy profilu dla lewego dolnego rogu ekranu AI. */
-function profileHudEntries(prefs) {
-  if (!prefs) return [];
+function profileHudEntries(prefs, profile = state.profile, ageYears = null) {
   const entries = [];
+  if (profile?.preferredName) {
+    entries.push(['name', t('ai.profile.name', { value: profile.preferredName })]);
+  }
+  if (ageYears !== null) {
+    entries.push(['age', t('ai.profile.age', { value: ageYears })]);
+  } else if (profile?.ageGroup) {
+    entries.push(['age', t('ai.profile.age', { value: t(`profile.age.${profile.ageGroup}`) })]);
+  }
+  if (!prefs) return entries;
   if (prefs.district) {
     entries.push(['start', t('ai.profile.start', { value: prefs.district })]);
   }
-  if (prefs.interests?.length > 0) {
-    const names = prefs.interests.map((id) => t(`category.${id}`)).join(', ');
-    entries.push(['activity', t('ai.profile.activity', { value: names })]);
+  const activityNames = [
+    ...(prefs.interests ?? []).map((id) => t(`category.${id}`)),
+    ...(profile?.otherInterests ?? []),
+  ];
+  if (activityNames.length > 0) {
+    entries.push(['activity', t('ai.profile.activity', { value: activityNames.join(', ') })]);
   }
-  if (prefs.from) {
+  const isWholeDay = prefs.from === '00:00' && prefs.to === '23:59';
+  if (prefs.from && !isWholeDay) {
     const hoursValue = prefs.to ? `${prefs.from}\u2013${prefs.to}` : t('ai.profile.hoursFrom', { from: prefs.from });
     entries.push(['hours', t('ai.profile.hours', { value: hoursValue })]);
   }
@@ -78,10 +97,31 @@ function profileHudEntries(prefs) {
   return entries;
 }
 
-function inspectorContext(currentPrefs = null) {
+function onboardingDirective(onboardingState) {
+  if (!onboardingState || !onboardingState.active) return 'onboarding_complete: true';
+  if (onboardingState.step === 'name') {
+    return `onboarding_complete: false; onboarding_step: name. Ask ONLY: "${t('ai.onboarding.q1')}". Do NOT ask about district/time or suggest events yet.`;
+  }
+  if (onboardingState.step === 'age') {
+    return `onboarding_complete: false; onboarding_step: age. Ask ONLY: "${t('ai.onboarding.q2', { name: onboardingState.name })}". Do NOT suggest events yet.`;
+  }
+  if (onboardingState.step === 'interests') {
+    return `onboarding_complete: false; onboarding_step: interests. Ask ONLY: "${t('ai.onboarding.q3')}". Do NOT suggest events yet.`;
+  }
+  return `onboarding_complete: false; onboarding_step: today. Profile is ready. Ask ONLY: "${t('ai.onboarding.q4')}". Do NOT suggest events until the user answers.`;
+}
+
+function inspectorContext(currentPrefs = null, onboardingState = null) {
   const prefs = currentPrefs ?? extractPreferences(state.results?.params ?? state.search?.params, state.profile);
+  const profileParts = [
+    state.profile?.preferredName && `user_name: ${state.profile.preferredName}`,
+    state.profile?.ageGroup && `age_group: ${state.profile.ageGroup}`,
+    onboardingState && onboardingDirective(onboardingState),
+    onboardingState?.mode && `interaction_mode: ${onboardingState.mode}`,
+  ].filter(Boolean);
   return [
     `persona: ${t('ai.tagline')}.`,
+    ...profileParts,
     formatPreferencesContext(prefs, state.today),
     'Reply aloud in the user language (pl/uk/en). Follow the system prompt and tool results strictly.',
   ].join(' ');
@@ -378,13 +418,107 @@ export function createAiPage() {
 
   subscribe(['view'], syncPillVisibility);
 
+  const onboarding = createOnboardingFlow();
+
+  function renderOnboardingMessages() {
+    const flow = onboarding.getState();
+    const hasAgentHistory = snapshot.transcript.length > 0 || Boolean(snapshot.liveUser) || Boolean(snapshot.liveAgent);
+    // W trybie głosowym ElevenLabs pełna rozmowa (agent + użytkownik) jest w `snapshot.transcript`;
+    // lokalne wiadomości pokazujemy tylko dopóki nie ma historii ElevenLabs albo w trybie tekstowym.
+    const localMessages = hasAgentHistory && flow.mode === 'voice' ? [] : flow.messages;
+    const items = [...localMessages, ...snapshot.transcript];
+    if (items.length === 0 && !hasAgentHistory) return;
+    const active = isConversationActive();
+    const agentSpeaking = snapshot.status === 'connected'
+      && (snapshot.mode === 'speaking' || Boolean(snapshot.liveAgent) || snapshot.agentReveal !== null);
+    const lastAgentIdx = items.findLastIndex(({ role }) => role === 'agent');
+    const rows = items.map((item, index) => {
+      const isLiveVoiceRow = index >= localMessages.length;
+      const isRevealing = isLiveVoiceRow && index === items.length - 1
+        && item.role === 'agent'
+        && snapshot.agentReveal !== null;
+      const isSpeakingRow = isLiveVoiceRow && !snapshot.liveAgent && index === lastAgentIdx && agentSpeaking;
+      const text = isRevealing ? item.text.slice(0, snapshot.agentReveal) : item.text;
+      return transcriptRow({ role: item.role, text, live: isRevealing, speaking: isSpeakingRow && active });
+    });
+    if (snapshot.liveUser) {
+      rows.push(transcriptRow({ role: 'user', text: snapshot.liveUser, live: true }));
+    }
+    if (snapshot.liveAgent) {
+      rows.push(transcriptRow({ role: 'agent', text: snapshot.liveAgent, live: true, speaking: true }));
+    }
+    transcript.replaceChildren(...rows);
+    speaker.hidden = !items.some(({ role }) => role === 'agent') && !snapshot.liveAgent;
+    speakerHerring.classList.toggle('is-talking', agentSpeaking);
+    pillHerring.classList.toggle('is-talking', agentSpeaking);
+    chatBox.hidden = rows.length === 0 && !pendingProposal && !languageOffer;
+    scrollHint.hidden = rows.length <= 2;
+    if (rows.length > 0 && !userScrolledUp) {
+      transcript.scrollTop = transcript.scrollHeight;
+    }
+  }
+
+  const onboardingTalk = button({
+    label: () => t('ai.onboarding.talk'),
+    icon: 'mic',
+    variant: 'primary',
+    on: {
+      click: () => {
+        onboarding.chooseMode('voice');
+        onboardingModal.hidden = true;
+        hintsDismissed = true;
+        syncComposer();
+        renderOnboardingMessages();
+        // Zachowujemy dotychczasowy skonfigurowany głos agenta ElevenLabs bez nadpisywania overrides sesji.
+        if (enabled !== false) {
+          assistant.start({ muted: false });
+        } else if (!dictation.active) {
+          dictation.start('');
+        }
+      },
+    },
+  });
+  const onboardingChat = button({
+    label: () => t('ai.onboarding.chat'),
+    icon: 'edit',
+    variant: 'secondary',
+    on: {
+      click: () => {
+        onboarding.chooseMode('text');
+        onboardingModal.hidden = true;
+        hintsDismissed = true;
+        syncComposer();
+        renderOnboardingMessages();
+        textInput.focus();
+      },
+    },
+  });
+  const onboardingModal = h(
+    'div',
+    {
+      class: 'ai-onboarding',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': 'ai-onboarding-title',
+      hidden: !onboarding.getState().needsChoice,
+    },
+    h(
+      'div',
+      { class: 'ai-onboarding__card' },
+      createHerring({ className: 'voice-pill__logo' }),
+      h('h3', { id: 'ai-onboarding-title', class: 'ai-onboarding__title', text: () => t('ai.onboarding.question') }),
+      h('div', { class: 'ai-onboarding__actions' }, onboardingTalk, onboardingChat),
+    ),
+  );
+
   const hero = h('p', { class: 'ai-hero', text: () => t('ai.hero') });
 
   function syncComposer() {
     const hasText = textInput.value.length > 0;
-    hints.hidden = hintsDismissed || hasText;
-    hero.hidden = hintsDismissed || hasText || dictation.active || isConversationActive();
-    bind(textInput, 'placeholder', hintsDismissed ? () => t('ai.placeholder') : null);
+    const hasOnboarding = onboarding.getState().messages.length > 0 || !onboardingModal.hidden;
+    hints.hidden = hintsDismissed || hasText || hasOnboarding;
+    hero.hidden = hintsDismissed || hasText || hasOnboarding || dictation.active || isConversationActive();
+    bind(textInput, 'placeholder', hintsDismissed || hasOnboarding ? () => t('ai.placeholder') : null);
     sendButton.disabled = textInput.value.trim().length === 0;
     composerField.classList.toggle('ai-composer__field--has-text', hasText);
   }
@@ -468,6 +602,7 @@ export function createAiPage() {
   }
 
   function renderDictation(nextDictation) {
+    const wasActive = dictationState.active;
     const prevError = dictationState.error;
     dictationState = nextDictation;
     textInput.readOnly = nextDictation.active;
@@ -482,6 +617,14 @@ export function createAiPage() {
     if (nextDictation.error && nextDictation.error !== prevError) {
       announce(t(ERROR_KEYS[nextDictation.error] ?? ERROR_KEYS.dictation));
     }
+    if (wasActive && !nextDictation.active && !nextDictation.error && onboarding.getState().active) {
+      const spoken = textInput.value.trim();
+      if (spoken) {
+        textInput.value = '';
+        syncComposer();
+        handleUserSubmit(spoken);
+      }
+    }
   }
 
   let livePrefs = extractPreferences(state.results?.params ?? state.search?.params, state.profile);
@@ -494,7 +637,7 @@ export function createAiPage() {
   });
 
   function renderProfileHud() {
-    const entries = profileHudEntries(livePrefs);
+    const entries = profileHudEntries(livePrefs, state.profile, onboarding.getState().ageYears);
     const activeKeys = new Set(entries.map(([key]) => key));
     for (const [key, item] of [...hudItems.entries()]) {
       if (!activeKeys.has(key)) {
@@ -563,12 +706,25 @@ export function createAiPage() {
 
   const dictation = createDictation({ onChange: renderDictation });
 
+  function syncVoiceUtteranceToProfile(text) {
+    const { patch, ageYears } = extractProfilePatchFromUtterance(text, state.profile);
+    if (ageYears !== null) onboarding.setAgeYears(ageYears);
+    if (!patch) {
+      if (ageYears !== null) renderProfileHud();
+      return;
+    }
+    const nextProfile = { ...EMPTY_PROFILE, ...state.profile, ...patch };
+    if (nextProfile.ageGroup && nextProfile.preferredName && (nextProfile.interests?.length > 0 || nextProfile.otherInterests?.length > 0)) {
+      nextProfile.setupComplete = true;
+    }
+    saveProfile(nextProfile);
+    renderProfileHud();
+  }
+
   function render(next) {
     const previousStatus = snapshot.status;
     snapshot = next;
     const active = next.status === 'connecting' || next.status === 'connected';
-    const agentSpeaking = next.status === 'connected'
-      && (next.mode === 'speaking' || Boolean(next.liveAgent) || next.agentReveal !== null);
 
     if (!hintsDismissed && (next.liveUser || next.transcript.some(({ role }) => role === 'user'))) {
       hintsDismissed = true;
@@ -583,6 +739,8 @@ export function createAiPage() {
       if (pendingTypedText !== null && spoken.trim() === pendingTypedText) {
         pendingTypedText = null;
       } else {
+        // Jednocześnie wyświetlamy wiadomość w transkrypcji i aktualizujemy profil bez przerywania tury agenta.
+        syncVoiceUtteranceToProfile(spoken);
         captureFromMessage(spoken);
       }
     }
@@ -603,33 +761,7 @@ export function createAiPage() {
     }
     checkSpokenLanguage(next.transcript);
 
-    const lastAgentIdx = next.transcript.findLastIndex(({ role }) => role === 'agent');
-    const rows = next.transcript.map((item, index) => {
-      const isRevealing = index === next.transcript.length - 1
-        && item.role === 'agent'
-        && next.agentReveal !== null;
-      const isSpeakingRow = !next.liveAgent && index === lastAgentIdx && agentSpeaking;
-      const text = isRevealing ? item.text.slice(0, next.agentReveal) : item.text;
-      return transcriptRow({ role: item.role, text, live: isRevealing, speaking: isSpeakingRow });
-    });
-    if (next.liveUser) {
-      rows.push(transcriptRow({ role: 'user', text: next.liveUser, live: true }));
-    }
-    if (next.liveAgent) {
-      rows.push(transcriptRow({ role: 'agent', text: next.liveAgent, live: true, speaking: true }));
-    }
-    transcript.replaceChildren(...rows);
-    speaker.hidden = !next.transcript.some(({ role }) => role === 'agent') && !next.liveAgent;
-    speakerHerring.classList.toggle('is-talking', agentSpeaking);
-    pillHerring.classList.toggle('is-talking', agentSpeaking);
-
-    const hasMessages = rows.length > 0;
-    chatBox.hidden = !hasMessages && !pendingProposal && !languageOffer;
-    scrollHint.hidden = rows.length <= 2;
-
-    if (hasMessages && !userScrolledUp) {
-      transcript.scrollTop = transcript.scrollHeight;
-    }
+    renderOnboardingMessages();
 
     if (previousStatus !== next.status && next.status === 'error') announce(statusText(next));
   }
@@ -640,12 +772,114 @@ export function createAiPage() {
       livePrefs = prefs;
       renderProfileHud();
     },
+    onProfileUpdate: (patch) => {
+      const nextProfile = { ...EMPTY_PROFILE, ...state.profile, ...patch };
+      if (Array.isArray(patch.interests) && patch.interests.length > 0) {
+        nextProfile.interests = [...new Set([...(state.profile?.interests ?? []), ...patch.interests])];
+      }
+      saveProfile(nextProfile);
+      renderProfileHud();
+    },
   });
   const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
   assistant = createVoiceAssistant(
-    { onChange: render, context: () => inspectorContext(livePrefs) },
-    { tools, revealMs: reducedMotion ? 0 : REVEAL_CHAR_MS },
+    { onChange: render, context: () => inspectorContext(livePrefs, onboarding.getState()) },
+    {
+      tools,
+      revealMs: reducedMotion ? 0 : REVEAL_CHAR_MS,
+      canStart: () => state.profile?.ageGroup === null || canUseElevenLabs(state.profile?.ageGroup),
+    },
   );
+
+  async function showLocalProposals(text) {
+    if (isOffTopicRequest(text)) {
+      onboarding.appendAgentReply(t('ai.onboarding.offTopic'));
+      renderOnboardingMessages();
+      return;
+    }
+    await captureFromMessage(text);
+    const searchQuery = [state.profile?.start?.label, text].filter(Boolean).join(' ');
+    try {
+      await actions.search(searchQuery || text, { openView: false });
+      const items = (state.results?.items ?? []).slice(0, 3);
+      if (items.length === 0) {
+        onboarding.appendAgentReply(t('ai.onboarding.localEmpty'));
+        renderOnboardingMessages();
+        return;
+      }
+      const list = items.map((item) => item.title).join(', ');
+      onboarding.appendAgentReply(t('ai.onboarding.localPicks', { list }));
+      renderOnboardingMessages();
+      showProposal({ view: 'map' });
+    } catch {
+      onboarding.appendAgentReply(t('ai.onboarding.localEmpty'));
+      renderOnboardingMessages();
+    }
+  }
+
+  async function handleUserSubmit(text) {
+    const trimmed = String(text ?? '').trim();
+    if (!trimmed) return;
+    userScrolledUp = false;
+    hintsDismissed = true;
+    syncComposer();
+
+    // Gdy sesja głosowa ElevenLabs jest aktywna (np. po wyborze „Pogadać”), ZAWSZE przekazujemy
+    // odpowiedź do agenta (aby pojawiła się w czacie i agent kontynuował rozmowę) oraz równolegle
+    // aktualizujemy profil z esencji wypowiedzi.
+    if (isConversationActive()) {
+      pendingTypedText = trimmed;
+      syncVoiceUtteranceToProfile(trimmed);
+      if (!isOffTopicRequest(trimmed)) captureFromMessage(trimmed);
+      assistant.startWithText(trimmed);
+      return;
+    }
+
+    const flowBefore = onboarding.getState();
+    if (flowBefore.active) {
+      let parsedInterests = [];
+      if (flowBefore.step === 'interests' && !isOffTopicRequest(trimmed)) {
+        try {
+          const parsed = await parseQuestion({
+            text: trimmed,
+            lang: getLanguage(),
+            ...(state.today ? { selectedDate: state.today } : {}),
+          });
+          parsedInterests = Array.isArray(parsed?.params?.interests) ? parsed.params.interests : [];
+        } catch {
+          // Lokalne dopasowanie kategorii z onboarding.js działa także bez API.
+        }
+      }
+      const result = onboarding.submitAnswer(trimmed, parsedInterests);
+      renderProfileHud();
+      renderOnboardingMessages();
+      if (!result.handoff) {
+        if (result.state.mode === 'voice' && !isConversationActive() && enabled === false) {
+          dictation.start('');
+        }
+        return;
+      }
+      // Krok 4 („Co dziś porobimy?”) zakończony — dopiero teraz przechodzimy do propozycji.
+      pendingTypedText = trimmed;
+      await captureFromMessage(trimmed);
+      if (enabled && canUseElevenLabs(state.profile?.ageGroup)) {
+        assistant.startWithText(trimmed);
+      } else {
+        await showLocalProposals(trimmed);
+      }
+      return;
+    }
+
+    pendingTypedText = trimmed;
+    if (!isOffTopicRequest(trimmed)) captureFromMessage(trimmed);
+    if (enabled && canUseElevenLabs(state.profile?.ageGroup)) {
+      assistant.startWithText(trimmed);
+    } else {
+      onboarding.appendUserMessage(trimmed);
+      renderOnboardingMessages();
+      await showLocalProposals(trimmed);
+    }
+  }
 
   talkButton.addEventListener('click', () => {
     if (dictation.active) {
@@ -670,13 +904,9 @@ export function createAiPage() {
           if (dictation.active) dictation.stop();
           const text = textInput.value.trim();
           if (!text) return;
-          userScrolledUp = false;
-          hintsDismissed = true;
           textInput.value = '';
           syncComposer();
-          pendingTypedText = text;
-          captureFromMessage(text);
-          assistant.startWithText(text);
+          handleUserSubmit(text);
         },
       },
     },
@@ -690,7 +920,7 @@ export function createAiPage() {
 
   const panel = h(
     'div',
-    { class: 'voice-panel ai-stage', hidden: true },
+    { class: 'voice-panel ai-stage' },
     hero,
     chatBox,
     form,
@@ -702,8 +932,7 @@ export function createAiPage() {
     .then(({ enabled: value }) => { enabled = value; })
     .catch(() => { enabled = false; })
     .finally(() => {
-      panel.hidden = !enabled;
-      disabledNotice.hidden = enabled;
+      disabledNotice.hidden = enabled || onboarding.getState().active;
     });
 
   const element = h(
@@ -713,6 +942,8 @@ export function createAiPage() {
     disabledNotice,
     panel,
     profileHud,
+    onboardingModal,
   );
+  syncComposer();
   return { element, refresh: renderProfileHud };
 }
