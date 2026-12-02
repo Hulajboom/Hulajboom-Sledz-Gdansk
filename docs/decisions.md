@@ -69,9 +69,9 @@ Michał zdecydował, że plan dnia przechodzi z Głównej do Kalendarza; przenie
 
 Nagłówek karty to pierwszy człon prawdziwego tytułu (do „ | ” albo „ – ”), a pełny tytuł jest mniejszy pod spodem. Niczego nie dopisujemy ani nie streszczamy, więc nazwa zawsze pochodzi ze źródła; tytuł bez członów pokazujemy raz.
 
-## Znajomi w profilu: tryb pokazowy — 2026-12-02 (do akceptacji zespołu)
+## Znajomi w profilu — 2026-12-02
 
-Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój profil” pokazuje dwie przykładowe osoby (Janina, 62 lata; Maciek, 29 lat) jako symulację funkcji. Są stałymi w kodzie (`ui/pages/profileFriends.js`), wyraźnie oznaczone „Przykład”, nie trafiają do zapisu i można je usunąć przyciskiem. „Na co chce iść” nie zmyśla wydarzeń: pokazuje prawdziwe wydarzenia na dziś z `/api/activities` według zainteresowań znajomego, z linkiem do źródła. Znajomi dodani przez użytkownika zapisują się tylko w tej przeglądarce (imię, kategoria wieku, zainteresowania; bez liczby lat).
+Sekcja „Znajomi” w „Mój profil” pokazuje wyłącznie znajomych dodanych przez użytkownika (imię, kategoria wieku, zainteresowania; bez liczby lat), zapisanych tylko w tej przeglądarce. Tryb pokazowy z przykładowymi osobami usunęliśmy, więc nie ma wyjątku od zasady „tylko prawdziwe dane”. „Na co chce iść” pokazuje prawdziwe wydarzenia z `/api/activities` z linkiem do źródła.
 
 ## Minimalistyczny plan dnia — 2026-12-02
 
@@ -106,3 +106,11 @@ Na komputerze mapa leży pod całą stroną (`position: fixed`), a menu i logo p
 ## Inspektor Śledź jako logo i mówiący śledź — 2026-12-02
 
 Logo to kreskówkowy śledź z boku w kapeluszu detektywa (deerstalker z tweedu), rysowany w `ui/herring.js` jako SVG z kodu: duże oko, brew, rumieniec i pysk z językiem. Wersję ze zdjęciem (domena publiczna, FDA) zastąpiliśmy kreskówką, bo lepiej pasuje do aplikacji. W logo śledź jest mały; przy rozmowie z AI (strona AI, rozmowa na mapie, pływający wskaźnik) rośnie, gdy asystent mówi głosem albo odsłania odpowiedź, i rusza szczęką. Przy ograniczonym ruchu nie rośnie płynnie i pysk stoi.
+
+## Wersja finalna: plan dnia na Mapie, tryb prosty, źródła w Ustawieniach — 2026-12-02
+
+- **Plan dnia z wyszukiwania** wraca do interfejsu jako zakładka „Plan dnia” w panelu Mapy (i chip w pasku), bo to najważniejsza funkcja z PROMPT v1 (plan B, „Coś bliżej”, „Bez wieczoru”, „Odpada? Zamień”). Kalendarz zostaje przy planie z zapisanych wydarzeń.
+- **Plan z kalendarza:** posiłek dodajemy, gdy się mieści, ale nie usuwa on wydarzenia wybranego przez użytkownika; wtedy plan pokazuje jedną uwagę „Między wydarzeniami nie ma czasu na posiłek” (wyjątek od minimalistycznego planu, bo wyjaśnia brak przerwy).
+- **Tryb prosty** ma przełącznik w menu: tekst 20 px, mocniejszy kontrast, najwyżej 3 propozycje z „Pokaż wszystkie” i lista zamiast samej mapy.
+- **Źródła danych** z czasem aktualizacji są w Ustawieniach zamiast stopki na każdej stronie (prośba zespołu). Atrybucja OSM, Stadia i OpenMapTiles zostaje na samej mapie (przycisk „i”), bo wymagają jej licencje kafelków.
+

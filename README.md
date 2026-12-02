@@ -1,42 +1,75 @@
 # Śledź Gdańsk
 
-Śledź Gdańsk pomaga znaleźć prawdziwe wydarzenia kulturalne w Gdańsku i ułożyć z nich plan dnia. Aplikacja jest przeznaczona dla mieszkańców o różnych potrzebach, w tym dla osób starszych, rodzin i osób z ograniczoną mobilnością. Interfejs obsługuje polski, ukraiński i angielski.
+Codzienny pomocnik mieszkańca Gdańska, który odpowiada na pytanie: **„Mam trochę wolnego czasu. Co ciekawego mogę dziś zrobić w Gdańsku?”** Aplikacja pokazuje prawdziwe wydarzenia z instytucji kultury i układa z nich plan dnia z godzinami, dojściami, kosztami i planem B na deszcz.
 
-## Co jest w aplikacji
+Jest dla każdego mieszkańca, a szczególnie dla osób 60+, osób o niższych kompetencjach cyfrowych, rodzin z dziećmi, osób z niepełnosprawnościami i osób, które lepiej mówią po ukraińsku lub angielsku niż po polsku. Interfejs działa po polsku, ukraińsku i angielsku.
 
-- Wyszukiwanie wydarzeń z uwzględnieniem dnia, dzielnicy, budżetu i zainteresowań.
-- Lista propozycji, mapa oraz plan dnia z orientacyjnymi dojściami i kosztami.
-- Profil z preferencjami zapisywany lokalnie w przeglądarce.
-- Kalendarz zapisanych wydarzeń w tej przeglądarce oraz eksport do pliku `.ics`.
-- Ustawienia języka, czyszczenie lokalnego profilu i kalendarza oraz informacja o aktualizacji źródeł.
-- Asystent głosowy ElevenLabs — wymaga konfiguracji klucza; narzędzia planowania głosem są obecnie wyłączone.
-
-Treści wydarzeń pochodzą ze źródeł, nie z generowania AI. Brakująca cena, godzina, lokalizacja lub informacja o dostępności pozostaje oznaczona jako brak danych.
-
-## Źródła i ograniczenia danych
-
-Wspólny snapshot zawiera wydarzenia z [Otwartego IKM](https://ikm.gda.pl/), [Nadbałtyckiego Centrum Kultury](https://nck.org.pl/) i [Gdańskiego Archipelagu Kultury](https://gak.gda.pl/). Szczegóły metod, ograniczeń i licencji są w [docs/sources.md](docs/sources.md).
-
-Współrzędne 12 miejsc pochodzą z Państwowego Rejestru Granic. W snapshotcie współrzędne ma część wydarzeń; rekordy bez punktu nie są używane do obliczania odległości ani planowania przejazdów.
-
-Prognoza pogody nie jest obecnie dostępna: sprawdzone źródło zabrania automatycznego pobierania w swoim `robots.txt`. Aplikacja nie obiecuje planu B na deszcz bez dostępnej prognozy. Otwarte braki i aktualny podział pracy opisuje [docs/HANDOFF.md](docs/HANDOFF.md), a wymagania v1 — [docs/PROMPT_v1.md](docs/PROMPT_v1.md).
-
-Profil i zapisane wydarzenia są przechowywane wyłącznie w `localStorage` bieżącej przeglądarki. Nie ma kont ani synchronizacji między urządzeniami. Wyeksportowany plik `.ics` nie aktualizuje się po zmianie danych źródłowych.
-
-## Uruchomienie lokalne
+## Uruchomienie krok po kroku
 
 Wymagany jest Node.js 22 lub nowszy.
+
+macOS / Linux:
+
+```bash
+npm ci
+cp -n .env.example .env
+npm run dev
+```
+
+Windows (PowerShell):
 
 ```powershell
 npm ci
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-notepad .env
 npm run dev
 ```
 
-W `.env` pozostaw klucze ElevenLabs puste, jeśli nie uruchamiasz asystenta. Ustaw `AUTO_REFRESH=off`, aby serwer nie pobierał danych w tle. Nie kopiuj istniejącego `.env` ponownie — zawiera lokalne ustawienia.
+Po starcie otwórz adres wypisany przez serwer (domyślnie `http://localhost:3000`). Serwer od razu ma dane z zapisanego snapshotu `data/cache/activities.json` i odświeża je w tle. Zatrzymanie: **Ctrl+C**. Klucze ElevenLabs są opcjonalne — bez nich aplikacja działa w pełni tekstowo.
 
-Po starcie otwórz adres wypisany przez serwer (domyślnie `http://localhost:3000`). Zatrzymaj serwer przez **Ctrl+C** w jego terminalu.
+## Co robi aplikacja
+
+- **Inspektor Śledź (start):** rozmowa głosowa lub tekstowa z asystentem, który pyta o czas, miejsce, budżet i zainteresowania. Asystent tylko zamienia wypowiedź na parametry i wybiera wyniki z naszego API — nie wymyśla wydarzeń, cen ani godzin.
+- **Mapa i propozycje:** wyszukiwanie jednym zdaniem („Mieszkam na Zaspie, mam wolne od 12 do 20, do 50 zł…”), zrozumiane parametry jako chipy, lista propozycji i mapa z punktami. Karta pokazuje kiedy, gdzie, cenę albo „brak danych”, odległość i „ok. X min” dojścia, dostępność i link do źródła.
+- **Plan dnia:** zakładka „Plan dnia” na Mapie układa plan z tego samego wyszukiwania: oś czasu z dojściami (powyżej 25 min — komunikacją, z linkiem do trasy), przerwą na posiłek, sumą kosztów i planem B pod dachem przy ryzyku deszczu. Przyciski „Coś bliżej”, „Bez wieczoru”, „Taniej”, „Tylko pod dachem”, „Odpada? Zamień”, „Cofnij” i wydruk. Na mapie przystanki są ponumerowane, a dojścia narysowane schematycznie.
+- **Kalendarz:** zapisane wydarzenia w widoku tygodnia, plan dnia z zapisanych wydarzeń (posiłek nigdy nie wypycha wybranego wydarzenia) i eksport do `.ics`.
+- **Profil:** wiek (zapisujemy tylko kategorię), zainteresowania, dzielnica, budżet, potrzeby (wózek, laska — wolniejsze dojście, pętla indukcyjna, tylko pod dachem), tryb uproszczony i język. Profil uzupełnia tylko to, czego nie ma w pytaniu. Znajomi i ich propozycje są tylko w tej przeglądarce.
+- **Tryb prosty:** przełącznik w menu — tekst 20 px, mocniejszy kontrast, najwyżej 3 propozycje naraz i lista zamiast samej mapy.
+- **Dostępność:** semantyczny HTML, pełna obsługa klawiaturą, widoczny fokus, kontrast WCAG AA (sprawdzany testem dla jasnego i ciemnego motywu), `prefers-reduced-motion`, informacja nigdy tylko kolorem.
+- **Ustawienia:** język, usunięcie profilu i kalendarza oraz wszystkie źródła danych z czasem ostatniej aktualizacji.
+
+### Nasze własne funkcjonalności — jaki problem rozwiązują i dla kogo
+
+| Funkcja | Problem | Dla kogo |
+|---|---|---|
+| Plan dnia z planem B na deszcz | Lista wydarzeń nie mówi, jak spędzić cały wolny czas ani co zrobić, gdy pada | Każdy mieszkaniec, rodziny |
+| Inspektor Śledź (głos i tekst) | Formularze i filtry są trudne dla osób o niższych kompetencjach cyfrowych | Seniorzy, osoby słabowidzące |
+| Tryb prosty i druk planu | Mały tekst i nadmiar informacji męczą; nie każdy chce telefon w ręku | Seniorzy (np. persona Krystyna) |
+| Potrzeby w profilu (wózek, laska, pętla) | Brak informacji, czy da się dotrzeć i skorzystać z wydarzenia | Osoby z niepełnosprawnościami, rodziny z wózkiem |
+| Trzy języki interfejsu | Bariera językowa przy szukaniu wydarzeń | Nowi mieszkańcy (np. persona Olena) |
+| Kalendarz i plan z zapisanych wydarzeń | Wybrane wydarzenia trzeba samodzielnie poskładać w dzień | Każdy, kto planuje z wyprzedzeniem |
+
+## Źródła danych
+
+Każde wydarzenie pochodzi ze źródła i ma link do swojej strony. Braków nie uzupełniamy: nieznana cena, godzina czy dostępność to „brak danych”, a nie „za darmo” czy „tak”.
+
+- [Gdański Archipelag Kultury](https://gak.gda.pl/) — wydarzenia.
+- [Instytut Kultury Miejskiej (Otwarty IKM)](https://ikm.gda.pl/) — wydarzenia.
+- [Nadbałtyckie Centrum Kultury](https://nck.org.pl/) — wydarzenia.
+- [Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku](https://wbpg.org.pl/) — adapter jest gotowy, ale serwis odpowiada błędami 5xx, więc nie dostarcza teraz rekordów (szczegóły w [docs/sources.md](docs/sources.md)).
+- Mapa: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), kafelki [Stadia Maps](https://stadiamaps.com/) i [OpenMapTiles](https://openmaptiles.org/).
+- Pogoda: [MET Norway](https://api.met.no/doc/License) (Data from MET Norway).
+- Współrzędne dzielnic i miejsc: [Państwowy Rejestr Granic (GUGiK)](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/).
+
+Metody pobierania, `robots.txt`, licencje i odrzucone źródła opisuje [docs/sources.md](docs/sources.md).
+
+## Architektura
+
+Node.js 22+, Express i moduły ES. Jeden serwis serwuje API i frontend (czysty HTML, CSS i JS, bez frameworka i bundlera; mapa Leaflet). Adaptery w `server/sources/` normalizują dane do wspólnego schematu i zapisują snapshot w `data/cache/activities.json`. Serwer łączy się z siecią przez `server/core/http.js` (robots.txt, 1 zapytanie/s na host, cache). Planer dnia (`server/core/planner.js`) to czysta, przetestowana funkcja. Opis plików: [filemap.md](filemap.md), kontrakty API: [docs/SPEC.md](docs/SPEC.md).
+
+- `npm run dev` — serwer deweloperski, `npm start` — zwykły serwer.
+- `npm test` — testy (`node --test`), `npm run lint` — ESLint.
+- `npm run scrape -- --source=ikm --dry-run` — podgląd pobierania bez zapisu.
+- `npm run agent:setup` — utworzenie lub aktualizacja agenta ElevenLabs (opis w [docs/agent.md](docs/agent.md)).
 
 ## Zmienne środowiskowe
 
@@ -47,22 +80,12 @@ Po starcie otwórz adres wypisany przez serwer (domyślnie `http://localhost:300
 | `ELEVENLABS_API_KEY` | Opcjonalny klucz, tylko po stronie serwera. |
 | `ELEVENLABS_AGENT_ID` | Opcjonalny identyfikator agenta ElevenLabs. |
 
-Sekretów nie dodawaj do repozytorium, Issues ani zrzutów ekranu. `.env.example` zawiera wyłącznie nazwy zmiennych.
+Sekretów nie dodawaj do repozytorium, Issues ani zrzutów ekranu. `.env.example` zawiera wyłącznie nazwy zmiennych. Konfigurację agenta wgrywa do ElevenLabs dopiero `npm run agent:setup`.
 
-> **Konfiguracja asystenta ElevenLabs (skrót z [docs/agent.md](docs/agent.md)):**
-> 1. W panelu ElevenLabs utwórz klucz API z zakresem **Agents** (z limitem kredytów) i wpisz go wyłącznie do lokalnego `.env` jako `ELEVENLABS_API_KEY`.
-> 2. Sprawdź konfigurację bez wysyłania żądań: `npm run agent:setup -- --dry-run`.
-> 3. Utwórz lub zaktualizuj agenta: `npm run agent:setup`, a wypisane ID zapisz w lokalnym `.env` jako `ELEVENLABS_AGENT_ID`.
-> 4. Na tej gałęzi w `scripts/agent/config.js` włączono `ENABLE_PLAN_TOOLS = true`, widok `plan` w `switch_view` oraz limit czasu rozmowy `MAX_CONVERSATION_SECONDS = 180` (do wgrania w ElevenLabs dopiero po uruchomieniu `npm run agent:setup`).
+## Znane ograniczenia
 
-## Architektura i polecenia
-
-Node.js 22+, Express i JavaScript ES modules obsługują API oraz statyczny frontend bez frameworka. Dane źródłowe są normalizowane do wspólnego schematu i zapisywane w `data/cache/activities.json`. Aplikacja używa Leaflet i kafelków OpenStreetMap z atrybucją.
-
-- `npm run dev` — serwer deweloperski.
-- `npm start` — zwykły serwer.
-- `npm test` — testy automatyczne.
-- `npm run lint` — ESLint.
-- `npm run scrape -- --source=ikm --dry-run` — podgląd pobierania bez zapisu.
-
-Przed pobraniem danych albo zmianą zewnętrznego agenta przeczytaj [docs/sources.md](docs/sources.md), [docs/agent.md](docs/agent.md) i otwarte Issues. Pracuj na osobnym branchu i przygotuj PR do `main`.
+- Działają trzy źródła wydarzeń; biblioteka (WBPG) chwilowo nie dostarcza danych.
+- Nie ma jeszcze miejsc stałych z godzinami otwarcia (np. bibliotek i domów kultury), więc plan składa się tylko z wydarzeń.
+- Część wydarzeń nie ma współrzędnych w źródle — nie liczymy dla nich odległości i nie planujemy dojścia.
+- Profil, znajomi i kalendarz są tylko w `localStorage` tej przeglądarki; nie ma kont ani synchronizacji. Plik `.ics` nie aktualizuje się po zmianie danych źródłowych.
+- Czasy dojścia i dojazdu to szacunki („ok. X min”), a linie na mapie to schemat, nie dokładna trasa.

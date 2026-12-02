@@ -43,6 +43,8 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 
 ## Plan dnia przechodzi do Kalendarza (decyzja 2026-12-02, dla Mikołaja)
 
+> **Aktualizacja (wersja finalna, 2026-12-02):** plan dnia z wyszukiwania jest znowu na Mapie jako zakładka „Plan dnia” w panelu (z numerami przystanków i podpisem „Schemat, nie dokładna trasa”), a Kalendarz układa plan z zapisanych wydarzeń. Opis poniżej dotyczy stanu sprzed tej zmiany; patrz `docs/decisions.md`.
+
 Na Głównej nie ma już przycisku „Plan dnia”, widoku planu ani linii planu na mapie (wraz z paskiem „Schemat, nie dokładna trasa”). Plan ma się pojawić w Kalendarzu, dopasowany do jego nowego wyglądu. Kod planu zostaje w repozytorium do przeniesienia:
 
 - `public/js/ui/planView.js` (widok, zmiany, „Cofnij”, druk) i `public/js/ui/planHelpers.js` (numery przystanków, odcinki na mapie, komunikaty), style w `public/css/plan.css`, teksty `plan.*` w `i18n.js`.
