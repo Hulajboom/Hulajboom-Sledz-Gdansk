@@ -75,11 +75,18 @@ test('pierwsze uruchomienie: profil pokazuje wiek i wybór „asystent” albo �
   assert.equal(buttonWithText(element, 'setup.finish').hidden, true, 'zapis pojawia się po wyborze');
   assert.equal(buttonWithText(element, 'profile.clear').hidden, true);
 
+  const view = element.querySelector('.profile-view');
+  assert.ok(view.firstElementChild.classList.contains('inspector'), 'na samej górze jest Inspektor Śledź');
+  assert.equal(element.querySelector('#inspector-title').textContent, 'Inspektor Śledź');
+  assert.equal(view.children[1].firstElementChild.id, 'profile-age-row', 'pod Inspektorem są „Lata”');
+  assert.equal(element.querySelector('#profile-age-row').open, true, 'przy pierwszym wejściu wiek jest rozwinięty');
+
   manual.click();
   assert.equal(content.hidden, false, '„Ustal profil ręcznie” odsłania resztę profilu');
   assert.equal(manual.hidden, true);
   assert.equal(globalThis.document.activeElement, element.querySelector('#profile-name'), 'fokus przechodzi do imienia');
-  for (const id of ['profile-name', 'profile-interests', 'profile-district', 'profile-details']) {
+  for (const id of ['profile-name', 'profile-district', 'profile-interests', 'profile-budget', 'profile-needs',
+    'profile-simple', 'profile-language', 'profile-other-interest']) {
     assert.ok(content.querySelector(`#${id}`), `${id} jest w profilu ręcznym`);
   }
   assert.equal(buttonWithText(element, 'setup.finish').hidden, false);
@@ -179,8 +186,8 @@ test('„Mój profil”: linijki rozwijają się, pokazują podsumowanie i zapis
   assert.equal(element.querySelector('#profile-name').value, 'Ala');
   assert.equal(element.querySelector('#profile-age').getAttribute('type'), 'number', 'wiek to liczba, a nie lista kategorii');
   assert.equal(element.querySelector('#profile-age-group').textContent, 'Kategoria wieku: Dorośli');
-  assert.equal(value('profile-interests'), 'Muzyka, Teatr i jeszcze 1');
-  assert.equal(value('profile-needs'), 'brak wyboru');
+  assert.equal(value('profile-interests'), 'Muzyka • Teatr • Film', 'wybory oddzielone kropką');
+  assert.equal(value('profile-needs'), 'Brak odpowiedzi');
 
   assert.equal(interests.open, false, 'linijka jest zwinięta');
   interests.querySelector('summary').click();
@@ -190,7 +197,7 @@ test('„Mój profil”: linijki rozwijają się, pokazują podsumowanie i zapis
 
   interests.querySelector('#profile-interests-2').pick();
   assert.deepEqual(savedProfile().interests, ['muzyka', 'teatr']);
-  assert.equal(value('profile-interests'), 'Muzyka, Teatr');
+  assert.equal(value('profile-interests'), 'Muzyka • Teatr');
 
   const needs = element.querySelector('#profile-needs').querySelectorAll('label').map((el) => el.textContent);
   assert.deepEqual(needs, [
@@ -206,7 +213,7 @@ test('„Mój profil”: linijki rozwijają się, pokazują podsumowanie i zapis
     [true, false, true, true],
   );
   assert.equal(Object.hasOwn(savedProfile(), 'accessibleToilet'), false, 'toalety nie ma w potrzebach');
-  assert.equal(value('profile-needs'), 'Dostępne dla osób na wózku, Pętla indukcyjna dla osób niedosłyszących i jeszcze 1');
+  assert.equal(value('profile-needs'), 'Dostępne dla osób na wózku • Pętla indukcyjna dla osób niedosłyszących • Tylko pod dachem');
   assert.equal(ui.parseProfile(localStorage.getItem(PROFILE_KEY)).inductionLoop, true, 'nowe potrzeby przechodzą przez odczyt');
   element.querySelector('#profile-needs-1').pick();
   assert.equal(savedProfile().slow, true, 'laska liczy wolniejsze dojście');
@@ -223,38 +230,46 @@ test('„Mój profil”: linijki rozwijają się, pokazują podsumowanie i zapis
     assert.equal(savedProfile().budget, budget);
     assert.equal(slider.getAttribute('aria-valuetext').replace(/\p{Zs}/gu, ' '), text);
     assert.equal(element.querySelector('#profile-budget-value').textContent.replace(/\p{Zs}/gu, ' '), text);
+    assert.equal(value('profile-budget-row').replace(/\p{Zs}/gu, ' '), text, 'wybrany budżet widać w zwiniętym wierszu');
   }
 });
 
-test('„Mój profil”: „Pokaż szczegóły” odsłania pozostałe ustawienia', () => {
-  ui.saveProfile({ ...ui.EMPTY_PROFILE, ageGroup: 'seniorzy', setupComplete: true });
+test('„Mój profil”: kategorie to wiersze jak w liście ustawień, w ustalonej kolejności', () => {
+  ui.saveProfile({
+    ...ui.EMPTY_PROFILE, ageGroup: 'seniorzy', preferredName: 'Ala', setupComplete: true, budget: 20,
+    start: { kind: 'district', id: DISTRICT.id, label: DISTRICT.name, lat: DISTRICT.lat, lon: DISTRICT.lon },
+  });
   const { element } = ui.createProfilePage();
-  const toggle = element.querySelector('.details-toggle');
-  const details = element.querySelector('#profile-details');
-
-  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
-  assert.equal(toggle.getAttribute('aria-controls'), 'profile-details');
-  assert.equal(details.hidden, true);
-  assert.equal(toggle.textContent, 'Pokaż szczegóły');
-  for (const id of ['profile-budget', 'profile-needs', 'profile-simple', 'profile-language', 'profile-other-interest']) {
-    assert.ok(details.querySelector(`#${id}`), `${id} jest w szczegółach`);
+  const rows = element.querySelectorAll('.choice-line').filter((row) => !row.closest('#profile-friends'));
+  assert.deepEqual(rows.map((row) => row.id || row.className.includes('friends-entry') && 'friends'), [
+    'profile-age-row', 'profile-name-row', 'profile-district-row', 'profile-interests', 'profile-budget-row',
+    'profile-needs', 'profile-simple', 'profile-language', 'profile-other-row', 'friends',
+  ]);
+  assert.equal(element.querySelector('.details-toggle'), null, 'nie ma już „Pokaż szczegóły”');
+  for (const row of rows) {
+    const summary = row.tagName === 'BUTTON' ? row : row.querySelector('summary');
+    assert.ok(summary.querySelector('.choice-line__icon'), `${row.id}: ikona po lewej`);
+    assert.ok(summary.querySelector('.choice-line__title').textContent, `${row.id}: nagłówek`);
+    assert.ok(summary.querySelector('.choice-line__value').textContent, `${row.id}: opis wyboru`);
+    assert.ok(summary.querySelector('.choice-line__chevron'), `${row.id}: strzałka po prawej`);
   }
-  for (const id of ['profile-name', 'profile-age', 'profile-interests', 'profile-district']) {
-    assert.equal(details.querySelector(`#${id}`), null, `${id} jest widoczne bez rozwijania`);
-  }
-
-  toggle.click();
-  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
-  assert.equal(details.hidden, false);
-  assert.equal(toggle.textContent, 'Ukryj szczegóły');
+  const value = (id) => element.querySelector(`#${id}`).querySelector('.choice-line__value').textContent;
+  assert.equal(element.querySelector('#profile-age-row').querySelector('.choice-line__title').textContent, 'Lata');
+  assert.equal(value('profile-age-row'), 'Seniorzy');
+  assert.equal(value('profile-name-row'), 'Ala');
+  assert.equal(value('profile-district-row'), DISTRICT.name);
+  assert.equal(value('profile-budget-row').replace(/\p{Zs}/gu, ' '), 'Do 20 zł');
+  assert.equal(value('profile-other-row'), 'Brak odpowiedzi');
+  assert.equal(element.querySelector('#profile-needs').querySelector('.choice-line__title').textContent, 'Dostępność i potrzeby');
 
   const other = element.querySelector('#profile-other-interest');
   other.value = 'Szachy';
   other.dispatchEvent(Object.assign(new Event('keydown'), { key: 'Enter', isComposing: false }));
   assert.deepEqual(savedProfile().otherInterests, ['Szachy']);
+  assert.equal(value('profile-other-row'), 'Szachy');
   element.querySelector('.chip__remove').click();
   assert.deepEqual(savedProfile().otherInterests, []);
-  assert.equal(savedProfile().setupComplete, true, 'zmiany w szczegółach nie wymuszają ponownej konfiguracji');
+  assert.equal(savedProfile().setupComplete, true, 'zmiany w wierszach nie wymuszają ponownej konfiguracji');
 });
 
 test('„Mój profil”: wpisany wiek sam wybiera kategorię, a liczba nie trafia do profilu', () => {
@@ -287,7 +302,11 @@ test('„Mój profil”: przycisk rozmowy z asystentem tylko dla pełnoletnich i
     return element.querySelector('.setup-ai');
   };
 
-  assert.equal((await panel('dorośli')).hidden, true, 'bez agenta na serwerze nie ma przycisku');
+  const off = await panel('dorośli');
+  assert.equal(off.hidden, false, 'Inspektor Śledź jest zawsze na górze profilu');
+  assert.equal(off.querySelector('#profile-ai-start').hidden, true, 'bez agenta na serwerze nie ma przycisku');
+  assert.equal(off.lastElementChild.textContent, ui.translate('pl', 'profile.inspectorOff'));
+  assert.equal(off.lastElementChild.hidden, false);
 
   agentEnabled = true;
   const adult = await panel('dorośli');
@@ -298,20 +317,16 @@ test('„Mój profil”: przycisk rozmowy z asystentem tylko dla pełnoletnich i
   const young = await panel('młodzież');
   assert.equal(young.hidden, false);
   assert.equal(young.querySelector('#profile-ai-start').hidden, true, 'osoba niepełnoletnia nie może zacząć rozmowy');
-  assert.equal(young.lastElementChild.hidden, false);
-  assert.equal(young.lastElementChild.textContent, ui.translate('pl', 'setup.ageAccess'));
+  const note = young.querySelectorAll('p.hint').find((el) => el.textContent === ui.translate('pl', 'setup.ageAccess'));
+  assert.equal(note.hidden, false);
 });
 
 test('podsumowanie linijki w trzech językach', () => {
-  for (const [lang, none, more] of [
-    ['pl', 'brak wyboru', 'A, B i jeszcze 2'],
-    ['uk', 'нічого не вибрано', 'A, B і ще 2'],
-    ['en', 'nothing selected', 'A, B and 2 more'],
-  ]) {
+  for (const [lang, none] of [['pl', 'Brak odpowiedzi'], ['uk', 'Немає відповіді'], ['en', 'No answer']]) {
     ui.setLanguage(lang);
     assert.equal(ui.choiceSummary([]), none, lang);
     assert.equal(ui.choiceSummary(['A']), 'A', lang);
-    assert.equal(ui.choiceSummary(['A', 'B', 'C', 'D']), more, lang);
+    assert.equal(ui.choiceSummary(['A', 'B', 'C', 'D']), 'A • B • C • D', `${lang}: wszystkie wybory, przycina dopiero CSS`);
   }
 });
 
@@ -321,23 +336,23 @@ const FRIENDS_KEY = 'sledz-gdansk.friends';
 const setUpProfile = () => ui.saveProfile({ ...ui.EMPTY_PROFILE, ageGroup: 'dorośli', setupComplete: true });
 const friendNames = (element) => element.querySelectorAll('.friends__name').map((el) => el.textContent);
 
-test('znajomi: pozycja na górze profilu otwiera osobny ekran i wraca do profilu', () => {
+test('znajomi: wiersz „Znajomi” otwiera osobny ekran i wraca do profilu', () => {
   setUpProfile();
   const { element } = ui.createProfilePage();
   const entry = element.querySelector('.friends-entry');
   const friendsView = element.querySelector('#profile-friends');
   const profileView = element.querySelector('.profile-view');
 
-  assert.equal(entry.closest('.page-title'), element.querySelector('h2').parentElement, '„Znajomi” są obok tytułu, w prawym górnym rogu');
-  assert.equal(entry.tagName, 'BUTTON', 'przycisk można kliknąć i wybrać klawiaturą');
-  assert.equal(entry.textContent, 'Znajomi', 'bez imion znajomych');
+  assert.ok(entry.closest('.profile-list'), '„Znajomi” to wiersz na liście kategorii');
+  assert.equal(entry.tagName, 'BUTTON', 'wiersz można kliknąć i wybrać klawiaturą');
+  assert.equal(entry.textContent, 'Znajomi 2 osoby', 'bez imion znajomych, tylko ich liczba');
   assert.equal(friendsView.hidden, true);
 
   entry.click();
   assert.equal(friendsView.hidden, false);
   assert.equal(profileView.hidden, true, 'ekran znajomych zastępuje profil');
   assert.equal(element.querySelector('h2').textContent, 'Znajomi');
-  assert.equal(entry.hidden, true, 'na ekranie znajomych przycisk znika');
+  assert.equal(entry.closest('.profile-view').hidden, true, 'na ekranie znajomych lista profilu znika');
   assert.equal(globalThis.document.activeElement, element.querySelector('h2'), 'fokus na nagłówku nowego ekranu');
 
   buttonWithText(friendsView, 'friends.back').click();
@@ -363,12 +378,19 @@ test('znajomi: przykładowi Janina i Maciek są oznaczeni, nie trafiają do zapi
   assert.deepEqual(friendNames(element), []);
   assert.equal(ui.loadFriends().showDemo, false);
   assert.equal(section.querySelector('.friends__demo').hidden, true);
+  assert.equal(element.querySelector('.friends-entry').querySelector('.choice-line__value').textContent, 'Brak odpowiedzi');
 });
 
-test('znajomi: nie ma ich przy pierwszym uruchomieniu', () => {
+test('znajomi: wiersz jest widoczny także przy pierwszym uruchomieniu', () => {
   const { element } = ui.createProfilePage();
-  assert.equal(element.querySelector('.friends-entry').hidden, true);
+  const entry = element.querySelector('.friends-entry');
+  assert.equal(entry.hidden, false);
   assert.equal(element.querySelector('#profile-friends').hidden, true);
+  entry.click();
+  assert.equal(element.querySelector('#profile-friends').hidden, false);
+  assert.equal(element.querySelector('h2').textContent, 'Znajomi');
+  buttonWithText(element.querySelector('#profile-friends'), 'friends.back').click();
+  assert.equal(element.querySelector('h2').textContent, 'Poznajmy się', 'powrót do konfiguracji');
 });
 
 test('znajomi: dodanie zapisuje imię, kategorię wieku i zainteresowania, bez liczby lat', () => {

@@ -26,6 +26,10 @@
   --sea-bright: #1470D6;
   --sea-strong: #084482;
   --ok: #1F6B45;
+  /* Kafelki (zwykłe przyciski, przełączniki, pola wyboru): jednolity turkus. Wyróżnione przyciski są granatowe. */
+  --tile: #A8E6EF;
+  --tile-hover: #C6EFF5;
+  --tile-selected: #5CCBDB;
   /* Tekst i fokus na ciemnym tle oraz obwódka znaczników. */
   --on-dark: #FFFFFF;
   /* Tylko ryba w logo. */
@@ -91,7 +95,7 @@
   /* Promienie */
   --radius-control: 20px;
   /* Połowa wysokości głównego przycisku: jeden wiersz jest w pełni zaokrąglony. */
-  --radius-button: 2rem;
+  --radius-button: 1.375rem;
   --radius-card: 28px;
   --radius-full: 999px;
 
@@ -133,8 +137,8 @@
   /* Układ */
   /* --target to najmniejszy cel dotykowy, a --button to wysokość zwykłych przycisków i pól. */
   --target: 2.75rem;
-  --button: 3.25rem;
-  --target-primary: 4rem;
+  --button: 2.75rem;
+  --target-primary: 3.25rem;
   --gutter: var(--space-4);
   --header: 4rem;
   --switch: 4.875rem;

@@ -12,8 +12,6 @@ import { districtField } from '../startPicker.js';
 import { createPageShell } from './pageShell.js';
 import { createFriendsSection } from './profileFriends.js';
 
-/** Ile wybranych nazw widać w zwiniętej linijce. Resztę opisuje „i jeszcze N”. */
-const SUMMARY_NAMES = 2;
 const MAX_OTHER_INTEREST = 80;
 
 /**
@@ -33,15 +31,63 @@ function budgetText(budget) {
 }
 
 /**
- * Krótki opis wyboru do zwiniętej linijki, np. „Muzyka, Teatr i jeszcze 2”.
+ * Opis wyboru pod nazwą kategorii, np. „Muzyka • Teatr • Film”. Za długi tekst przycina CSS
+ * (wielokropek w zwiniętym wierszu), więc tu podajemy wszystkie wybrane nazwy.
  * @param {string[]} labels nazwy wybranych opcji w kolejności listy
  * @returns {string}
  */
 export function choiceSummary(labels) {
-  if (labels.length === 0) return t('profile.noChoice');
-  const shown = labels.slice(0, SUMMARY_NAMES).join(', ');
-  const rest = labels.length - SUMMARY_NAMES;
-  return rest > 0 ? t('profile.more', { list: shown, count: rest }) : shown;
+  return labels.length === 0 ? t('profile.noChoice') : labels.join(' • ');
+}
+
+/** Ikona kategorii po lewej stronie wiersza. */
+export function rowIcon(name) {
+  const svg = icon(name);
+  bind(svg, 'class', 'icon choice-line__icon');
+  return svg;
+}
+
+/** Strzałka po prawej: w prawo, gdy wiersz jest zwinięty, w dół po rozwinięciu. */
+export function chevron() {
+  const svg = icon('chevron');
+  bind(svg, 'class', 'icon choice-line__chevron');
+  return svg;
+}
+
+/**
+ * Wiersz profilu jak w liście ustawień (`<details>`): ikona po lewej, nazwa kategorii, pod nią
+ * małym drukiem obecny wybór i strzałka po prawej. Rozwinięty pokazuje `body`.
+ * @param {{
+ *   id: string,
+ *   iconName?: string | null,
+ *   title: () => string,
+ *   summary: () => string,
+ *   body: (Node | null | false)[],
+ *   open?: boolean,
+ * }} options
+ * @returns {{ element: HTMLElement, render: () => void }}
+ */
+export function profileRow({ id, iconName = null, title, summary, body, open = false }) {
+  const titleId = `${id}-title`;
+  const value = h('span', { class: 'choice-line__value' });
+  const element = h(
+    'details',
+    { id, class: 'choice-line', open: open || null },
+    h(
+      'summary',
+      { class: 'choice-line__summary' },
+      iconName && rowIcon(iconName),
+      h('span', { class: 'choice-line__text' },
+        h('span', { id: titleId, class: 'choice-line__title', text: title }),
+        ' ',
+        value),
+      chevron(),
+    ),
+    h('div', { class: 'choice-line__body', role: 'group', 'aria-labelledby': titleId }, ...body),
+  );
+  const render = () => bind(value, 'text', summary);
+  render();
+  return { element, render };
 }
 
 /**
@@ -56,11 +102,11 @@ export function choiceSummary(labels) {
  *   read: () => V | V[],
  *   onChange: (value: V | V[]) => void,
  *   open?: boolean,
- * }} options
+ *   iconName?: string,
+ * }} options `iconName` to ikona po lewej, jak w liście ustawień
  * @returns {{ element: HTMLElement, render: () => void }}
  */
-export function choiceLine({ id, title, options, multiple = false, read, onChange, open = false }) {
-  const titleId = `${id}-title`;
+export function choiceLine({ id, title, options, multiple = false, read, onChange, open = false, iconName = null }) {
   const isChosen = (value) => {
     const current = read();
     return multiple ? /** @type {V[]} */ (current).includes(value) : current === value;
@@ -79,38 +125,27 @@ export function choiceLine({ id, title, options, multiple = false, read, onChang
       onChange(options.filter((_, i) => inputs[i].checked).map(({ value }) => value));
     } },
   }));
-  const value = h('span', { class: 'choice-line__value' });
-  const element = h(
-    'details',
-    { id, class: 'choice-line', open: open || null },
-    h(
-      'summary',
-      { class: 'choice-line__summary' },
-      h('span', { class: 'choice-line__text' },
-        h('span', { id: titleId, class: 'choice-line__title', text: title }),
-        ' ',
-        value),
-      icon('chevron'),
-    ),
-    h(
-      'div',
-      { class: 'choice-line__body', role: 'group', 'aria-labelledby': titleId },
-      h('ul', { class: 'choice-line__list' }, options.map((option, index) => h(
-        'li',
-        { class: 'choice-line__item' },
-        h('label', { class: 'choice-line__option', for: inputs[index].id },
-          inputs[index],
-          h('span', { text: option.label, lang: option.lang ?? null })),
-      ))),
-    ),
-  );
+  const row = profileRow({
+    id,
+    iconName,
+    title,
+    open,
+    summary: () => choiceSummary(options.filter((option) => isChosen(option.value)).map(({ label }) => label())),
+    body: [h('ul', { class: 'choice-line__list' }, options.map((option, index) => h(
+      'li',
+      { class: 'choice-line__item' },
+      h('label', { class: 'choice-line__option', for: inputs[index].id },
+        inputs[index],
+        h('span', { text: option.label, lang: option.lang ?? null })),
+    )))],
+  });
 
   function render() {
     options.forEach((option, index) => { inputs[index].checked = isChosen(option.value); });
-    bind(value, 'text', () => choiceSummary(options.filter((option) => isChosen(option.value)).map(({ label }) => label())));
+    row.render();
   }
   render();
-  return { element, render };
+  return { element: row.element, render };
 }
 
 /** Kolejne pozycje suwaka budżetu: bezpłatne, potem co 10 zł do 100 zł i na końcu „bez limitu”. */
@@ -137,7 +172,8 @@ export function budgetSlider({ id, read, onChange }) {
   }
   const element = h('div', { class: 'field budget-slider' },
     h('div', { class: 'budget-slider__head' },
-      h('label', { class: 'label', for: id, text: () => t('profile.budget') }), valueText),
+      h('label', { class: 'label', for: id, text: () => t('profile.budget') }),
+      valueText),
     h('div', { class: 'budget-slider__track' },
       h('div', { class: 'budget-slider__rail', 'aria-hidden': 'true' },
         BUDGET_STEPS.map(() => h('span', { class: 'budget-slider__dot' }))),
@@ -154,6 +190,7 @@ export function interestsLine({ id, read, onChange, open = false }) {
   return choiceLine({
     id,
     title: () => t('profile.interestsLine'),
+    iconName: 'heart',
     options: INTERESTS.map((name) => ({ value: name, label: () => t(`category.${name}`) })),
     multiple: true,
     read,
@@ -236,10 +273,12 @@ export function ageField({ id, read, onChange, commitOn = 'input', simple }) {
  *   onStart?: () => void,
  *   actions?: HTMLElement[],
  *   ageNote?: boolean,
- * }} options `ageNote` pokazuje osobom niepełnoletnim, dlaczego rozmowa jest niedostępna
+ *   header?: Node | null,
+ * }} options `ageNote` pokazuje osobom niepełnoletnim, dlaczego rozmowa jest niedostępna;
+ *   `header` (np. „Inspektor Śledź”) sprawia, że sekcja jest zawsze widoczna
  * @returns {{ element: HTMLElement, render: () => void, stop: () => void }}
  */
-export function profileAssistant({ id, help, canStart, onProfileUpdate, onStart, actions = [], ageNote = false }) {
+export function profileAssistant({ id, help, canStart, onProfileUpdate, onStart, actions = [], ageNote = false, header = null }) {
   let enabled = false;
   let voice = { status: 'idle', mode: null, error: null, transcript: [] };
   let assistant;
@@ -252,11 +291,14 @@ export function profileAssistant({ id, help, canStart, onProfileUpdate, onStart,
   const stop = button({ label: () => t('ai.stop'), icon: 'close', hidden: true, on: { click: () => assistant.stop() } });
   const helpText = h('p', { class: 'hint', text: help });
   const note = h('p', { class: 'hint', text: () => t('setup.ageAccess') });
+  const offNote = h('p', { class: 'hint', hidden: true, text: () => t('profile.inspectorOff') });
   const element = h('div', { class: 'setup-ai', hidden: true },
+    header,
     helpText,
     h('div', { class: 'button-row' }, start, stop, ...actions),
     voiceStatus, transcript,
-    ageNote && note);
+    ageNote && note,
+    header && offNote);
 
   function render() {
     const allowed = canStart();
@@ -268,7 +310,8 @@ export function profileAssistant({ id, help, canStart, onProfileUpdate, onStart,
     start.hidden = !available || active;
     stop.hidden = !active;
     note.hidden = !ageNote || !enabled || allowed;
-    element.hidden = !available && note.hidden && actions.every((action) => action.hidden);
+    offNote.hidden = enabled;
+    element.hidden = !header && !available && note.hidden && actions.every((action) => action.hidden);
   }
 
   function renderVoice(next) {
@@ -301,14 +344,25 @@ export function needsSetup(profile) {
   return !profile.setupComplete;
 }
 
+/** Kopia rybki-inspektora z logo w nagłówku. Bez niej (np. w testach) zwykła ikona. */
+function inspectorMark() {
+  const logo = globalThis.document?.querySelector?.('.brand__mark');
+  const mark = logo?.cloneNode?.(true) ?? icon('ai');
+  bind(mark, 'class', 'inspector__mark');
+  bind(mark, 'aria-hidden', 'true');
+  return mark;
+}
+
 /**
- * „Mój profil”. Przy pierwszym wejściu (brak `setupComplete`) pokazuje najpierw wiek i wybór:
- * rozmowa z asystentem albo „Ustal profil ręcznie”. Dopiero wybór odsłania resztę pól,
- * a „Zapisz profil” kończy konfigurację.
+ * „Mój profil” jako lista ustawień: na górze Inspektor Śledź (rozmowa z asystentem), pod nim
+ * „Lata”, a dalej wiersze pozostałych kategorii. Przy pierwszym wejściu (brak `setupComplete`)
+ * widać tylko Inspektora i „Lata”; wybór „Zapytaj Śledzia” albo „Ustal profil ręcznie”
+ * odsłania resztę, a „Zapisz profil” kończy konfigurację.
  * @returns {{ element: HTMLElement }}
  */
 export function createProfilePage() {
   const status = h('p', { class: 'page-status', role: 'status' });
+  const none = () => t('profile.noChoice');
 
   /** Każda zmiana zapisuje się od razu. Gdy się nie uda, pola wracają do zapisanych wartości. */
   function change(patch, savedText = () => t('profile.saved')) {
@@ -317,55 +371,51 @@ export function createProfilePage() {
     render();
   }
 
-  const district = districtField({
-    id: 'profile-district',
-    onChange: (id) => change({ start: findDistrict(id) }),
+  // --- Lata: poprawny wiek zapisujemy od razu; pusta albo błędna liczba nie usuwa kategorii. ---
+  const age = ageField({
+    id: 'profile-age',
+    read: () => state.profile.ageGroup,
+    onChange: (ageGroup) => {
+      if (ageGroup && ageGroup !== state.profile.ageGroup) change({ ageGroup });
+      else ageRow.render();
+    },
+    simple: { read: () => Boolean(state.profile.simpleMode), onChange: (simpleMode) => change({ simpleMode }) },
   });
+  const ageRow = profileRow({
+    id: 'profile-age-row', iconName: 'cake', title: () => t('profile.ageRow'),
+    summary: () => {
+      const group = age.group();
+      return group ? t(`profile.age.${group}`) : none();
+    },
+    body: [age.element],
+    open: needsSetup(state.profile),
+  });
+
+  // --- Imię ---
   const preferredName = h('input', {
     id: 'profile-name', class: 'control', maxlength: 60, autocomplete: 'nickname',
     on: { change: () => change({ preferredName: preferredName.value.trim() }) },
   });
-  // Poprawny wiek zapisujemy od razu, żeby przycisk asystenta pojawił się bez czekania.
-  // Pusta albo błędna liczba nie usuwa zapisanej kategorii.
-  const age = ageField({
-    id: 'profile-age',
-    read: () => state.profile.ageGroup,
-    onChange: (ageGroup) => { if (ageGroup && ageGroup !== state.profile.ageGroup) change({ ageGroup }); },
-    simple: { read: () => Boolean(state.profile.simpleMode), onChange: (simpleMode) => change({ simpleMode }) },
+  const nameRow = profileRow({
+    id: 'profile-name-row', iconName: 'profile', title: () => t('profile.nameRow'),
+    summary: () => state.profile.preferredName || none(),
+    body: [h('div', { class: 'field' },
+      h('label', { class: 'label', for: 'profile-name', text: () => t('profile.preferredName') }), preferredName,
+      h('p', { class: 'hint', text: () => t('setup.nameOptional') }))],
   });
 
-  // Przy pierwszym wejściu reszta profilu czeka, aż ktoś wybierze asystenta albo „ręcznie”.
-  let revealed = false;
-  const reveal = () => {
-    revealed = true;
-    render();
-  };
-  const manual = button({
-    label: () => t('setup.manual'), icon: 'edit', 'aria-controls': 'profile-content',
-    on: { click: () => {
-      reveal();
-      preferredName.focus();
-    } },
+  // --- Dzielnica ---
+  const district = districtField({
+    id: 'profile-district',
+    onChange: (id) => change({ start: findDistrict(id) }),
   });
-  const ai = profileAssistant({
-    id: 'profile',
-    help: () => t(needsSetup(state.profile) ? 'setup.aiHelp' : 'profile.aiHelp'),
-    canStart: () => canUseElevenLabs(state.profile.ageGroup),
-    onProfileUpdate: (patch) => change(patch),
-    onStart: reveal,
-    actions: [manual],
-    ageNote: true,
+  const districtRow = profileRow({
+    id: 'profile-district-row', iconName: 'pin', title: () => t('place.district'),
+    summary: () => state.profile.start?.label ?? none(),
+    body: [district.field],
   });
-  const finish = button({ label: () => t('setup.finish'), variant: 'primary', on: { click: () => {
-    if (!state.profile.ageGroup) {
-      bind(status, 'text', () => t('setup.ageRequired'));
-      age.input.focus();
-      return;
-    }
-    change({ setupComplete: true }, () => t('profile.setupDone'));
-    ai.stop();
-    heading.focus();
-  } } });
+
+  // --- Zainteresowania, budżet, potrzeby, tryb uproszczony, język ---
   const interestLine = interestsLine({
     id: 'profile-interests',
     read: () => state.profile.interests,
@@ -376,8 +426,14 @@ export function createProfilePage() {
     read: () => state.profile.budget,
     onChange: (value) => change({ budget: value }),
   });
+  const budgetRow = profileRow({
+    id: 'profile-budget-row', iconName: 'price', title: () => t('profile.budgetRow'),
+    summary: () => budgetText(state.profile.budget),
+    body: [budget.element],
+  });
   const needsLine = choiceLine({
     id: 'profile-needs',
+    iconName: 'access',
     title: () => t('profile.needsLine'),
     options: Object.entries(NEEDS).map(([value, label]) => ({ value, label })),
     multiple: true,
@@ -386,6 +442,7 @@ export function createProfilePage() {
   });
   const simpleLine = choiceLine({
     id: 'profile-simple',
+    iconName: 'settings',
     title: () => t('profile.simple'),
     options: [
       { value: true, label: () => t('profile.simpleOn') },
@@ -396,6 +453,7 @@ export function createProfilePage() {
   });
   const languageLine = choiceLine({
     id: 'profile-language',
+    iconName: 'globe',
     title: () => t('profile.language'),
     options: LANGUAGES.map((lang) => ({ value: lang, label: () => LANGUAGE_NAMES[lang].full, lang })),
     read: () => getLanguage(),
@@ -405,8 +463,8 @@ export function createProfilePage() {
       render();
     },
   });
-  const lines = [interestLine, budget, needsLine, simpleLine, languageLine];
 
+  // --- Inne zainteresowania ---
   const otherInput = h('input', {
     id: 'profile-other-interest', class: 'control', maxlength: MAX_OTHER_INTEREST, autocomplete: 'off',
     placeholder: () => t('profile.otherPlaceholder'),
@@ -424,28 +482,100 @@ export function createProfilePage() {
     if (!value || current.includes(value)) return;
     change({ otherInterests: [...current, value] });
   }
-  const otherField = h('div', { class: 'field' },
-    h('label', { class: 'label', for: 'profile-other-interest', text: () => t('profile.otherInterests') }),
-    h('div', { class: 'inline-add' }, otherInput,
-      button({ label: () => t('profile.addInterest'), icon: 'plus', on: { click: addOtherInterest } })),
-    otherList);
+  const otherRow = profileRow({
+    id: 'profile-other-row', iconName: 'tag', title: () => t('profile.otherInterests'),
+    summary: () => choiceSummary(state.profile.otherInterests ?? []),
+    body: [h('div', { class: 'field' },
+      h('label', { class: 'label visually-hidden', for: 'profile-other-interest', text: () => t('profile.otherInterests') }),
+      h('div', { class: 'inline-add' }, otherInput,
+        button({ label: () => t('profile.addInterest'), icon: 'plus', on: { click: addOtherInterest } })),
+      otherList)],
+  });
 
-  let expanded = false;
-  const details = h('div', { id: 'profile-details', class: 'stack profile-details', hidden: true },
-    budget.element, needsLine.element, simpleLine.element, languageLine.element, otherField);
-  const detailsLabel = h('span');
-  const detailsButton = h('button', {
-    type: 'button', class: 'button button--secondary details-toggle',
-    'aria-expanded': 'false', 'aria-controls': 'profile-details',
-    on: { click: () => { expanded = !expanded; render(); } },
-  }, icon('chevron'), detailsLabel);
+  // --- Znajomi: wiersz, który otwiera osobny ekran. Imiona widać dopiero po otwarciu. ---
+  let showingFriends = false;
+  const openFriends = (open) => {
+    showingFriends = open;
+    render();
+    heading.focus();
+  };
+  const friends = createFriendsSection({ onChange: () => render() });
+  const friendsValue = h('span', { class: 'choice-line__value' });
+  const friendsEntry = h('button', {
+    type: 'button', class: 'choice-line choice-line__summary profile-link friends-entry',
+    'aria-controls': 'profile-friends', on: { click: () => openFriends(true) },
+  },
+  rowIcon('people'),
+  h('span', { class: 'choice-line__text' },
+    h('span', { class: 'choice-line__title', text: () => t('friends.title') }), ' ', friendsValue),
+  chevron());
+  const friendsView = h('div', { id: 'profile-friends', class: 'stack profile-friends', hidden: true },
+    button({ label: () => t('friends.back'), icon: 'back', on: { click: () => openFriends(false) } }),
+    friends.element);
+
+  // --- Inspektor Śledź: rozmowa z asystentem albo „Ustal profil ręcznie” (pierwsze wejście). ---
+  let revealed = false;
+  const reveal = () => {
+    revealed = true;
+    render();
+  };
+  const manual = button({
+    label: () => t('setup.manual'), icon: 'edit', 'aria-controls': 'profile-content',
+    on: { click: () => {
+      reveal();
+      nameRow.element.open = true;
+      preferredName.focus();
+    } },
+  });
+  const ai = profileAssistant({
+    id: 'profile',
+    help: () => t(needsSetup(state.profile) ? 'setup.aiHelp' : 'profile.aiHelp'),
+    canStart: () => canUseElevenLabs(state.profile.ageGroup),
+    onProfileUpdate: (patch) => change(patch),
+    onStart: reveal,
+    actions: [manual],
+    ageNote: true,
+    header: h('div', { class: 'inspector__head' }, inspectorMark(),
+      h('h3', { id: 'inspector-title', class: 'inspector__title', text: () => t('profile.inspector') })),
+  });
+  bind(ai.element, 'class', 'setup-ai inspector');
+
+  const finish = button({ label: () => t('setup.finish'), variant: 'primary', on: { click: () => {
+    if (!state.profile.ageGroup) {
+      bind(status, 'text', () => t('setup.ageRequired'));
+      ageRow.element.open = true;
+      age.input.focus();
+      return;
+    }
+    change({ setupComplete: true }, () => t('profile.setupDone'));
+    ai.stop();
+    heading.focus();
+  } } });
+  const clear = button({
+    label: () => t('profile.clear'),
+    icon: 'close',
+    on: { click: () => {
+      revealed = false;
+      change(EMPTY_PROFILE, () => t('profile.cleared'));
+    } },
+  });
+
+  const rows = [ageRow, nameRow, districtRow, interestLine, budgetRow, needsLine, simpleLine, languageLine, otherRow];
+  const content = h('div', { id: 'profile-content', class: 'profile-list' },
+    nameRow.element, districtRow.element, interestLine.element, budgetRow.element, needsLine.element,
+    simpleLine.element, languageLine.element, otherRow.element);
+  const profileView = h('div', { class: 'stack profile-view' },
+    ai.element,
+    h('div', { class: 'profile-list' }, ageRow.element),
+    content,
+    // „Znajomi” są ostatnim wierszem, ale widać je zawsze, także przy pierwszym wejściu.
+    h('div', { class: 'profile-list' }, friendsEntry),
+    h('div', { class: 'button-row' }, finish, clear),
+    status);
 
   function render() {
     const { profile } = state;
     const firstRun = needsSetup(profile);
-    // Znajomi to osobny ekran w profilu, dostępny dopiero po konfiguracji.
-    if (firstRun) showingFriends = false;
-    friendsEntry.hidden = firstRun || showingFriends;
     profileView.hidden = showingFriends;
     friendsView.hidden = !showingFriends;
     intro.hidden = showingFriends;
@@ -457,9 +587,12 @@ export function createProfilePage() {
     clear.hidden = firstRun;
     district.setValue(profile.start?.id ?? '');
     if (preferredName.value !== (profile.preferredName ?? '')) preferredName.value = profile.preferredName ?? '';
-    for (const line of lines) line.render();
     age.render();
+    budget.render();
+    for (const row of rows) row.render();
     ai.render();
+    const count = friends.count();
+    bind(friendsValue, 'text', () => (count === 0 ? none() : t('friends.count', { count })));
     otherList.replaceChildren(...(profile.otherInterests ?? []).map((value) => h('li', { class: 'chip chip--removable' },
       h('span', { text: value }),
       h('button', {
@@ -467,58 +600,13 @@ export function createProfilePage() {
         'aria-label': () => t('profile.removeInterest', { name: value }),
         on: { click: () => change({ otherInterests: (state.profile.otherInterests ?? []).filter((item) => item !== value) }) },
       }, icon('close')))));
-    details.hidden = !expanded;
-    bind(detailsButton, 'aria-expanded', String(expanded));
-    bind(detailsLabel, 'text', () => t(expanded ? 'profile.hideDetails' : 'profile.showDetails'));
   }
-
-  const clear = button({
-    label: () => t('profile.clear'),
-    icon: 'close',
-    on: { click: () => {
-      revealed = false;
-      change(EMPTY_PROFILE, () => t('profile.cleared'));
-    } },
-  });
-  const content = h('div', { id: 'profile-content', class: 'stack profile-content' },
-    h('div', { class: 'stack profile-main' },
-      h('div', { class: 'field' },
-        h('label', { class: 'label', for: 'profile-name', text: () => t('profile.preferredName') }), preferredName,
-        h('p', { class: 'hint', text: () => t('setup.nameOptional') })),
-      interestLine.element,
-      district.field),
-    detailsButton,
-    details);
-
-  // „Znajomi”: pozycja do kliknięcia na górze profilu, która przełącza na osobny ekran.
-  let showingFriends = false;
-  const openFriends = (open) => {
-    showingFriends = open;
-    render();
-    heading.focus();
-  };
-  const friends = createFriendsSection();
-  // Mały przycisk w prawym górnym rogu, obok tytułu. Imiona widać dopiero po otwarciu.
-  const friendsEntry = button({
-    label: () => t('friends.title'), icon: 'people', class: 'button button--secondary friends-entry',
-    'aria-controls': 'profile-friends', on: { click: () => openFriends(true) },
-  });
-  const friendsView = h('div', { id: 'profile-friends', class: 'stack profile-friends', hidden: true },
-    button({ label: () => t('friends.back'), icon: 'back', on: { click: () => openFriends(false) } }),
-    friends.element);
-  const profileView = h('div', { class: 'stack profile-view' },
-    h('div', { class: 'stack profile-main' }, age.element),
-    ai.element,
-    content,
-    h('div', { class: 'button-row' }, finish, clear),
-    status);
 
   const { element, heading } = createPageShell(
     { name: 'profile', title: () => t('profile.title'), text: () => t('profile.text') },
     profileView,
     friendsView,
   );
-  heading.parentElement.append(friendsEntry);
   const intro = heading.parentElement.nextElementSibling;
   subscribe(['profile', 'districts'], render);
   subscribe(['visits'], () => {
