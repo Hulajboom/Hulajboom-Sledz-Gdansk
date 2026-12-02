@@ -39,7 +39,17 @@ Zgłoszone w Issue #25 wyniki `555/555` testów i czysty lint pochodziły z bran
 - **Mikołaj:** poprawki 1–7 z #25. Nie zmieniaj reguły odległości „Coś bliżej”. Zanim zmienisz logikę doboru wydarzeń dla dzieci, przedstaw przyczynę, plan i sposób sprawdzenia.
 - **Jędrek:** #23 — krótki test asystenta na aktualnych danych i zapis wyników; #4 — WBPG odłożone, wrócić dopiero po uzyskaniu zgody biblioteki. Rekomendacja źródła pogody jest w #25.
 - **Maks:** kontynuuje swoje osobne zadania poza tym podziałem.
-- **Michał:** po powrocie bierze osobne zadanie; jego dotychczasowe zmiany są już wspólne w `main`.
+- **Michał:** zakładka „Główna” (start, wyniki, karty, mapa, panel „Zapytaj AI” na wynikach).
+
+## Plan dnia przechodzi do Kalendarza (decyzja 2026-12-02, dla Mikołaja)
+
+Na Głównej nie ma już przycisku „Plan dnia”, widoku planu ani linii planu na mapie (wraz z paskiem „Schemat, nie dokładna trasa”). Plan ma się pojawić w Kalendarzu, dopasowany do jego nowego wyglądu. Kod planu zostaje w repozytorium do przeniesienia:
+
+- `public/js/ui/planView.js` (widok, zmiany, „Cofnij”, druk) i `public/js/ui/planHelpers.js` (numery przystanków, odcinki na mapie, komunikaty), style w `public/css/plan.css`, teksty `plan.*` w `i18n.js`.
+- `actions.js`: `buildPlan`, `modifyPlan`, `weather`; stan `state.plan` i `state.planBVisible`; API `/api/plan` i `/api/plan/modify` bez zmian.
+- `map.js` nadal umie rysować plan: `setData` przyjmuje opcjonalne `planNumbers` i `planSegments` (Główna ich nie podaje). Linie planu muszą mieć opis „Schemat, nie dokładna trasa”. Klucze `plan.tab` i `plan.mapNote` usunęliśmy z `i18n.js`, bo nic ich nie używało (test nieużywanych kluczy); przy przenoszeniu dodaj je z powrotem: PL „Plan dnia” / „Schemat, nie dokładna trasa”, UK „План дня” / „Схема, не точний маршрут”, EN „Day plan” / „Schematic, not an exact route”.
+- Asystent (strona AI) nadal może ułożyć plan (`build_day_plan`) i zaproponować widok planu; do czasu przeniesienia Główna pokazuje wtedy listę.
+- Punkty planu z #25 (zamiana, „Coś bliżej”, plan rodzinny, koszty, pogoda) dotyczą teraz planu w Kalendarzu.
 
 ## Reguły pracy i uruchomienia
 

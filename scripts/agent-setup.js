@@ -254,6 +254,14 @@ function buildUpdatePayload(current, activeToolIds, managedToolIds) {
     name: 'Śledź Gdańsk',
     conversation_config: {
       ...currentConversation,
+      conversation: {
+        ...(currentConversation.conversation ?? {}),
+        ...(configured.conversation ?? {}),
+      },
+      turn: {
+        ...(currentConversation.turn ?? {}),
+        ...(configured.turn ?? {}),
+      },
       language_presets: languagePresets,
       agent: {
         ...currentAgent,

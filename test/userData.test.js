@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  finalDay, firstDay, parseEvents, sortEvents, toIcs, toSavedEvent,
+  eventsOnDay, finalDay, firstDay, parseEvents, sortEvents, toIcs, toSavedEvent,
 } from '../public/js/calendar.js';
 import { detectLanguage } from '../public/js/language.js';
 import {
@@ -28,6 +28,18 @@ const PROFILE = {
 
 const makeEvent = (values = {}) => makeActivity({
   kind: 'event', start: null, end: null, dateStart: '2026-12-05', dateEnd: null, openingHours: null, ...values,
+});
+
+test('kalendarz: dzień obejmuje wydarzenia całodniowe, wielodniowe i przez północ', () => {
+  const events = [
+    makeEvent({ id: 'one', dateStart: '2026-12-03' }),
+    makeEvent({ id: 'multi', dateStart: '2026-12-02', dateEnd: '2026-12-04' }),
+    makeEvent({ id: 'timed', start: '2026-12-04T23:30:00+01:00', end: '2026-12-05T00:30:00+01:00', dateStart: null }),
+  ];
+  assert.deepEqual(eventsOnDay(events, '2026-12-02').map(({ id }) => id), ['multi']);
+  assert.deepEqual(eventsOnDay(events, '2026-12-03').map(({ id }) => id), ['one', 'multi']);
+  assert.deepEqual(eventsOnDay(events, '2026-12-04').map(({ id }) => id), ['multi', 'timed']);
+  assert.deepEqual(eventsOnDay(events, '2026-12-05').map(({ id }) => id), ['timed']);
 });
 
 /** Pamięć przeglądarki na czas jednego testu. `blocked` udaje zablokowaną pamięć. */

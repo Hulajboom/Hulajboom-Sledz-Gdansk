@@ -49,6 +49,26 @@ Kluczy nie commitujemy, nie umieszczamy w Issues ani nie kopiujemy między osoba
 
 Użytkownik wpisuje wiek, a aplikacja zapisuje wyłącznie kategorię: dzieci 0–12, młodzież 13–17, dorośli 18–59, seniorzy 60+. Liczba wieku nie trafia do profilu ani do ElevenLabs. Rozmowa ElevenLabs jest dostępna wyłącznie po lokalnym potwierdzeniu pełnoletności; osoby poniżej 18 lat konfigurują profil ręcznie. Profil zachowuje dotychczasowe preferencje i zapisuje też preferowane imię, zainteresowania, dzielnicę, tryb uproszczony i język.
 
+## Główna: prostszy start — 2026-12-02
+
+Osoba z profilem trafia od razu na propozycje, a formularz ma jeden nagłówek „Co chcesz dziś zrobić?” bez drobnych opisów; podpowiedzi zostały tylko dla czytników ekranu. Przykład w polu skróciliśmy, bo długi wyglądał jak wpisane pytanie i ktoś wysyłał puste pole, dostając same wyniki z profilu (po ukraińsku bez „напр.”, bo parser tego słowa nie zna).
+
+## Główna: zwarte wyniki i mapa — 2026-12-02
+
+Karta pokazuje tylko kiedy, gdzie, cenę i odległość; reszta faktów jest pod „Szczegóły”, a źródło to mały link, ale „brak danych” nadal widać po rozwinięciu. Podpisu OpenStreetMap nie usuwamy, bo wymaga go licencja i zasady kafelków OSM: na mapie jest mała ikonka „i”, która go rozwija, a pełny podpis zostaje w stopce. Dodawanie do kalendarza przeniosło się z rogu mapy do okienka znacznika.
+
+## Główna: rozmowa z asystentem obok mapy — 2026-12-02
+
+Panel rozmowy korzysta z publicznych `createVoiceAssistant` i `createClientTools` z `voice.js` (bez zmian w nim) i opakowuje narzędzia, żeby z ich odpowiedzi wziąć tylko id rekordów; nazwy, godziny i miejsca bierzemy z wyników API. Narzędzia działają z `confirmView`, więc nie przełączają ekranu, a rozmowa, tak jak na stronie AI, może zapisać w profilu dzielnicę i zainteresowania.
+
+## Plan dnia w Kalendarzu — 2026-12-02
+
+Michał zdecydował, że plan dnia przechodzi z Głównej do Kalendarza; przeniesie go Mikołaj razem z nowym wyglądem Kalendarza (szczegóły w `docs/HANDOFF.md`). Główna pokazuje tylko listę i mapę, a podsumowanie nie pokazuje zainteresowań ani potrzeb, bo ustawia się je w Profilu.
+
+## Krótka nazwa na karcie — 2026-12-02
+
+Nagłówek karty to pierwszy człon prawdziwego tytułu (do „ | ” albo „ – ”), a pełny tytuł jest mniejszy pod spodem. Niczego nie dopisujemy ani nie streszczamy, więc nazwa zawsze pochodzi ze źródła; tytuł bez członów pokazujemy raz.
+
 ## Znajomi w profilu: tryb pokazowy — 2026-12-02 (do akceptacji zespołu)
 
 Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój profil” pokazuje dwie przykładowe osoby (Janina, 62 lata; Maciek, 29 lat) jako symulację funkcji. Są stałymi w kodzie (`ui/pages/profileFriends.js`), wyraźnie oznaczone „Przykład”, nie trafiają do zapisu i można je usunąć przyciskiem. „Na co chce iść” nie zmyśla wydarzeń: pokazuje prawdziwe wydarzenia na dziś z `/api/activities` według zainteresowań znajomego, z linkiem do źródła. Znajomi dodani przez użytkownika zapisują się tylko w tej przeglądarce (imię, kategoria wieku, zainteresowania; bez liczby lat).

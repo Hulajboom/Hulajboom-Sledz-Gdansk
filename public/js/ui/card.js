@@ -1,7 +1,7 @@
 import { toSavedEvent } from '../calendar.js';
 import {
   ACCESS_FIELDS, AUDIENCES, distanceText, extraDistrict, hasPoint, hoursText, needsRawPrice, priceText,
-  telHref, whenText, yesNoText,
+  shortTitle, telHref, whenText, yesNoText,
 } from '../facts.js';
 import { getLanguage, t } from '../i18n.js';
 import { bind, button, externalLink, h } from './dom.js';
@@ -16,17 +16,29 @@ import { hasIcon, icon } from './icons.js';
  * @property {(id: string) => void} onBackToMarker
  * @property {(id: string) => boolean} isSaved czy wydarzenie jest w kalendarzu
  * @property {(activity: import('../facts.js').Activity) => string[]} onSave zwraca klucze komunikatu
+ * @property {() => void} onOpenCalendar
  */
 
 /** Treść ze źródła jest po polsku i wstawiamy ją tylko jako tekst. */
 const sourceText = (text, props = {}) => h('span', { lang: 'pl', ...props, text });
 
-function fact(iconName, label, content, { main = false, wide = false } = {}) {
+/** Mały przycisk: mniej miejsca na karcie, ale cel dotyku nadal ma co najmniej `--target`. */
+function smallButton(options) {
+  const element = button(options);
+  element.classList.add('button--small');
+  return element;
+}
+
+/**
+ * Jeden fakt na karcie. W wersji zwartej etykietę czyta tylko czytnik ekranu, a na ekranie
+ * zostaje ikona.
+ */
+function fact(iconName, label, content, { main = false, wide = false, compact = false } = {}) {
   const modifiers = [main && 'fact--main', wide && 'fact--wide'].filter(Boolean).join(' ');
   return h(
     'div',
     { class: `fact ${modifiers}`.trim() },
-    h('dt', { class: 'fact__label' }, icon(iconName), h('span', { text: label })),
+    h('dt', { class: 'fact__label' }, icon(iconName), h('span', { class: compact ? 'visually-hidden' : null, text: label })),
     h('dd', { class: 'fact__value tabular' }, content),
   );
 }
@@ -34,13 +46,26 @@ function fact(iconName, label, content, { main = false, wide = false } = {}) {
 /** Tekst interfejsu. „Brak danych” ma spokojniejszy kolor, ale zawsze jest widoczny. */
 const value = (text, isKnown = true) => h('p', { class: isKnown ? null : 'no-data', text });
 
-function categoryLabel(category) {
+/**
+ * Nagłówek karty: ikona kategorii i krótka nazwa (pierwszy człon tytułu), a pod nią mniejszy
+ * pełny tytuł ze źródła. Nazwę kategorii czyta czytnik ekranu.
+ */
+function cardHead({ title, category }, titleId, fullId) {
+  const short = shortTitle(title);
   const isKnown = hasIcon(category);
   return h(
-    'p',
-    { class: 'card__category' },
-    icon(isKnown ? category : 'inne'),
-    isKnown ? h('span', { text: () => t(`category.${category}`) }) : sourceText(category),
+    'div',
+    { class: 'card__head' },
+    h(
+      'h3',
+      { id: titleId, class: 'card__title' },
+      icon(isKnown ? category : 'inne'),
+      isKnown
+        ? h('span', { class: 'visually-hidden', text: () => `${t(`category.${category}`)}: ` })
+        : sourceText(`${category}: `, { class: 'visually-hidden' }),
+      sourceText(short ?? title),
+    ),
+    short && h('p', { id: fullId, class: 'card__full-title', lang: 'pl', text: title }),
   );
 }
 
@@ -50,24 +75,38 @@ function whenFact(activity, { range, today }) {
   return fact('calendar', () => t('fact.when'), [
     activity.kind !== 'place' && value(() => whenText(activity, getLanguage(), today), hasDate),
     hours('pl') !== null && value(() => hours(getLanguage()), activity.openingHours !== null),
-  ], { main: true });
+  ], { main: true, compact: true });
 }
 
+/** Miejsce i adres w jednej linii, mniejszą czcionką; nazwa miejsca jest pogrubiona. */
 function whereFact(activity) {
   const { venueName, address } = activity;
-  const places = [venueName, address, extraDistrict(activity)].filter(Boolean);
-  return fact('pin', () => t('fact.where'), places.length > 0
-    ? places.map((text) => h('p', {}, sourceText(text)))
-    : value(() => t('fact.noData'), false), { main: true });
+  const rest = [address, extraDistrict(activity)].filter(Boolean);
+  const isKnown = Boolean(venueName) || rest.length > 0;
+  return fact('pin', () => t('fact.where'), isKnown
+    ? h(
+      'p',
+      { class: 'card__place' },
+      venueName && sourceText(venueName, { class: 'card__venue' }),
+      venueName && rest.length > 0 && ', ',
+      rest.length > 0 && sourceText(rest.join(', ')),
+    )
+    : value(() => t('fact.noData'), false), { wide: true, compact: true });
 }
 
 function priceFact({ price }) {
-  const hasRaw = needsRawPrice(price);
   const isKnown = price.free !== null || price.min > 0 || price.max > 0;
-  return fact('price', () => t('fact.price'), [
-    value(() => priceText(price, getLanguage()), isKnown),
-    hasRaw && h('p', { class: 'hint' }, h('span', { text: () => `${t('price.raw')} ` }), sourceText(price.raw)),
-  ], { wide: hasRaw });
+  return fact('price', () => t('fact.price'), value(() => priceText(price, getLanguage()), isKnown), { compact: true });
+}
+
+/** Dokładny zapis ceny ze źródła, gdy sama kwota nie mówi wszystkiego. */
+function rawPriceFact({ price }) {
+  return fact('price', () => t('fact.price'), h(
+    'p',
+    {},
+    h('span', { text: () => `${t('price.raw')} ` }),
+    sourceText(price.raw),
+  ), { wide: true });
 }
 
 function distanceFact(activity, { hasStart }) {
@@ -75,7 +114,7 @@ function distanceFact(activity, { hasStart }) {
   return fact('distance', () => t('fact.distance'), value(
     () => distanceText(activity, getLanguage(), hasStart),
     isKnown,
-  ));
+  ), { compact: true });
 }
 
 function accessFact({ access, source }) {
@@ -115,37 +154,90 @@ function phoneFact({ phone }) {
   return fact('phone', () => t('fact.phone'), h('a', { class: 'link link--phone', href: telHref(phone), text: phone }));
 }
 
-function sourceLinks({ source, alsoIn }) {
-  const main = externalLink(
+function descriptionFact({ description }) {
+  return fact('info', () => t('fact.description'), h('p', { class: 'details__text', lang: 'pl', text: description }), { wide: true });
+}
+
+/** Mały link „Źródło ↗” do strony, z której pochodzi rekord. */
+function sourceLink({ source }) {
+  return externalLink(
     source.url,
     { class: 'link link--source' },
     h('span', { text: () => t('card.source') }),
     h('span', { class: 'visually-hidden', lang: 'pl', text: `: ${source.name}` }),
   );
+}
+
+function alsoInLinks({ alsoIn }) {
   const others = alsoIn
     .map(({ name, url }) => externalLink(url, {}, sourceText(name)))
     .filter(Boolean);
-  return [
-    main,
-    others.length > 0 && h('p', { class: 'also-in' }, h('span', { text: () => t('card.alsoIn') }), others),
-  ];
+  return others.length > 0 && h('p', { class: 'also-in' }, h('span', { text: () => t('card.alsoIn') }), others);
 }
 
 /**
- * Karta propozycji. Kolejność: tytuł i kategoria, potem kiedy i gdzie, a dalej reszta faktów.
+ * „Dodaj do kalendarza” z komunikatem po zapisie. Ten sam przycisk jest na karcie i w okienku
+ * mapy. Zapisuje dopiero po kliknięciu.
+ *
+ * @param {import('../facts.js').Activity} activity
+ * @param {Pick<CardContext, 'today' | 'isSaved' | 'onSave' | 'onOpenCalendar'>} context
+ * @param {{ describedBy?: string }} [options]
+ * @returns {{ button: HTMLElement, note: HTMLElement, refresh: () => void } | null} `null`, gdy
+ *   pozycji nie da się zapisać (np. nie ma daty)
+ */
+export function createSaveControl(activity, context, { describedBy } = {}) {
+  if (!toSavedEvent(activity, context.today)) return null;
+  const label = () => t(context.isSaved(activity.id) ? 'saving.inCalendar' : 'saving.add');
+  const status = h('p', { class: 'save-note__text', role: 'status' });
+  const open = button({
+    label: () => t('saving.open'),
+    variant: 'plain',
+    hidden: true,
+    on: { click: context.onOpenCalendar },
+  });
+  const save = smallButton({
+    label,
+    icon: 'calendar',
+    'aria-describedby': describedBy ?? null,
+    on: {
+      click: () => {
+        const keys = context.onSave(activity);
+        bind(status, 'text', () => keys.map((key) => t(key)).join(' '));
+        open.hidden = !keys.some((key) => key === 'saving.saved' || key === 'saving.exists');
+        refresh();
+      },
+    },
+  });
+  const note = h('div', { class: 'save-note' }, status, open);
+
+  function refresh() {
+    bind(save.lastElementChild, 'text', label);
+    if (context.isSaved(activity.id)) return;
+    bind(status, 'text', '');
+    open.hidden = true;
+  }
+  return { button: save, note, refresh };
+}
+
+/**
+ * Karta propozycji w wersji zwartej: tytuł, kategoria, kiedy, gdzie, cena i odległość. Reszta
+ * faktów jest pod „Szczegóły”, a obok jest link do źródła.
  *
  * @param {import('../facts.js').Activity} activity
  * @param {CardContext} context
- * @returns {{ element: HTMLElement, setSelected: (isSelected: boolean, options?: { canReturn: boolean }) => void }}
+ * @returns {{ element: HTMLElement, refreshSaved: () => void, setSelected: (isSelected: boolean, options?: { canReturn: boolean }) => void }}
  */
 export function createCard(activity, context) {
   const titleId = `title-${activity.id}`;
+  const fullId = `full-title-${activity.id}`;
+  // Przyciski opisuje pełny tytuł, bo krótka nazwa może się powtarzać w kilku kartach.
+  const describedBy = shortTitle(activity.title) ? fullId : titleId;
   const selected = h(
     'div',
     { class: 'card__selected', hidden: true },
     h('p', { class: 'selected-label' }, icon('check'), h('span', { text: () => t('card.selected') })),
   );
-  const back = button({
+  const back = smallButton({
     label: () => t('card.backToMarker'),
     icon: 'map',
     on: { click: () => context.onBackToMarker(activity.id) },
@@ -153,19 +245,7 @@ export function createCard(activity, context) {
   selected.append(back);
 
   // Zapis jest też na karcie, bo wydarzenia bez współrzędnych nie da się wybrać na mapie.
-  const saveLabel = () => t(context.isSaved(activity.id) ? 'saving.inCalendar' : 'saving.add');
-  const saveStatus = h('p', { class: 'hint', role: 'status' });
-  const save = toSavedEvent(activity, context.today) && button({
-    label: saveLabel,
-    icon: 'calendar',
-    'aria-describedby': titleId,
-    on: {
-      click: () => {
-        const keys = context.onSave(activity);
-        bind(saveStatus, 'text', () => keys.map((key) => t(key)).join(' '));
-      },
-    },
-  });
+  const save = createSaveControl(activity, context, { describedBy });
 
   const element = h(
     'article',
@@ -179,50 +259,67 @@ export function createCard(activity, context) {
         },
       },
     },
-    h('h3', { id: titleId, class: 'card__title', lang: 'pl', text: activity.title }),
-    categoryLabel(activity.category),
+    cardHead(activity, titleId, fullId),
     selected,
     h(
       'dl',
-      { class: 'facts' },
+      { class: 'facts facts--compact' },
       whenFact(activity, context),
       whereFact(activity),
       priceFact(activity),
       distanceFact(activity, context),
-      fact('roof', () => t('fact.indoor'), value(() => yesNoText(activity.indoor, getLanguage()), activity.indoor !== null)),
-      accessFact(activity),
-      activity.audience.length > 0 && audienceFact(activity),
-      telHref(activity.phone) && phoneFact(activity),
     ),
-    activity.description && h(
-      'details',
-      { class: 'details' },
-      h('summary', { class: 'details__summary' }, icon('chevron'), h('span', { text: () => t('card.details') })),
-      h('p', { class: 'details__text', lang: 'pl', text: activity.description }),
+    h(
+      'div',
+      { class: 'card__foot' },
+      h(
+        'details',
+        { class: 'details card__more' },
+        h(
+          'summary',
+          { class: 'details__summary', 'aria-describedby': describedBy },
+          icon('chevron'),
+          h('span', { text: () => t('card.details') }),
+        ),
+        h(
+          'div',
+          { class: 'card__more-body' },
+          h(
+            'dl',
+            { class: 'facts' },
+            needsRawPrice(activity.price) && rawPriceFact(activity),
+            fact('roof', () => t('fact.indoor'), value(() => yesNoText(activity.indoor, getLanguage()), activity.indoor !== null)),
+            accessFact(activity),
+            activity.audience.length > 0 && audienceFact(activity),
+            telHref(activity.phone) && phoneFact(activity),
+            activity.description && descriptionFact(activity),
+          ),
+          alsoInLinks(activity),
+        ),
+      ),
+      sourceLink(activity),
     ),
+    // Główne działania na dole karty, pośrodku.
     h(
       'div',
       { class: 'card__actions' },
       hasPoint(activity)
-        ? button({
+        ? smallButton({
           label: () => t('card.showOnMap'),
           icon: 'map',
-          'aria-describedby': titleId,
+          'aria-describedby': describedBy,
           on: { click: () => context.onShowOnMap(activity.id) },
         })
         : h('p', { class: 'no-data', text: () => t('card.noPoint') }),
-      save,
-      sourceLinks(activity),
+      save?.button,
     ),
-    save && saveStatus,
+    save?.note,
   );
 
   return {
     element,
     refreshSaved() {
-      if (!save) return;
-      bind(save.querySelector('span'), 'text', saveLabel);
-      if (!context.isSaved(activity.id)) bind(saveStatus, 'text', '');
+      save?.refresh();
     },
     setSelected(isSelected, { canReturn = false } = {}) {
       element.classList.toggle('is-selected', isSelected);
@@ -232,7 +329,7 @@ export function createCard(activity, context) {
   };
 }
 
-/** Szkielet o wymiarach karty. Czytniki go pomijają, bo o wczytywaniu mówi tekst obok. */
+/** Szkielet o wymiarach zwartej karty. Czytniki go pomijają, bo o wczytywaniu mówi tekst obok. */
 export function createSkeletonCard() {
   const line = (size) => h('span', { class: `skeleton skeleton--${size}` });
   return h(
@@ -242,19 +339,11 @@ export function createSkeletonCard() {
     line('short'),
     h(
       'div',
-      { class: 'facts' },
-      ['fact--main', 'fact--main', 'fact--wide', '', '', ''].map((modifier) => (
-        h(
-          'div',
-          { class: `fact ${modifier}`.trim() },
-          line('label'),
-          line('value'),
-          // Główne i szerokie fakty, np. nazwa miejsca z adresem, mają zwykle dwa wiersze.
-          modifier !== '' && line('value'),
-        )
+      { class: 'facts facts--compact' },
+      ['fact--main', 'fact--main', '', ''].map((modifier) => (
+        h('div', { class: `fact ${modifier}`.trim() }, line('value'))
       )),
     ),
-    line('button'),
     h('div', { class: 'card__actions' }, line('button')),
   );
 }

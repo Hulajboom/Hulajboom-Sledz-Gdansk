@@ -6,6 +6,8 @@ import { bind, button, h } from './dom.js';
 import { icon } from './icons.js';
 
 const collator = new Intl.Collator('pl');
+/** Kolejny numer, bo przycisk lokalizacji jest na dwóch ekranach. */
+let privacyCount = 0;
 
 /** Nazwa punktu startu w języku interfejsu. @param {import('../query.js').Start} start */
 export function startLabel(start) {
@@ -87,6 +89,8 @@ export function districtField({ id, onChange }) {
  * @returns {{ control: HTMLElement, status: HTMLElement }}
  */
 export function locationControl({ onLocated } = {}) {
+  privacyCount += 1;
+  const privacyId = `location-privacy-${privacyCount}`;
   const label = () => t(state.location.status === 'busy' ? 'place.locating' : 'place.locate');
   const control = button({
     label,
@@ -104,8 +108,10 @@ export function locationControl({ onLocated } = {}) {
     'div',
     { class: 'stack stack--tight' },
     h('div', { class: 'live', 'aria-live': 'polite' }, error),
-    h('p', { class: 'hint', text: () => t('place.privacy') }),
+    // Informację o prywatności czytnik odczytuje razem z przyciskiem; na ekranie jej nie ma.
+    h('p', { id: privacyId, class: 'visually-hidden', text: () => t('place.privacy') }),
   );
+  control.setAttribute('aria-describedby', privacyId);
 
   const render = () => {
     const { status: current, error: code } = state.location;

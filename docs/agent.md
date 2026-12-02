@@ -18,30 +18,44 @@ Agent ma włączone uwierzytelnianie podpisanym tokenem (`platform_settings.auth
 
 **Wyjątek od robots.txt — decyzja zespołu, wariant A:** `api.elevenlabs.io/robots.txt` zawiera `Disallow: /`, ale to płatne API używane naszym kluczem zgodnie z dokumentacją ElevenLabs. Żądania tego API wykonujemy wyłącznie przez `createElevenLabsClient().request()`. Pozostałe źródła danych nadal używają `server/core/http.js` i respektują robots.txt. Nie łącz się z innymi hostami ElevenLabs ani nie omijaj klienta API.
 
-## Język i zasady odpowiedzi
+## Język, rola i zasady odpowiedzi
 
 Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraiński i angielski; systemowe narzędzie `language_detection` przełącza język rozmowy. Pierwsze zdanie agenta brzmi: „Skąd ruszasz i ile masz wolnego czasu?”.
 
-Agent ma korzystać wyłącznie z odpowiedzi narzędzi. Nie wymyśla cen, godzin, adresów ani dostępności. Brak wartości nazywa „brak danych”, a o brakujące informacje — miejsce startu, czas, budżet, zainteresowania i potrzeby — dopytuje krótkimi zdaniami w języku rozmówcy. Po nowych wynikach przełącza aplikację na mapę.
+### Zasady stylu i faktów
+- **Zwięzłość i mowa naturalna:** maksymalnie 2–3 krótkie zdania w trybie głosowym, jedno pytanie naraz.
+- **Zakaz surowego Markdowna:** brak gwiazdek (`**`), wypunktowań myślnikami, nagłówków (`#`) i surowych linków URL w wypowiedziach syntezowanych głosowo.
+- **Wyłącznie fakty z narzędzi i bazy wiedzy:** agent nie wymyśla cen, godzin, adresów, dostępności ani tras. Brak wartości nazywa „brak danych”.
+- **Parametry ElevenLabs (`scripts/agent/config.js`):** `temperature: 0.25`, `max_tokens: -1` (brak ucinania wypowiedzi w połowie zdania), `turn_timeout: -1` (brak ponaglania przy ciszy), `turn_eagerness: "patient"`, `speculative_turn: false`, `max_duration_seconds: 180`.
 
+### Twarda zasada przełączania widoków i mapy (Client Tools)
+- Agent ma **bezwzględny zakaz** automatycznego wywoływania narzędzia zmieniającego sekcję/ekran aplikacji (`show_on_map`, `switch_view`) bez wcześniejszej wyraźnej zgody użytkownika.
+- Gdy użytkownik pyta o dojazd lub wybiera konkretne miejsce, agent najpierw przedstawia propozycję i pyta wprost: *„Czy przełączyć Cię teraz na mapę, żebym mógł pokazać Ci dokładną trasę dojazdu?”*.
+- Dopiero po wyraźnym potwierdzeniu użytkownika („tak”, „przełącz”, „pokaż”) agent wywołuje `show_on_map(id)` lub `switch_view(view)`. Dodatkowo ekran AI (`public/js/ui/pages/aiPage.js` w trybie `confirmView`) nie zmienia sekcji w tle bez kliknięcia — zwraca `needs_confirmation` i pokazuje przycisk potwierdzenia pod czatem.
+
+### Tryb konfiguracji profilu (18+)
 Interfejs wymaga lokalnego wpisania wieku przed uruchomieniem ElevenLabs i udostępnia rozmowę wyłącznie kategoriom pełnoletnim. Wiek i kategoria nie są wysyłane do agenta. W trybie konfiguracji agent pyta zamiast wyszukiwać wydarzenia o imię lub formę zwracania się, zainteresowania, dzielnicę, tryb uproszczony i język; przekazuje wyłącznie potwierdzone odpowiedzi narzędziem `update_profile`. Po rozmowie użytkownik może zaznaczyć dodatkowe kategorie i wpisać własne zainteresowania. Osoby niepełnoletnie konfigurują profil ręcznie.
+
+## Baza wiedzy (Knowledge Base)
+
+Ustrukturyzowany plik bazy wiedzy dla panelu ElevenLabs znajduje się w `docs/elevenlabs_kb/gdansk_places_kb.md`. Jest generowany wyłącznie z prawdziwych danych projektu (`data/districts.json` i `data/venues.json`) w formacie **Nazwa miejsca → Dzielnica → Opis → Wskazówki dojazdu** (brakujące pola mają wartość „brak danych”).
 
 ## Narzędzia
 
-Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowiedź. Ich nazwy oraz parametry odpowiadają wspólnym akcjom interfejsu używanym przez późniejszy `voice.js`.
+Wszystkie narzędzia są typu `client` i mają włączone oczekiwanie na odpowiedź. Ich nazwy, opisy wymuszające zgodę i parametry są zdefiniowane w `scripts/agent/config.js` i odpowiadają wspólnym akcjom interfejsu w `public/js/voice.js` / `public/js/actions.js` / `public/js/flow.js`.
 
-| Narzędzie | Parametry | Akcja interfejsu |
+| Narzędzie | Parametry | Akcja interfejsu i zasada wywołania |
 |---|---|---|
 | `update_profile` | `preferredName?`, `interests?`, `district?`, `simpleMode?`, `language?`, `finish?` | Uzupełnia bieżący kreator profilu; zapis następuje po potwierdzeniu przez użytkownika |
-| `search_activities` | `text: string` (wymagany) | `search({ text })`; przy pustym wyniku (i dostępnych danych) odpowiedź ma też `next`: `found` z najbliższą datą i pozycjami, `none` albo `unavailable` |
-| `show_on_map` | `id: string` (wymagany) | `showOnMap(id)` |
-| `switch_view` | `view: "list" \| "map" \| "plan"` (wymagany) | `switchView(view)`; na ekranie AI najpierw propozycja do potwierdzenia |
-| `build_day_plan` | bez parametrów | `buildPlan()` |
-| `modify_plan` | `command: string` (wymagany), `itemId?: string` | `modifyPlan({ command, itemId })`; rozumie m.in. „trochę bliżej”, „taniej”, „pod dachem” (PL/UK/EN) |
+| `search_activities` | `text: string` (wymagany) | `search({ text })`; zwraca `topChoices` (TOP 3), `preferences`, a przy braku wyników także `next` (`found`/`none`/`unavailable`); nie wywoływać ponownie dla nazwy wybranej już pozycji |
+| `show_on_map` | `id: string` (wymagany) | Wywołaj **dopiero po wyraźnej zgodzie użytkownika**; wywołuje `showOnMap(id)` (na ekranie AI przez przycisk potwierdzenia `confirmView`) |
+| `switch_view` | `view: "list" \| "map" \| "plan"` (wymagany) | Wywołaj **dopiero po wyraźnej zgodzie użytkownika** (z wyjątkiem prośby o dodanie do kalendarza → `list`); wywołuje `switchView(view)` (na ekranie AI przez `confirmView`) |
+| `build_day_plan` | bez parametrów | `buildPlan()`; po udanym ułożeniu planu na ekranie AI pokazuje przycisk „Otwórz plan” (`viewProposalShown: "plan"`) |
+| `modify_plan` | `command: string` (wymagany), `itemId?: string` | `modifyPlan({ command, itemId })`; używać wyłącznie przy istniejącym planie (zwraca `NO_ACTIVE_PLAN`, gdy plan jest pusty) |
 | `get_travel` | `to: { lat: number, lon: number }` (wymagany), `from?: { lat: number, lon: number }`, `speedKmh?: number` | `travel({ from, to, speedKmh })` |
 | `get_weather` | `date?: string`, `from?: string`, `to?: string` | `weather({ date, from, to })`; prognoza MET Norway |
 
-Od PR #27 `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `true`, a limit rozmowy to 180 s. Agent na koncie dostaje te narzędzia i limit dopiero po `npm run agent:setup`; uruchamia go tylko osoba wskazana przez zespół (Mikołaj).
+Od PR #27 `ENABLE_PLAN_TOOLS` w `scripts/agent/config.js` ma wartość `true`, a limit rozmowy to 180 s. Agent na koncie dostaje aktualny prompt, opisy narzędzi i parametry `turn`/`max_tokens` po uruchomieniu `npm run agent:setup`.
 
 ## Na ekranie, bez zmian w agencie
 

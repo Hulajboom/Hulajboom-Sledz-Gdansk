@@ -62,12 +62,11 @@ function groupLabel({ items }) {
  *   onSelect: (id: string | null) => void,
  *   onShowInList: (id: string) => void,
  *   onSkip: () => void,
- *   corner: HTMLElement, przycisk w prawym dolnym rogu; działa też bez wczytanej mapy
- *   onPopupOpen: () => void,
+ *   popupActions?: (item: import('./facts.js').Activity) => Node[], dodatkowe przyciski pozycji w okienku
  * }} options
  */
 export function createMapPanel({
-  isWide, onSelect, onShowInList, onSkip, corner, onPopupOpen,
+  isWide, onSelect, onShowInList, onSkip, popupActions = () => [],
 }) {
   /** @type {MapData} */
   let data = { viewKey: null, isReady: false, centre: null, start: null, items: [] };
@@ -75,7 +74,6 @@ export function createMapPanel({
   let groups = [];
   /** @type {Group | null} miejsce z otwartym okienkiem */
   let openGroup = null;
-  let openLayer = null;
   let selectedId = null;
   let L = null;
   let map = null;
@@ -101,9 +99,10 @@ export function createMapPanel({
       on: { keydown: closeOnEscape },
     },
     h('button', { type: 'button', class: 'skip-link', text: () => t('map.skip'), on: { click: onSkip } }),
-    h('p', { id: 'map-help', class: 'map-panel__help', text: () => t('map.help') }),
+    // Obsługę klawiaturą opisujemy tylko czytnikowi ekranu; na mapie byłaby zbędnym napisem.
+    h('p', { id: 'map-help', class: 'visually-hidden', text: () => t('map.help') }),
     notice,
-    h('div', { class: 'map-panel__body' }, canvas, h('div', { class: 'map-panel__corner' }, corner)),
+    h('div', { class: 'map-panel__body' }, canvas),
   );
 
   function showNotice(key) {
@@ -148,7 +147,6 @@ export function createMapPanel({
       ...options, ...(prefersReducedMotion() && { animate: false }),
     });
     map.on('popupclose', onPopupClose);
-    map.on('moveend', keepPopupClear);
 
     let tileErrors = 0;
     let hasTile = false;
@@ -170,10 +168,22 @@ export function createMapPanel({
       button({ label: () => t('map.zoomIn'), icon: 'plus', on: { click: () => map.zoomIn() } }),
       button({ label: () => t('map.zoomOut'), icon: 'minus', on: { click: () => map.zoomOut() } }),
     ));
+    // Podpis OSM jest wymagany, ale nie musi zasłaniać mapy: rozwija się z małej ikonki „i”.
+    // Pełny podpis jest też w stopce strony.
     addControl('bottomright', h(
-      'p',
+      'details',
       { class: 'map-attribution' },
-      externalLink(OSM_COPYRIGHT_URL, {}, h('span', { lang: 'en', text: () => t('osm.attribution') })),
+      h(
+        'summary',
+        { class: 'map-attribution__toggle' },
+        icon('info'),
+        h('span', { class: 'visually-hidden', text: () => t('map.attribution') }),
+      ),
+      h(
+        'p',
+        { class: 'map-attribution__text' },
+        externalLink(OSM_COPYRIGHT_URL, {}, h('span', { lang: 'en', text: () => t('osm.attribution') })),
+      ),
     ));
   }
 
@@ -330,36 +340,22 @@ export function createMapPanel({
     }
   }
 
-  /** Po ręcznym przesunięciu mapy okienko mogłoby wejść pod przycisk w rogu. */
-  function keepPopupClear() {
-    if (!openLayer || !isVisible()) return;
-    const popup = openLayer.getElement().getBoundingClientRect();
-    const taken = corner.getBoundingClientRect();
-    const overlaps = popup.right > taken.left && popup.left < taken.right
-      && popup.bottom > taken.top && popup.top < taken.bottom;
-    if (overlaps) map.panBy([0, Math.ceil(popup.bottom - taken.top) + 1]);
-  }
-
   function openPopup(group, { focus = false } = {}) {
-    onPopupOpen();
-    // Dół mapy zajmuje przycisk w rogu.
-    const reserved = canvas.getBoundingClientRect().bottom - corner.getBoundingClientRect().top;
     const popup = new L.Popup({
       className: 'map-popup',
       closeButton: false,
       closeOnEscapeKey: false,
       autoPan: false,
       maxWidth: Math.min(POPUP.maxWidth, canvas.clientWidth - POPUP.margin),
-      maxHeight: Math.min(POPUP.maxHeight, canvas.clientHeight - reserved - 2 * POPUP.margin),
+      maxHeight: Math.min(POPUP.maxHeight, canvas.clientHeight - 2 * POPUP.margin),
       offset: POPUP.offset,
     });
     popup.setLatLng(group.marker.getLatLng()).setContent(popupContent(group)).openOn(map);
     openGroup = group;
-    openLayer = popup;
     showSelection();
 
-    // Środkujemy znacznik razem z okienkiem nad nim w części mapy powyżej przycisku.
-    const shift = (reserved - popup.getElement().offsetHeight) / 2;
+    // Środkujemy znacznik razem z okienkiem nad nim.
+    const shift = -popup.getElement().offsetHeight / 2;
     const point = map.project(group.marker.getLatLng()).add([0, shift]);
     map.panTo(map.unproject(point));
     if (focus) popup.getElement().querySelector('button').focus({ preventScroll: true });
@@ -377,7 +373,7 @@ export function createMapPanel({
         group.items.map((item) => h(
           'li',
           { class: 'popup__item' },
-          h('p', { class: 'popup__title', lang: 'pl', text: item.title }),
+          h('p', { id: `popup-title-${item.id}`, class: 'popup__title', lang: 'pl', text: item.title }),
           item.kind === 'event'
             && h('p', { class: 'hint tabular', text: () => whenText(item, getLanguage(), state.today) }),
           h(
@@ -387,6 +383,7 @@ export function createMapPanel({
             h('span', { text: () => t('map.showInList') }),
             h('span', { class: 'visually-hidden', lang: 'pl', text: `: ${item.title}` }),
           ),
+          popupActions(item),
         )),
       ),
       button({
@@ -401,7 +398,6 @@ export function createMapPanel({
   function onPopupClose({ popup }) {
     const group = openGroup;
     openGroup = null;
-    openLayer = null;
     if (group && popup.getElement()?.contains(document.activeElement)) focusGroup(group);
     showSelection();
   }

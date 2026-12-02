@@ -215,6 +215,24 @@ function isDistrictStart(start) {
     && typeof start.label === 'string';
 }
 
+/**
+ * Dopasowuje punkt startu z `/api/parse` lub `mergeTextWithForm` (np. `{ label: 'Wrzeszcz', lat, lon }`)
+ * do dzielnicy z listy, żeby profil zapisywał pełny obiekt `{ kind: 'district', id, label, lat, lon }`.
+ */
+export function resolveDistrictStart(start, districts = state.districts?.items ?? []) {
+  if (isDistrictStart(start)) return start;
+  if (!isPoint(start) || typeof start.label !== 'string') return null;
+  const target = foldAscii(start.label).trim().toLowerCase();
+  if (!target || !Array.isArray(districts)) return null;
+  const match = districts.find((item) => (
+    typeof item?.id === 'string'
+    && typeof item?.name === 'string'
+    && (foldAscii(item.name).trim().toLowerCase() === target || item.id.toLowerCase() === target)
+  ));
+  if (!match || !isPoint(match)) return null;
+  return { kind: 'district', id: match.id, label: match.name, lat: match.lat, lon: match.lon };
+}
+
 function toMinutes(hhmm) {
   if (!isValidTime(hhmm)) return null;
   const [hours, minutes] = hhmm.split(':').map(Number);
@@ -290,14 +308,15 @@ export function syncProfileFromParams(
   params,
   currentProfile = EMPTY_PROFILE,
   persistProfile = saveProfile,
-  { clearInterests = false, stated = null } = {},
+  { clearInterests = false, stated = null, districts = state.districts?.items ?? [] } = {},
 ) {
   const base = { ...EMPTY_PROFILE, ...(currentProfile ?? {}) };
   const next = { ...base };
   let changed = false;
 
-  if (isDistrictStart(params?.start) && !sameStart(base.start, params.start)) {
-    next.start = params.start;
+  const districtStart = resolveDistrictStart(params?.start, districts);
+  if (districtStart && !sameStart(base.start, districtStart)) {
+    next.start = districtStart;
     changed = true;
   }
 
@@ -348,7 +367,13 @@ export function syncProfileFromParams(
  */
 export function mergeParsedPreferences(
   parsed,
-  { currentPrefs = null, currentProfile = EMPTY_PROFILE, text = '', persistProfile = saveProfile } = {},
+  {
+    currentPrefs = null,
+    currentProfile = EMPTY_PROFILE,
+    text = '',
+    persistProfile = saveProfile,
+    districts = state.districts?.items ?? [],
+  } = {},
 ) {
   const stated = new Set((parsed?.understood ?? []).map(({ field }) => field));
   const raw = parsed?.params ?? {};
@@ -357,7 +382,8 @@ export function mergeParsedPreferences(
     || (Array.isArray(parsed?.missing) && !parsed.missing.includes('time'));
 
   const patch = {};
-  if (isDistrictStart(raw.start)) patch.start = raw.start;
+  const districtStart = resolveDistrictStart(raw.start, districts);
+  if (districtStart) patch.start = districtStart;
   if (Array.isArray(raw.interests) && raw.interests.length > 0) patch.interests = raw.interests;
   if (hasTime) {
     patch.from = isValidTime(raw.from) ? raw.from : null;
@@ -372,7 +398,7 @@ export function mergeParsedPreferences(
     patch,
     currentProfile,
     persistProfile,
-    { clearInterests: wantsClearActivity, stated },
+    { clearInterests: wantsClearActivity, stated, districts },
   );
 
   const prev = currentPrefs ?? extractPreferences(null, currentProfile);
@@ -380,7 +406,7 @@ export function mergeParsedPreferences(
   const to = hasTime ? patch.to : prev.to;
   const budget = stated.has('budget') ? (raw.budget ?? null) : (profile.budget ?? prev.budget ?? null);
   const preferences = {
-    district: profile.start?.label ?? prev.district ?? null,
+    district: profile.start?.label ?? (typeof raw.start?.label === 'string' ? raw.start.label : null) ?? prev.district ?? null,
     from,
     to,
     durationMinutes: computeDurationMinutes(from, to),
@@ -515,8 +541,9 @@ export function createClientTools({
         const found = await act.search(searchInput);
         const current = getState();
         const activeParams = found?.results?.params ?? found?.query?.params ?? current.pending?.params ?? null;
+        const districts = current.districts?.items ?? state.districts?.items ?? [];
         const { profile: updatedProfile } = activeParams
-          ? syncProfileFromParams(activeParams, current.profile, persistProfile)
+          ? syncProfileFromParams(activeParams, current.profile, persistProfile, { districts })
           : { profile: current.profile };
         const preferences = extractPreferences(activeParams, updatedProfile);
         if (onPreferencesChange) {
@@ -596,7 +623,16 @@ export function createClientTools({
         if (!plan || seq !== planSeq || (getState().search?.id ?? null) !== searchId) {
           return reply({ status: 'cancelled' });
         }
-        return reply(summarizePlan(plan));
+        const summary = summarizePlan(plan);
+        if (confirmView && summary.status === 'ok') {
+          try {
+            confirmView({ view: 'plan', id: null, title: null });
+          } catch {
+            // Propozycja jest tylko podpowiedzią dla ekranu.
+          }
+          return reply({ ...summary, viewProposalShown: 'plan' });
+        }
+        return reply(summary);
       } catch {
         return reply({ status: 'error', reason: 'PLAN_FAILED' });
       }
@@ -617,6 +653,11 @@ export function createClientTools({
       try {
         const current = getState();
         if (current.view === 'where') return reply({ status: 'need_start' });
+        if (current.plan && typeof current.plan === 'object') {
+          const hasActivePlan = Array.isArray(current.plan.data?.items)
+            && current.plan.data.items.some((item) => item.type === 'activity');
+          if (!hasActivePlan) return reply({ status: 'error', reason: 'NO_ACTIVE_PLAN' });
+        }
         const params = current.plan?.data?.params ?? current.results?.params ?? current.search?.params ?? null;
         if (!params) return reply({ status: 'error', reason: 'NO_SEARCH' });
         const seq = ++planSeq;
