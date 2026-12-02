@@ -28,7 +28,6 @@
 - **`npm run dev` śledzi tylko importowane moduły.** Dlatego zapis w `data/` nie restartuje serwera, o ile pliki JSON czytamy przez `fs`, a nie przez `import`. Po dodaniu nowego pliku trasy serwer trzeba uruchomić ponownie.
 - **Snapshot danych z 01.12.2026:** `ikm`, `nck`, `gak`; biblioteka odłożona (#4).
 
-
 ## Decyzja zespołu ElevenLabs — 2026-12-01
 
 Zespół potwierdził, że sprawdził warunki i akceptuje użycie integracji ElevenLabs w projekcie, w tym serwerowe wywołania oficjalnego API zgodnie z dokumentacją. To decyzja projektowa zespołu, nie pisemne potwierdzenie dostawcy. Wyjątek dotyczy wyłącznie hosta API i ścieżek obsługiwanych przez `server/core/elevenlabs.js`; nie jest zgodą na scraping stron ElevenLabs ani obchodzenie innych reguł `robots.txt`.
@@ -126,10 +125,14 @@ Plan z pytania ma do 6 punktów, a nieznana cena nie blokuje punktu (większoś�
 
 Od 60 lat wywiad (tekstowy i agent głosowy) po wieku pyta o tryb uproszczony i włącza go po „tak”. Tryb uproszczony powiększa cały interfejs (rozmiar bazowy na <html>) i chowa „Profil” w menu. Plan dnia jest szklaną kartą jak pozostałe kafelki. Wypowiedź z dyktowania nie wycisza już mikrofonu agenta, a mikrofon w trakcie rozmowy wznawia słuchanie, więc po przerwie rozmowa dalej idzie głosem bez klikania „Wyślij”.
 
-## Okienka wyboru w AI znikają po odpowiedzi — 2026-12-02
+## Okienka wyboru w AI zostają do wyboru — 2026-12-02
 
-Okienka „Przejdź na mapę” i „Przełączyć język?” czekają tylko na najbliższą wypowiedź użytkownika: „tak” (głosem albo pisemnie) działa jak przycisk, „nie” zamyka okienko, a każda inna wypowiedź oznacza zmianę tematu i też je zamyka. Rozmowa w AI zawsze przewija się do bieżącej wypowiedzi: zatrzymuje ją tylko przewinięcie przez użytkownika (kółko, palec, klawisze), a każda nowa wypowiedź wraca na dół.
+Okienka „Przejdź na mapę” i „Przełączyć język?” zostają na ekranie, aż użytkownik wybierze: przyciskiem albo mówiąc lub pisząc „tak” (działa jak przycisk) albo „nie” (zamyka). Zakończenie rozmowy (X), mikrofon, zmiana zakładki i rozmowa o czymś innym ich nie usuwają. Rozmowa w AI zawsze przewija się do bieżącej wypowiedzi: zatrzymuje ją tylko przewinięcie przez użytkownika, a każda nowa wypowiedź wraca na dół.
 
 ## Wybrany punkt zaznaczony po przejściu z czatu na mapę — 2026-12-02
 
 Po „Przejdź na mapę” najpierw przełączamy ekran, a dopiero potem zaznaczamy punkt i otwieramy jego kafelek (ukryta mapa nie umie go pokazać). Gdy propozycja nie wskazuje punktu, bierzemy ten, którego tytuł jako jedyny pada w ostatniej wypowiedzi; lista kilku propozycji niczego nie przesądza.
+
+## Mikrofon w AI jako przełącznik — 2026-12-02
+
+Mikrofon słucha tylko po włączeniu (przycisk mikrofonu albo „Pogadać”) i aż do wyłączenia; włączony słucha w sposób ciągły i sam wysyła wypowiedzi po przerwach. Nic nie włącza go samo, a przycisk zawsze pokazuje stan.

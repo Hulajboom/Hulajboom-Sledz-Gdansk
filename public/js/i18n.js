@@ -279,6 +279,7 @@ export const messages = {
     // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
     'ai.disabled': 'Asystent głosowy nie jest jeszcze włączony na tym serwerze. Reszta aplikacji działa bez niego.',
     'ai.start': 'Porozmawiaj',
+    'ai.micOff': 'Wyłącz mikrofon',
     'ai.stop': 'Zakończ',
     'ai.status.idle': 'Rozmowa nie trwa.',
     'ai.status.connecting': 'Łączę z asystentem…',
@@ -769,6 +770,7 @@ export const messages = {
     // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
     'ai.disabled': 'Голосовий асистент ще не ввімкнений на цьому сервері. Решта застосунку працює без нього.',
     'ai.start': 'Поговорити',
+    'ai.micOff': 'Вимкнути мікрофон',
     'ai.stop': 'Завершити',
     'ai.status.idle': 'Розмова не триває.',
     'ai.status.connecting': 'Підключаюся до асистента…',
@@ -1247,6 +1249,7 @@ export const messages = {
     // Strona AI: ui/pages/aiPage.js. Tu dodawaj klucze „ai.…”.
     'ai.disabled': 'The voice assistant is not enabled on this server yet. The rest of the app works without it.',
     'ai.start': 'Talk',
+    'ai.micOff': 'Turn off the microphone',
     'ai.stop': 'End',
     'ai.status.idle': 'No conversation in progress.',
     'ai.status.connecting': 'Connecting to the assistant…',
