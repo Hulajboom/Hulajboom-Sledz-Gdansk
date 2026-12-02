@@ -251,6 +251,7 @@ export const messages = {
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Menu główne',
+    'menu.click': 'Kliknij',
     'menu.ai': 'AI',
     'menu.home': 'Główna',
     'menu.profile': 'Profil',
@@ -284,7 +285,7 @@ export const messages = {
     'ai.showConversation': 'Pokaż rozmowę',
     'ai.barLabel': 'Rozmowa z asystentem',
     'ai.interacting': 'Jesteś w trakcie interakcji z asystentem',
-    'ai.tagline': 'Inspektor Śledź – ze mną się nie zanudzisz',
+    'ai.tagline': 'Inspektor Śledź – ze mną się nie nudzisz',
     'ai.prompt1': 'Ile masz lat?',
     'ai.prompt2': 'Co byś chciał dziś porobić?',
     'ai.prompt3': 'W których godzinach jesteś dostępny oraz jak długo chcesz na to poświęcić?',
@@ -701,6 +702,7 @@ export const messages = {
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Головне меню',
+    'menu.click': 'Натисніть',
     'menu.ai': 'ШІ',
     'menu.home': 'Головна',
     'menu.profile': 'Профіль',
@@ -1141,6 +1143,7 @@ export const messages = {
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
     'menu.label': 'Main menu',
+    'menu.click': 'Click',
     'menu.ai': 'AI',
     'menu.home': 'Home',
     'menu.profile': 'Profile',

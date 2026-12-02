@@ -153,9 +153,10 @@ const isPlan = (data) => Array.isArray(data?.items) && typeof data.totalKnownCos
   && data.warnings.every(isWarning) && isWeather(data.weather) && isParams(data.params)
   && isPlanB(data.planB);
 
-/** @param {import('./query.js').Params} params @param {AbortSignal} [signal] */
-export function buildDayPlan(params, signal) {
-  return request('/api/plan', { signal, body: params, isValid: isPlan });
+/** @param {import('./query.js').Params} params @param {AbortSignal} [signal] @param {{ selectedIds?: string[] }} [options] */
+export function buildDayPlan(params, signal, { selectedIds = [] } = {}) {
+  const body = selectedIds.length > 0 ? { ...params, selectedIds } : params;
+  return request('/api/plan', { signal, body, isValid: isPlan });
 }
 
 /** @param {{ params: import('./query.js').Params, command: string, itemId?: string | null,

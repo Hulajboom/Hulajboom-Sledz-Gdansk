@@ -34,6 +34,9 @@
   --on-dark: #FFFFFF;
   /* Tylko ryba w logo. */
   --fish: #7FD3E6;
+  --fish-brown: #6E472B;
+  --fish-brown-dark: #4A2E1A;
+  --fish-accent-blue: #1470D6;
 
   /*
    * Szkło. Test kontrastu sprawdza tekst na --glass i --glass-clear oraz fokus na --glass nad dowolnym tłem,

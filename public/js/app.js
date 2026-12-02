@@ -136,7 +136,7 @@ function start() {
   startSkipLink();
   startRouter();
   loadDistricts().then(() => {
-    if (state.profile.setupComplete && !state.search && state.view === 'start') searchFromProfile();
+    if (state.profile.setupComplete && !state.search && state.view === 'start' && state.view !== 'ai') searchFromProfile();
   });
 
   setInterval(syncToday, CLOCK_INTERVAL_MS);

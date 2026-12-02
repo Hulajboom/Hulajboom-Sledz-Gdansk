@@ -19,25 +19,121 @@
 }
 
 .fish-hat {
-  fill: var(--gold);
+  fill: var(--fish-brown);
 }
 
 .fish-eye {
   fill: var(--ink);
 }
 
-.fish-line,
+.fish-line {
+  stroke: var(--fish-brown-dark);
+}
+
 .fish--outlined,
 .fish-light--outlined {
   stroke: var(--ink);
 }
 
 .fish-detail {
-  stroke: var(--sea);
+  stroke: var(--fish-accent-blue);
 }
 
 .fish-rim {
-  stroke: var(--gold);
+  stroke: var(--fish-brown);
+}
+
+/* Przycisk rozwijania bocznego menu na desktopie z animowaną kwadratową ramką. */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-toggle__box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  border: var(--border-strong) solid var(--control-line);
+  border-radius: var(--space-2);
+  background: var(--glass);
+  box-shadow: var(--glass-rim);
+  transition: border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease);
+}
+
+.menu-toggle__bars,
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  display: block;
+  width: var(--space-4);
+  height: var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+}
+
+.menu-toggle__bars {
+  position: relative;
+}
+
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.menu-toggle__bars::before {
+  top: calc(-1 * var(--space-2) + var(--border-strong));
+}
+
+.menu-toggle__bars::after {
+  top: calc(var(--space-2) - var(--border-strong));
+}
+
+.menu-toggle__hint {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--sea);
+}
+
+.menu-toggle:not(.menu-toggle--hint) .menu-toggle__hint {
+  display: none;
+}
+
+.menu-toggle--hint .menu-toggle__box {
+  border-color: var(--sea);
+  animation: menu-square-pulse 1.8s var(--ease) infinite;
+}
+
+@keyframes menu-square-pulse {
+  0%,
+  100% {
+    box-shadow: var(--glass-rim), 0 0 0 0 var(--ai-neon-soft);
+  }
+
+  50% {
+    box-shadow: var(--ai-focus-glow), 0 0 0 var(--space-2) var(--ai-glass);
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle--hint .menu-toggle__box {
+    animation: none;
+  }
 }
 
 .title--start {

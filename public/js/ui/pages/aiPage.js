@@ -8,8 +8,10 @@ import { getAgentConfig, parseQuestion } from '../../api.js';
 import { showSection } from '../../flow.js';
 import { formatPrice, getLanguage, t, translate } from '../../i18n.js';
 import { chooseLanguage } from '../../language.js';
+import { EMPTY_PROFILE } from '../../profile.js';
 import { detectSpeechLanguage } from '../../speechLanguage.js';
 import { state, subscribe } from '../../state.js';
+import { saveProfile } from '../../userData.js';
 import {
   computeDurationMinutes, createClientTools, createDictation, createVoiceAssistant,
   extractPreferences, formatPreferencesContext, mergeParsedPreferences, REVEAL_CHAR_MS,
@@ -43,15 +45,21 @@ function formatDuration(minutes) {
 }
 
 /** Buduje listę widocznych, półprzezroczystych wierszy profilu dla lewego dolnego rogu ekranu AI. */
-function profileHudEntries(prefs) {
+function profileHudEntries(prefs, profile = state.profile) {
   if (!prefs) return [];
   const entries = [];
+  if (profile?.ageGroup) {
+    entries.push(['age', t('profile.ageGroup', { group: t(`profile.age.${profile.ageGroup}`) })]);
+  }
   if (prefs.district) {
     entries.push(['start', t('ai.profile.start', { value: prefs.district })]);
   }
-  if (prefs.interests?.length > 0) {
-    const names = prefs.interests.map((id) => t(`category.${id}`)).join(', ');
-    entries.push(['activity', t('ai.profile.activity', { value: names })]);
+  const allActivities = [
+    ...(prefs.interests ?? []).map((id) => t(`category.${id}`)),
+    ...(profile?.otherInterests ?? []),
+  ];
+  if (allActivities.length > 0) {
+    entries.push(['activity', t('ai.profile.activity', { value: [...new Set(allActivities)].join(', ') })]);
   }
   if (prefs.from) {
     const hoursValue = prefs.to ? `${prefs.from}\u2013${prefs.to}` : t('ai.profile.hoursFrom', { from: prefs.from });
@@ -209,8 +217,8 @@ export function createAiPage() {
         const chosen = pendingProposal;
         if (!chosen) return;
         clearProposal();
+        assistant.setPaused(true);
         actions.openResults(chosen.view, chosen.id);
-        assistant.sendContext(`user_switched_view: ${chosen.view}`);
       },
     },
   });
@@ -372,7 +380,11 @@ export function createAiPage() {
   }
 
   function syncPillVisibility() {
-    pill.hidden = !isConversationActive() || state.view === 'ai';
+    const onAiView = state.view === 'ai';
+    pill.hidden = !isConversationActive() || onAiView;
+    if (!isConversationActive()) return;
+    if (!onAiView && !snapshot.paused) assistant?.setPaused(true);
+    else if (onAiView && snapshot.paused) assistant?.setPaused(false);
   }
 
   subscribe(['view'], syncPillVisibility);
@@ -631,6 +643,26 @@ export function createAiPage() {
     confirmView: showProposal,
     onPreferencesChange: (prefs) => {
       livePrefs = prefs;
+      renderProfileHud();
+    },
+    onProfileUpdate: (patch) => {
+      const base = { ...EMPTY_PROFILE, ...(state.profile ?? {}) };
+      const mergedInterests = Array.isArray(patch.interests)
+        ? [...new Set([...(base.interests ?? []), ...patch.interests])]
+        : base.interests;
+      const next = {
+        ...base,
+        ...(patch.start && { start: patch.start }),
+        ...(patch.preferredName !== undefined && { preferredName: patch.preferredName }),
+        ...(patch.simpleMode !== undefined && { simpleMode: patch.simpleMode }),
+        interests: mergedInterests,
+      };
+      saveProfile(next);
+      livePrefs = {
+        ...livePrefs,
+        district: next.start?.label ?? livePrefs.district,
+        interests: [...next.interests],
+      };
       renderProfileHud();
     },
   });

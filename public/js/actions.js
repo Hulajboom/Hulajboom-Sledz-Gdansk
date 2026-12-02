@@ -61,15 +61,15 @@ function currentParams(params, { preferPlan = false } = {}) {
   return value;
 }
 
-/** @param {{ params?: import('./query.js').Params, navigate?: boolean }} [input] */
-export async function buildPlan({ params, navigate: shouldNavigate = true } = {}) {
+/** @param {{ params?: import('./query.js').Params, navigate?: boolean, selectedIds?: string[] }} [input] */
+export async function buildPlan({ params, navigate: shouldNavigate = true, selectedIds = [] } = {}) {
   const selectedParams = currentParams(params);
   const queryId = state.search?.id ?? null;
   const controller = beginRequest('plan');
   update({ plan: { status: 'loading', data: state.plan.data, error: null }, resultsView: 'plan' });
   if (shouldNavigate && state.view !== 'results' && state.search) navigate('results', { id: state.search.id, replace: true });
   try {
-    const plan = await api.buildDayPlan(selectedParams, controller.signal);
+    const plan = await api.buildDayPlan(selectedParams, controller.signal, { selectedIds });
     if (!isCurrent('plan', controller) || (state.search?.id ?? null) !== queryId) return null;
     update({ plan: { status: 'ready', data: plan, error: null } });
     return plan;

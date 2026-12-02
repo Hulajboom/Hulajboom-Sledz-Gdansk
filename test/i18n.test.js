@@ -25,7 +25,7 @@ import {
   toActivityQuery,
 } from '../public/js/query.js';
 import {
-  canGoBackToStart, chooseSection, homeEntry, readEntry, sectionOf, SECTIONS,
+  canGoBackToStart, chooseSection, defaultEntry, homeEntry, readEntry, sectionOf, SECTIONS,
 } from '../public/js/sections.js';
 import { AGE_GROUPS } from '../public/js/profile.js';
 import { parseSaved } from '../public/js/state.js';
@@ -612,7 +612,7 @@ test('każda sekcja ma ikonę, teksty i stronę', () => {
 
 test('wpis historii ma tylko znane nazwy i id', () => {
   for (const value of [null, 5, {}, { view: 'home' }, { view: 'toString' }, { view: ['ai'] }]) {
-    assert.deepEqual(readEntry(value), homeEntry(), JSON.stringify(value));
+    assert.deepEqual(readEntry(value), defaultEntry(), JSON.stringify(value));
   }
   // Wpis sprzed dodania menu.
   assert.deepEqual(readEntry({ view: 'results', id: 'a' }), homeEntry('results', 'a'));

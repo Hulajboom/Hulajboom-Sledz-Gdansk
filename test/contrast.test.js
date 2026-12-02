@@ -169,10 +169,11 @@ test('każdy kolor tekstu, obramowania i tła z CSS jest w tabeli par', () => {
   const DECORATIVE = new Set([
     'line', 'glass-edge', 'gloss', 'bubbles-image',
     'ai-glass-edge', 'ai-neon', 'ai-neon-soft', 'ai-dot-glass',
+    'fish-brown', 'fish-brown-dark', 'fish-accent-blue',
   ]);
-  // WCAG nie wymaga kontrastu od logo. Złoty obrys może mieć tylko lupa w logo.
+  // WCAG nie wymaga kontrastu od logo. Złoty obrys nie powinien trafiać na elementy poza logo.
   const goldStrokes = otherCss.flatMap(({ css }) => css.match(/[^{}]+\{[^{}]*stroke:\s*var\(--gold\)[^{}]*\}/g) ?? []);
-  assert.deepEqual(goldStrokes.map((rule) => rule.split('{')[0].trim()), ['.fish-rim']);
+  assert.deepEqual(goldStrokes, []);
 
   for (const name of usedColors('color')) {
     assert.ok(foregrounds.has(name), `color: var(--${name}) nie ma swojej pary`);

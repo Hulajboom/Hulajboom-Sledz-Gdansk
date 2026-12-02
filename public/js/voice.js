@@ -15,7 +15,7 @@ import { getAgentToken } from './api.js';
 import { isValidDate, isValidTime } from './dates.js';
 import { getLanguage, translate } from './i18n.js';
 import { chooseLanguage } from './language.js';
-import { BUDGETS, canUseElevenLabs, EMPTY_PROFILE, INTERESTS, SLOW_SPEED_KMH } from './profile.js';
+import { ageGroupForAge, AGE_GROUPS, BUDGETS, canUseElevenLabs, EMPTY_PROFILE, INTERESTS, SLOW_SPEED_KMH } from './profile.js';
 import { isPoint } from './query.js';
 import { state } from './state.js';
 import { saveProfile } from './userData.js';
@@ -34,6 +34,17 @@ const MAX_TRANSCRIPT = 100;
 const VIEWS = ['list', 'map', 'plan'];
 const SPEECH_LANGS = { pl: 'pl-PL', uk: 'uk-UA', en: 'en-US' };
 const CLEAR_ACTIVITY_RE = /\b(cokolwiek|obojetn\w*|dowoln\w*|wszystko|bez filtra|inna aktywnosc|anything|any activity)\b/i;
+const AGE_MENTION_RE = /\b(?:mam\s+(\d{1,3})\s*lat\w*|(\d{1,3})\s*lat(?:a)?\b|i\s*(?:am|'m)\s+(\d{1,3})\b|(\d{1,3})\s*years?\s*old|meni\s+(\d{1,3})\s*rok\w*)/i;
+
+/** Lokalnie zamienia wzmiankę o wieku (np. „mam 20 lat”) na kategorię wieku; liczby nie zapisujemy. */
+export function extractAgeGroupFromText(text) {
+  const match = AGE_MENTION_RE.exec(foldAscii(text));
+  if (!match) return null;
+  const raw = match.slice(1).find(Boolean);
+  if (!raw) return null;
+  const age = Number.parseInt(raw, 10);
+  return ageGroupForAge(age);
+}
 
 /** @typedef {'idle' | 'connecting' | 'connected' | 'error'} VoiceStatus */
 /** @typedef {'microphone' | 'sdk' | 'connection' | 'age'} VoiceError */
@@ -326,8 +337,17 @@ export function syncProfileFromParams(
   if (clearInterests && base.interests.length > 0) {
     next.interests = [];
     changed = true;
-  } else if (validInterests.length > 0 && !sameList(base.interests, validInterests)) {
-    next.interests = validInterests;
+  } else if (validInterests.length > 0) {
+    // Kumulujemy unikalne zainteresowania podane w kolejnych wypowiedziach (nie nadpisujemy wcześniejszych).
+    const mergedInterests = [...new Set([...base.interests, ...validInterests])];
+    if (!sameList(base.interests, mergedInterests)) {
+      next.interests = mergedInterests;
+      changed = true;
+    }
+  }
+
+  if (typeof params?.ageGroup === 'string' && AGE_GROUPS.includes(params.ageGroup) && base.ageGroup !== params.ageGroup) {
+    next.ageGroup = params.ageGroup;
     changed = true;
   }
 
@@ -385,6 +405,8 @@ export function mergeParsedPreferences(
   const districtStart = resolveDistrictStart(raw.start, districts);
   if (districtStart) patch.start = districtStart;
   if (Array.isArray(raw.interests) && raw.interests.length > 0) patch.interests = raw.interests;
+  const detectedAgeGroup = extractAgeGroupFromText(text);
+  if (detectedAgeGroup) patch.ageGroup = detectedAgeGroup;
   if (hasTime) {
     patch.from = isValidTime(raw.from) ? raw.from : null;
     patch.to = isValidTime(raw.to) ? raw.to : null;
@@ -610,29 +632,56 @@ export function createClientTools({
       }
     },
 
-    /** Układa plan dnia z bieżących parametrów i wyników aplikacji. */
-    async build_day_plan() {
+    /** Układa plan dnia z bieżących parametrów i wyników (albo wyłącznie z wybranych przez użytkownika pozycji). */
+    async build_day_plan(input) {
+      const { selected_event_ids: rawIds, selected_titles: rawTitles } = readObject(input);
       try {
         const current = getState();
         if (current.view === 'where') return reply({ status: 'need_start' });
         const params = current.results?.params ?? current.search?.params ?? null;
         if (!params) return reply({ status: 'error', reason: 'NO_SEARCH' });
+        const items = current.results?.items ?? [];
+        const selectedIds = [];
+        const pushId = (id) => {
+          if (typeof id === 'string' && id.trim() && !selectedIds.includes(id.trim())) selectedIds.push(id.trim());
+        };
+        if (Array.isArray(rawIds)) {
+          for (const id of rawIds) pushId(id);
+        }
+        if (Array.isArray(rawTitles)) {
+          for (const title of rawTitles) {
+            if (typeof title !== 'string' || !title.trim()) continue;
+            const needle = foldAscii(title).trim().toLowerCase();
+            const match = items.find((item) => {
+              const hay = foldAscii(item?.title ?? '').toLowerCase();
+              return hay === needle || hay.includes(needle) || needle.includes(hay);
+            });
+            if (match?.id) pushId(match.id);
+          }
+        }
         const seq = ++planSeq;
         const searchId = current.search?.id ?? null;
-        const plan = await (confirmView ? act.buildPlan({ navigate: false }) : act.buildPlan());
+        const buildOptions = {
+          ...(confirmView && { navigate: false }),
+          ...(selectedIds.length > 0 && { selectedIds }),
+        };
+        const plan = await (Object.keys(buildOptions).length > 0 ? act.buildPlan(buildOptions) : act.buildPlan());
         if (!plan || seq !== planSeq || (getState().search?.id ?? null) !== searchId) {
           return reply({ status: 'cancelled' });
         }
         const summary = summarizePlan(plan);
+        const scheduledIds = new Set(summary.items.filter((item) => item.type === 'activity').map((item) => item.id));
+        const missingFromPlanIds = selectedIds.filter((id) => !scheduledIds.has(id));
+        const extra = selectedIds.length > 0 ? { requestedIds: selectedIds, missingFromPlanIds } : {};
         if (confirmView && summary.status === 'ok') {
           try {
             confirmView({ view: 'plan', id: null, title: null });
           } catch {
             // Propozycja jest tylko podpowiedzią dla ekranu.
           }
-          return reply({ ...summary, viewProposalShown: 'plan' });
+          return reply({ ...summary, ...extra, viewProposalShown: 'plan' });
         }
-        return reply(summary);
+        return reply({ ...summary, ...extra });
       } catch {
         return reply({ status: 'error', reason: 'PLAN_FAILED' });
       }
@@ -805,6 +854,7 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
   let revealTimer = null;
   let sessionTimer = null;
   let meterTimer = null;
+  let micMutedBeforePause = false;
   const snapshot = {
     status: 'idle',
     mode: null,
@@ -815,6 +865,7 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
     agentReveal: null,
     inputLevel: 0,
     micMuted: false,
+    paused: false,
   };
 
   const emit = () => onChange({ ...snapshot, transcript: [...snapshot.transcript] });
@@ -947,6 +998,8 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
     snapshot.agentReveal = null;
     snapshot.inputLevel = 0;
     snapshot.micMuted = false;
+    snapshot.paused = false;
+    micMutedBeforePause = false;
   }
 
   function unlockAudio() {
@@ -962,18 +1015,22 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
     }
   }
 
-  function ensureAudioPlayback(session) {
+  function setAudioMuted(session, muted) {
     try {
-      session?.setVolume?.({ volume: 1 });
+      session?.setVolume?.({ volume: muted ? 0 : 1 });
       if (typeof document === 'undefined') return;
       for (const el of document.querySelectorAll('audio')) {
-        el.muted = false;
-        el.volume = 1;
-        el.play?.().catch(() => {});
+        el.muted = muted;
+        el.volume = muted ? 0 : 1;
+        if (!muted) el.play?.().catch(() => {});
       }
     } catch {
       // Ignorujemy ograniczenia środowiska bez audio.
     }
+  }
+
+  function ensureAudioPlayback(session) {
+    setAudioMuted(session, snapshot.paused);
   }
 
   async function askForMicrophone() {
@@ -1207,6 +1264,36 @@ export function createVoiceAssistant({ onChange, context } = {}, deps = {}) {
       }
       pendingText = clean;
       if (snapshot.status !== 'connecting') await this.start({ muted: true });
+      return true;
+    },
+
+    /** Wstrzymuje i wycisza rozmowę (np. na czas przeglądania mapy) albo wznawia po powrocie do czatu. */
+    setPaused(paused) {
+      const nextPaused = Boolean(paused);
+      if (!conversation || snapshot.paused === nextPaused) return false;
+      snapshot.paused = nextPaused;
+      if (nextPaused) {
+        micMutedBeforePause = snapshot.micMuted;
+        conversation.setMicMuted?.(true);
+        stopMeter();
+        snapshot.inputLevel = 0;
+        snapshot.micMuted = true;
+        setAudioMuted(conversation, true);
+        conversation.sendContextualUpdate?.(
+          'user_browsing_map: stay completely silent, do not speak or send silence prompts until user returns to chat',
+        );
+      } else {
+        setAudioMuted(conversation, false);
+        if (!micMutedBeforePause) {
+          conversation.setMicMuted?.(false);
+          startMeter(conversation, attempt);
+          snapshot.micMuted = false;
+        }
+        conversation.sendContextualUpdate?.(
+          'user_returned_to_chat: user is back from the map and ready to continue',
+        );
+      }
+      emit();
       return true;
     },
 

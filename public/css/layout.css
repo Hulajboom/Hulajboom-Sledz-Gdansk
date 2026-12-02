@@ -337,6 +337,14 @@ body {
     grid-template-rows: 1fr auto;
   }
 
+  .page.is-menu-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .menu.is-collapsed {
+    display: none;
+  }
+
   .menu {
     grid-row: 1 / span 2;
     align-self: start;
