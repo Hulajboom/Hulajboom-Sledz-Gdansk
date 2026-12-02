@@ -1,3 +1,4 @@
+import { buildPlan } from '../../actions.js';
 import { eventsOnDay, finalDay, toIcs } from '../../calendar.js';
 import { addDays, formatDays, formatWeekday, listDays } from '../../dates.js';
 import { whenText } from '../../facts.js';
@@ -5,7 +6,9 @@ import { getLanguage, t } from '../../i18n.js';
 import { state, subscribe } from '../../state.js';
 import { removeEvent } from '../../userData.js';
 import { bind, button, externalLink, focusQuietly, h } from '../dom.js';
+import { icon } from '../icons.js';
 import { createPageShell } from './pageShell.js';
+import { createPlanView } from '../planView.js';
 
 function download() {
   const url = URL.createObjectURL(new Blob([toIcs(state.calendar, new Date())], { type: 'text/calendar;charset=utf-8' }));
@@ -33,13 +36,25 @@ export function createCalendarPage() {
   const list = h('ul', { class: 'calendar-event-list', role: 'list' });
   const empty = h('p', { class: 'calendar-empty', text: () => t('calendar.empty') });
   const emptyDay = h('p', { class: 'calendar-empty', text: () => t('calendar.emptyDay') });
+  let activeView = 'calendar';
+  const calendarTab = viewButton('calendar.title', 'calendar', true, () => showView('calendar'));
+  const planTab = viewButton('plan.title', 'distance', false, () => showView('plan'));
+  const viewSwitch = h('div', {
+    class: 'layout-switch calendar-view-switch',
+    role: 'group',
+    'aria-label': () => t('calendar.view'),
+  }, calendarTab, planTab);
+  const plan = createPlanView({ navigate: false });
+  plan.element.classList.add('calendar-page__plan');
+  plan.element.hidden = true;
   const save = h(
     'div', { class: 'stack stack--tight calendar-download' },
     button({ label: () => t('calendar.download'), icon: 'calendar', on: { click: download } }),
   );
+  const calendarContent = h('div', { class: 'calendar-page__content' }, week, selectedHeading, empty, emptyDay, list, save);
   const { element, heading } = createPageShell({
     name: 'calendar', title: () => t('calendar.title'), text: () => '',
-  }, status, week, selectedHeading, empty, emptyDay, list, save);
+  }, status, viewSwitch, calendarContent, plan.element);
   element.classList.add('calendar-page');
   element.querySelector('.page-title + p')?.remove();
 
@@ -62,6 +77,17 @@ export function createCalendarPage() {
 
   function shownEvents() {
     return eventsOnDay(state.calendar, selectedDay);
+  }
+
+  function showView(view) {
+    activeView = view;
+    const showPlan = view === 'plan';
+    calendarTab.setAttribute('aria-pressed', String(!showPlan));
+    planTab.setAttribute('aria-pressed', String(showPlan));
+    calendarContent.hidden = showPlan;
+    plan.element.hidden = !showPlan;
+    const hasPlanContext = state.search && state.results.status === 'ready' && state.results.items.length > 0;
+    if (showPlan && hasPlanContext && state.plan.status === 'idle') buildPlan({ navigate: false }).catch(() => {});
   }
 
   /** Zwięzły, dostępny link do strony wydarzenia; niepoprawne adresy są pomijane. */
@@ -139,5 +165,14 @@ export function createCalendarPage() {
   subscribe(['today'], () => { weekStart = state.today; selectedDay = state.today; render(); });
   subscribe(['visits'], () => bind(status, 'text', ''));
   render();
-  return { element };
+  return { element, refresh: plan.refresh };
+}
+
+function viewButton(labelKey, iconName, selected, onClick) {
+  return h('button', {
+    type: 'button',
+    class: 'toggle',
+    'aria-pressed': String(selected),
+    on: { click: onClick },
+  }, icon('check'), icon(iconName), h('span', { text: () => t(labelKey) }));
 }
