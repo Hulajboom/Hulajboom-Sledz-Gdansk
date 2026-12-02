@@ -7,20 +7,10 @@ import { icon } from './icons.js';
 import { message, quotes } from './messages.js';
 import { startLabel } from './startPicker.js';
 
-const SLOW_SPEED_KMH = 3;
-
 function timeText({ from, to }) {
   const end = to ?? DAY_END;
   if (end === DAY_END) return t('summary.timeFrom', { from });
   return (from ?? DAY_START) === DAY_START ? t('summary.timeTo', { to: end }) : `${from}–${end}`;
-}
-
-function needs({ indoorOnly, stepFree, speedKmh }) {
-  return [
-    indoorOnly && 'summary.indoorOnly',
-    stepFree && 'summary.stepFree',
-    speedKmh === SLOW_SPEED_KMH && 'summary.slow',
-  ].filter(Boolean);
 }
 
 /**
@@ -38,16 +28,15 @@ function item(label, value, { showLabel = false, iconName = null, ...valueProps 
 }
 
 /**
- * Opis wyszukiwania, tylko do czytania. Pokazuje to, co naprawdę zostało zastosowane.
+ * Opis wyszukiwania, tylko do czytania: dzień, godziny, start, odległość i budżet. Zainteresowań
+ * i potrzeb (np. dostępności) tu nie pokazujemy; użytkownik ustawia je w Profilu.
  *
  * @param {import('../query.js').Params} params
  * @param {import('../query.js').Start | null} start API nie odsyła nazwy, więc bierzemy ją stąd
  * @param {string} today
  */
 export function createSummary(params, start, today) {
-  const { date, dateTo, budget, maxKm, interests } = params;
-  const list = (keys) => keys.map((key) => t(key)).join(', ');
-  const needKeys = needs(params);
+  const { date, dateTo, budget, maxKm } = params;
   return h(
     'ul',
     { class: 'summary summary--line', role: 'list', 'aria-label': () => t('summary.label') },
@@ -63,14 +52,11 @@ export function createSummary(params, start, today) {
     budget !== null && item('summary.budget', () => (
       budget === 0 ? t('summary.freeOnly') : t('summary.maxPrice', { amount: formatPrice(budget, getLanguage()) })
     ), { iconName: 'price' }),
-    interests.length > 0
-      && item('summary.interests', () => list(interests.map((name) => `category.${name}`)).toLocaleLowerCase(getLanguage()), { iconName: 'people' }),
-    needKeys.length > 0 && item('summary.needs', () => list(needKeys), { iconName: 'access' }),
   );
 }
 
 /**
- * Link „Szukaj bez profilu” w linii podsumowania. Informację, że profil zmienił wyniki, czytnik
+ * Mały link „Szukaj bez profilu” obok „Zmień pytanie”. Informację, że profil zmienił wyniki, czytnik
  * odczytuje razem z linkiem.
  */
 export function createProfileLink() {

@@ -142,11 +142,6 @@ export const messages = {
     'summary.budget': 'Budżet:',
     'summary.maxPrice': 'do {amount}',
     'summary.freeOnly': 'tylko bezpłatne',
-    'summary.interests': 'Zainteresowania:',
-    'summary.needs': 'Potrzeby:',
-    'summary.indoorOnly': 'pod dachem',
-    'summary.stepFree': 'bez schodów',
-    'summary.slow': 'wolniejsze tempo',
 
     'notice.notUnderstood': 'Nie zrozumieliśmy:',
     'notice.unclear': 'Sprawdź, czy wyniki uwzględniają:',
@@ -416,7 +411,7 @@ export const messages = {
     'saving.open': 'Otwórz kalendarz',
     'saving.close': 'Zamknij',
 
-    'plan.tab': 'Plan dnia', 'plan.title': 'Plan dnia', 'plan.date': 'Data planu', 'plan.mapNote': 'Schemat, nie dokładna trasa', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
+    'plan.title': 'Plan dnia', 'plan.date': 'Data planu', 'plan.mapStop': 'Przystanek', 'plan.mainPlan': 'Wróć do planu dnia', 'plan.build': 'Ułóż plan', 'plan.empty': 'Plan nie został jeszcze ułożony.',
     'plan.changes': 'Opis zmian', 'plan.warnings': 'Ostrzeżenia planu', 'plan.weatherSummary': 'Prognoza obejmuje {count} godzin.',
     'plan.totalWithUnknown': 'Razem: {amount} + {count} pozycji bez podanej ceny', 'plan.emptyHint': 'Zmień kryteria i spróbuj ponownie.',
     'plan.noCoordinates': 'W pokazanych propozycjach brakuje współrzędnych. Bez nich planer nie może ułożyć trasy.',
@@ -578,11 +573,6 @@ export const messages = {
     'summary.budget': 'Бюджет:',
     'summary.maxPrice': 'до {amount}',
     'summary.freeOnly': 'лише безкоштовні',
-    'summary.interests': 'Інтереси:',
-    'summary.needs': 'Потреби:',
-    'summary.indoorOnly': 'у приміщенні',
-    'summary.stepFree': 'без сходів',
-    'summary.slow': 'повільніший темп',
 
     'notice.notUnderstood': 'Ми не зрозуміли:',
     'notice.unclear': 'Перевірте, чи враховано в результатах:',
@@ -852,7 +842,7 @@ export const messages = {
     'saving.open': 'Відкрити календар',
     'saving.close': 'Закрити',
 
-    'plan.tab': 'План дня', 'plan.title': 'План дня', 'plan.date': 'Дата плану', 'plan.mapNote': 'Схема, не точний маршрут', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
+    'plan.title': 'План дня', 'plan.date': 'Дата плану', 'plan.mapStop': 'Зупинка', 'plan.mainPlan': 'Повернутися до плану дня', 'plan.build': 'Скласти план', 'plan.empty': 'План ще не складено.',
     'plan.changes': 'Опис змін', 'plan.warnings': 'Застереження плану', 'plan.weatherSummary': 'Прогноз охоплює {count} годин.',
     'plan.totalWithUnknown': 'Разом: {amount} + позицій без зазначеної ціни: {count}', 'plan.emptyHint': 'Змініть умови та спробуйте ще раз.',
     'plan.noCoordinates': 'У показаних пропозиціях немає координат. Без них планувальник не може скласти маршрут.',
@@ -1010,11 +1000,6 @@ export const messages = {
     'summary.budget': 'Budget:',
     'summary.maxPrice': 'up to {amount}',
     'summary.freeOnly': 'free only',
-    'summary.interests': 'Interests:',
-    'summary.needs': 'Needs:',
-    'summary.indoorOnly': 'indoors',
-    'summary.stepFree': 'step-free',
-    'summary.slow': 'slower pace',
 
     'notice.notUnderstood': 'We didn’t understand:',
     'notice.unclear': 'Check whether the results take this into account:',
@@ -1278,7 +1263,7 @@ export const messages = {
     'saving.open': 'Open calendar',
     'saving.close': 'Close',
 
-    'plan.tab': 'Day plan', 'plan.title': 'Day plan', 'plan.date': 'Plan date', 'plan.mapNote': 'Schematic, not an exact route', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
+    'plan.title': 'Day plan', 'plan.date': 'Plan date', 'plan.mapStop': 'Stop', 'plan.mainPlan': 'Return to day plan', 'plan.build': 'Build a plan', 'plan.empty': 'A plan has not been built yet.',
     'plan.changes': 'Changes', 'plan.warnings': 'Plan warnings', 'plan.weatherSummary': 'The forecast covers {count} hours.',
     'plan.totalWithUnknown': 'Total: {amount} + {count} items without a listed price', 'plan.emptyHint': 'Change the criteria and try again.',
     'plan.noCoordinates': 'The shown suggestions have no coordinates. Without them, the planner cannot create a route.',

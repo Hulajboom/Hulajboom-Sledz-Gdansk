@@ -51,14 +51,13 @@ function visibleLines({ transcript, liveUser, liveAgent, agentReveal }) {
  * @param {{
  *   onClose: () => void, zamknięcie panelu (rozmowa jest już zakończona)
  *   onFocus: (id: string) => void, podświetla miejsce na mapie
- *   onShowPlan: () => void,
  *   saveContext: () => Parameters<typeof createSaveControl>[1],
  * }} options
  * @param {{ createAssistant?: typeof createVoiceAssistant, createTools?: typeof createClientTools,
  *   agentConfig?: typeof getAgentConfig }} [deps] podmieniane w testach
  * @returns {{ element: HTMLElement, open: () => void, close: () => void }}
  */
-export function createHomeAssistant({ onClose, onFocus, onShowPlan, saveContext }, deps = {}) {
+export function createHomeAssistant({ onClose, onFocus, saveContext }, deps = {}) {
   const {
     createAssistant = createVoiceAssistant,
     createTools = createClientTools,
@@ -68,7 +67,6 @@ export function createHomeAssistant({ onClose, onFocus, onShowPlan, saveContext 
   let ids = [];
   const rejected = new Set();
   const liked = new Set();
-  let isPlanReady = false;
   /** `null`, dopóki serwer nie powie, czy asystent jest włączony. */
   let isEnabled = null;
   let snapshot = {
@@ -78,12 +76,10 @@ export function createHomeAssistant({ onClose, onFocus, onShowPlan, saveContext 
   // Na Głównej narzędzia nie przełączają ekranu (`confirmView`), tylko zgłaszają propozycje.
   const tools = observeTools(createTools({ confirmView: () => {} }), (name, input, reply) => {
     const proposal = proposalFromTool(name, input, reply);
-    if (!proposal) return;
-    if (proposal.kind === 'plan') isPlanReady = true;
-    else {
-      ids = nextProposals(ids, proposal, rejected);
-      if (ids[0]) onFocus(ids[0]);
-    }
+    // Plan dnia przenosimy do Kalendarza, więc na Głównej pokazujemy tylko miejsca.
+    if (!proposal || proposal.kind === 'plan') return;
+    ids = nextProposals(ids, proposal, rejected);
+    if (ids[0]) onFocus(ids[0]);
     renderProposals();
   });
   const assistant = createAssistant({
@@ -216,12 +212,6 @@ export function createHomeAssistant({ onClose, onFocus, onShowPlan, saveContext 
     proposals.replaceChildren(...[
       activities.length > 0 && h('h4', { class: 'assistant__subtitle', text: () => t('results.assistant.proposals') }),
       activities.length > 0 && h('ul', { class: 'proposals', role: 'list' }, activities.map(proposalItem)),
-      isPlanReady && h(
-        'div',
-        { class: 'assistant__plan' },
-        h('p', { text: () => t('ai.proposal.plan') }),
-        button({ label: () => t('ai.proposal.openPlan'), on: { click: onShowPlan } }),
-      ),
     ].filter(Boolean));
   }
 

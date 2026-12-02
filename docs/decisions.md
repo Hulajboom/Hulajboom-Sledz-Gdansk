@@ -60,3 +60,7 @@ Karta pokazuje tylko kiedy, gdzie, cenę i odległość; reszta faktów jest pod
 ## Główna: rozmowa z asystentem obok mapy — 2026-12-02
 
 Panel rozmowy korzysta z publicznych `createVoiceAssistant` i `createClientTools` z `voice.js` (bez zmian w nim) i opakowuje narzędzia, żeby z ich odpowiedzi wziąć tylko id rekordów; nazwy, godziny i miejsca bierzemy z wyników API. Narzędzia działają z `confirmView`, więc nie przełączają ekranu, a rozmowa, tak jak na stronie AI, może zapisać w profilu dzielnicę i zainteresowania.
+
+## Plan dnia w Kalendarzu — 2026-12-02
+
+Michał zdecydował, że plan dnia przechodzi z Głównej do Kalendarza; przeniesie go Mikołaj razem z nowym wyglądem Kalendarza (szczegóły w `docs/HANDOFF.md`). Główna pokazuje tylko listę i mapę, a podsumowanie nie pokazuje zainteresowań ani potrzeb, bo ustawia się je w Profilu.

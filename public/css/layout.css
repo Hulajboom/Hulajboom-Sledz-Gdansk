@@ -293,7 +293,7 @@ body {
 }
 
 /* Rozmowa z asystentem zastępuje listę, przełączniki i przycisk „Zapytaj AI”. */
-.view--results[data-assistant='open'] :is(.results__list, .layout-switch, .results__ask, .plan) {
+.view--results[data-assistant='open'] :is(.results__list, .layout-switch, .results__ask) {
   display: none;
 }
 
@@ -349,8 +349,8 @@ body {
     gap: var(--space-1);
   }
 
-  /* Mapa jest obok listy, więc przełącznik ma tylko listę i plan. */
-  .layout-switch .toggle--map {
+  /* Mapa jest obok listy, więc przełącznik Lista/Mapa nie jest potrzebny. */
+  .layout-switch {
     display: none;
   }
 

@@ -1,5 +1,5 @@
 import { hasPoint } from '../facts.js';
-import { buildPlan, showOnMap, switchView } from '../actions.js';
+import { showOnMap, switchView } from '../actions.js';
 import { selectActivity, showInList, showQuestion, showSection } from '../flow.js';
 import { t } from '../i18n.js';
 import { createMapPanel } from '../map.js';
@@ -13,8 +13,6 @@ import { icon } from './icons.js';
 import { createEmpty, createError, createLoading } from './resultStates.js';
 import { createNotices, createProfileLink, createSummary } from './summary.js';
 import { createHomeAssistant } from './homeAssistant.js';
-import { createPlanView } from './planView.js';
-import { planMapSegments, planStopNumbers } from './planHelpers.js';
 
 /** Ta sama granica co w layout.css. */
 const WIDE_QUERY = '(min-width: 1024px)';
@@ -55,9 +53,6 @@ export function createResultsView() {
   const summary = h('div', { class: 'results__summary' });
   const notices = h('div', { class: 'stack' });
   const list = h('div', { class: 'results__list' });
-  const planView = createPlanView();
-  const plan = planView.element;
-  const mapPlanNote = h('p', { class: 'plan-map-note', text: () => t('plan.mapNote') });
   const afterMap = h('div', { tabindex: '-1', class: 'after-map' });
   const mapPanel = createMapPanel({
     isWide: () => wide.matches,
@@ -81,10 +76,6 @@ export function createResultsView() {
       selectActivity(id);
       mapPanel.reveal(id, { focus: false });
     },
-    onShowPlan: () => {
-      assistant.close();
-      switchView('plan');
-    },
     saveContext,
   });
   const ask = button({
@@ -94,13 +85,12 @@ export function createResultsView() {
     on: { click: openAssistant },
   });
 
-  // Jeden rząd: lista, mapa (tylko na węższym ekranie, bo na szerokim mapa jest obok) i plan.
+  // Tylko na węższym ekranie: lista albo mapa. Na szerokim mapa jest obok listy.
+  // Plan dnia przenosimy do Kalendarza, więc na Głównej go nie ma.
   const viewButtons = {
     list: viewButton('list', 'list', () => t('results.list')),
     map: viewButton('map', 'map', () => t('results.map')),
-    plan: viewButton('plan', 'distance', () => t('plan.tab')),
   };
-  viewButtons.map.classList.add('toggle--map');
   const layoutSwitch = h(
     'div',
     { class: 'layout-switch', role: 'group', 'aria-label': () => t('results.layout') },
@@ -114,6 +104,8 @@ export function createResultsView() {
   });
   const change = button({ label: () => t('results.change'), icon: 'edit', on: { click: showQuestion } });
   change.classList.add('button--small');
+  /** „Szukaj bez profilu” stoi obok „Zmień pytanie”, gdy profil zmienił wyniki. */
+  const profileSlot = h('div', { class: 'results__profile' });
 
   const element = h(
     'section',
@@ -124,18 +116,17 @@ export function createResultsView() {
       h(
         'div',
         { class: 'results__head' },
-        h('div', { class: 'results__title' }, heading, change),
+        h('div', { class: 'results__title' }, heading, h('div', { class: 'results__actions' }, change, profileSlot)),
         summary,
         notices,
       ),
       jump,
       layoutSwitch,
-      plan,
       list,
       assistant.element,
       h('div', { class: 'results__ask' }, ask),
     ),
-    h('div', { class: 'results__map' }, mapPlanNote, mapPanel.element),
+    h('div', { class: 'results__map' }, mapPanel.element),
     afterMap,
   );
 
@@ -158,7 +149,6 @@ export function createResultsView() {
 
   function openView(view) {
     switchView(view);
-    if (view === 'plan' && state.plan.status === 'idle') buildPlan().catch(() => {});
   }
 
   // --- Wyniki ---
@@ -168,7 +158,8 @@ export function createResultsView() {
     if (!search) return;
     const { start } = search.params;
     const params = results.params ?? search.params;
-    summary.replaceChildren(createSummary(params, start, today), search.base ? createProfileLink() : '');
+    summary.replaceChildren(createSummary(params, start, today));
+    profileSlot.replaceChildren(...(search.base ? [createProfileLink()] : []));
     notices.replaceChildren(...createNotices(search, params));
   }
 
@@ -220,19 +211,12 @@ export function createResultsView() {
   function updateMap() {
     const { results, search, districts } = state;
     const centre = districts.items.find(({ id }) => id === CENTRE_DISTRICT) ?? null;
-    const activePlan = state.planBVisible ? state.plan.data?.planB : state.plan.data;
-    const planItems = activePlan?.items ?? [];
-    const planSegments = planMapSegments(planItems);
-    // Linie są na mapie także wtedy, gdy plan jest ukryty, np. na telefonie.
-    mapPlanNote.hidden = planSegments.length === 0;
     mapPanel.setData({
       viewKey: search?.id ?? null,
       isReady: districts.status !== 'loading',
       centre,
       start: search?.params.start ?? null,
       items: results.items.filter(hasPoint),
-      planNumbers: planStopNumbers(planItems),
-      planSegments,
     });
   }
 
@@ -251,14 +235,8 @@ export function createResultsView() {
     if (canScroll && next === 'map') listScroll = scrollY;
     shownLayout = next;
     element.dataset.layout = next;
-    const showPlan = state.resultsView === 'plan';
-    plan.hidden = !showPlan;
-    // Na wąskim ekranie listę ukrywa CSS, a na szerokim ma być widoczna obok mapy.
-    list.hidden = showPlan;
-    // Na szerokim ekranie mapa jest zawsze obok listy, więc zaznaczona zostaje „Lista”.
-    const pressed = showPlan ? 'plan' : (wide.matches ? 'list' : next);
     for (const [name, control] of Object.entries(viewButtons)) {
-      bind(control, 'aria-pressed', String(name === pressed));
+      bind(control, 'aria-pressed', String(name === next));
     }
     if (canScroll) scrollTo({ top: next === 'list' ? listScroll : mapTop(), behavior: 'instant' });
   }
@@ -301,7 +279,7 @@ export function createResultsView() {
   });
   subscribe(['results', 'layout', 'resultsView'], renderLayout);
   subscribe(['results', 'selectedId'], renderSelection);
-  subscribe(['results', 'search', 'districts', 'plan', 'planBVisible'], updateMap);
+  subscribe(['results', 'search', 'districts'], updateMap);
   subscribe(['calendar'], () => {
     for (const card of cards.values()) card.refreshSaved();
   });
@@ -315,5 +293,5 @@ export function createResultsView() {
     renderLayout();
   });
 
-  return { element, refresh: () => { mapPanel.refresh(); planView.refresh(); } };
+  return { element, refresh: () => mapPanel.refresh() };
 }
