@@ -343,7 +343,14 @@ export function createAiPage() {
    * tak jak po 1 s ciszy, żeby rozmowa nie utknęła na przycisku „Wyślij”.
    */
   let dictationStoppedByUser = false;
+  /**
+   * Mikrofon jest przełącznikiem: słucha tylko wtedy, gdy użytkownik go włączył (przycisk
+   * mikrofonu albo „Pogadać”), i aż do wyłączenia. Nic nie włącza go samo z siebie.
+   */
+  let micWanted = false;
   const stopDictationByUser = () => {
+    micWanted = false;
+    renderMicButton();
     if (!dictation.active) return;
     dictationStoppedByUser = true;
     dictation.stop();
@@ -413,6 +420,18 @@ export function createAiPage() {
     micIcon,
     levelMeter,
   );
+  /** Czy aplikacja teraz słucha: dyktowanie albo niewyciszony mikrofon w rozmowie z agentem. */
+  const isListening = () => micWanted || dictation.active
+    || (isConversationActive() && !snapshot.micMuted && !snapshot.paused);
+  function renderMicButton() {
+    const on = isListening();
+    talkButton.classList.toggle('ai-mic-button--active', on);
+    talkButton.setAttribute('aria-pressed', String(on));
+    const label = t(on ? 'ai.micOff' : 'ai.start');
+    talkButton.setAttribute('aria-label', label);
+    talkButton.setAttribute('title', label);
+  }
+
   const stopButton = h(
     'button',
     {
@@ -519,11 +538,13 @@ export function createAiPage() {
         syncComposer();
         renderOnboardingMessages();
         // Zachowujemy dotychczasowy skonfigurowany głos agenta ElevenLabs bez nadpisywania overrides sesji.
+        micWanted = true;
         if (enabled !== false) {
           assistant.start({ muted: false });
         } else if (!dictation.active) {
           startDictation('');
         }
+        renderMicButton();
       },
     },
   });
@@ -661,25 +682,24 @@ export function createAiPage() {
   }
 
   /**
-   * Okienko wyboru czeka tylko na najbliższą odpowiedź użytkownika. „Tak” (powiedziane albo
-   * wpisane) robi to samo co przycisk, „nie” je zamyka, a każda inna wypowiedź oznacza zmianę
-   * tematu, więc okienko też znika i nie wisi nad dalszą rozmową.
+   * Okienko wyboru zostaje, aż użytkownik naprawdę wybierze: przyciskiem albo mówiąc lub pisząc
+   * „tak” (to samo co przycisk) albo „nie” (zamyka). Inne wypowiedzi, X, mikrofon i zmiana
+   * zakładki go nie usuwają, żeby można było spokojnie zastanowić się nad wyborem.
    * @param {string} text kolejna wypowiedź użytkownika (po pokazaniu okienka)
    * @returns {boolean} czy wypowiedź była odpowiedzią „tak” albo „nie” na okienko
    */
   function resolveChoiceCards(text) {
     if (!pendingProposal && !languageOffer) return false;
     const answer = parseYesNo(text);
+    if (answer === null) return false;
     if (pendingProposal) {
-      if (answer === true) acceptProposal();
-      else if (answer === false) declineProposal();
-      else clearProposal();
-    }
-    if (languageOffer) {
-      if (answer === true) acceptLanguageOffer();
+      if (answer) acceptProposal();
+      else declineProposal();
+    } else if (languageOffer) {
+      if (answer) acceptLanguageOffer();
       else clearLanguageOffer();
     }
-    return answer !== null;
+    return true;
   }
 
   /**
@@ -719,20 +739,26 @@ export function createAiPage() {
     }
     syncComposer();
     talkLead.hidden = nextDictation.active || isConversationActive();
-    talkButton.classList.toggle('ai-mic-button--active', nextDictation.active);
+    renderMicButton();
     updateLevelDots(nextDictation.level, nextDictation.active);
     syncStatusDisplay();
     if (nextDictation.error && nextDictation.error !== prevError) {
       announce(t(ERROR_KEYS[nextDictation.error] ?? ERROR_KEYS.dictation));
     }
     const endedOnItsOwn = nextDictation.autoSubmitted || !dictationStoppedByUser;
-    if (wasActive && !nextDictation.active && !nextDictation.error
-      && (endedOnItsOwn || onboarding.getState().active)) {
+    if (wasActive && !nextDictation.active && nextDictation.error) {
+      // Błąd mikrofonu: nie próbujemy słuchać dalej, dopóki użytkownik nie włączy go znowu.
+      micWanted = false;
+      renderMicButton();
+    } else if (wasActive && !nextDictation.active && endedOnItsOwn) {
       const spoken = textInput.value.trim();
       if (spoken) {
         textInput.value = '';
         syncComposer();
-        handleUserSubmit(spoken, { spoken: true });
+        // Po odpowiedzi słuchamy dalej, ale tylko gdy mikrofon jest nadal włączony.
+        Promise.resolve(handleUserSubmit(spoken, { spoken: true })).finally(resumeListening);
+      } else {
+        resumeListening();
       }
     }
   }
@@ -868,15 +894,17 @@ export function createAiPage() {
     syncStatusDisplay();
     talkLead.hidden = dictation.active || active;
     stopButton.hidden = !active;
-    talkButton.classList.toggle('ai-mic-button--active', dictation.active);
+    // Rozmowa z agentem: mikrofon słucha tylko po włączeniu przez użytkownika.
+    if (!active) micWanted = micWanted && !isConversationActive();
+    renderMicButton();
     updateLevelDots(dictationState.level, dictation.active);
 
     syncPillVisibility();
-    if (!active && pendingProposal) clearProposal();
-    // Nowa rozmowa: propozycje języka mogą się pojawić znowu.
+    // Okienka wyboru zostają po zakończeniu rozmowy (X), wyłączeniu mikrofonu i zmianie zakładki:
+    // znikają dopiero po wyborze. Nowa rozmowa pozwala tylko znowu zaproponować inny język.
     if (next.status === 'connecting' && previousStatus !== 'connecting') {
       offeredLanguages.clear();
-      clearLanguageOffer();
+      if (languageOffer) offeredLanguages.add(languageOffer);
       checkedMessages = next.transcript.length;
     }
     checkSpokenLanguage(next.transcript);
@@ -952,6 +980,11 @@ export function createAiPage() {
    * @param {string} text
    * @param {{ spoken?: boolean }} [options] `spoken`: tekst z dyktowania, więc rozmowa ma zostać głosowa
    */
+  /** Ciągła rozmowa: włączony mikrofon wraca do słuchania po każdej wypowiedzi. */
+  function resumeListening() {
+    if (micWanted && !dictation.active && !isConversationActive()) startDictation('');
+  }
+
   async function handleUserSubmit(text, { spoken = false } = {}) {
     const voice = { muted: !spoken };
     const trimmed = String(text ?? '').trim();
@@ -993,12 +1026,7 @@ export function createAiPage() {
       const result = onboarding.submitAnswer(trimmed, parsedInterests);
       renderProfileHud();
       renderOnboardingMessages();
-      if (!result.handoff) {
-        if (result.state.mode === 'voice' && !isConversationActive() && enabled === false) {
-          startDictation('');
-        }
-        return;
-      }
+      if (!result.handoff) return;
       // Krok 4 („Co chcesz dzisiaj robić?”) zakończony — dopiero teraz przechodzimy do propozycji.
       pendingTypedText = trimmed;
       await captureFromMessage(trimmed);
@@ -1022,18 +1050,22 @@ export function createAiPage() {
   }
 
   talkButton.addEventListener('click', () => {
-    if (dictation.active) {
+    // Włączony: wyłączamy słuchanie (dyktowanie i mikrofon rozmowy z agentem).
+    if (isListening()) {
       stopDictationByUser();
+      if (isConversationActive() && !snapshot.micMuted) assistant.setMicMuted(true);
+      renderMicButton();
       return;
     }
-    // W trakcie rozmowy z wyciszonym mikrofonem (np. po pisaniu) mikrofon wznawia słuchanie głosem,
-    // więc dalej wystarczy mówić, bez klikania „Wyślij”.
-    if (isConversationActive() && snapshot.micMuted && !textInput.value.trim()) {
+    micWanted = true;
+    // W rozmowie z agentem mikrofon słucha głosem, więc wystarczy mówić, bez „Wyślij”.
+    if (isConversationActive() && !textInput.value.trim()) {
       assistant.setMicMuted(false);
+      renderMicButton();
       return;
     }
-    if (isConversationActive() && !snapshot.micMuted) assistant.setMicMuted(true);
     startDictation(textInput.value);
+    renderMicButton();
   });
   stopButton.addEventListener('click', () => {
     stopDictationByUser();
