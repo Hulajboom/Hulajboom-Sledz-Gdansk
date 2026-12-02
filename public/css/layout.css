@@ -358,20 +358,20 @@ body {
 
 /*
  * Na komputerze mapa zwija się w prawo: złożona to wąski pasek na całą wysokość przy prawej
- * krawędzi, a rozwinięta wysuwa się w lewo na całą prawą kolumnę. Lista w lewej kolumnie się
- * nie przesuwa, bo zmienia się tylko szerokość mapy w jej własnej kolumnie.
+ * krawędzi, a lista zajmuje resztę szerokości. Rozwinięta mapa wysuwa się w lewo, a lista
+ * płynnie się zwęża (kolumna listy to `1fr`, kolumna mapy ma szerokość samej mapy).
  */
 @media (min-width: 1024px) {
   .results__map {
-    justify-self: end;
     width: var(--map-peek-width);
     height: calc(100vh - 2 * var(--space-3));
     height: calc(100dvh - 2 * var(--space-3));
     transition: width var(--motion) var(--ease);
   }
 
+  /* Połowa okna, ale lista zachowuje co najmniej --content-min. */
   .results__map:not([data-map='collapsed']) {
-    width: calc(100% - var(--space-3));
+    width: min(50vw - var(--space-3), 100vw - var(--rail) - var(--content-min) - 2 * var(--space-3));
   }
 
   /* W wąskim pasku etykieta „Pokaż mapę” biegnie pionowo, jak zakładka. */
@@ -505,10 +505,8 @@ body[data-simple-mode='true'] .results__map[data-map='collapsed'] .map-toggle--e
 
   .view--results {
     display: grid;
-    /* Mapa zajmuje co najmniej prawą połowę okna, o ile lista się mieści. */
-    grid-template-columns:
-      minmax(var(--content-min), min(var(--content-max), 50vw - var(--rail)))
-      minmax(0, 1fr);
+    /* Lista bierze całą wolną szerokość; kolumna mapy jest tak szeroka jak mapa (złożona albo rozwinięta). */
+    grid-template-columns: minmax(var(--content-min), 1fr) auto;
     padding: 0;
   }
 
