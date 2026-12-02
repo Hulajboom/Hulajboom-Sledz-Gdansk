@@ -27,6 +27,8 @@
 - `scripts/agent-setup.js` — na razie tylko komunikat i kod błędu
 - `public/index.html` — strona aplikacji (na razie sama nazwa)
 - `public/css/`, `public/js/ui/` — style i moduły interfejsu (na razie puste)
+- `public/js/ui/choiceLine.js` — wspólny wiersz jak w liście ustawień (ikona, strzałka) dla Profilu i propozycji na Głównej
+- `public/js/theme.js`, `public/js/theme-init.js` — motyw jasny/ciemny (zapis wyboru, przełącznik w menu, ustawienie przed narysowaniem strony)
 - `public/js/speechLanguage.js` — rozpoznanie języka wypowiedzi w rozmowie z asystentem (tylko do propozycji zmiany języka)
 - `test/*.test.js` — testy modułów i API; `test/helpers.js` — wspólne atrapy
 - `index.html`, `testowo`, `testowa2` — wcześniejsze pliki zespołu, niezwiązane z aplikacją; nie zmieniaj

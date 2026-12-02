@@ -28,6 +28,9 @@ const ICONS = {
   // Menu
   ai: [path('M4 4h16v12h-8l-5 4v-4H4zM12 7v6M9 10h6')],
   home: [path('M4 11l8-7 8 7v9H4zM10 20v-6h4v6')],
+  // Motyw: słońce (jasny) i księżyc (ciemny)
+  sun: [circle(12, 12, 4), path('M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400')],
+  moon: [path('M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z')],
   profile: [circle(12, 8, 4), path('M4 21v-1a8 8 0 0 1 16 0v1')],
   settings: [path('M4 7h8M16 7h4M4 17h4M12 17h8'), circle(14, 7, 2), circle(10, 17, 2)],
 

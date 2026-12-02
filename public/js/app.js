@@ -11,7 +11,8 @@ import { loadSaved, state, subscribe, update } from './state.js';
 import {
   announce, bind, externalLink, focusQuietly, h, refreshTexts,
 } from './ui/dom.js';
-import { createMenu } from './ui/menu.js';
+import { createMenu, createThemeToggle } from './ui/menu.js';
+import { startTheme } from './theme.js';
 import { PAGES } from './ui/pages/registry.js';
 import { createResultsView } from './ui/resultsView.js';
 import { createStartView } from './ui/startView.js';
@@ -127,7 +128,9 @@ function start() {
   startLanguage();
   bindStaticTexts();
   const views = startViews();
-  document.getElementById('menu').append(createMenu());
+  startTheme();
+  // Przełącznik motywu stoi przed listą: na telefonie po lewej stronie paska (CSS przenosi go na dół panelu na komputerze).
+  document.getElementById('menu').append(createThemeToggle(), createMenu());
   onLanguageChange(() => {
     announce('');
     refreshTexts();

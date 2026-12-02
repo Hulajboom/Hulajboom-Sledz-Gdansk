@@ -13,9 +13,26 @@ const read = (file) => readFileSync(file, 'utf8');
 const withoutComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 const cssFiles = readdirSync(CSS_DIR).filter((name) => name.endsWith('.css'));
 const tokensCss = withoutComments(read(path.join(CSS_DIR, 'tokens.css')));
-const tokens = new Map(
-  [...tokensCss.matchAll(/--([\w-]+):\s*(#[\da-f]{6})\s*;/gi)].map(([, name, value]) => [name, value]),
+/** Blok motywu ciemnego w tokens.css: te same nazwy tokenów z innymi wartościami. */
+const DARK_START = ":root[data-theme='dark'] {";
+function blockFrom(css, start) {
+  const begin = css.indexOf(start);
+  if (begin < 0) return '';
+  let depth = 0;
+  for (let index = begin + start.length - 1; index < css.length; index += 1) {
+    if (css[index] === '{') depth += 1;
+    if (css[index] === '}' && --depth === 0) return css.slice(begin, index + 1);
+  }
+  return '';
+}
+const darkCss = blockFrom(tokensCss, DARK_START);
+const lightCss = tokensCss.replace(darkCss, '');
+const hexTokens = (css) => new Map(
+  [...css.matchAll(/--([\w-]+):\s*(#[\da-f]{6})\s*;/gi)].map(([, name, value]) => [name, value]),
 );
+/** Motyw jasny (domyślny); test wartości z SPEC §5 dotyczy tylko jego. */
+const tokens = hexTokens(lightCss);
+const darkTokens = new Map([...tokens, ...hexTokens(darkCss)]);
 const otherCss = cssFiles.filter((name) => name !== 'tokens.css')
   .map((name) => ({ name, css: withoutComments(read(path.join(CSS_DIR, name))) }));
 
@@ -74,17 +91,26 @@ const PAIRS = [
   ['tekst na turkusowym kafelku, także po najechaniu i zaznaczeniu', 'ink', ['tile', 'tile-hover', 'tile-selected'], TEXT],
   ['tekst pomocniczy na turkusowym kafelku', 'ink-2', ['tile', 'tile-hover'], TEXT],
   ['linki na turkusowym kafelku', 'sea', ['tile', 'tile-hover'], TEXT],
+  ['potwierdzone udogodnienie w rozwiniętym wierszu propozycji', 'ok', ['tile', 'tile-hover'], TEXT],
   ['obramowanie turkusowego kafelka', 'control-line', ['tile', 'tile-hover'], GRAPHICS],
   ['obramowanie zaznaczonego kafelka i fokus na kafelku', 'sea', ['tile', 'tile-hover', 'tile-selected'], GRAPHICS],
 ];
 
-/** Półprzezroczyste białe tła: nazwa → [r, g, b, krycie]. Liczy się pierwsza, główna definicja. */
-const glass = new Map();
-for (const [, name, ...parts] of tokensCss.matchAll(
-  /--(glass|glass-clear|panel|ai-glass|ai-glass-hi|ai-glass-bubble|ai-glass-bubble-user|ai-glass-pill):\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)\s*;/g,
-)) {
-  if (!glass.has(name)) glass.set(name, parts.map(Number));
+/** Półprzezroczyste tła: nazwa → [r, g, b, krycie]. Liczy się pierwsza, główna definicja w danym motywie. */
+function glassOf(css) {
+  const found = new Map();
+  for (const [, name, ...parts] of css.matchAll(
+    /--(glass|glass-clear|panel|ai-glass|ai-glass-hi|ai-glass-bubble|ai-glass-bubble-user|ai-glass-pill):\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)\s*;/g,
+  )) {
+    if (!found.has(name)) found.set(name, parts.map(Number));
+  }
+  return found;
 }
+const glass = glassOf(lightCss);
+const darkGlass = new Map([...glass, ...glassOf(darkCss)]);
+
+/** [nazwa, kolory, szkło] dla obu motywów: pary i progi są te same. */
+const THEMES = [['jasny', tokens, glass], ['ciemny', darkTokens, darkGlass]];
 
 /** Kolor szkła położonego na nieprzezroczystym tle. */
 function blend([r, g, b, alpha], backdrop) {
@@ -119,40 +145,50 @@ test('wzór na kontrast daje znane wartości', () => {
   assert.equal(contrast('#777777', '#FFFFFF').toFixed(2), '4.48');
 });
 
-test('pary kolorów mają wymagany kontrast', (t) => {
-  const results = [];
-  for (const [label, foreground, backgrounds, minimum] of PAIRS) {
-    for (const background of backgrounds) {
-      assert.ok(tokens.has(foreground), `brak tokenu --${foreground}`);
-      assert.ok(tokens.has(background), `brak tokenu --${background}`);
-      const ratio = contrast(tokens.get(foreground), tokens.get(background));
-      results.push({ label, foreground, background, minimum, ratio });
-      assert.ok(ratio >= minimum, `${label}: --${foreground} na --${background} ma ${ratio.toFixed(2)}, a trzeba ${minimum}`);
+test('motyw ciemny nadpisuje kolory w osobnym bloku tokens.css', () => {
+  assert.ok(darkCss.length > 0, 'brak bloku :root[data-theme="dark"]');
+  assert.match(darkCss, /color-scheme:\s*dark/);
+  assert.ok(hexTokens(darkCss).size >= 19, 'motyw ciemny ma własne kolory');
+});
+
+test('pary kolorów mają wymagany kontrast w obu motywach', (t) => {
+  for (const [theme, colors] of THEMES) {
+    const results = [];
+    for (const [label, foreground, backgrounds, minimum] of PAIRS) {
+      for (const background of backgrounds) {
+        assert.ok(colors.has(foreground), `brak tokenu --${foreground}`);
+        assert.ok(colors.has(background), `brak tokenu --${background}`);
+        const ratio = contrast(colors.get(foreground), colors.get(background));
+        results.push({ label, foreground, background, minimum, ratio });
+        assert.ok(ratio >= minimum, `${theme}: ${label}: --${foreground} na --${background} ma ${ratio.toFixed(2)}, a trzeba ${minimum}`);
+      }
     }
-  }
-  for (const minimum of [TEXT, GRAPHICS]) {
-    const [lowest] = results.filter((item) => item.minimum === minimum).sort((a, b) => a.ratio - b.ratio);
-    t.diagnostic(`najniższy dla progu ${minimum}: ${lowest.ratio.toFixed(2)} (--${lowest.foreground} na --${lowest.background})`);
+    for (const minimum of [TEXT, GRAPHICS]) {
+      const [lowest] = results.filter((item) => item.minimum === minimum).sort((a, b) => a.ratio - b.ratio);
+      t.diagnostic(`${theme}: najniższy dla progu ${minimum}: ${lowest.ratio.toFixed(2)} (--${lowest.foreground} na --${lowest.background})`);
+    }
   }
 });
 
-test('tekst, fokus i ramki na szkle mają wymagany kontrast', (t) => {
-  assert.deepEqual([...glass.keys()].sort(), [...AI_GLASS, 'ai-glass-pill', 'glass', 'glass-clear', 'panel'].sort());
+test('tekst, fokus i ramki na szkle mają wymagany kontrast w obu motywach', (t) => {
   assert.equal(blend([255, 255, 255, 0.5], '#000000'), '#808080');
-  let lowest = Infinity;
-  for (const [label, foregrounds, layers, backdrops, minimum] of GLASS_PAIRS) {
-    for (const foreground of foregrounds) {
-      for (const layer of layers) {
-        for (const backdrop of backdrops) {
-          const under = backdrop.startsWith('#') ? backdrop : tokens.get(backdrop);
-          const ratio = contrast(tokens.get(foreground), blend(glass.get(layer), under));
-          lowest = Math.min(lowest, ratio / minimum);
-          assert.ok(ratio >= minimum, `${label}: --${foreground} na --${layer} nad ${backdrop} ma ${ratio.toFixed(2)}, a trzeba ${minimum}`);
+  for (const [theme, colors, layersOf] of THEMES) {
+    assert.deepEqual([...layersOf.keys()].sort(), [...AI_GLASS, 'ai-glass-pill', 'glass', 'glass-clear', 'panel'].sort());
+    let lowest = Infinity;
+    for (const [label, foregrounds, layers, backdrops, minimum] of GLASS_PAIRS) {
+      for (const foreground of foregrounds) {
+        for (const layer of layers) {
+          for (const backdrop of backdrops) {
+            const under = backdrop.startsWith('#') ? backdrop : colors.get(backdrop);
+            const ratio = contrast(colors.get(foreground), blend(layersOf.get(layer), under));
+            lowest = Math.min(lowest, ratio / minimum);
+            assert.ok(ratio >= minimum, `${theme}: ${label}: --${foreground} na --${layer} nad ${backdrop} ma ${ratio.toFixed(2)}, a trzeba ${minimum}`);
+          }
         }
       }
     }
+    t.diagnostic(`${theme}: najmniejszy zapas na szkle: ${lowest.toFixed(2)} razy próg`);
   }
-  t.diagnostic(`najmniejszy zapas na szkle: ${lowest.toFixed(2)} razy próg`);
 });
 
 /** Kolory właściwości, które niosą treść. `--line` i tła są sprawdzane jako tło albo są ozdobą. */

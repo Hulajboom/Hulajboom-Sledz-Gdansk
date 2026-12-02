@@ -77,6 +77,16 @@ Wyjątek od zasady „tylko prawdziwe dane”: sekcja „Znajomi” w „Mój pr
 
 Plan dnia pokazuje tylko dwa ostrzeżenia z prognozy: deszcz (reguła MET ≥ 50%) i silny mróz, gdy najniższa temperatura w oknie planu wynosi −15 °C lub mniej (próg 1. stopnia ostrzeżenia IMGW). Pozostałe ostrzeżenia API nie są wyświetlane w planie, krótkie przerwy-bufory nie mają osobnych wierszy, a polecenia zmiany planu są schowane pod przyciskiem „Zmień plan”.
 
+## Główna jak Profil, mapa złożona — 2026-12-02
+
+Propozycje na Głównej są wierszami `choice-line` jak w Profilu (wspólne `rowIcon` i `chevron` w `ui/choiceLine.js`); wszystkie pola karty są w rozwinięciu. Mapa jest domyślnie złożona (na komputerze do wąskiego paska przy prawej krawędzi, z którego wysuwa się w lewo, a lista zajmuje wtedy całą wolną szerokość i zwęża się przy rozwinięciu mapy; na telefonie do niskiego paska nad listą) i rozwija się po najechaniu (200 ms, tylko mysz), fokusie albo kliknięciu wydarzenia; zastąpiła przełącznik „Lista / Mapa”, bo jeden pasek nad listą jest prostszy niż dwa widoki, a mapa jest stale widoczna.
+
+## Tryb ciemny — 2026-12-02
+
+Motyw ciemny to te same tokeny nadpisane w `:root[data-theme="dark"]` (tylko `@media screen`, więc druk zostaje jasny); domyślnie decyduje system, a wybór z menu zapisuje się na urządzeniu osobno od profilu. Złoto, aqua i `--on-dark` mają w ciemnym motywie odwrócone role jasności (jasny tekst na ciemniejszym złocie, granatowy tekst na jasnoniebieskich przyciskach), żeby te same pary przechodziły test kontrastu. Kafelki OSM tylko przygaszamy filtrem, bo zmiana dostawcy jest zakazana, a odwrócenie kolorów zniekształcałoby mapę.
+
+Rozwinięty wiersz nie pokazuje długiego opisu wydarzenia (pole `description` zostaje w danych i API): zajmował większość wiersza, a pełny opis jest pod „Źródło ↗”.
+
 ## Kalendarz i plan dnia w jednym widoku — 2026-12-02
 
 Kalendarz nie ma już przełącznika „Kalendarz / Plan dnia”: tytuły zapisanych wydarzeń stoją w kafelkach dni, a plan z dojazdami jest pod wybranym dniem. Plan układa nowe `POST /api/plan/saved` z wydarzeń zapisanych na ten dzień: niczego nie dobiera, filtry wyszukiwania i limity zestawu nie obowiązują, przy kolizji zostaje wcześniejsze wydarzenie, a pominięte mają powód. Kalendarz to siatka miesiąca, wydarzenia wybranego dnia są tylko w planie, a ostrzeżenia pogodowe w planie są granatowe zamiast żółtych.

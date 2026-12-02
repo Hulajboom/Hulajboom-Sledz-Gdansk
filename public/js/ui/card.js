@@ -5,6 +5,7 @@ import {
 } from '../facts.js';
 import { getLanguage, t } from '../i18n.js';
 import { bind, button, externalLink, h } from './dom.js';
+import { chevron, rowIcon } from './choiceLine.js';
 import { hasIcon, icon } from './icons.js';
 
 /**
@@ -45,29 +46,6 @@ function fact(iconName, label, content, { main = false, wide = false, compact = 
 
 /** Tekst interfejsu. „Brak danych” ma spokojniejszy kolor, ale zawsze jest widoczny. */
 const value = (text, isKnown = true) => h('p', { class: isKnown ? null : 'no-data', text });
-
-/**
- * Nagłówek karty: ikona kategorii i krótka nazwa (pierwszy człon tytułu), a pod nią mniejszy
- * pełny tytuł ze źródła. Nazwę kategorii czyta czytnik ekranu.
- */
-function cardHead({ title, category }, titleId, fullId) {
-  const short = shortTitle(title);
-  const isKnown = hasIcon(category);
-  return h(
-    'div',
-    { class: 'card__head' },
-    h(
-      'h3',
-      { id: titleId, class: 'card__title' },
-      icon(isKnown ? category : 'inne'),
-      isKnown
-        ? h('span', { class: 'visually-hidden', text: () => `${t(`category.${category}`)}: ` })
-        : sourceText(`${category}: `, { class: 'visually-hidden' }),
-      sourceText(short ?? title),
-    ),
-    short && h('p', { id: fullId, class: 'card__full-title', lang: 'pl', text: title }),
-  );
-}
 
 function whenFact(activity, { range, today }) {
   const hours = (lang) => hoursText(activity, lang, { range, today });
@@ -154,10 +132,6 @@ function phoneFact({ phone }) {
   return fact('phone', () => t('fact.phone'), h('a', { class: 'link link--phone', href: telHref(phone), text: phone }));
 }
 
-function descriptionFact({ description }) {
-  return fact('info', () => t('fact.description'), h('p', { class: 'details__text', lang: 'pl', text: description }), { wide: true });
-}
-
 /** Mały link „Źródło ↗” do strony, z której pochodzi rekord. */
 function sourceLink({ source }) {
   return externalLink(
@@ -219,19 +193,39 @@ export function createSaveControl(activity, context, { describedBy } = {}) {
   return { button: save, note, refresh };
 }
 
+/** Jedna linia pod nazwą w zwiniętym wierszu: kiedy • gdzie • cena. */
+function rowValue(activity, { range, today }) {
+  const lang = getLanguage();
+  const when = activity.kind === 'place'
+    ? hoursText(activity, lang, { range, today })
+    : whenText(activity, lang, today);
+  const where = activity.venueName ?? activity.address;
+  return [when ?? t('fact.noData'), where ?? t('fact.noData'), priceText(activity.price, lang)].join(' • ');
+}
+
 /**
- * Karta propozycji w wersji zwartej: tytuł, kategoria, kiedy, gdzie, cena i odległość. Reszta
- * faktów jest pod „Szczegóły”, a obok jest link do źródła.
+ * Propozycja jako wiersz jak w Profilu (`<details>`). Zwinięta: ikona kategorii, krótka nazwa
+ * i jedna linia „kiedy • gdzie • cena”. Rozwinięta: wszystkie fakty, źródło i działania.
  *
  * @param {import('../facts.js').Activity} activity
- * @param {CardContext} context
- * @returns {{ element: HTMLElement, refreshSaved: () => void, setSelected: (isSelected: boolean, options?: { canReturn: boolean }) => void }}
+ * @param {CardContext & { onOpen: (id: string) => void }} context
+ * @returns {{
+ *   element: HTMLElement,
+ *   refreshSaved: () => void,
+ *   setSelected: (isSelected: boolean, options?: { canReturn: boolean }) => void,
+ *   reveal: () => void,
+ * }}
  */
 export function createCard(activity, context) {
   const titleId = `title-${activity.id}`;
   const fullId = `full-title-${activity.id}`;
-  // Przyciski opisuje pełny tytuł, bo krótka nazwa może się powtarzać w kilku kartach.
-  const describedBy = shortTitle(activity.title) ? fullId : titleId;
+  const short = shortTitle(activity.title);
+  // Przyciski opisuje pełny tytuł, bo krótka nazwa może się powtarzać w kilku wierszach.
+  const describedBy = short ? fullId : titleId;
+  const isKnownCategory = hasIcon(activity.category);
+  /** Wiersz otwarty z kodu (np. ze znacznika mapy) nie rozwija mapy z powrotem. */
+  let isQuietOpen = false;
+
   const selected = h(
     'div',
     { class: 'card__selected', hidden: true },
@@ -244,76 +238,82 @@ export function createCard(activity, context) {
   });
   selected.append(back);
 
-  // Zapis jest też na karcie, bo wydarzenia bez współrzędnych nie da się wybrać na mapie.
+  // Zapis jest też w wierszu, bo wydarzenia bez współrzędnych nie da się wybrać na mapie.
   const save = createSaveControl(activity, context, { describedBy });
+  const valueLine = h('span', { class: 'choice-line__value event-row__value' });
+  bind(valueLine, 'text', () => rowValue(activity, context));
+
+  const summary = h(
+    'summary',
+    { class: 'choice-line__summary event-row__summary' },
+    rowIcon(isKnownCategory ? activity.category : 'inne'),
+    h(
+      'span',
+      { class: 'choice-line__text' },
+      h(
+        'h3',
+        { id: titleId, class: 'choice-line__title event-row__title' },
+        isKnownCategory
+          ? h('span', { class: 'visually-hidden', text: () => `${t(`category.${activity.category}`)}: ` })
+          : sourceText(`${activity.category}: `, { class: 'visually-hidden' }),
+        sourceText(short ?? activity.title),
+      ),
+      valueLine,
+    ),
+    chevron(),
+  );
 
   const element = h(
-    'article',
+    'details',
     {
-      class: 'card',
-      tabindex: '-1',
-      'aria-labelledby': titleId,
+      id: `row-${activity.id}`,
+      class: 'choice-line event-row',
       on: {
+        toggle: () => {
+          if (element.open && !isQuietOpen) context.onOpen(activity.id);
+          isQuietOpen = false;
+        },
         keydown: (event) => {
           if (event.key === 'Escape' && !back.hidden && !selected.hidden) context.onBackToMarker(activity.id);
         },
       },
     },
-    cardHead(activity, titleId, fullId),
-    selected,
-    h(
-      'dl',
-      { class: 'facts facts--compact' },
-      whenFact(activity, context),
-      whereFact(activity),
-      priceFact(activity),
-      distanceFact(activity, context),
-    ),
+    summary,
     h(
       'div',
-      { class: 'card__foot' },
+      { class: 'choice-line__body event-row__body', role: 'group', 'aria-labelledby': titleId },
+      selected,
+      short && h('p', { id: fullId, class: 'event-row__full-title', lang: 'pl', text: activity.title }),
       h(
-        'details',
-        { class: 'details card__more' },
-        h(
-          'summary',
-          { class: 'details__summary', 'aria-describedby': describedBy },
-          icon('chevron'),
-          h('span', { text: () => t('card.details') }),
-        ),
-        h(
-          'div',
-          { class: 'card__more-body' },
-          h(
-            'dl',
-            { class: 'facts' },
-            needsRawPrice(activity.price) && rawPriceFact(activity),
-            fact('roof', () => t('fact.indoor'), value(() => yesNoText(activity.indoor, getLanguage()), activity.indoor !== null)),
-            accessFact(activity),
-            activity.audience.length > 0 && audienceFact(activity),
-            telHref(activity.phone) && phoneFact(activity),
-            activity.description && descriptionFact(activity),
-          ),
-          alsoInLinks(activity),
-        ),
+        'dl',
+        { class: 'facts' },
+        whenFact(activity, context),
+        whereFact(activity),
+        priceFact(activity),
+        distanceFact(activity, context),
+        needsRawPrice(activity.price) && rawPriceFact(activity),
+        fact('roof', () => t('fact.indoor'), value(() => yesNoText(activity.indoor, getLanguage()), activity.indoor !== null)),
+        accessFact(activity),
+        activity.audience.length > 0 && audienceFact(activity),
+        telHref(activity.phone) && phoneFact(activity),
       ),
-      sourceLink(activity),
+      alsoInLinks(activity),
+      h('p', { class: 'event-row__source' }, sourceLink(activity)),
+      h(
+        'div',
+        { class: 'card__actions event-row__actions' },
+        hasPoint(activity)
+          ? smallButton({
+            label: () => t('card.showOnMap'),
+            icon: 'map',
+            'aria-describedby': describedBy,
+            on: { click: () => context.onShowOnMap(activity.id) },
+          })
+          : h('p', { class: 'no-data', text: () => t('card.noPoint') }),
+        save?.button,
+      ),
+      save?.note,
     ),
-    // Główne działania na dole karty, pośrodku.
-    h(
-      'div',
-      { class: 'card__actions' },
-      hasPoint(activity)
-        ? smallButton({
-          label: () => t('card.showOnMap'),
-          icon: 'map',
-          'aria-describedby': describedBy,
-          on: { click: () => context.onShowOnMap(activity.id) },
-        })
-        : h('p', { class: 'no-data', text: () => t('card.noPoint') }),
-      save?.button,
-    ),
-    save?.note,
   );
 
   return {
@@ -326,24 +326,30 @@ export function createCard(activity, context) {
       selected.hidden = !isSelected;
       back.hidden = !canReturn;
     },
+    /** Rozwija wiersz bez rozwijania mapy, przewija do niego i przenosi fokus na nagłówek. */
+    reveal() {
+      if (!element.open) {
+        isQuietOpen = true;
+        element.open = true;
+      }
+      summary.focus({ preventScroll: true });
+      // Lista bywa długa, więc płynne przewijanie trwałoby kilka sekund.
+      element.scrollIntoView({ block: 'start', behavior: 'instant' });
+    },
   };
 }
 
-/** Szkielet o wymiarach zwartej karty. Czytniki go pomijają, bo o wczytywaniu mówi tekst obok. */
+/** Szkielet w kształcie zwiniętego wiersza. Czytniki go pomijają, bo o wczytywaniu mówi tekst obok. */
 export function createSkeletonCard() {
   const line = (size) => h('span', { class: `skeleton skeleton--${size}` });
   return h(
     'div',
-    { class: 'card card--skeleton' },
-    line('title'),
-    line('short'),
+    { class: 'choice-line event-row event-row--skeleton' },
     h(
       'div',
-      { class: 'facts facts--compact' },
-      ['fact--main', 'fact--main', '', ''].map((modifier) => (
-        h('div', { class: `fact ${modifier}`.trim() }, line('value'))
-      )),
+      { class: 'choice-line__summary' },
+      h('span', { class: 'skeleton skeleton--icon' }),
+      h('span', { class: 'choice-line__text' }, line('title'), line('short')),
     ),
-    h('div', { class: 'card__actions' }, line('button')),
   );
 }

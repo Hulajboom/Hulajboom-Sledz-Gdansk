@@ -6,6 +6,7 @@ import { ageGroupForAge, canUseElevenLabs, EMPTY_PROFILE, INTERESTS, PROFILE_BUD
 import { state, subscribe } from '../../state.js';
 import { createVoiceAssistant } from '../../voice.js';
 import { saveProfile } from '../../userData.js';
+import { chevron, rowIcon } from '../choiceLine.js';
 import { bind, button, h } from '../dom.js';
 import { icon } from '../icons.js';
 import { districtField } from '../startPicker.js';
@@ -40,19 +41,8 @@ export function choiceSummary(labels) {
   return labels.length === 0 ? t('profile.noChoice') : labels.join(' • ');
 }
 
-/** Ikona kategorii po lewej stronie wiersza. */
-export function rowIcon(name) {
-  const svg = icon(name);
-  bind(svg, 'class', 'icon choice-line__icon');
-  return svg;
-}
-
-/** Strzałka po prawej: w prawo, gdy wiersz jest zwinięty, w dół po rozwinięciu. */
-export function chevron() {
-  const svg = icon('chevron');
-  bind(svg, 'class', 'icon choice-line__chevron');
-  return svg;
-}
+// Wiersz jest wspólny z Główną; eksport zostaje dla profileFriends.js.
+export { chevron, rowIcon };
 
 /**
  * Wiersz profilu jak w liście ustawień (`<details>`): ikona po lewej, nazwa kategorii, pod nią

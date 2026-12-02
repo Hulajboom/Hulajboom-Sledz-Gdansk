@@ -884,10 +884,6 @@ select.control {
   color: var(--sea-strong);
 }
 
-.details__text {
-  padding-bottom: var(--space-2);
-  white-space: pre-line;
-}
 
 /* Główne przyciski na dole karty, pośrodku. */
 .card__actions {
@@ -2795,4 +2791,191 @@ body[data-simple-mode='true'] .choice-line__value {
   .voice-bar {
     display: none;
   }
+}
+
+/* --- Główna: propozycje jako wiersze jak w Profilu --- */
+
+.event-row {
+  max-width: none;
+  scroll-margin-top: var(--space-2);
+}
+
+/* Wybrany wiersz (np. ze znacznika mapy) ma morską ramkę jak zaznaczony kafelek. */
+.event-row.is-selected {
+  border-color: var(--sea);
+  box-shadow: 0 0 0 var(--border) var(--sea);
+}
+
+.event-row__title {
+  margin: 0;
+}
+
+.event-row__title > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+/* Treść pod nazwą, wyrównana do tekstu nagłówka (za ikoną). */
+.event-row__body {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) * 2 + var(--icon));
+}
+
+.event-row__full-title {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.event-row__source {
+  margin: 0;
+}
+
+.event-row .card__actions {
+  justify-content: flex-start;
+  padding-top: var(--space-3);
+}
+
+.event-row .button {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.event-row--skeleton .choice-line__summary {
+  cursor: default;
+}
+
+.event-row--skeleton .skeleton--title {
+  width: 60%;
+}
+
+.skeleton--icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 36rem) {
+  .event-row__body {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* Podsumowanie pytania jako jeden spokojny kafelek, w tym samym stylu co wiersze. */
+.results__summary {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--tile);
+}
+
+@media (max-width: 36rem) {
+  .event-row__title {
+    font-size: var(--text-base);
+  }
+}
+
+/* --- Motyw: przełącznik w menu i mapa w ciemnym motywie --- */
+
+/* Na telefonie przełącznik stoi po lewej stronie paska jako sama ikona; nazwę czyta czytnik. */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.menu__list {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu__theme {
+  flex: none;
+  width: var(--target);
+}
+
+.menu__theme[aria-pressed='true'] {
+  background: var(--surface-2);
+}
+
+.menu__theme-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Słońce w jasnym motywie, księżyc w ciemnym: jedna ikona płynnie zastępuje drugą. */
+.menu__theme-icons {
+  display: grid;
+  width: var(--icon);
+  height: var(--icon);
+}
+
+.menu__theme-icons > .icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--motion) var(--ease),
+    transform var(--motion) var(--ease);
+}
+
+.menu__theme-icons > .icon:last-child,
+:root[data-theme='dark'] .menu__theme-icons > .icon:first-child {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+}
+
+:root[data-theme='dark'] .menu__theme-icons > .icon:last-child {
+  opacity: 1;
+  transform: none;
+}
+
+/* Na komputerze przełącznik z tekstem na dole bocznego panelu, oddzielony od nawigacji. */
+@media (min-width: 1024px) {
+  .menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu__theme {
+    order: 1;
+    width: 100%;
+    margin-top: auto;
+    border-top: var(--border) solid var(--line);
+    border-radius: 0 0 var(--radius-button) var(--radius-button);
+  }
+
+  .menu__theme-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+body[data-simple-mode='true'] .menu__theme {
+  width: var(--menu-item);
+}
+
+@media (min-width: 1024px) {
+  body[data-simple-mode='true'] .menu__theme {
+    width: 100%;
+  }
+}
+
+/* Kafelki OSM przygaszone tylko w ciemnym motywie (--map-tiles); znaczniki i podpisy bez filtra. */
+.map-panel__canvas .leaflet-tile-pane {
+  filter: var(--map-tiles);
+}
+
+/* Przenikanie przy zmianie motywu (View Transitions); bez niego zmiana jest natychmiastowa. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion);
+  animation-timing-function: var(--ease);
 }
