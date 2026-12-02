@@ -114,3 +114,6 @@ Logo to kreskówkowy śledź z boku w kapeluszu detektywa (deerstalker z tweedu)
 - **Tryb prosty** ma przełącznik w menu: tekst 20 px, mocniejszy kontrast, najwyżej 3 propozycje z „Pokaż wszystkie” i lista zamiast samej mapy.
 - **Źródła danych** z czasem aktualizacji są w Ustawieniach zamiast stopki na każdej stronie (prośba zespołu). Atrybucja OSM, Stadia i OpenMapTiles zostaje na samej mapie (przycisk „i”), bo wymagają jej licencje kafelków.
 
+## Kto uruchamia `agent:setup` — 2026-12-02
+
+`npm run agent:setup` może uruchomić każda osoba z zespołu, nie tylko Mikołaj, kluczem z konta lub workspace, do którego ma uprawnienie. Przed uruchomieniem robi `git pull`, sprawdza `ELEVENLABS_AGENT_ID` i `--dry-run`, a po aktualizacji wspólnego agenta zapisuje to w Issue #23; listę kroków opisuje `docs/agent.md`.
