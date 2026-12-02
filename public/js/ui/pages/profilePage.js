@@ -234,6 +234,12 @@ export function ageField({ id, read, onChange, commitOn = 'input', simple }) {
         option.input, h('span', { text: option.label }))))));
 
   function render() {
+    // Wiek podaje się raz: po zapisaniu kategorii pole znika, a zostaje sam tekst.
+    const isLocked = read() !== null;
+    label.hidden = isLocked;
+    input.hidden = isLocked;
+    lockedNote.hidden = !isLocked;
+    if (isLocked) raw = '';
     const isTyped = raw.trim() !== '';
     const current = group();
     bind(input, 'aria-invalid', isTyped && !current ? 'true' : null);
@@ -244,9 +250,9 @@ export function ageField({ id, read, onChange, commitOn = 'input', simple }) {
     simpleQuestion.hidden = current !== 'seniorzy';
     for (const option of simpleOptions) option.input.checked = simple.read() === option.value;
   }
-  const element = h('div', { class: 'field' },
-    h('label', { class: 'label', for: id, text: () => t('setup.age') }), input, groupText,
-    simpleQuestion);
+  const label = h('label', { class: 'label', for: id, text: () => t('setup.age') });
+  const lockedNote = h('p', { class: 'hint', text: () => t('profile.ageLocked') });
+  const element = h('div', { class: 'field' }, label, input, groupText, lockedNote, simpleQuestion);
   render();
   return { element, input, render, group };
 }
@@ -361,9 +367,11 @@ export function createProfilePage() {
     render();
   }
 
-  // --- Wiek: poprawny wiek zapisujemy od razu; pusta albo błędna liczba nie usuwa kategorii. ---
+  // --- Wiek: zapisujemy dopiero po zatwierdzeniu pola (Enter albo wyjście z pola), bo wiek podaje
+  // się raz i nie może się zablokować na pierwszej cyfrze. Pusta albo błędna liczba nic nie zapisuje. ---
   const age = ageField({
     id: 'profile-age',
+    commitOn: 'change',
     read: () => state.profile.ageGroup,
     onChange: (ageGroup) => {
       if (ageGroup && ageGroup !== state.profile.ageGroup) change({ ageGroup });

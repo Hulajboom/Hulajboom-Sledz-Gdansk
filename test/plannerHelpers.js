@@ -283,13 +283,12 @@ function checkSet(visits, plan, { budget }, check) {
     else total += Math.round(expected * 100);
     check(budget !== 0 || price.free === true, 'płatna pozycja przy budżecie 0');
   }
-  check(unknown <= 1, 'więcej niż jedna nieznana cena');
   check(plan.unknownCostCount === unknown, 'zła liczba nieznanych cen');
   check(Math.round(plan.totalKnownCost * 100) === total, 'zła suma kosztów');
   check(budget === null || total <= Math.round(budget * 100), 'przekroczony budżet');
   check((unknown > 0) === plan.warnings.some(({ code }) => code === 'UNKNOWN_PRICE'), 'zły UNKNOWN_PRICE');
 
-  check(visits.length <= 4, 'za dużo punktów');
+  check(visits.length <= 6, 'za dużo punktów');
   check(visits.filter(({ activity }) => activity.kind === 'place').length <= 2, 'za dużo miejsc stałych');
   visits.forEach(({ activity: a }, index) => {
     for (const { activity: b } of visits.slice(index + 1)) {

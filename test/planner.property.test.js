@@ -43,7 +43,7 @@ function assertPlan(plan, input, label) {
 }
 
 test(`własności planu na ${SETS} losowych zestawach`, () => {
-  const seen = { plans: 0, empty: 0, today: 0, planB: 0, meals: 0, four: 0, flexible: 0, transit: 0, unknown: 0 };
+  const seen = { plans: 0, empty: 0, today: 0, planB: 0, meals: 0, fourPlus: 0, flexible: 0, transit: 0, unknown: 0 };
   for (let seed = 1; seed <= SETS; seed += 1) {
     const { input, random } = makeCase(seed);
     const before = structuredClone(input);
@@ -60,7 +60,7 @@ test(`własności planu na ${SETS} losowych zestawach`, () => {
     count('today', hasItems && input.now !== NOW);
     count('planB', plan.planB);
     count('meals', plan.items.some(({ kind }) => kind === 'meal'));
-    count('four', ids(plan).length === 4);
+    count('fourPlus', ids(plan).length >= 4);
     count('flexible', plan.items.some(({ flexible }) => flexible));
     count('transit', plan.items.some(({ mode }) => mode === 'transit'));
     count('unknown', plan.unknownCostCount > 0);

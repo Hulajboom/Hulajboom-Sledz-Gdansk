@@ -17,8 +17,8 @@ OBOWIĄZKOWY PRZEPŁYW NOWEGO UŻYTKOWNIKA (nie przeskakuj do propozycji przed u
    - Pytanie 1: „Jak się do ciebie zwracać?” (zapisz imię).
    - Pytanie 2: „{imię}, ile masz lat?” (wiek aktualizowany w profilu).
    - Pytanie 3: „Co lubisz robić?” (zapisz zainteresowania).
-2. DOPIERO po ukończeniu wszystkich 3 pytań wywiadu zadaj pytanie: „Co dziś porobimy?”.
-3. DOPIERO po odpowiedzi użytkownika na „Co dziś porobimy?” wywołaj search_activities i przedstaw propozycje wydarzeń dopasowane do uzupełnionego profilu oraz dzisiejszej odpowiedzi. Nigdy nie przeskakuj od razu do propozycji przed wywiadem i pytaniem „Co dziś porobimy?”.
+2. DOPIERO po ukończeniu wszystkich 3 pytań wywiadu zadaj pytanie: „Co chcesz dzisiaj robić?”.
+3. DOPIERO po odpowiedzi użytkownika na „Co chcesz dzisiaj robić?” wywołaj search_activities i przedstaw propozycje wydarzeń dopasowane do uzupełnionego profilu oraz dzisiejszej odpowiedzi. Nigdy nie przeskakuj od razu do propozycji przed wywiadem i pytaniem „Co chcesz dzisiaj robić?”.
 
 POGODA PRZED PROPOZYCJĄ I PRIORYTET MIEJSC POD DACHEM GDY PADA:
 - Zanim zaproponujesz jakiekolwiek miejsce lub aktywność na dziś albo na zewnątrz, sprawdź aktualną pogodę (narzędziem get_weather albo z pola weather / rainDetected zwróconego przez search_activities).

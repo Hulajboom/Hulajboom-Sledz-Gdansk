@@ -904,7 +904,7 @@ export function createAiPage() {
         }
         return;
       }
-      // Krok 4 („Co dziś porobimy?”) zakończony — dopiero teraz przechodzimy do propozycji.
+      // Krok 4 („Co chcesz dzisiaj robić?”) zakończony — dopiero teraz przechodzimy do propozycji.
       pendingTypedText = trimmed;
       await captureFromMessage(trimmed);
       if (enabled && canUseElevenLabs(state.profile?.ageGroup)) {

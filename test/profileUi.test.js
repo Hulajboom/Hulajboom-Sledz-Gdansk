@@ -101,11 +101,20 @@ test('pierwsze uruchomienie: przycisk asystenta dopiero dla wieku 18+ i włączo
 
   assert.equal(start.hidden, true, 'bez wieku nie ma rozmowy');
   age.type('16');
+  age.dispatchEvent(new Event('change'));
   assert.equal(start.hidden, true, 'osoba niepełnoletnia ustala profil ręcznie');
   assert.equal(buttonWithText(element, 'setup.manual').hidden, false);
-  age.type('34');
-  assert.equal(start.hidden, false);
-  assert.equal(buttonWithText(element, 'setup.manual').hidden, false, 'obok jest „Ustal profil ręcznie”');
+
+  // Wiek podaje się raz, więc dorosłego sprawdzamy na nowym profilu.
+  localStorage.clear();
+  ui.update({ profile: ui.EMPTY_PROFILE });
+  const adult = ui.createProfilePage().element;
+  await tick();
+  const adultAge = adult.querySelector('#profile-age');
+  adultAge.type('34');
+  adultAge.dispatchEvent(new Event('change'));
+  assert.equal(adult.querySelector('#profile-ai-start').hidden, false);
+  assert.equal(buttonWithText(adult, 'setup.manual').hidden, false, 'obok jest „Ustal profil ręcznie”');
 });
 
 test('pierwsze uruchomienie: „Zapisz profil” wymaga wieku i kończy konfigurację bez zapisu liczby lat', () => {
@@ -118,6 +127,7 @@ test('pierwsze uruchomienie: „Zapisz profil” wymaga wieku i kończy konfigur
   assert.equal(pageStatus(element), ui.translate('pl', 'setup.ageRequired'));
 
   element.querySelector('#profile-age').type('34');
+  element.querySelector('#profile-age').dispatchEvent(new Event('change'));
   const name = element.querySelector('#profile-name');
   name.value = '  Ala  ';
   name.dispatchEvent(new Event('change'));
@@ -148,6 +158,7 @@ test('wiek od 60 lat od razu pyta o tryb uproszczony, a odpowiedź trafia do pro
   assert.equal(question.hidden, true, '59 lat to jeszcze nie senior');
   age.type('60');
   assert.equal(question.hidden, false, 'pytanie pojawia się od razu po wpisaniu wieku');
+  age.dispatchEvent(new Event('change'));
   assert.equal(question.getAttribute('role'), 'radiogroup');
   element.querySelector('#profile-age-simple-0').pick();
   assert.equal(savedProfile().simpleMode, true);
@@ -272,30 +283,51 @@ test('„Mój profil”: kategorie to wiersze jak w liście ustawień, w ustalon
   assert.equal(savedProfile().setupComplete, true, 'zmiany w wierszach nie wymuszają ponownej konfiguracji');
 });
 
-test('„Mój profil”: wpisany wiek sam wybiera kategorię, a liczba nie trafia do profilu', () => {
-  ui.saveProfile({ ...ui.EMPTY_PROFILE, ageGroup: 'dorośli', setupComplete: true });
+test('„Mój profil”: wpisany wiek wybiera kategorię po zatwierdzeniu pola, a liczba nie trafia do profilu', () => {
+  ui.saveProfile({ ...ui.EMPTY_PROFILE, setupComplete: true });
   const { element } = ui.createProfilePage();
   const age = element.querySelector('#profile-age');
   const group = element.querySelector('#profile-age-group');
 
   assert.equal(age.value, '', 'liczby lat nie zapisujemy, więc pole startuje puste');
-  age.type('70');
-  assert.equal(group.textContent, 'Kategoria wieku: Seniorzy', 'kategorię widać od razu');
-  assert.equal(savedProfile().ageGroup, 'seniorzy', 'poprawny wiek zapisuje się od razu');
-  assert.ok(!JSON.stringify(savedProfile()).includes('70'));
-
   for (const wrong of ['200', '-1', '']) {
     age.type(wrong);
-    assert.equal(savedProfile().ageGroup, 'seniorzy', `„${wrong}” nie zmienia ani nie usuwa kategorii`);
-    assert.equal(savedProfile().setupComplete, true);
+    age.dispatchEvent(new Event('change'));
+    assert.equal(savedProfile().ageGroup, null, `„${wrong}” niczego nie zapisuje`);
   }
   age.type('200');
   assert.equal(age.getAttribute('aria-invalid'), 'true');
   assert.equal(group.textContent, ui.translate('pl', 'setup.ageRequired'));
+
+  age.type('7');
+  assert.equal(savedProfile().ageGroup, null, 'podczas pisania nic się nie zapisuje (np. „7” z „70”)');
+  age.type('70');
+  assert.equal(group.textContent, 'Kategoria wieku: Seniorzy', 'kategorię widać od razu');
+  age.dispatchEvent(new Event('change'));
+  assert.equal(savedProfile().ageGroup, 'seniorzy', 'zatwierdzony wiek się zapisuje');
+  assert.ok(!JSON.stringify(savedProfile()).includes('70'));
+});
+
+test('„Mój profil”: zapisanego wieku nie da się zmienić; zostaje tekst z kategorią', () => {
+  ui.saveProfile({ ...ui.EMPTY_PROFILE, ageGroup: 'dorośli', setupComplete: true });
+  const { element } = ui.createProfilePage();
+  const age = element.querySelector('#profile-age');
+  const group = element.querySelector('#profile-age-group');
+  const note = element.querySelectorAll('p.hint').find((el) => el.textContent === ui.translate('pl', 'profile.ageLocked'));
+
+  assert.equal(age.hidden, true, 'pola wieku nie ma');
+  assert.equal(element.querySelector('label[for="profile-age"]').hidden, true);
+  assert.equal(group.textContent, 'Kategoria wieku: Dorośli');
+  assert.equal(note.hidden, false, 'widać, że wieku nie można zmienić');
+
+  ui.saveProfile({ ...ui.state.profile, ageGroup: 'seniorzy' });
+  assert.equal(savedProfile().ageGroup, 'dorośli', 'zapis profilu też nie zmienia wieku');
 });
 
 test('„Mój profil”: przycisk rozmowy z asystentem tylko dla pełnoletnich i przy włączonym agencie', async () => {
   const panel = async (ageGroup) => {
+    // Wiek podaje się raz, więc każdy wariant zaczyna od pustego profilu.
+    ui.update({ profile: ui.EMPTY_PROFILE });
     ui.saveProfile({ ...ui.EMPTY_PROFILE, ageGroup, setupComplete: true });
     const { element } = ui.createProfilePage();
     await tick();

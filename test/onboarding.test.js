@@ -87,7 +87,7 @@ test('wyciąganie imienia, wieku i zainteresowań z naturalnych wypowiedzi', () 
 
 test('tematy poboczne (np. przepis na kebaba) są przekierowywane i nie trafiają do profilu', () => {
   setLanguage('pl');
-  let profile = { ...EMPTY_PROFILE, preferredName: 'Maks', ageGroup: 'dorośli' };
+  let profile = { ...EMPTY_PROFILE, preferredName: 'Maks' };
   const flow = createOnboardingFlow({
     getProfile: () => profile,
     persistProfile: (next) => {
@@ -108,7 +108,25 @@ test('tematy poboczne (np. przepis na kebaba) są przekierowywane i nie trafiaj�
   assert.match(offTopic.reply, /wydarzeń i miejsc w Gdańsku/);
 });
 
-test('przepływ nowego użytkownika: wybór trybu → 3 pytania z auto-zapisem profilu → „Co dziś porobimy?” → propozycje', () => {
+test('wiek podaje się raz: gdy jest już w profilu, po imieniu od razu pytanie o zainteresowania', () => {
+  setLanguage('pl');
+  let profile = { ...EMPTY_PROFILE, ageGroup: 'dorośli' };
+  const flow = createOnboardingFlow({
+    getProfile: () => profile,
+    persistProfile: (next) => {
+      profile = next;
+      return true;
+    },
+    initialComplete: false,
+  });
+  flow.chooseMode('text');
+  const afterName = flow.submitAnswer('Ola');
+  assert.equal(afterName.state.step, 'interests');
+  assert.equal(afterName.reply, 'Co lubisz robić?');
+  assert.equal(profile.ageGroup, 'dorośli');
+});
+
+test('przepływ nowego użytkownika: wybór trybu → 3 pytania z auto-zapisem profilu → „Co chcesz dzisiaj robić?” → propozycje', () => {
   setLanguage('pl');
   let profile = { ...EMPTY_PROFILE };
   const flow = createOnboardingFlow({
@@ -150,15 +168,15 @@ test('przepływ nowego użytkownika: wybór trybu → 3 pytania z auto-zapisem p
   assert.equal(step2.state.step, 'interests');
   assert.equal(step2.reply, 'Co lubisz robić?');
 
-  // Pytanie 3: zainteresowania → zapisuje profil i zadaje „Co dziś porobimy?” (jeszcze BEZ propozycji)
+  // Pytanie 3: zainteresowania → zapisuje profil i zadaje „Co chcesz dzisiaj robić?” (jeszcze BEZ propozycji)
   const step3 = flow.submitAnswer('Kino, muzyka i spacery po mieście');
   assert.equal(step3.handoff, false);
   assert.deepEqual(profile.interests, ['muzyka', 'film', 'miasto_spacer']);
   assert.equal(profile.setupComplete, true);
   assert.equal(step3.state.step, 'today');
-  assert.equal(step3.reply, 'Co dziś porobimy?');
+  assert.equal(step3.reply, 'Co chcesz dzisiaj robić?');
 
-  // Etap 4: dopiero odpowiedź na „Co dziś porobimy?” przekazuje do propozycji
+  // Etap 4: dopiero odpowiedź na „Co chcesz dzisiaj robić?” przekazuje do propozycji
   const step4 = flow.submitAnswer('Chciałbym dziś pójść na koncert we Wrzeszczu');
   assert.equal(step4.handoff, true);
   assert.equal(step4.state.step, 'done');
@@ -194,7 +212,7 @@ test('prompt agenta ElevenLabs wymusza wywiad, pogodę, ton, listy, esencję i z
   assert.match(prompt, /Jak się do ciebie zwracać\?/);
   assert.match(prompt, /ile masz lat\?/);
   assert.match(prompt, /Co lubisz robić\?/);
-  assert.match(prompt, /Co dziś porobimy\?/);
+  assert.match(prompt, /Co chcesz dzisiaj robić\?/);
   assert.match(prompt, /przepis na kebaba/);
   assert.match(prompt, /WYCIĄGANIE ESENCJI DO PROFILU/);
   assert.match(prompt, /POGODA PRZED PROPOZYCJĄ/);

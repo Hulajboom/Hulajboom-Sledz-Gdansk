@@ -117,3 +117,7 @@ Logo to kreskówkowy śledź z boku w kapeluszu detektywa (deerstalker z tweedu)
 ## Kto uruchamia `agent:setup` — 2026-12-02
 
 `npm run agent:setup` może uruchomić każda osoba z zespołu, nie tylko Mikołaj, kluczem z konta lub workspace, do którego ma uprawnienie. Przed uruchomieniem robi `git pull`, sprawdza `ELEVENLABS_AGENT_ID` i `--dry-run`, a po aktualizacji wspólnego agenta zapisuje to w Issue #23; listę kroków opisuje `docs/agent.md`.
+
+## Plan z kilkoma punktami, pytanie i wiek — 2026-12-02
+
+Plan z pytania ma do 6 punktów, a nieznana cena nie blokuje punktu (większość źródeł jej nie podaje); zostaje ostrzeżenie i liczba punktów bez ceny, nigdy „0 zł”. Pytanie po wywiadzie i nagłówek AI brzmią „Co chcesz dzisiaj robić?”. Wiek (kategoria) podaje się raz: zapis profilu, wywiad i głos go nie zmieniają, a od nowa można zacząć tylko przez „Usuń profil” w Ustawieniach.

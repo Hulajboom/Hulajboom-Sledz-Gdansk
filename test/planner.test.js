@@ -282,7 +282,7 @@ test('w bardzo długiej przerwie jest kilka posiłków', () => {
   assert.deepEqual(lines.filter((line) => line.endsWith('meal')), ['11:00-11:45 meal', '14:45-15:30 meal', '18:30-19:15 meal']);
 });
 
-test('koszty są dokładne, a nieznana cena może być tylko jedna', () => {
+test('koszty są dokładne, a nieznana cena nie blokuje punktu ani nie jest liczona jako zero', () => {
   const trio = [
     event('a', '10:00', '11:00', { price: paid(0.1) }), event('b', '12:00', '13:00', { price: paid(0.2) }),
     event('c', '14:00', '14:30', { price: paid(19.7) }),
@@ -294,10 +294,10 @@ test('koszty są dokładne, a nieznana cena może być tylko jedna', () => {
 
   const unknown = [event('a', '10:00', '11:00', { price: {} }), event('b', '12:00', '13:00', { price: { min: 0 } })];
   for (const budget of [null, 100]) {
-    const limited = plan(unknown, { budget });
-    assert.deepEqual([ids(limited).length, limited.unknownCostCount, limited.totalKnownCost], [1, 1, 0]);
-    assert.equal(limited.items[0].cost, null);
-    assert.deepEqual(find(limited.warnings, 'UNKNOWN_PRICE'), { ids: ids(limited) });
+    const both = plan(unknown, { budget });
+    assert.deepEqual([ids(both).length, both.unknownCostCount, both.totalKnownCost], [2, 2, 0]);
+    assert.ok(both.items.filter(({ type }) => type === 'activity').every(({ cost }) => cost === null));
+    assert.deepEqual(find(both.warnings, 'UNKNOWN_PRICE'), { ids: ids(both) });
   }
 });
 
@@ -371,14 +371,15 @@ test('wydarzenie ma pierwszeństwo przed miejscem, które tylko wypełnia plan',
   assert.deepEqual(planned([library, event('a', '14:00', '15:00')]), ['biblioteka', 'a']);
 });
 
-test('najwyżej 4 punkty i 2 miejsca stałe różnych kategorii', () => {
+test('najwyżej 6 punktów i 2 miejsca stałe różnych kategorii', () => {
   const library = (id, km, category = 'inne') => place(id, '08:00', '22:00', { category, ...north(km) });
   assert.equal(planned([library('a', 0.1), library('b', 0.2), library('c', 0.3)]).length, 1);
   assert.equal(planned([library('a', 0.1), library('b', 0.2, 'spotkania'), library('c', 0.3, 'film')]).length, 2);
   const many = Array.from({ length: 8 }, (_, index) => event(`e${index}`, `${10 + index}:00`, `${10 + index}:30`, {
     category: 'muzyka', ...north(index / 10),
   }));
-  assert.ok(planned(many, { interests: ['muzyka'] }).length <= 4);
+  const count = planned(many, { interests: ['muzyka'] }).length;
+  assert.ok(count > 4 && count <= 6, `punktów: ${count}`);
 });
 
 test('nic się nie powtarza: id, tytuł w tym samym miejscu i to samo miejsce stałe', () => {

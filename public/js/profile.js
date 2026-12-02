@@ -20,6 +20,18 @@ export function ageGroupForAge(age) {
   return 'seniorzy';
 }
 
+/**
+ * Wiek podaje się raz: gdy profil ma już kategorię wieku, nowy profil jej nie zmienia ani nie
+ * czyści. Usunięcie całego profilu w Ustawieniach (`clearUserData`) nie przechodzi przez tę regułę.
+ * @param {{ ageGroup?: string | null } | null | undefined} previous
+ * @param {Profile} next
+ * @returns {Profile}
+ */
+export function keepAgeGroup(previous, next) {
+  const locked = previous?.ageGroup ?? null;
+  return locked !== null && next.ageGroup !== locked ? { ...next, ageGroup: locked } : next;
+}
+
 /** Wiek pełnoletni pozwala uruchomić ElevenLabs; wiek liczbowy nie jest potrzebny. */
 export function canUseElevenLabs(ageGroup) {
   return ageGroup === 'dorośli' || ageGroup === 'seniorzy';

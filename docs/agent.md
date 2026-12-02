@@ -37,10 +37,10 @@ Językiem głównym agenta jest polski. Wspierane dodatkowe języki to ukraińsk
 - Dopiero po wyraźnym potwierdzeniu użytkownika („tak”, „przełącz”, „pokaż”) agent wywołuje `show_on_map(id)` lub `switch_view(view)`. Dodatkowo ekran AI (`public/js/ui/pages/aiPage.js` w trybie `confirmView`) nie zmienia sekcji w tle bez kliknięcia — zwraca `needs_confirmation` i pokazuje przycisk potwierdzenia pod czatem.
 - **Automatyczna pauza na widoku mapy:** po przejściu z ekranu AI na mapę (lub inny widok) `aiPage.js` automatycznie wywołuje `assistant.setPaused(true)` (wycisza mikrofon i audio agenta oraz wysyła `user_browsing_map`), dzięki czemu agent nie przerywa przeglądania pytaniami o ciszę. Po powrocie na ekran AI `assistant.setPaused(false)` wznawia sesję i wysyła `user_returned_to_chat`.
 
-### Przepływ nowego użytkownika (wywiad → „Co dziś porobimy?” → propozycje)
+### Przepływ nowego użytkownika (wywiad → „Co chcesz dzisiaj robić?” → propozycje)
 - Przy świeżym wejściu nowego użytkownika (w środowisku lokalnym `localhost` / `127.0.0.1` stan resetuje się przy każdym odświeżeniu, chyba że podano `?keepProfile=1`) aplikacja pokazuje modal **„Chcesz pogadać czy popisać?”** z wyborem trybu głosowego (z zachowaniem dotychczasowego głosu agenta ElevenLabs) lub tekstowego.
 - Następnie asystent przeprowadza krótki wywiad z 3 pytań po kolei, aktualizując profil po każdej odpowiedzi: (1) „Jak się do ciebie zwracać?”, (2) „{imię}, ile masz lat?”, (3) „Co lubisz robić?”.
-- Dopiero po ukończeniu wywiadu pada pytanie **„Co dziś porobimy?”**, a dopiero po odpowiedzi na nie asystent przedstawia propozycje wydarzeń dopasowane do uzupełnionego profilu i dzisiejszej odpowiedzi (z pytaniem o zgodę przed przejściem na mapę w sekcji Główna).
+- Dopiero po ukończeniu wywiadu pada pytanie **„Co chcesz dzisiaj robić?”**, a dopiero po odpowiedzi na nie asystent przedstawia propozycje wydarzeń dopasowane do uzupełnionego profilu i dzisiejszej odpowiedzi (z pytaniem o zgodę przed przejściem na mapę w sekcji Główna).
 
 ### Zakres tematyczny i wyciąganie esencji do profilu
 - **Zakaz tematów pobocznych:** gdy użytkownik prosi o przepis kulinarny (np. przepis na kebaba), gotowanie, zadania domowe lub losowe poradniki spoza zakresu aplikacji, agent odmawia rozwijania tematu i uprzejmie przekierowuje rozmowę na odkrywanie wydarzeń/miejsc w Gdańsku i planowanie dnia.

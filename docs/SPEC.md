@@ -119,7 +119,8 @@ Elementy planu:
 ### Zasady filtrowania i planowania
 
 - `stepFree` to preferencja: `true` przed `null`, a `false` jest wykluczane. Brak danych nigdy nie oznacza dostępności. `indoorOnly` jest ścisłe: tylko `indoor === true`.
-- Budżet > 0: odrzuć pozycje o koszcie wyższym niż budżet. Nieznane ceny są dozwolone z oznaczeniem, w planie maks. jedna. Budżet 0: wyłącznie `free === true`, bez nieznanych.
+- Budżet > 0: odrzuć pozycje o koszcie wyższym niż budżet. Nieznane ceny są dozwolone z oznaczeniem i nie są liczone jako 0 (`unknownCostCount`, ostrzeżenie `UNKNOWN_PRICE`); ich liczba w planie nie jest ograniczona. Budżet 0: wyłącznie `free === true`, bez nieznanych.
+- Plan z pytania ma najwyżej 6 punktów, w tym najwyżej 2 miejsca stałe różnych kategorii; czwarty i każdy kolejny punkt dostaje karę w ocenie, więc wchodzi tylko, gdy jest wyraźnie wartościowy.
 - Zainteresowania zwiększają ranking, ale nie są filtrem w planie. Gdy pasujących pozycji jest mało, plan dopełniają inne pozycje lub miejsca stałe, z ostrzeżeniem.
 - Gdy data to dziś, okno zaczyna się najwcześniej od `now`. Wydarzenia, które już się zaczęły, nie wchodzą do planu.
 - Wydarzenie bez godziny zakończenia: do planowania przyjmujemy 90 min z `endEstimated: true`. W UI „do ok. HH:MM (szacunek)”. W danych `end` zostaje `null`.

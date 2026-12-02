@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-01T18:23:09+01:00",
+  "savedAt": "2026-12-02T07:55:33+01:00",
   "sources": {
     "gak": {
       "status": {
@@ -8,9 +8,9 @@
         "name": "Gdański Archipelag Kultury",
         "homepage": "https://gak.gda.pl/",
         "ok": true,
-        "lastSuccess": "2026-12-01T18:23:08+01:00",
-        "lastAttempt": "2026-12-01T18:23:08+01:00",
-        "count": 45,
+        "lastSuccess": "2026-12-02T07:55:33+01:00",
+        "lastAttempt": "2026-12-02T07:55:33+01:00",
+        "count": 43,
         "rejected": 0,
         "lastError": null
       },
@@ -58,7 +58,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -105,7 +105,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -152,7 +152,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -198,7 +198,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/seniorki-seniory-do-dziela/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -248,7 +248,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -298,53 +298,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "b1a14731eea95c46025b",
-          "kind": "event",
-          "title": "Tuwim. Zróbmy razem bajkę | warsztaty familijne",
-          "description": "Przyjdź na warsztaty i zrób go razem z nami. Sięgniemy po znane wiersze Juliana Tuwima dla dzieci i sprawdzimy, co się wydarzy, kiedy zamienimy je w teatralną zabawę. Zróbmy razem bajkę.",
-          "category": "warsztaty",
-          "tags": [
-            "warsztat"
-          ],
-          "start": "2026-12-01T17:30:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-01",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": null,
-          "venueName": null,
-          "address": "Zaspa Młyniec, ul. Pilotów 11",
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": null,
-          "audience": [
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": true,
-            "inductionLoop": null,
-            "sourceUrl": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/"
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -390,7 +344,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -437,7 +391,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -484,7 +438,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -531,7 +485,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -601,7 +555,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/obecnosc-miejsca-orunia-miedzy-wspomnieniem-a-przyszloscia-wystawa-fotografii-wojciecha-szulca/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -650,54 +604,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/laka-siedmiu-kolorow-50-lat-haftem-malowane/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "78f3497269500999c7b4",
-          "kind": "event",
-          "title": "„Bursztyn przynosi szczęście, ale…” – spektakl familijny | Archipelag Młodego Widza",
-          "description": "Tym razem Archipelag Młodego Widza zabiera nas w świat lokalnych opowieści, tradycji i pomorskiego dziedzictwa.",
-          "category": "teatr",
-          "tags": [
-            "teatr"
-          ],
-          "start": "2026-12-01T18:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-01",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "gak-stacja-orunia",
-          "venueName": "GAK Stacja Orunia",
-          "address": "Orunia, Dworcowa 9",
-          "district": null,
-          "lat": 54.3254309,
-          "lon": 18.63412395,
-          "price": {
-            "free": false,
-            "min": 10,
-            "max": 10,
-            "currency": "PLN",
-            "raw": "wstęp: bilety 10 zł"
-          },
-          "indoor": true,
-          "audience": [
-            "dzieci",
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/bursztyn-przynosi-szczescie-ale-spektakl-familijny-archipelag-mlodego-widza-3/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -743,7 +650,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -789,7 +696,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -838,7 +745,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/gwiazda-betlejemska-z-krepiny-warsztaty-rekodziela/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -886,7 +793,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/spotkania-komiksowe-w-gamie/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -934,7 +841,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/weekend-mikolajkowy-w-windzie/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -981,7 +888,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/piatki-z-klasyka-cykl-koncertow/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1027,7 +934,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/slam-w-blokowisku-koniec/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1073,7 +980,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1119,7 +1026,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny-2/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1166,7 +1073,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1213,7 +1120,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1261,7 +1168,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1309,7 +1216,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1355,7 +1262,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/malowanie-bombek-warsztaty-familijne/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1402,7 +1309,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/spotkania-wilenskie-rozmowa-z-akvilina-cicenaite/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1450,7 +1357,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/peligro-mortal-wystawa-mileny-krasnopiorko/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1498,7 +1405,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/czuli-na-przyrode-sasiedzka-grupa-ekologiczna-6/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1546,7 +1453,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/klub-filmowy-kosmos-jesien-2026/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1595,7 +1502,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/dekorowanie-piernikow-swiateczne-spotkanie-w-stacji-orunia/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1642,7 +1549,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/taniec-country-potancowka-w-klimacie-swiatecznym/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1689,7 +1596,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/mafia-w-plamie-wieczor-dedukcji-i-podejrzen-5/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1736,7 +1643,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/dzieciecy-archipelag-dzwiekow-cykl-koncertow-rodzinnych/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1782,7 +1689,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/rozswietl-swieta-warsztaty-kreatywne-z-evioont/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1831,7 +1738,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1880,7 +1787,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1930,7 +1837,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/kartki-swiateczne-warsztaty-familijne/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -1977,7 +1884,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/meksyk-i-kostaryka-od-dia-de-los-muertos-po-tropikalna-dzungle-spotkanie-podroznicze/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2026,7 +1933,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/choinkowe-zawieszki-warsztat-rekodziela/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2074,7 +1981,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/haft-na-drewnie-zabawka-na-choinke/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2121,7 +2028,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/czuly-domek-spektakl-dla-dzieci-archipelag-mlodego-widza-3/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2168,7 +2075,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/skorupka-spektakl-dla-dzieci-archipelag-mlodego-widza/",
-            "fetchedAt": "2026-12-01T18:22:22+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         }
@@ -2180,8 +2087,8 @@
         "name": "Instytut Kultury Miejskiej",
         "homepage": "https://ikm.gda.pl/",
         "ok": true,
-        "lastSuccess": "2026-12-01T18:21:40+01:00",
-        "lastAttempt": "2026-12-01T18:21:40+01:00",
+        "lastSuccess": "2026-12-02T07:55:33+01:00",
+        "lastAttempt": "2026-12-02T07:55:33+01:00",
         "count": 18,
         "rejected": 0,
         "lastError": null
@@ -2191,7 +2098,7 @@
           "id": "76b39e1fcd1e8026f535",
           "kind": "event",
           "title": "GFF x Kino IKM: Bogdan Borusewicz. Droga do wolności | pokaz i spotkanie z twórcami",
-          "description": "Pokaz specjalny filmu „Bogdan Borusewicz. Droga do wolności” – opowieści o człowieku, który nie godził się na życie w świecie kłamstwa, strachu i zniewolenia. Po projekcji zapraszamy na spotkanie z Bogdanem Borusewiczem i reżyserem Andrzejem Mańkowskim.",
+          "description": null,
           "category": "film",
           "tags": [],
           "start": "2026-12-01T18:00:00+01:00",
@@ -2225,7 +2132,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/gff-x-kino-ikm-bogdan-borusewicz-droga-do-wolnosci-pokaz-i-spotkanie-z-tworcami/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2267,7 +2174,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/kino-ikm-klub-filmowy-widzialnych-palestine-86-pokaz-z-dyskusja/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2311,7 +2218,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/43089/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2353,7 +2260,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/kino-ikm-przez-sciane-pokaz-przedpremierowy-i-rozmowa-po-filmie/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2399,7 +2306,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2445,7 +2352,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2491,7 +2398,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2537,7 +2444,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2579,7 +2486,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/podsumowanie-programu-oddolna-kultura-2026-prezentacja-projektow-z-dyskusja/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2621,7 +2528,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/wyklad-otwarty-dr-hab-jacek-friedrich-cykl-spotkan-remodernizacje/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2663,7 +2570,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/elektromagnetyzm-miasta-i-inne-eseje-spotkanie-z-marcinem-dymiterem/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2705,7 +2612,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/bye-bye-butterfly-favola-in-musica-glucha-orkiestra-perkusyjna-hubert-zemler-robert-piotrowicz-widowisko-muzyczno-wizualne/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2747,7 +2654,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/spektakl-fotoalbum/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2789,7 +2696,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/warsztaty-tworzenia-swiatecznych-kolazy/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2797,8 +2704,8 @@
           "id": "eba871889c65e0c6295d",
           "kind": "event",
           "title": "Wielka mistyfikacja. Literackie światy Jerzego Limona. Premiera powieści „Wieloryb. Wypisy źródłowe”",
-          "description": null,
-          "category": "inne",
+          "description": "Rozmowa z udziałem Beaty Możejko, Romualda Wiczy-Pokojskiego i Marka Wilczyńskiego. Od legendarnego zatonięcia wyspy Wolin i ostatnich lat panowania pomorskich książąt Gryfitów po polską rzeczywistość lat 1970–1995. Przez wszystkie te epoki przepływa wieloryb – zwiastun przełomów dziejowych.",
+          "category": "spotkania",
           "tags": [],
           "start": "2026-12-16T18:00:00+01:00",
           "end": null,
@@ -2812,11 +2719,11 @@
           "lat": 54.35079197,
           "lon": 18.64453088,
           "price": {
-            "free": null,
-            "min": null,
-            "max": null,
+            "free": true,
+            "min": 0,
+            "max": 0,
             "currency": "PLN",
-            "raw": null
+            "raw": "wstęp wolny"
           },
           "indoor": null,
           "audience": [],
@@ -2831,7 +2738,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/wielka-mistyfikacja-literackie-swiaty-jerzego-limona-premiera-powiesci-wieloryb-wypisy-zrodlowe/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2873,7 +2780,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/czeresnie-wsrod-zwierzat-koncert-premierowy/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2915,7 +2822,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/iii-forum-narodowego-obserwatorium-kultury/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -2957,7 +2864,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/narracje18-konsorcjum-centaurow/",
-            "fetchedAt": "2026-12-01T18:21:27+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         }
@@ -2969,8 +2876,8 @@
         "name": "Nadbałtyckie Centrum Kultury",
         "homepage": "https://www.nck.org.pl/pl",
         "ok": true,
-        "lastSuccess": "2026-12-01T18:22:13+01:00",
-        "lastAttempt": "2026-12-01T18:22:13+01:00",
+        "lastSuccess": "2026-12-02T07:55:33+01:00",
+        "lastAttempt": "2026-12-02T07:55:33+01:00",
         "count": 13,
         "rejected": 0,
         "lastError": null
@@ -3016,7 +2923,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7301/wojtek-mazolewski-solo-pomorski-jazz",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3060,7 +2967,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7302/263-krakowski-salon-poezji-w-gdansku-kiedy-ucho-robi-oko",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3105,7 +3012,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7321/panel-maskowanie-na-pelen-etat-o-spektrum-autyzmu",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3149,7 +3056,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7323/jarmarki-swiateczne-w-dawnym-gdansku-wyklad-z-cyklu-historia-miesci-sie",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3178,7 +3085,7 @@
             "min": 0,
             "max": 0,
             "currency": "PLN",
-            "raw": "Wstęp: wolny"
+            "raw": "Wstęp: Bezpłatne bilety"
           },
           "indoor": null,
           "audience": [],
@@ -3193,7 +3100,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7327/historia-dotyku-koncert-dyplomowy-anny-wiosny-rogowskiej",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3238,7 +3145,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7329/podwieczorek-noblowski-z-anne-carson",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3282,7 +3189,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7324/actus-humanus-nativitas-2026",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3324,7 +3231,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7313/prawo-w-kulturze-nie-musisz-byc-prawnikiem-umowy-wizerunek-rodo-i-odpowiedzialnosc",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3368,7 +3275,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7328/beseda-koncert-z-dzwiekami-jedzenia-baltyckie-rewizje-soniczne",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3410,7 +3317,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7331/final-35-miedzynarodowego-festiwalu-filmowego-euroshorts-mlodzi-filmowcy-2026",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3452,7 +3359,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7322/gala-wolontariatu-aktywni-w-miescie",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
@@ -3498,12 +3405,12 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7303/kultura-tworzona-wspolnie-spotkanie-o-potrzebach-osob-z-niepelnosprawnosciami",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         },
         {
-          "id": "071acc439fb84b44ec89",
+          "id": "495d880320921e1476fa",
           "kind": "event",
           "title": "AUTY-BIOGRAFIA. Rysunki Kasi Mazur | Wystawa",
           "description": null,
@@ -3511,7 +3418,7 @@
           "tags": [],
           "start": null,
           "end": null,
-          "dateStart": "2026-11-20",
+          "dateStart": "2026-11-19",
           "dateEnd": "2027-01-24",
           "openingHours": null,
           "venueId": "nck-ratusz-staromiejski",
@@ -3540,11 +3447,25 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7297/auty-biografia-rysunki-kasi-mazur-wystawa",
-            "fetchedAt": "2026-12-01T18:21:49+01:00"
+            "fetchedAt": "2026-12-02T07:53:21+01:00"
           },
           "alsoIn": []
         }
       ]
+    },
+    "wbpg": {
+      "status": {
+        "id": "wbpg",
+        "name": "Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku",
+        "homepage": "https://wbpg.org.pl/",
+        "ok": false,
+        "lastSuccess": null,
+        "lastAttempt": "2026-12-02T07:55:33+01:00",
+        "count": 0,
+        "rejected": 0,
+        "lastError": "Nie udało się przetworzyć danych z tego źródła."
+      },
+      "activities": []
     }
   }
 }
