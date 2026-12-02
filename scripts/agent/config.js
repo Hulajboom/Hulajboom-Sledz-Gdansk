@@ -88,10 +88,15 @@ export const MANAGED_TOOL_DEFINITIONS = [
       properties: {
         preferredName: { type: 'string', description: 'Imię lub forma zwracania się, np. Tadeusz.' },
         interests: {
-          type: 'array', items: { type: 'string', enum: [
-            'muzyka', 'teatr', 'film', 'wystawa', 'warsztaty', 'rekodzielo', 'sport_ruch',
-            'spotkania', 'rodzina_dzieci', 'wyklad_nauka', 'impreza', 'miasto_spacer',
-          ] },
+          type: 'array',
+          items: {
+            type: 'string',
+            description: 'Identyfikator kategorii zainteresowań.',
+            enum: [
+              'muzyka', 'teatr', 'film', 'wystawa', 'warsztaty', 'rekodzielo', 'sport_ruch',
+              'spotkania', 'rodzina_dzieci', 'wyklad_nauka', 'impreza', 'miasto_spacer',
+            ],
+          },
           description: 'Kategorie zainteresowań podane lub wybrane przez użytkownika.',
         },
         district: { type: 'string', description: 'Nazwa dzielnicy startowej, jeśli użytkownik ją podał.' },
