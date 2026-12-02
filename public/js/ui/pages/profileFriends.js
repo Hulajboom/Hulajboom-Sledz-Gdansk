@@ -12,8 +12,7 @@ import { makeParams } from '../../query.js';
 import { state, subscribe } from '../../state.js';
 import { loadFriends, saveFriends } from '../../userData.js';
 import { bind, button, externalLink, h } from '../dom.js';
-import { icon } from '../icons.js';
-import { choiceSummary, interestsLine } from './profilePage.js';
+import { chevron, choiceSummary, interestsLine, rowIcon } from './profilePage.js';
 
 /** Ile wydarzeń pokazujemy przy znajomym. */
 const MAX_PICKS = 3;
@@ -35,8 +34,11 @@ function ageText(friend) {
   return friend.ageGroup ? t(`profile.age.${friend.ageGroup}`) : '';
 }
 
-/** @returns {{ element: HTMLElement, render: () => void }} */
-export function createFriendsSection() {
+/**
+ * @param {{ onChange?: () => void }} [options] `onChange` po każdej zmianie listy (licznik w profilu)
+ * @returns {{ element: HTMLElement, render: () => void, count: () => number }}
+ */
+export function createFriendsSection({ onChange } = {}) {
   let data = loadFriends();
   const status = h('p', { class: 'page-status', role: 'status' });
   const list = h('ul', { class: 'friends__list' });
@@ -49,6 +51,7 @@ export function createFriendsSection() {
     data = next;
     bind(status, 'text', () => t('profile.saved'));
     render();
+    onChange?.();
   }
 
   /** Prawdziwe wydarzenia na dziś według zainteresowań znajomego. */
@@ -80,12 +83,13 @@ export function createFriendsSection() {
     return h('li', { class: 'friends__item' },
       h('details', { class: 'choice-line', id: `friend-${friend.id}` },
         h('summary', { class: 'choice-line__summary' },
+          rowIcon('profile'),
           h('span', { class: 'choice-line__text' },
             h('span', { class: 'friends__name', text: friend.name }),
             ' ',
             h('span', { class: 'choice-line__value', text: ageText(friend) }),
             friend.demo && h('span', { class: 'friends__badge', text: () => t('friends.demoBadge') })),
-          icon('chevron')),
+          chevron()),
         h('div', { class: 'choice-line__body stack' },
           h('p', { class: 'hint', text: () => t('friends.interests', { list: choiceSummary(interests) }) }),
           h('div', { class: 'button-row' }, trigger,
@@ -168,5 +172,5 @@ export function createFriendsSection() {
     render();
   });
   render();
-  return { element, render };
+  return { element, render, count: () => visibleFriends(data).length };
 }

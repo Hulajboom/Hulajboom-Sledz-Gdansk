@@ -95,13 +95,13 @@ legend.legend {
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--button);
-  padding: var(--space-2) var(--space-5);
+  padding: var(--space-1) var(--space-4);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-button);
-  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
-  box-shadow: var(--glass-rim);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--tile);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   color: var(--ink);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
@@ -142,11 +142,11 @@ body[data-simple-mode='true'] .control {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   color: var(--on-dark);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
 }
 
 .button--primary {
-  padding-inline: var(--space-6);
+  padding-inline: var(--space-5);
 }
 
 .button--ask {
@@ -181,7 +181,7 @@ body[data-simple-mode='true'] .control {
   .button--secondary:hover,
   .toggle:hover {
     border-color: var(--sea);
-    background: var(--surface);
+    background: var(--tile-hover);
   }
 
   .menu__item:not([aria-current]):hover,
@@ -199,7 +199,7 @@ body[data-simple-mode='true'] .control {
 .button--secondary:active,
 .toggle:active {
   border-color: var(--ink);
-  background: var(--surface-2);
+  background: var(--tile-selected);
 }
 
 .button--primary:active,
@@ -237,8 +237,8 @@ body[data-simple-mode='true'] .control {
 
 .toggle[aria-pressed='true'] {
   border-color: var(--sea);
-  background: var(--aqua);
-  box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
+  background: var(--tile-selected);
+  box-shadow: inset 0 0 0 var(--border) var(--sea);
 }
 
 .toggle[aria-pressed='true'] > .icon:first-child {
@@ -265,8 +265,8 @@ body[data-simple-mode='true'] .control {
 
 :where(.languages, .layout-switch) .toggle[aria-pressed='true'] {
   border-color: var(--sea);
-  background: var(--aqua);
-  box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
+  background: var(--tile-selected);
+  box-shadow: inset 0 0 0 var(--border) var(--sea);
 }
 
 .toggle--lang {
@@ -378,6 +378,11 @@ body[data-simple-mode='true'] .control {
   transition: border-color var(--motion-fast) var(--ease);
 }
 
+/* Pola do wpisania są białe, a listy do wyboru turkusowe jak pozostałe kafelki wyboru. */
+select.control {
+  background-color: var(--tile);
+}
+
 .control::placeholder {
   color: var(--ink-2);
   opacity: 1;
@@ -440,13 +445,10 @@ body[data-simple-mode='true'] .control {
   align-items: center;
   gap: var(--space-2);
   min-height: var(--button);
-  padding: var(--space-2) var(--space-5);
+  padding: var(--space-1) var(--space-4);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-button);
-  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
-  box-shadow: var(--glass-rim);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--tile);
   font-weight: var(--weight-semibold);
   transition: background-color var(--motion-fast) var(--ease);
 }
@@ -458,7 +460,7 @@ body[data-simple-mode='true'] .control {
 @media (hover: hover) {
   .choice__input:hover + .choice__box {
     border-color: var(--sea);
-    background: var(--surface);
+    background: var(--tile-hover);
   }
 }
 
@@ -468,8 +470,8 @@ body[data-simple-mode='true'] .control {
 
 .choice__input:checked + .choice__box {
   border-color: var(--sea);
-  background: var(--aqua);
-  box-shadow: inset 0 0 0 var(--border) var(--sea), var(--glass-rim);
+  background: var(--tile-selected);
+  box-shadow: inset 0 0 0 var(--border) var(--sea);
 }
 
 .choice__input:checked + .choice__box > .icon {
@@ -2113,14 +2115,23 @@ body[data-view='profile'] .footer {
   padding: var(--space-4);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-control);
-  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
-  box-shadow: var(--glass-rim);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--tile);
 }
 
 .setup-ai > .hint {
   margin: 0;
+}
+
+/* Na turkusowym tle zwykłe przyciski i listy są białe, żeby nie zlewały się z kafelkiem. */
+:where(.setup-ai, .choice-line) .button--secondary,
+.choice-line select.control {
+  background: var(--surface);
+}
+
+@media (hover: hover) {
+  :where(.setup-ai, .choice-line) .button--secondary:hover {
+    background: var(--surface-2);
+  }
 }
 
 /* Przed rozmową status i napisy są puste, więc nie zajmują miejsca w ramce. */
@@ -2138,8 +2149,7 @@ body[data-view='profile'] .footer {
   padding: var(--space-3) var(--space-4);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-control);
-  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
-  box-shadow: var(--glass-rim);
+  background: var(--tile);
 }
 
 .senior-simple[hidden] {
@@ -2153,26 +2163,36 @@ body[data-view='profile'] .footer {
 
 /* --- Profil: grupy wyborów jako linijki do rozwinięcia --- */
 
-/* To samo szkło i gradient co przyciski, ale z mniejszym zaokrągleniem pola. */
+/* Jednolity turkusowy kafelek bez cienia: czysty wiersz jak w liście ustawień. */
 .choice-line {
   width: 100%;
   max-width: var(--prose);
   border: var(--border) solid var(--control-line);
   border-radius: var(--radius-control);
-  background: var(--gloss), linear-gradient(var(--glass), var(--glass-clear));
-  box-shadow: var(--glass-rim);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  background: var(--tile);
   color: var(--ink);
 }
 
+/* Wiersze profilu jeden pod drugim, z równym odstępem. */
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--prose);
+}
+
+.profile-list[hidden] {
+  display: none;
+}
+
+/* Wiersz jak w liście ustawień: ikona, nazwa kategorii, pod nią małym drukiem wybór, strzałka. */
 .choice-line__summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: var(--button);
-  padding: var(--space-2) var(--space-4);
+  gap: var(--space-4);
+  min-height: var(--target-primary);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
   list-style: none;
   cursor: pointer;
@@ -2184,31 +2204,88 @@ body[data-view='profile'] .footer {
 }
 
 .choice-line__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .choice-line__title {
+  font-size: var(--text-md);
   font-weight: var(--weight-semibold);
-}
-
-.choice-line__title::after {
-  content: ':';
+  line-height: var(--leading-tight);
 }
 
 .choice-line__value {
   color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
 }
 
-.choice-line__summary > .icon,
-.details-toggle > .icon {
+/* W trybie uproszczonym opis wyboru jest większy, tak jak podpowiedzi. */
+body[data-simple-mode='true'] .choice-line__value {
+  font-size: var(--text-base);
+}
+
+/* Zwinięty wiersz pokazuje wybór w jednej linii; za długi kończy się wielokropkiem. */
+.choice-line:not([open]) .choice-line__value,
+.profile-link .choice-line__value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.choice-line__icon {
   flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  color: var(--sea);
+}
+
+/* Strzałka „>”: po rozwinięciu płynnie obraca się w dół (bez animacji przy ograniczonym ruchu). */
+.choice-line__chevron {
+  flex: none;
+  color: var(--ink-2);
+  transform: rotate(-90deg);
   transition: transform var(--motion) var(--ease);
 }
 
-.choice-line[open] > .choice-line__summary > .icon,
-.details-toggle[aria-expanded='true'] > .icon {
-  transform: rotate(180deg);
+.choice-line[open] > .choice-line__summary > .choice-line__chevron {
+  transform: rotate(0deg);
+}
+
+/* „Znajomi” to przycisk w wyglądzie wiersza: otwiera osobny ekran. */
+.profile-link {
+  font: inherit;
+  text-align: start;
+}
+
+.profile-link:focus-visible {
+  outline: var(--focus-width) solid var(--sea);
+  outline-offset: var(--focus-gap);
+}
+
+/* Inspektor Śledź na górze profilu: rybka z logo, nazwa i rozmowa. */
+.inspector__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.inspector__mark {
+  flex: none;
+  width: var(--target-primary);
+  height: var(--target-primary);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inspector__title {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
 }
 
 .choice-line[open] > .choice-line__body {
@@ -2256,12 +2333,8 @@ body[data-view='profile'] .footer {
 @media (hover: hover) {
   .choice-line__summary:hover,
   .choice-line__option:hover {
-    background: var(--surface);
+    background: var(--tile-hover);
   }
-}
-
-.details-toggle {
-  align-self: flex-start;
 }
 
 /* --- Profil: znajomi (symulacja) --- */
@@ -2271,15 +2344,6 @@ body[data-view='profile'] .footer {
 .profile-friends {
   width: 100%;
   max-width: var(--prose);
-}
-
-/* Mały przycisk „Znajomi” w prawym górnym rogu profilu, obok tytułu. */
-.page-title > .friends-entry {
-  flex: none;
-  margin-inline-start: auto;
-  min-height: var(--target);
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--text-sm);
 }
 
 .friends__list,
@@ -2330,6 +2394,12 @@ body[data-view='profile'] .footer {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-2);
+}
+
+.budget-slider__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .budget-slider__value {
@@ -2445,17 +2515,11 @@ body[data-view='profile'] .footer {
   }
 }
 
-.profile-main,
-.profile-details,
-.profile-content {
-  width: 100%;
-  max-width: var(--prose);
-}
-
 /* Pola w kolumnie mają jedną szerokość, a nie szerokość swojej treści. */
-:where(.profile-main, .profile-details, .friends__form) > .field {
+.friends__form > .field {
   align-self: stretch;
 }
+
 
 .inline-add {
   display: flex;
