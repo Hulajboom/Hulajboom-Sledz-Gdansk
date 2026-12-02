@@ -300,6 +300,14 @@ Nie znaleziono licencji ani warunków ponownego wykorzystania **tych** dokument�
 - Tagi OSM mają ograniczony zakres: np. `wheelchair=yes` nie zawsze oznacza dostęp bez stopni do każdej sali. Mapowanie na `stepFree` trzeba osobno uzasadnić; nie wynika z tego rekonesansu.
 - [robots.txt OSM](https://www.openstreetmap.org/robots.txt) zabrania automatycznego pobierania m.in. `/node/`, `/way/` i `/relation/`. Linki do obiektów mogą służyć użytkownikom, ale adapter nie powinien ich pobierać. Innych instancji Overpass i plików z danymi OSM (np. Geofabrik) nie sprawdzano. Nie należy ich używać do obejścia zakazu.
 
+### Zdjęcie śledzia w logo
+- `public/img/inspektor-sledz.webp` powstało ze zdjęcia [Clupea harengus (FDA 204).jpg](https://commons.wikimedia.org/wiki/File:Clupea_harengus_(FDA_204).jpg) (U.S. Food and Drug Administration, fot. J. Deeds). To utwór rządu USA w **domenie publicznej**; podpis jest mile widziany, ale nie wymagany. Wycięliśmy rybę z tła, złagodziliśmy czerwień skrzeli, odwróciliśmy ją głową w prawo i zmniejszyliśmy do 480 × 128.
+- Szukaliśmy też wolnego zdjęcia kapelusza (deerstalker) bez tła na Wikimedia Commons, ale nie było takiego z jasną licencją, więc kapelusz jest rysowany.
+
+### Kafelki mapy: Stadia Maps
+- Przeglądarka pobiera kafelki z `tiles.stadiamaps.com` (style „OSM Bright” i „Alidade Smooth Dark”, dane OSM i OpenMapTiles). Na localhost działa bez klucza; po wdrożeniu trzeba dodać domenę w darmowym koncie Stadia (bez klucza w kodzie). Wymagana atrybucja: © Stadia Maps, © OpenMapTiles, © OpenStreetMap (jest w rogu mapy i w stopce). Serwis widzi adres IP użytkownika, tak jak wcześniej serwery kafelków OSM.
+- Odrzucone: mapy Google (klucz API w przeglądarce, regulamin zabrania pobierania kafelków bez API) i CARTO (od 2026 zwraca „API KEY REQUIRED”).
+
 ---
 
 ## Jak sprawdzano

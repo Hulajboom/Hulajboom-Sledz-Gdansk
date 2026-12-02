@@ -98,3 +98,11 @@ Na Głównej mapa wyników jest domyślnie rozwinięta (`state.layout === 'map'`
 ## Mapa jako główny ekran — 2026-12-02
 
 Zakładka „Główna” to teraz „Mapa”: mapa na cały ekran od razu pokazuje punkty na dziś według profilu (bez profilu: bez filtrów i bez startu, środek w Śródmieściu), a lista jest dodatkiem w wysuwanym panelu (z lewej na komputerze, z dołu na telefonie), domyślnie zamkniętym. Znacznik otwiera kwadratowy kafelek (`ui/mapTile.js`) z faktami z wiersza listy i pierwszym zdaniem opisu ze źródła, bez zdjęć: w danych ich nie ma, a zdjęcia ze stron źródeł to cudze utwory bez licencji. Złożona mapa i `--map-open-scale` z poprzedniego wpisu zniknęły.
+
+## Mapa pod całą stroną, kafelki Stadia Maps, krótki kafelek punktu — 2026-12-02
+
+Na komputerze mapa leży pod całą stroną (`position: fixed`), a menu i logo pływają nad nią; zwinięte menu nie dodaje już paska u góry. Zamiast map Google (klucz API w przeglądarce, regulamin zabrania pobierania kafelków bez API) i CARTO (od niedawna wymaga klucza) używamy Stadia Maps: „OSM Bright” i „Alidade Smooth Dark”, bez klucza na localhost, z atrybucją Stadia, OpenMapTiles i OSM. Kafelek punktu ma stały rozmiar i tylko kiedy, gdzie i cenę; opis i źródło są pod „Szczegóły” na liście.
+
+## Inspektor Śledź jako logo i mówiący śledź — 2026-12-02
+
+Logo to prawdziwe zdjęcie śledzia atlantyckiego bez tła (`public/img/inspektor-sledz.webp`, 480 × 128): U.S. FDA, fot. J. Deeds, domena publiczna, z Wikimedia Commons („Clupea harengus (FDA 204).jpg”); tło usunęliśmy, a czerwień skrzeli złagodziliśmy. Kapelusz detektywa (deerstalker z tweedu) jest rysowany, bo nie znaleźliśmy wolnego zdjęcia kapelusza bez tła. W `ui/herring.js` dolna szczęka to wycinek tego samego zdjęcia w osobnej grupie: przy rozmowie z AI (strona AI, rozmowa na mapie, pływający wskaźnik) obraca się, gdy asystent mówi głosem albo odsłania odpowiedź; przy ograniczonym ruchu pysk zostaje nieruchomy.

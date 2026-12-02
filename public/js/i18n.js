@@ -27,6 +27,8 @@ export const messages = {
     'footer.map': 'Dane mapy:',
     'footer.weather': 'Pogoda:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'stadia.attribution': '© Stadia Maps',
+    'openmaptiles.attribution': '© OpenMapTiles',
     'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Co chcesz dziś zrobić?',
@@ -239,7 +241,6 @@ export const messages = {
       many: '{count} propozycji tutaj',
       other: '{count} propozycji tutaj',
     },
-    'map.showInList': 'Pokaż na liście',
     'map.close': 'Zamknij',
     'map.searchBar': 'Czego szukasz?',
     'map.noPointCount': {
@@ -256,6 +257,7 @@ export const messages = {
     'tile.previous': 'Poprzednia propozycja w tym miejscu',
     'tile.next': 'Następna propozycja w tym miejscu',
     'tile.position': '{index} z {count}',
+    'tile.details': 'Szczegóły',
     'tile.opened': 'Szczegóły: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
@@ -491,6 +493,8 @@ export const messages = {
     'footer.map': 'Дані мапи:',
     'footer.weather': 'Погода:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'stadia.attribution': '© Stadia Maps',
+    'openmaptiles.attribution': '© OpenMapTiles',
     'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'Що хочете зробити сьогодні?',
@@ -703,7 +707,6 @@ export const messages = {
       many: '{count} пропозицій тут',
       other: '{count} пропозиції тут',
     },
-    'map.showInList': 'Показати у списку',
     'map.close': 'Закрити',
     'map.searchBar': 'Що шукаєте?',
     'map.noPointCount': {
@@ -720,6 +723,7 @@ export const messages = {
     'tile.previous': 'Попередня пропозиція в цьому місці',
     'tile.next': 'Наступна пропозиція в цьому місці',
     'tile.position': '{index} з {count}',
+    'tile.details': 'Докладніше',
     'tile.opened': 'Подробиці: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.
@@ -955,6 +959,8 @@ export const messages = {
     'footer.map': 'Map data:',
     'footer.weather': 'Weather:',
     'osm.attribution': '© OpenStreetMap contributors',
+    'stadia.attribution': '© Stadia Maps',
+    'openmaptiles.attribution': '© OpenMapTiles',
     'weather.attribution': 'Data from MET Norway',
 
     'start.title': 'What would you like to do today?',
@@ -1157,7 +1163,6 @@ export const messages = {
       one: '{count} suggestion here',
       other: '{count} suggestions here',
     },
-    'map.showInList': 'Show in list',
     'map.close': 'Close',
     'map.searchBar': 'What are you looking for?',
     'map.noPointCount': {
@@ -1172,6 +1177,7 @@ export const messages = {
     'tile.previous': 'Previous suggestion here',
     'tile.next': 'Next suggestion here',
     'tile.position': '{index} of {count}',
+    'tile.details': 'Details',
     'tile.opened': 'Details: {title}',
 
 // Menu główne: ui/menu.js. Krótkie nazwy są na ekrany węższe niż 380 px.

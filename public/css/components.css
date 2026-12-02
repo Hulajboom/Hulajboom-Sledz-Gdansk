@@ -1,46 +1,84 @@
 /* Kontrolki, komunikaty, karty i mapa. */
 
+/* Inspektor Śledź (ui/herring.js): zdjęcie śledzia w kapeluszu; logo w nagłówku. Nazwa jest obok, więc czytniki go pomijają. */
 .brand__mark {
   flex: none;
   width: var(--brand-width);
   height: var(--brand-height);
-  fill: none;
+}
+
+.herring {
+  overflow: visible;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* Śledź detektyw. Nazwa jest obok, więc czytniki ekranu pomijają logo. */
-.fish {
-  fill: var(--fish);
+.herring__mouth {
+  fill: var(--herring-mouth);
 }
 
-.fish-light {
-  fill: var(--surface);
+/* Maska zdjęcia: tułów bez wyciętej szczęki (szczęka jest osobno i się rusza). */
+.herring__mask-keep {
+  fill: var(--mask-keep);
 }
 
-.fish-hat {
-  fill: var(--fish-brown);
+.herring__mask-cut {
+  fill: var(--mask-cut);
 }
 
-.fish-eye {
-  fill: var(--ink);
+.herring__tweed {
+  fill: var(--hat-tweed);
 }
 
-.fish-line {
-  stroke: var(--fish-brown-dark);
+.herring__check {
+  fill: var(--hat-check);
 }
 
-.fish--outlined,
-.fish-light--outlined {
-  stroke: var(--ink);
+.herring__hat-part {
+  stroke: var(--hat-edge);
+  stroke-width: 1.6;
 }
 
-.fish-detail {
-  stroke: var(--fish-accent-blue);
+.herring__hat-flap {
+  opacity: 0.92;
 }
 
-.fish-rim {
-  stroke: var(--fish-brown);
+.herring__hat-seam {
+  fill: none;
+  stroke: var(--hat-edge);
+  stroke-width: 1.2;
+  opacity: 0.75;
+}
+
+.herring__hat-button {
+  fill: var(--hat-edge);
+}
+
+/*
+ * Pysk lekko otwarty, a w trakcie odpowiedzi AI szczęka rusza się jak przy mówieniu.
+ * Przy ograniczonym ruchu szczęka zostaje lekko otwarta.
+ */
+.herring__jaw {
+  transform: rotate(5deg);
+  transform-box: view-box;
+  transform-origin: 446px 100px;
+}
+
+.herring.is-talking .herring__jaw {
+  animation: herring-talk var(--herring-talk) ease-in-out infinite alternate;
+}
+
+@keyframes herring-talk {
+  0% { transform: rotate(0deg); }
+  45% { transform: rotate(11deg); }
+  70% { transform: rotate(4deg); }
+  100% { transform: rotate(13deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .herring.is-talking .herring__jaw {
+    animation: none;
+  }
 }
 
 /* Prostokąt logo jako statyczny kafelek otwierający boczne menu na desktopie (bez animacji). */
@@ -1538,6 +1576,18 @@ body[data-simple-mode='true'] .calendar-page .calendar-download > .button {
   gap: var(--space-2) var(--space-4);
 }
 
+.assistant__herring {
+  flex: none;
+  width: var(--herring-avatar);
+  aspect-ratio: 492 / 138;
+}
+
+/* Tytuł nie łamie się w środku słowa: przy braku miejsca „Zakończ” przechodzi niżej. */
+.assistant__head > .assistant__title {
+  flex: 1 1 var(--assistant-title-min);
+  overflow-wrap: normal;
+}
+
 .assistant__title {
   font-size: var(--text-lg);
   line-height: var(--leading-snug);
@@ -1775,6 +1825,29 @@ body[data-view='profile'] .footer {
 
 .voice-status--error {
   color: var(--red);
+}
+
+/* Inspektor Śledź nad rozmową na stronie AI (pojawia się z pierwszą odpowiedzią). */
+.ai-speaker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ai-speaker[hidden] {
+  display: none;
+}
+
+.ai-speaker__herring {
+  flex: none;
+  width: var(--herring-speaker);
+  aspect-ratio: 492 / 138;
+}
+
+.ai-speaker__name {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
 }
 
 .ai-chat {
@@ -2706,8 +2779,8 @@ body[data-simple-mode='true'] .choice-line__value {
 
 .voice-pill__logo {
   flex: none;
-  width: 2rem;
-  height: 1.7rem;
+  width: var(--herring-pill);
+  aspect-ratio: 492 / 138;
 }
 
 .voice-pill__text {
@@ -2984,11 +3057,6 @@ body[data-simple-mode='true'] .menu__theme {
   }
 }
 
-/* Kafelki OSM przygaszone tylko w ciemnym motywie (--map-tiles); znaczniki i podpisy bez filtra. */
-.map-panel__canvas .leaflet-tile-pane {
-  filter: var(--map-tiles);
-}
-
 /* Przenikanie przy zmianie motywu (View Transitions); bez niego zmiana jest natychmiastowa. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -3246,23 +3314,21 @@ body[data-view='results'] .footer {
   font-weight: var(--weight-semibold);
 }
 
-/* --- Kafelek punktu --- */
+/* --- Kafelek punktu: zawsze ten sam rozmiar, tylko najważniejsze informacje --- */
 
 .map-tile {
   position: absolute;
   z-index: var(--z-header);
   bottom: var(--map-inset);
   left: 50%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   gap: var(--space-2);
-  width: var(--tile-size);
+  width: var(--tile-width);
   max-width: calc(100% - 2 * var(--map-inset));
-  height: var(--tile-size);
-  max-height: calc(100% - 2 * var(--map-inset) - var(--target) - var(--space-2));
-  padding: var(--space-2) var(--space-3) var(--space-3) var(--space-4);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  height: var(--tile-height);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  overflow: hidden;
   border: var(--border) solid var(--line);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -3278,44 +3344,30 @@ body[data-view='results'] .footer {
 .map-tile__top {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--target);
-}
-
-.map-tile__top > .map-tile__icon-button {
-  margin-inline-start: auto;
-}
-
-.map-tile__source-slot {
-  flex: none;
-  font-size: var(--text-sm);
-}
-
-.map-tile__group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-3);
   min-width: 0;
-  color: var(--ink-2);
-  font-size: var(--text-sm);
 }
 
-.map-tile__place {
+.map-tile__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tile-badge);
+  height: var(--tile-badge);
+  border-radius: var(--radius-control);
+  background: var(--tile);
+  color: var(--sea-strong);
+}
+
+.map-tile__title {
+  display: -webkit-box;
+  flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-weight: var(--weight-semibold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.map-tile__pager {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-}
-
-.map-tile__pager[hidden] {
-  display: none;
+  font-size: var(--text-md);
+  line-height: var(--leading-tight);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .map-tile__icon-button {
@@ -3336,52 +3388,22 @@ body[data-view='results'] .footer {
   background: var(--surface-2);
 }
 
-.map-tile__main {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding-inline-end: var(--space-1);
-}
-
-.map-tile__badge {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--tile-badge);
-  height: var(--tile-badge);
-  border-radius: var(--radius-control);
-  background: var(--tile);
-  color: var(--sea-strong);
-}
-
-.map-tile__title {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: var(--text-md);
-  line-height: var(--leading-tight);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.map-tile__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding-inline-end: var(--space-1);
-}
-
+/* Trzy linie faktów; długie teksty kończą się wielokropkiem, więc kafelek nie rośnie. */
 .map-tile__facts {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--space-1);
+  min-height: 0;
   font-size: var(--text-sm);
 }
 
 .map-tile__fact {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--tile-line);
 }
 
 .map-tile__fact > .icon {
@@ -3391,26 +3413,39 @@ body[data-view='results'] .footer {
   color: var(--ink-2);
 }
 
-.map-tile__description {
-  display: -webkit-box;
+.map-tile__fact-text {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* „‹ 1 z 3 ›” przy „gdzie”, gdy w jednym miejscu jest kilka pozycji. */
+.map-tile__pager {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
   color: var(--ink-2);
-  font-size: var(--text-sm);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+}
+
+.map-tile .map-tile__step {
+  width: var(--tile-line);
+  height: var(--tile-line);
 }
 
 .map-tile__actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1) var(--space-3);
-  margin-top: auto;
+  gap: var(--space-2);
 }
 
-.map-tile__actions > .map-tile__icon-button {
+.map-tile__actions > .button {
+  white-space: nowrap;
+}
+
+.map-tile__details {
   margin-inline-start: auto;
-  color: var(--sea-strong);
 }
 
 .event-row__no-point {
@@ -3418,29 +3453,72 @@ body[data-view='results'] .footer {
   font-size: var(--text-sm);
 }
 
-/* Komputer: pasek, przyciski i kafelek omijają otwarty panel. */
+/*
+ * Komputer: mapa leży pod całą stroną, także pod bocznym menu i logo, które pływają nad nią.
+ * --cover-left to szerokość zasłonięta przez menu (0, gdy menu jest zwinięte), a pasek
+ * wyszukiwania zaczyna się obok menu albo obok samego logo. Panel, przyciski i kafelek
+ * omijają zasłonięty pas i otwarty panel.
+ */
 @media (min-width: 1024px) {
-  .view--results {
-    height: 100vh;
-    height: 100dvh;
+  /* Menu nad mapą, ale pod logo (logo ma --z-header). */
+  .menu {
+    z-index: var(--z-sticky);
   }
 
-  /* Zwinięte menu: nad treścią jest pasek z logo (layout.css), więc mapa jest o niego niższa. */
+  .view--results {
+    --cover-left: var(--rail);
+    --cover-top: 0px;
+    --bar-left: calc(var(--rail) + var(--map-inset));
+    --open-left: calc(var(--cover-left) + min(var(--panel-width), 100%));
+
+    position: fixed;
+    z-index: var(--z-map);
+    inset: 0;
+    height: auto;
+    min-height: 0;
+  }
+
   .page.is-menu-collapsed .view--results {
-    height: calc(100vh - var(--rail-brand));
-    height: calc(100dvh - var(--rail-brand));
+    --cover-left: 0px;
+    --cover-top: calc(var(--rail-brand) + 2 * var(--space-3));
+    --bar-left: var(--brand-space);
+  }
+
+  .results__bar {
+    left: var(--bar-left);
+  }
+
+  .results__panel {
+    top: var(--cover-top);
+    left: var(--cover-left);
+  }
+
+  .results__panel-tab {
+    left: var(--cover-left);
+  }
+
+  .view--results[data-panel='open'] .results__panel-tab {
+    left: var(--open-left);
+  }
+
+  .results__floating {
+    left: calc(var(--cover-left) + var(--map-inset));
+  }
+
+  .map-tile {
+    left: calc(var(--cover-left) + (100% - var(--cover-left)) / 2);
   }
 
   .view--results[data-panel='open'] .results__bar {
-    left: calc(min(var(--panel-width), 100%) + var(--panel-tab-width) + var(--map-inset));
+    left: max(var(--bar-left), calc(var(--open-left) + var(--panel-tab-width) + var(--map-inset)));
   }
 
   .view--results[data-panel='open'] .results__floating {
-    left: calc(min(var(--panel-width), 100%) + var(--map-inset));
+    left: calc(var(--open-left) + var(--map-inset));
   }
 
   .view--results[data-panel='open'] .map-tile {
-    left: calc(min(var(--panel-width), 100%) + (100% - min(var(--panel-width), 100%)) / 2);
+    left: calc(var(--open-left) + (100% - var(--open-left)) / 2);
   }
 }
 
@@ -3520,8 +3598,7 @@ body[data-view='results'] .footer {
     bottom: calc(2 * var(--map-inset) + var(--target-primary));
     left: var(--map-inset);
     width: auto;
-    height: auto;
-    max-height: calc(100% - 3 * var(--map-inset) - var(--target-primary) - var(--target) - var(--space-5));
+    max-width: none;
     transform: none;
   }
 
