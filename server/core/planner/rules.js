@@ -1,10 +1,11 @@
-import { MAX_ACTIVITIES, MAX_PLACES, MAX_UNKNOWN_COSTS } from './constants.js';
+import { MAX_ACTIVITIES, MAX_PLACES } from './constants.js';
 
 /**
  * Czy punkt można dodać do planu. To reguły niezależne od godzin:
- * - najwyżej 4 punkty, w tym najwyżej 2 miejsca stałe, każde innej kategorii;
- * - suma znanych cen mieści się w budżecie, a nieznana cena jest najwyżej jedna (także bez limitu
- *   budżetu). Budżet 0 sprawdza już `filterActivities`;
+ * - najwyżej 6 punktów, w tym najwyżej 2 miejsca stałe, każde innej kategorii;
+ * - suma znanych cen mieści się w budżecie. Nieznana cena nie blokuje punktu (większość źródeł
+ *   jej nie podaje): nie liczymy jej jako zera, tylko plan dostaje ostrzeżenie `UNKNOWN_PRICE`
+ *   i liczbę `unknownCostCount`. Budżet 0 sprawdza już `filterActivities`;
  * - nic się nie powtarza.
  *
  * @param {import('./day.js').Candidate[]} sequence dozwolony zestaw
@@ -14,9 +15,7 @@ import { MAX_ACTIVITIES, MAX_PLACES, MAX_UNKNOWN_COSTS } from './constants.js';
 export function canAdd(sequence, candidate, { budget }) {
   if (sequence.length >= MAX_ACTIVITIES || sequence.some((other) => isSameThing(other, candidate))) return false;
 
-  if (candidate.cost === null) {
-    if (sequence.filter(({ cost }) => cost === null).length >= MAX_UNKNOWN_COSTS) return false;
-  } else if (budget !== null) {
+  if (candidate.cost !== null && budget !== null) {
     if (sequence.reduce((sum, { cost }) => sum + (cost ?? 0), candidate.cost) > budget) return false;
   }
 

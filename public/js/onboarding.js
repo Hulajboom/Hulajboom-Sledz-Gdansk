@@ -5,7 +5,7 @@
  * 2. Modal powitalny: „Chcesz pogadać czy popisać?” (tryb głosowy albo tekstowy).
  * 3. Wywiad profilowy z 3 pytań (imię → wiek → co lubisz robić), aktualizujący profil
  *    po każdej odpowiedzi.
- * 4. Dopiero po wywiadzie pytanie „Co dziś porobimy?” i przejście do propozycji wydarzeń.
+ * 4. Dopiero po wywiadzie pytanie „Co chcesz dzisiaj robić?” i przejście do propozycji wydarzeń.
  */
 import { t } from './i18n.js';
 import { ageGroupForAge, EMPTY_PROFILE, INTERESTS } from './profile.js';
@@ -310,7 +310,7 @@ export function splitStructuredReply(text) {
 
 /**
  * Maszyna stanów wdrożenia nowego użytkownika:
- * `choice` (modal) → `name` (Pytanie 1) → `age` (Pytanie 2) → `interests` (Pytanie 3) → `today` („Co dziś porobimy?”) → `done`.
+ * `choice` (modal) → `name` (Pytanie 1) → `age` (Pytanie 2) → `interests` (Pytanie 3) → `today` („Co chcesz dzisiaj robić?”) → `done`.
  *
  * @param {{
  *   getProfile?: () => import('./profile.js').Profile,
@@ -397,8 +397,10 @@ export function createOnboardingFlow({
         return { state: snapshot(), handoff: false, reply };
       }
       persistProfile({ ...EMPTY_PROFILE, ...getProfile(), preferredName });
-      step = 'age';
-      const reply = translateFn('ai.onboarding.q2', { name: preferredName });
+      // Wiek podaje się raz, więc gdy już jest w profilu, nie pytamy o niego ponownie.
+      const hasAge = Boolean(getProfile()?.ageGroup);
+      step = hasAge ? 'interests' : 'age';
+      const reply = hasAge ? translateFn('ai.onboarding.q3') : translateFn('ai.onboarding.q2', { name: preferredName });
       push('agent', reply);
       return { state: snapshot(), handoff: false, reply };
     }
@@ -437,7 +439,7 @@ export function createOnboardingFlow({
       return { state: snapshot(), handoff: false, reply };
     }
 
-    // Krok `today` („Co dziś porobimy?”): dopiero teraz przechodzimy do propozycji wydarzeń.
+    // Krok `today` („Co chcesz dzisiaj robić?”): dopiero teraz przechodzimy do propozycji wydarzeń.
     step = 'done';
     return { state: snapshot(), handoff: true, reply: '' };
   }

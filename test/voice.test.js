@@ -981,6 +981,13 @@ test('preferencje rozmowy: 4 kluczowe pola, automatyczna aktualizacja profilu, T
   assert.equal(missingReply.askToChange, undefined);
   assert.deepEqual(missingPreferences(extractPreferences(null, { start: null, interests: [] })), ['district', 'hours', 'duration', 'activity']);
 
+  // 3b. Wiek podaje się raz: rozmowa nie zmienia ustawionej kategorii i nie zgłasza błędu.
+  const withAge = { ...profile, ageGroup: 'dorośli' };
+  const ageKept = syncProfileFromParams({ ageGroup: 'seniorzy' }, withAge, persistProfile);
+  assert.equal(ageKept.changed, false);
+  assert.equal(ageKept.profile.ageGroup, 'dorośli');
+  assert.equal(syncProfileFromParams({ ageGroup: 'seniorzy' }, { ...profile, ageGroup: null }, persistProfile).profile.ageGroup, 'seniorzy');
+
   // 4. syncProfileFromParams pomija nieznane kategorie i nie zapisuje bez zmian.
   const beforeCount = savedProfiles.length;
   const unchanged = syncProfileFromParams({ start: srodmiescie, interests: ['zmyslona'] }, profile, persistProfile);

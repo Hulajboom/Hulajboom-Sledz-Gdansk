@@ -27,10 +27,11 @@ export const MEAL_REQUIRED_REST = 120 * MINUTE_MS;
 /** Posiłek nie może być wcześniej, nawet przed długim wydarzeniem. */
 export const MEAL_MIN_ELAPSED = 60 * MINUTE_MS;
 
-export const MAX_ACTIVITIES = 4;
+export const MAX_ACTIVITIES = 6;
+/** Od tylu punktów każdy kolejny dostaje karę `extraActivity`. */
+export const COMFORT_ACTIVITIES = 3;
 /** Miejsca stałe tylko uzupełniają plan. Dodatkowo każde musi mieć inną kategorię. */
 export const MAX_PLACES = 2;
-export const MAX_UNKNOWN_COSTS = 1;
 
 /**
  * Punkty za plan, od najważniejszych. Nowe zainteresowanie jest warte więcej niż wszystko
@@ -52,8 +53,8 @@ export const POINTS = {
   timedEvent: 200,
   eventWithHours: 170,
   place: 140,
-  /** Czwarty punkt dodajemy tylko, gdy jest wyraźnie wartościowy. */
-  fourthActivity: -150,
+  /** Czwarty i każdy kolejny punkt dodajemy tylko, gdy jest wyraźnie wartościowy. */
+  extraActivity: -150,
   repeatedCategory: -80,
   repeatedVenue: -40,
   transitLeg: -20,

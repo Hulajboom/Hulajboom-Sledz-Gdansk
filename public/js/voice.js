@@ -346,7 +346,8 @@ export function syncProfileFromParams(
     }
   }
 
-  if (typeof params?.ageGroup === 'string' && AGE_GROUPS.includes(params.ageGroup) && base.ageGroup !== params.ageGroup) {
+  // Wiek podaje się raz: ustawionej kategorii nie zmieniamy i nie zgłaszamy błędu.
+  if (base.ageGroup === null && typeof params?.ageGroup === 'string' && AGE_GROUPS.includes(params.ageGroup)) {
     next.ageGroup = params.ageGroup;
     changed = true;
   }

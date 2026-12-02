@@ -1,6 +1,6 @@
 import { compareText } from '../text.js';
 import { MINUTE_MS } from '../time.js';
-import { MAX_ACTIVITIES, POINTS } from './constants.js';
+import { COMFORT_ACTIVITIES, POINTS } from './constants.js';
 
 /**
  * Ocena planu: suma punktów z `POINTS`, wyłącznie liczby całkowite. Zastosowane reguły:
@@ -9,7 +9,7 @@ import { MAX_ACTIVITIES, POINTS } from './constants.js';
  * 3. drugi punkt dla tego samego zainteresowania;
  * 4. potwierdzone `stepFree`, potem „pod dachem” przy ryzyku deszczu, potem znana cena;
  * 5. wydarzenie z godziną przed wydarzeniem z godzinami otwarcia i miejscem stałym;
- * 6. minus za dojazdy, czekanie, czwarty punkt oraz powtórzone kategorie i miejsca.
+ * 6. minus za dojazdy, czekanie, każdy punkt od czwartego oraz powtórzone kategorie i miejsca.
  *
  * @param {import('./schedule.js').Schedule} plan
  * @param {import('./day.js').Day} day
@@ -25,7 +25,7 @@ export function scorePlan({ steps, waiting }, day) {
     + [...matches.values()].filter((count) => count > 1).length * POINTS.secondMatch
     + (candidates.length - categories.size) * POINTS.repeatedCategory
     + (candidates.length - venues.size) * POINTS.repeatedVenue
-    + (candidates.length === MAX_ACTIVITIES ? POINTS.fourthActivity : 0)
+    + Math.max(0, candidates.length - COMFORT_ACTIVITIES) * POINTS.extraActivity
     + Math.floor(waiting / (10 * MINUTE_MS)) * POINTS.tenMinutesOfWaiting;
 
   for (const { candidate, leg } of steps) {

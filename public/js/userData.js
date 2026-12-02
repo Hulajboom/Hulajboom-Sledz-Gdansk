@@ -3,7 +3,7 @@
  * Serwer ich nie przechowuje. Funkcje zapisu zwracają, czy zapis naprawdę się udał.
  */
 import { parseEvents, sortEvents, toSavedEvent } from './calendar.js';
-import { EMPTY_PROFILE, parseFriends, parseProfile } from './profile.js';
+import { EMPTY_PROFILE, keepAgeGroup, parseFriends, parseProfile } from './profile.js';
 import { state, update } from './state.js';
 
 const PROFILE_KEY = 'sledz-gdansk.profile';
@@ -47,8 +47,10 @@ export function watchUserData() {
 
 /** @param {import('./profile.js').Profile} profile @returns {boolean} */
 export function saveProfile(profile) {
-  if (!write(PROFILE_KEY, JSON.stringify(profile))) return false;
-  update({ profile });
+  // Wiek podaje się raz; wywiad, głos i Profil nie mogą go później zmienić (`keepAgeGroup`).
+  const next = keepAgeGroup(state.profile, profile);
+  if (!write(PROFILE_KEY, JSON.stringify(next))) return false;
+  update({ profile: next });
   return true;
 }
 

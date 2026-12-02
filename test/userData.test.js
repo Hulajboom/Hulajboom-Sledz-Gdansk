@@ -194,6 +194,25 @@ test('zapis, ponowne wczytanie i usunięcie profilu oraz kalendarza', (t) => {
   assert.deepEqual([...items], [['inna-aplikacja', 'x'], ['gdansk-na-dzis.lang', 'uk']]);
 });
 
+test('wiek podaje się raz: zapis nie zmienia ani nie czyści kategorii, a usunięcie profilu tak', (t) => {
+  useStorage(t);
+  update({ profile: EMPTY_PROFILE });
+  const adult = { ...EMPTY_PROFILE, ageGroup: 'dorośli', preferredName: 'Ala' };
+  assert.equal(saveProfile(adult), true);
+  assert.equal(saveProfile({ ...adult, ageGroup: 'seniorzy', budget: 20 }), true);
+  assert.deepEqual([state.profile.ageGroup, state.profile.budget], ['dorośli', 20], 'inne pola się zapisują');
+  saveProfile({ ...adult, ageGroup: null });
+  assert.equal(state.profile.ageGroup, 'dorośli', 'pusty wiek nie czyści kategorii');
+  update({ profile: EMPTY_PROFILE });
+  loadUserData();
+  assert.equal(state.profile.ageGroup, 'dorośli', 'w pamięci też zostaje pierwsza kategoria');
+
+  assert.equal(clearUserData(), true);
+  assert.equal(state.profile.ageGroup, null);
+  assert.equal(saveProfile({ ...adult, ageGroup: 'młodzież' }), true);
+  assert.equal(state.profile.ageGroup, 'młodzież', 'po usunięciu profilu można podać wiek od nowa');
+});
+
 test('zablokowana pamięć: aplikacja działa i nie udaje, że coś zapisała lub usunęła', (t) => {
   const { storage } = useStorage(t);
   const saved = makeEvent();
