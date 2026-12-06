@@ -76,6 +76,12 @@ export const VENUES = [
     prg: { street: 'Ołowianka', number: '1' },
   },
   {
+    // Adres ze stopki strony Opery; adapter `opera` przypisuje tu cały repertuar.
+    id: 'opera-baltycka', name: 'Opera Bałtycka',
+    address: 'al. Zwycięstwa 15, Gdańsk', addressUrl: 'https://operabaltycka.pl/',
+    prg: { street: 'Aleja Zwycięstwa', number: '15' },
+  },
+  {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
     prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },
