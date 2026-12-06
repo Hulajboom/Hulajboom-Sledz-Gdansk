@@ -81,6 +81,26 @@
     "prgId": "PL.PZGIK.200.PRG_d233158a-5f92-4c08-9550-ad0fce20e87b_2026-11-25T17:47:31+02:00"
   },
   {
+    "id": "opera-baltycka",
+    "name": "Opera Bałtycka",
+    "aliases": [],
+    "address": "al. Zwycięstwa 15, Gdańsk",
+    "addressUrl": "https://operabaltycka.pl/",
+    "lat": 54.37238957,
+    "lon": 18.62508953,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_c5e002fa-b23e-4a96-bbe6-e43a30ec77c2_2026-11-25T17:22:51+02:00"
+  },
+  {
     "id": "gak-plama",
     "name": "GAK Plama",
     "aliases": [],

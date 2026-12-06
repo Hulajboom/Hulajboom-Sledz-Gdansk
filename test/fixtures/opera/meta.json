@@ -1,0 +1,20 @@
+{
+  "source": "opera",
+  "notes": "Próbki pobrane raz przez server/core/http.js (GET, robots.txt sprawdzony) do testów parsera. Pliki bez zmian.",
+  "files": [
+    {
+      "file": "list.html",
+      "url": "https://operabaltycka.pl/repertuar",
+      "fetchedAt": "2026-12-02T18:39:00Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "file": "event-pomposo.html",
+      "url": "https://operabaltycka.pl/wydarzenie/pomposo-i/2026-12-08_11:00",
+      "fetchedAt": "2026-12-06T23:48:02Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

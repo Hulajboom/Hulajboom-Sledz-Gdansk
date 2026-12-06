@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-02T19:47:16+01:00",
+  "savedAt": "2026-12-07T00:51:50+01:00",
   "sources": {
     "gak": {
       "status": {
@@ -3448,6 +3448,901 @@
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7297/auty-biografia-rysunki-kasi-mazur-wystawa",
             "fetchedAt": "2026-12-02T07:53:21+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
+    "opera": {
+      "status": {
+        "id": "opera",
+        "name": "Opera Bałtycka",
+        "homepage": "https://operabaltycka.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-07T00:51:50+01:00",
+        "lastAttempt": "2026-12-07T00:51:50+01:00",
+        "count": 20,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "d3ccc640b5471d844991",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-05T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-05_18:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "20b4929906b8ae1d6563",
+          "kind": "event",
+          "title": "Pomposo i...",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-06T11:00:00+01:00",
+          "end": "2026-12-06T11:55:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": false,
+            "min": 40,
+            "max": 40,
+            "currency": "PLN",
+            "raw": "40 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/pomposo-i/2026-12-06_11:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "53304421267bbb1369cb",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-06T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-06_17:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9aa73fdeefe8d5681555",
+          "kind": "event",
+          "title": "Pomposo i...",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-08T11:00:00+01:00",
+          "end": "2026-12-08T11:55:00+01:00",
+          "dateStart": "2026-12-08",
+          "dateEnd": "2026-12-08",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": false,
+            "min": 40,
+            "max": 40,
+            "currency": "PLN",
+            "raw": "40 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/pomposo-i/2026-12-08_11:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "716511a0515606cd2046",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-08T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-08_19:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "c213202bad1ef70bde8c",
+          "kind": "event",
+          "title": "Koncert świąteczny Podróż do krainy zwierząt",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "koncert"
+          ],
+          "start": "2026-12-09T12:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/koncert-swiateczny-podroz-do-krainy-zwierzat/2026-12-09_12:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "849b4bd12db01d2bde8a",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-10T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-10",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-10_19:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2d95ba7e1ea64f9dd340",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-11T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-11_19:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "232188869fddf9dcdfb6",
+          "kind": "event",
+          "title": "Opera? Si!",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-12T12:00:00+01:00",
+          "end": "2026-12-12T13:30:00+01:00",
+          "dateStart": "2026-12-12",
+          "dateEnd": "2026-12-12",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "40 / 35"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/opera-si/2026-12-12_12:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e95721a0416ea321571a",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-12T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-12_18:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "68c9f50b0d13a03c1f25",
+          "kind": "event",
+          "title": "Opera na start",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-13T10:00:00+01:00",
+          "end": "2026-12-13T10:40:00+01:00",
+          "dateStart": "2026-12-13",
+          "dateEnd": "2026-12-13",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": false,
+            "min": 40,
+            "max": 40,
+            "currency": "PLN",
+            "raw": "40 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/opera-na-start/2026-12-13_10:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e35d020a99286df71e5d",
+          "kind": "event",
+          "title": "Opera na start",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-13T11:15:00+01:00",
+          "end": "2026-12-13T11:55:00+01:00",
+          "dateStart": "2026-12-13",
+          "dateEnd": "2026-12-13",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": false,
+            "min": 40,
+            "max": 40,
+            "currency": "PLN",
+            "raw": "40 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/opera-na-start/2026-12-13_11:15",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "491294c6c02e58c87cfc",
+          "kind": "event",
+          "title": "Artetematy",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-13T12:00:00+01:00",
+          "end": "2026-12-13T13:00:00+01:00",
+          "dateStart": "2026-12-13",
+          "dateEnd": "2026-12-13",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "35"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/artetematy/2026-12-13_12:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "469bd7698794e6c6ffc7",
+          "kind": "event",
+          "title": "Opera na start",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "edukacja"
+          ],
+          "start": "2026-12-13T12:30:00+01:00",
+          "end": "2026-12-13T13:10:00+01:00",
+          "dateStart": "2026-12-13",
+          "dateEnd": "2026-12-13",
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": false,
+            "min": 40,
+            "max": 40,
+            "currency": "PLN",
+            "raw": "40 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/opera-na-start/2026-12-13_12:30",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "32a915d985f8bda380ff",
+          "kind": "event",
+          "title": "Straszny dwór",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-13T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-13_17:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "19ec3c93d99f81b9e26b",
+          "kind": "event",
+          "title": "Operowo nietypowo?!",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "aMuz w Operze"
+          ],
+          "start": "2026-12-15T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/operowo-nietypowo/2026-12-15_18:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9ac2409786ef2377181e",
+          "kind": "event",
+          "title": "Metropolis. Refleksje z naszych czasów",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "balet"
+          ],
+          "start": "2026-12-18T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-18",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/metropolis-refleksje-z-naszych-czasow/2026-12-18_19:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "bf49b86005765a6c6dad",
+          "kind": "event",
+          "title": "Metropolis. Refleksje z naszych czasów",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "balet"
+          ],
+          "start": "2026-12-19T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-19",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/metropolis-refleksje-z-naszych-czasow/2026-12-19_18:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "0c6d3a3a7cd1dc02e3e9",
+          "kind": "event",
+          "title": "Metropolis. Refleksje z naszych czasów",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "balet"
+          ],
+          "start": "2026-12-20T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/metropolis-refleksje-z-naszych-czasow/2026-12-20_17:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "8c0dbee8b1eefd9aff33",
+          "kind": "event",
+          "title": "Sylwester w Operze",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "opera"
+          ],
+          "start": "2026-12-31T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-31",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "opera-baltycka",
+          "venueName": "Opera Bałtycka",
+          "address": "al. Zwycięstwa 15, Gdańsk",
+          "district": null,
+          "lat": 54.37238957,
+          "lon": 18.62508953,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "160-220"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Opera Bałtycka",
+            "url": "https://operabaltycka.pl/wydarzenie/sylwester-w-operze/2026-12-31_19:00",
+            "fetchedAt": "2026-12-07T00:51:27+01:00"
           },
           "alsoIn": []
         }
