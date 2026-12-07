@@ -94,6 +94,18 @@ export const VENUES = [
     prg: { street: 'Plac Solidarności', number: '1' },
   },
   {
+    // Adresy scen ze strony /kontakt Teatru Wybrzeże; adapter `wybrzeze`.
+    id: 'wybrzeze-duza-scena', name: 'Teatr Wybrzeże – Duża Scena',
+    address: 'ul. Św. Ducha 2, Gdańsk', addressUrl: 'https://teatrwybrzeze.pl/kontakt',
+    prg: { street: 'Św. Ducha', number: '2' },
+  },
+  {
+    id: 'wybrzeze-teatralna', name: 'Teatr Wybrzeże – Scena Malarnia i Stara Apteka',
+    aliases: ['Teatr Wybrzeże – Scena Malarnia', 'Teatr Wybrzeże – Stara Apteka'],
+    address: 'ul. Teatralna 2, Gdańsk', addressUrl: 'https://teatrwybrzeze.pl/kontakt',
+    prg: { street: 'Teatralna', number: '2' },
+  },
+  {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
     prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },
