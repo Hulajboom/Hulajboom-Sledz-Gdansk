@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-07T01:01:32+01:00",
+  "savedAt": "2026-12-07T01:13:41+01:00",
   "sources": {
     "gak": {
       "status": {
@@ -3973,6 +3973,913 @@
             "name": "Polska Filharmonia Bałtycka",
             "url": "https://filharmonia.gda.pl/repertuar/2015-xii-koncert-charytatywny-muzyka-czyni-cuda-sir-bryn-terfel",
             "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
+    "szekspir": {
+      "status": {
+        "id": "szekspir",
+        "name": "Gdański Teatr Szekspirowski",
+        "homepage": "https://teatrszekspirowski.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-07T01:13:41+01:00",
+        "lastAttempt": "2026-12-07T01:13:41+01:00",
+        "count": 20,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "ecc1ed2e9d7713d02413",
+          "kind": "event",
+          "title": "Game Over",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl",
+            "warsztat"
+          ],
+          "start": "2026-12-02T10:00:00+01:00",
+          "end": "2026-12-02T11:30:00+01:00",
+          "dateStart": "2026-12-02",
+          "dateEnd": "2026-12-02",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/game-over/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "86b2a22dd75bd2978450",
+          "kind": "event",
+          "title": "Teatr między odwagą a troską",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2026-12-08T18:00:00+01:00",
+          "end": "2026-12-08T20:00:00+01:00",
+          "dateStart": "2026-12-08",
+          "dateEnd": "2026-12-08",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/warsztat-teatr-miedzy-odwaga-a-troska/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "34952e7444d178071a51",
+          "kind": "event",
+          "title": "Eko Szekspir - Malownicze pory roku",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "dla-dzieci",
+            "warsztat"
+          ],
+          "start": "2026-12-12T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/eko-szekspir/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "1cf75e6174795b55361e",
+          "kind": "event",
+          "title": "Alicja Majewska & Włodzimierz Korcz z Warsaw String Quartet",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "koncert",
+            "premiera",
+            "zlota-estrada"
+          ],
+          "start": "2026-12-12T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/alicja-majewska-wlodzimierz-korcz-z-warsaw-string-quartet/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d694c25812d4bb428e88",
+          "kind": "event",
+          "title": "Opowieść Wigilijna",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "dla-dzieci",
+            "spektakl"
+          ],
+          "start": "2026-12-13T13:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/opowiesc-wigilijna/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "92e539b3fbb0f10aaa7f",
+          "kind": "event",
+          "title": "Opowieść Wigilijna",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "dla-dzieci",
+            "spektakl"
+          ],
+          "start": "2026-12-13T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/opowiesc-wigilijna/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ee00e119e947bcb3725e",
+          "kind": "event",
+          "title": "Epitafium dla Stanisława Soyki",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "koncert",
+            "premiera"
+          ],
+          "start": "2026-12-20T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/epitafium-dla-stanislawa-soyki/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "1316c8359d80e133a624",
+          "kind": "event",
+          "title": "1989",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-29T19:00:00+01:00",
+          "end": "2026-12-29T21:45:00+01:00",
+          "dateStart": "2026-12-29",
+          "dateEnd": "2026-12-29",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/musical-1989/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b15b188f11dec797f1be",
+          "kind": "event",
+          "title": "1989",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-30T19:00:00+01:00",
+          "end": "2026-12-30T21:45:00+01:00",
+          "dateStart": "2026-12-30",
+          "dateEnd": "2026-12-30",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/musical-1989/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "55041f0401abcca21ba9",
+          "kind": "event",
+          "title": "Sylwester z 1989",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-31T19:00:00+01:00",
+          "end": "2026-12-31T21:45:00+01:00",
+          "dateStart": "2026-12-31",
+          "dateEnd": "2026-12-31",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/1989-sylwester/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "bdf941ce89314106d7ca",
+          "kind": "event",
+          "title": "1989",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-02T19:00:00+01:00",
+          "end": "2027-01-02T21:45:00+01:00",
+          "dateStart": "2027-01-02",
+          "dateEnd": "2027-01-02",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/musical-1989/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f56b115a51c226a4ba0d",
+          "kind": "event",
+          "title": "1989",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-03T12:00:00+01:00",
+          "end": "2027-01-03T14:45:00+01:00",
+          "dateStart": "2027-01-03",
+          "dateEnd": "2027-01-03",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/musical-1989/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "dab295f3df7048a2326d",
+          "kind": "event",
+          "title": "Eko Szekspir - Wymyślamy nowy gatunek gdańskiej róży",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "dla-dzieci",
+            "warsztat"
+          ],
+          "start": "2027-01-09T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/eko-szekspir/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e0462c780d7c2c875141",
+          "kind": "event",
+          "title": "5 Rytmów",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2027-01-10T16:00:00+01:00",
+          "end": "2027-01-10T18:00:00+01:00",
+          "dateStart": "2027-01-10",
+          "dateEnd": "2027-01-10",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/warsztaty-5rytmow/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "077e6676591f9f11b4eb",
+          "kind": "event",
+          "title": "Musical Kosmos",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "dla-dzieci",
+            "spektakl"
+          ],
+          "start": "2027-01-19T18:00:00+01:00",
+          "end": "2027-01-19T19:15:00+01:00",
+          "dateStart": "2027-01-19",
+          "dateEnd": "2027-01-19",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/spektakl-kosmos/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "3d3bf747ec5087ef7081",
+          "kind": "event",
+          "title": "Musical Kosmos",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "dla-dzieci",
+            "spektakl"
+          ],
+          "start": "2027-01-20T19:00:00+01:00",
+          "end": "2027-01-20T20:15:00+01:00",
+          "dateStart": "2027-01-20",
+          "dateEnd": "2027-01-20",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/spektakl-kosmos/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "388b915e88498fd7abc0",
+          "kind": "event",
+          "title": "Opowieść Wigilijna",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "dla-dzieci",
+            "spektakl"
+          ],
+          "start": "2027-01-30T13:00:00+01:00",
+          "end": "2027-01-30T14:15:00+01:00",
+          "dateStart": "2027-01-30",
+          "dateEnd": "2027-01-30",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/opowiesc-wigilijna/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "088511c7c5f0fcbf2f07",
+          "kind": "event",
+          "title": "Opowieść Wigilijna",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "dla-dzieci",
+            "spektakl"
+          ],
+          "start": "2027-01-30T17:00:00+01:00",
+          "end": "2027-01-30T18:15:00+01:00",
+          "dateStart": "2027-01-30",
+          "dateEnd": "2027-01-30",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/opowiesc-wigilijna/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d32cf8bab521106efcd3",
+          "kind": "event",
+          "title": "5 Rytmów",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "warsztat"
+          ],
+          "start": "2027-02-07T16:00:00+01:00",
+          "end": "2027-02-07T18:00:00+01:00",
+          "dateStart": "2027-02-07",
+          "dateEnd": "2027-02-07",
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/warsztaty-5rytmow/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "188e9c588cf14edfcd26",
+          "kind": "event",
+          "title": "AudioFeels",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "koncert"
+          ],
+          "start": "2027-02-14T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-02-14",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "szekspir-boguslawskiego",
+          "venueName": "Gdański Teatr Szekspirowski",
+          "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+          "district": null,
+          "lat": 54.34806172,
+          "lon": 18.64727967,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Teatr Szekspirowski",
+            "url": "https://teatrszekspirowski.pl/event/koncert-audiofeels/",
+            "fetchedAt": "2026-12-07T01:13:39+01:00"
           },
           "alsoIn": []
         }

@@ -101,6 +101,26 @@
     "prgId": "PL.PZGIK.200.PRG_c5e002fa-b23e-4a96-bbe6-e43a30ec77c2_2026-11-25T17:22:51+02:00"
   },
   {
+    "id": "szekspir-boguslawskiego",
+    "name": "Gdański Teatr Szekspirowski",
+    "aliases": [],
+    "address": "ul. Wojciecha Bogusławskiego 1, Gdańsk",
+    "addressUrl": "https://teatrszekspirowski.pl/",
+    "lat": 54.34806172,
+    "lon": 18.64727967,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_82bb7ccb-2fae-4b10-8d29-0e2266f8049a_2026-11-25T17:20:14+02:00"
+  },
+  {
     "id": "gak-plama",
     "name": "GAK Plama",
     "aliases": [],

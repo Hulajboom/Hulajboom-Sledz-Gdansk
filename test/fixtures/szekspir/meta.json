@@ -1,0 +1,13 @@
+{
+  "source": "szekspir",
+  "notes": "Próbka pobrana raz przez server/core/http.js (GET, robots.txt sprawdzony) do testów parsera. Plik bez zmian.",
+  "files": [
+    {
+      "file": "kalendarium.html",
+      "url": "https://teatrszekspirowski.pl/kalendarium/",
+      "fetchedAt": "2026-12-02T18:38:30Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8"
+    }
+  ]
+}

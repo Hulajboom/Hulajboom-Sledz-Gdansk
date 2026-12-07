@@ -82,6 +82,12 @@ export const VENUES = [
     prg: { street: 'Aleja Zwycięstwa', number: '15' },
   },
   {
+    // Adres ze stopki strony teatru; adapter `szekspir` przypisuje tu całe kalendarium.
+    id: 'szekspir-boguslawskiego', name: 'Gdański Teatr Szekspirowski',
+    address: 'ul. Wojciecha Bogusławskiego 1, Gdańsk', addressUrl: 'https://teatrszekspirowski.pl/',
+    prg: { street: 'Wojciecha Bogusławskiego', number: '1' },
+  },
+  {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
     prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },
