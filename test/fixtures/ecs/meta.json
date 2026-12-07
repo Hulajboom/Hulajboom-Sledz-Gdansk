@@ -1,0 +1,20 @@
+{
+  "source": "ecs",
+  "notes": "Próbki pobrane raz przez server/core/http.js (GET, robots.txt sprawdzony) do testów parsera. Pliki bez zmian.",
+  "files": [
+    {
+      "file": "list.html",
+      "url": "https://ecs.gda.pl/wydarzenia",
+      "fetchedAt": "2026-12-02T18:38:45Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "file": "event-hatalska.html",
+      "url": "https://ecs.gda.pl/wydarzenia/natalia-hatalska-i-jej-rzecz/",
+      "fetchedAt": "2026-12-07T00:27:10Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=UTF-8"
+    }
+  ]
+}

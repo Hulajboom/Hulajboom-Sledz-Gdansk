@@ -67,6 +67,7 @@ Każde wydarzenie pochodzi ze źródła i ma link do swojej strony. Braków nie 
 - [Polska Filharmonia Bałtycka](https://filharmonia.gda.pl/) — koncerty i warsztaty (RSS repertuaru i strony wydarzeń).
 - [Opera Bałtycka](https://operabaltycka.pl/) — spektakle i koncerty (repertuar i strony spektakli).
 - [Gdański Teatr Szekspirowski](https://teatrszekspirowski.pl/) — spektakle, koncerty i warsztaty (kalendarium).
+- [Europejskie Centrum Solidarności](https://ecs.gda.pl/) — spotkania, pokazy filmów, warsztaty i koncerty (kalendarz wydarzeń).
 - [Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku](https://wbpg.org.pl/) — adapter jest w repozytorium, ale **wyłączony** (`enabled: false`): czeka na zgodę biblioteki (Issue #4), a serwis odpowiadał błędami 5xx.
 - Uniwersytet Gdański i Politechnika Gdańska — warunki sprawdzone 2.12.2026, adapterów jeszcze nie ma. Jestem z Gdańska — czeka na zgodę. Trójmiasto.pl, gr3miasto.pl i rejestry z BIP — nie używamy (warunki albo brak danych).
 - Mapa: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), kafelki [Stadia Maps](https://stadiamaps.com/) i [OpenMapTiles](https://openmaptiles.org/).
@@ -97,7 +98,7 @@ Sekretów nie dodawaj do repozytorium, Issues ani zrzutów ekranu. `.env.example
 
 ## Znane ograniczenia
 
-- Działa sześć źródeł wydarzeń (GAK, IKM, NCK, Filharmonia, Opera, Teatr Szekspirowski); biblioteka (WBPG) jest wyłączona do czasu zgody.
+- Działa siedem źródeł wydarzeń (GAK, IKM, NCK, Filharmonia, Opera, Teatr Szekspirowski, ECS); biblioteka (WBPG) jest wyłączona do czasu zgody.
 - Nie ma jeszcze miejsc stałych z godzinami otwarcia (np. bibliotek i domów kultury), więc plan składa się tylko z wydarzeń.
 - Część wydarzeń nie ma współrzędnych w źródle — nie liczymy dla nich odległości i nie planujemy dojścia.
 - Profil, znajomi i kalendarz są tylko w `localStorage` tej przeglądarki; nie ma kont ani synchronizacji. Plik `.ics` nie aktualizuje się po zmianie danych źródłowych.

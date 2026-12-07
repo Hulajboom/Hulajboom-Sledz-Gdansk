@@ -148,3 +148,7 @@ Doszło szóste źródło wydarzeń: Opera Bałtycka (termin z adresu spektaklu,
 ## Teatr Szekspirowski jako źródło — 2026-12-07
 
 Doszło siódme źródło wydarzeń: Gdański Teatr Szekspirowski (jedno zapytanie o kalendarium, karty bez dokładnego terminu pomijamy, cena tylko z „wstęp wolny”, miejsce = budynek teatru z jego stopki; warunki w docs/sources.md).
+
+## ECS jako źródło — 2026-12-07
+
+Doszło ósme źródło wydarzeń: Europejskie Centrum Solidarności (lista i strona każdego wydarzenia, termin tylko ze strony, sale ECS = budynek przy pl. Solidarności 1, inne miasta i online pomijamy; warunki w docs/sources.md).

@@ -88,6 +88,12 @@ export const VENUES = [
     prg: { street: 'Wojciecha Bogusławskiego', number: '1' },
   },
   {
+    // Adres ze stopki strony ECS; adapter `ecs` przypisuje tu wydarzenia w salach ECS.
+    id: 'ecs', name: 'Europejskie Centrum Solidarności',
+    address: 'pl. Solidarności 1, Gdańsk', addressUrl: 'https://ecs.gda.pl/',
+    prg: { street: 'Plac Solidarności', number: '1' },
+  },
+  {
     id: 'gak-plama', name: 'GAK Plama', address: 'ul. Pilotów 11, Gdańsk',
     prg: { street: 'Pilotów', number: '11' }, ...CULTURAL_CENTRE,
   },
