@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-07T00:51:50+01:00",
+  "savedAt": "2026-12-07T01:01:32+01:00",
   "sources": {
     "gak": {
       "status": {
@@ -8,60 +8,13 @@
         "name": "Gdański Archipelag Kultury",
         "homepage": "https://gak.gda.pl/",
         "ok": true,
-        "lastSuccess": "2026-12-02T07:55:33+01:00",
-        "lastAttempt": "2026-12-02T07:55:33+01:00",
-        "count": 43,
+        "lastSuccess": "2026-12-07T01:01:32+01:00",
+        "lastAttempt": "2026-12-07T01:01:32+01:00",
+        "count": 33,
         "rejected": 0,
         "lastError": null
       },
       "activities": [
-        {
-          "id": "0c22b86ce22453c0d29b",
-          "kind": "event",
-          "title": "Otwarte Spotkania Cyrkowe 2026",
-          "description": "Jak oni to robią, że piłki same wpadają im do rąk? Dlaczego tańczą z piłkami w skarpetkach? Czy te ażurowe krążki, które wyglądają jak czakramy księżnej Xeny, naprawdę są rekwizytami cyrkowymi? Jak klauni potrafią tak błyskawicznie zmieniać mimikę?",
-          "category": "warsztaty",
-          "tags": [
-            "warsztat"
-          ],
-          "start": "2026-12-02T18:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-02",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": null,
-          "venueName": null,
-          "address": "ul. Dworska 29a, Brzeźno",
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny"
-          },
-          "indoor": null,
-          "audience": [
-            "dorośli",
-            "młodzież"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
         {
           "id": "e083c818da1232acc544",
           "kind": "event",
@@ -105,7 +58,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -152,7 +105,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/otwarte-spotkania-cyrkowe-2026/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -198,7 +151,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/seniorki-seniory-do-dziela/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -248,7 +201,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -298,7 +251,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/mistrzowie-ilustracji-na-oruni-spotkania-warsztaty-wystawy/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -344,148 +297,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/tuwim-zrobmy-razem-bajke-warsztaty-familijne/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "0df3da28faa2f6431081",
-          "kind": "event",
-          "title": "Kultura Łączy | warsztaty i spotkania dla osób z doświadczeniem migracji",
-          "description": "Kultura Łączy to cykl bezpłatnych warsztatów i spotkań dla osób z doświadczeniem migracji, które mieszkają w Gdańsku i chcą lepiej poznać miasto, język polski oraz innych mieszkańców i mieszkanki. Program kierujemy zarówno do osób dorosłych, jak i do młodzieży.",
-          "category": "warsztaty",
-          "tags": [
-            "spotkanie",
-            "warsztat"
-          ],
-          "start": "2026-12-05T10:00:00+01:00",
-          "end": "2026-12-05T13:00:00+01:00",
-          "dateStart": "2026-12-05",
-          "dateEnd": "2026-12-05",
-          "openingHours": null,
-          "venueId": null,
-          "venueName": null,
-          "address": null,
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": null,
-          "audience": [
-            "dorośli"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "a88e307a6cbfd9f65ec5",
-          "kind": "event",
-          "title": "Kultura Łączy | warsztaty i spotkania dla osób z doświadczeniem migracji",
-          "description": "Kultura Łączy to cykl bezpłatnych warsztatów i spotkań dla osób z doświadczeniem migracji, które mieszkają w Gdańsku i chcą lepiej poznać miasto, język polski oraz innych mieszkańców i mieszkanki. Program kierujemy zarówno do osób dorosłych, jak i do młodzieży.",
-          "category": "warsztaty",
-          "tags": [
-            "spotkanie",
-            "warsztat"
-          ],
-          "start": "2026-12-06T10:00:00+01:00",
-          "end": "2026-12-06T13:00:00+01:00",
-          "dateStart": "2026-12-06",
-          "dateEnd": "2026-12-06",
-          "openingHours": null,
-          "venueId": null,
-          "venueName": "GAK Gama",
-          "address": "ul. Uczniowska 10, Gdańsk Letnica",
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": null,
-          "audience": [
-            "dorośli"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "947d57c6f39a5ee47b48",
-          "kind": "event",
-          "title": "Kultura Łączy | warsztaty i spotkania dla osób z doświadczeniem migracji",
-          "description": "Kultura Łączy to cykl bezpłatnych warsztatów i spotkań dla osób z doświadczeniem migracji, które mieszkają w Gdańsku i chcą lepiej poznać miasto, język polski oraz innych mieszkańców i mieszkanki. Program kierujemy zarówno do osób dorosłych, jak i do młodzieży.",
-          "category": "warsztaty",
-          "tags": [
-            "spotkanie",
-            "warsztat"
-          ],
-          "start": "2026-12-06T13:00:00+01:00",
-          "end": "2026-12-06T15:00:00+01:00",
-          "dateStart": "2026-12-06",
-          "dateEnd": "2026-12-06",
-          "openingHours": null,
-          "venueId": null,
-          "venueName": "GAK Gama",
-          "address": "ul. Uczniowska 10, Gdańsk Letnica",
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": null,
-          "audience": [
-            "dorośli"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/kultura-laczy-warsztaty-i-spotkania-dla-osob-z-doswiadczeniem-migracji/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -555,7 +367,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/obecnosc-miejsca-orunia-miedzy-wspomnieniem-a-przyszloscia-wystawa-fotografii-wojciecha-szulca/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -604,7 +416,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/laka-siedmiu-kolorow-50-lat-haftem-malowane/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -650,7 +462,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -696,337 +508,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/grupa-tworzymy-grudniowe-spotkania/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "6b77b0a8427379b4483d",
-          "kind": "event",
-          "title": "Gwiazda betlejemska z krepiny | warsztaty rękodzieła",
-          "description": "Gwiazda betlejemska z krepiny? Czemu nie! Tym razem zamiast kupować świąteczne dekoracje, zrobimy je sami. Podczas warsztatów rękodzieła w Scenie Muzycznej GAK stworzymy kolorowe kwiaty, które mogą ozdobić dom lub stać się prezentem dla bliskiej osoby.",
-          "category": "rekodzielo",
-          "tags": [
-            "warsztat"
-          ],
-          "start": "2026-12-02T17:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-02",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "gak-scena-muzyczna",
-          "venueName": "GAK Scena Muzyczna",
-          "address": "ul. Nowiny 2B, Gdańsk Orunia",
-          "district": null,
-          "lat": 54.32169618,
-          "lon": 18.62800236,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, bez zapisów"
-          },
-          "indoor": true,
-          "audience": [
-            "dorośli",
-            "dzieci",
-            "młodzież",
-            "seniorzy"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": true,
-            "inductionLoop": null,
-            "sourceUrl": "https://gak.gda.pl/gwiazda-betlejemska-z-krepiny-warsztaty-rekodziela/"
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/gwiazda-betlejemska-z-krepiny-warsztaty-rekodziela/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "d1005b70a7ed62628926",
-          "kind": "event",
-          "title": "Spotkania komiksowe w Gamie",
-          "description": "Czy komiks to tylko prosta rozrywka, czy może pełnoprawna sztuka łącząca literaturę z obrazem?",
-          "category": "spotkania",
-          "tags": [
-            "spotkanie"
-          ],
-          "start": "2026-12-04T18:00:00+01:00",
-          "end": "2026-12-04T20:00:00+01:00",
-          "dateStart": "2026-12-04",
-          "dateEnd": "2026-12-04",
-          "openingHours": null,
-          "venueId": "gak-gama",
-          "venueName": "GAK Gama",
-          "address": "ul. Starowiejska 15/16, Gdańsk Letnica",
-          "district": null,
-          "lat": 54.389482,
-          "lon": 18.649194,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": true,
-          "audience": [
-            "dorośli",
-            "dzieci",
-            "młodzież"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": true,
-            "inductionLoop": null,
-            "sourceUrl": "https://gak.gda.pl/spotkania-komiksowe-w-gamie/"
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/spotkania-komiksowe-w-gamie/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "7a609d31140a7a3024fe",
-          "kind": "event",
-          "title": "Weekend Mikołajkowy w Windzie",
-          "description": "W programie znajdą się pokazy filmów dla najmłodszych, familijny spektakl „Danka złodziejka świąt” Teatru Barnaby oraz wspólne dekorowanie pierników.",
-          "category": "film",
-          "tags": [
-            "kino"
-          ],
-          "start": null,
-          "end": null,
-          "dateStart": "2026-12-04",
-          "dateEnd": "2026-12-06",
-          "openingHours": null,
-          "venueId": "gak-winda",
-          "venueName": "GAK Winda",
-          "address": "ul. Racławicka 17, Gdańsk Wrzeszcz Dolny",
-          "district": null,
-          "lat": 54.38613785,
-          "lon": 18.62892487,
-          "price": {
-            "free": null,
-            "min": 0,
-            "max": 15,
-            "currency": "PLN",
-            "raw": "wstęp: 0–15 zł"
-          },
-          "indoor": true,
-          "audience": [
-            "dzieci",
-            "rodziny",
-            "młodzież"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/weekend-mikolajkowy-w-windzie/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "b024ef2b2a70ec2ffb55",
-          "kind": "event",
-          "title": "Piątki z Klasyką | cykl koncertów",
-          "description": "Do projektu „Muzyka niejedno ma imię” dołącza nowy cykl koncertów – „Piątki z Klasyką”.",
-          "category": "muzyka",
-          "tags": [
-            "muzyka"
-          ],
-          "start": "2026-12-04T18:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-04",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "gak-scena-muzyczna",
-          "venueName": "GAK Scena Muzyczna",
-          "address": "ul. Nowiny 2b, Gdańsk Orunia",
-          "district": null,
-          "lat": 54.32169618,
-          "lon": 18.62800236,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": true,
-          "audience": [
-            "dorośli",
-            "seniorzy"
-          ],
-          "access": {
-            "stepFree": false,
-            "elevator": null,
-            "accessibleToilet": true,
-            "inductionLoop": null,
-            "sourceUrl": "https://gak.gda.pl/piatki-z-klasyka-cykl-koncertow/"
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/piatki-z-klasyka-cykl-koncertow/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "bdce5534457542291bb6",
-          "kind": "event",
-          "title": "Slam w Blokowisku | Koniec!",
-          "description": "Ostatni w tym roku Slam w Blokowisku odbędzie się pod hasłem „koniec”. Koniec czego? A może kogo? O tym zdecydują osoby, które staną do poetyckiego pojedynku. Do wygrania jest 500 zł!",
-          "category": "inne",
-          "tags": [
-            "literatura"
-          ],
-          "start": "2026-12-05T19:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-05",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "gak-plama",
-          "venueName": "GAK Plama",
-          "address": "ul. Pilotów 11, Gdańsk Zaspa",
-          "district": null,
-          "lat": 54.3922986,
-          "lon": 18.59149652,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "wstęp: bezpłatny, zapisy"
-          },
-          "indoor": true,
-          "audience": [
-            "dorośli"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": true,
-            "inductionLoop": null,
-            "sourceUrl": "https://gak.gda.pl/slam-w-blokowisku-koniec/"
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/slam-w-blokowisku-koniec/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "117d07aa606f52a3f525",
-          "kind": "event",
-          "title": "„Danka złodziejka świąt” | Teatr Barnaby | spektakl familijny",
-          "description": "Kto odpowiada za brak śniegu zimą albo za pochmurne i deszczowe lato? Odpowiedź poznacie podczas spektaklu „Danka złodziejka świąt” Teatru Barnaby!",
-          "category": "teatr",
-          "tags": [
-            "teatr"
-          ],
-          "start": "2026-12-06T11:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "gak-winda",
-          "venueName": "GAK Winda",
-          "address": "ul. Racławicka 17, Wrzeszcz Dolny",
-          "district": null,
-          "lat": 54.38613785,
-          "lon": 18.62892487,
-          "price": {
-            "free": false,
-            "min": 10,
-            "max": 10,
-            "currency": "PLN",
-            "raw": "wstęp: bilety 10 zł"
-          },
-          "indoor": true,
-          "audience": [
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "58c284d6f4d2546cba80",
-          "kind": "event",
-          "title": "„Danka złodziejka świąt” | Teatr Barnaby | spektakl familijny",
-          "description": "Kto odpowiada za brak śniegu zimą albo za pochmurne i deszczowe lato? Odpowiedź poznacie podczas spektaklu „Danka złodziejka świąt” Teatru Barnaby!",
-          "category": "teatr",
-          "tags": [
-            "teatr"
-          ],
-          "start": "2026-12-06T15:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "gak-dom-sztuki",
-          "venueName": "GAK Dom Sztuki",
-          "address": "ul. Stryjewskiego 25, Stogi",
-          "district": null,
-          "lat": 54.3607236,
-          "lon": 18.7109203,
-          "price": {
-            "free": false,
-            "min": 10,
-            "max": 10,
-            "currency": "PLN",
-            "raw": "wstęp: bilety 10 zł"
-          },
-          "indoor": true,
-          "audience": [
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Gdański Archipelag Kultury",
-            "url": "https://gak.gda.pl/danka-zlodziejka-swiat-teatr-barnaby-spektakl-familijny-2/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1073,7 +555,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1120,7 +602,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/tworczy-stol-spotkania-dla-dzieci-z-ukrainy-i-bialorusi/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1168,7 +650,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1216,7 +698,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/teatr-w-blokowisku-wspolnotowe-czytanie-harryego-pottera-w-grudniu/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1262,7 +744,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/malowanie-bombek-warsztaty-familijne/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1309,7 +791,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/spotkania-wilenskie-rozmowa-z-akvilina-cicenaite/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1357,7 +839,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/peligro-mortal-wystawa-mileny-krasnopiorko/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1405,7 +887,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/czuli-na-przyrode-sasiedzka-grupa-ekologiczna-6/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1453,7 +935,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/klub-filmowy-kosmos-jesien-2026/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1502,7 +984,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/dekorowanie-piernikow-swiateczne-spotkanie-w-stacji-orunia/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1549,7 +1031,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/taniec-country-potancowka-w-klimacie-swiatecznym/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1596,7 +1078,55 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/mafia-w-plamie-wieczor-dedukcji-i-podejrzen-5/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d142bc19d67ab796358a",
+          "kind": "event",
+          "title": "Migający Klub Filmowy | film „Tony” oraz warsztaty kulinarne",
+          "description": "Po seansie porozmawiamy o filmie, a następnie przeniesiemy się do kuchni na miniwarsztaty kulinarne „Kanapka bez rezerwacji”. Wspólnie przygotujemy jedną z ulubionych kanapek Bourdaina według jego przepisu, a potem razem ją zjemy!",
+          "category": "film",
+          "tags": [
+            "kino",
+            "spotkanie"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "gak-winda",
+          "venueName": "GAK Winda",
+          "address": "ul. Racławicka 17, Gdańsk Wrzeszcz Dolny",
+          "district": null,
+          "lat": 54.38613785,
+          "lon": 18.62892487,
+          "price": {
+            "free": false,
+            "min": 5,
+            "max": 5,
+            "currency": "PLN",
+            "raw": "wstęp: 5 zł"
+          },
+          "indoor": true,
+          "audience": [
+            "dorośli",
+            "młodzież"
+          ],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": true,
+            "sourceUrl": "https://gak.gda.pl/migajacy-klub-filmowy-film-tony-oraz-mini-warsztaty-kulinarne/"
+          },
+          "phone": null,
+          "source": {
+            "name": "Gdański Archipelag Kultury",
+            "url": "https://gak.gda.pl/migajacy-klub-filmowy-film-tony-oraz-mini-warsztaty-kulinarne/",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1643,7 +1173,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/dzieciecy-archipelag-dzwiekow-cykl-koncertow-rodzinnych/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1689,7 +1219,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/rozswietl-swieta-warsztaty-kreatywne-z-evioont/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1738,7 +1268,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1787,7 +1317,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/gry-w-plamie-wieczory-z-planszowkami-8/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1837,7 +1367,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/kartki-swiateczne-warsztaty-familijne/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1884,7 +1414,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/meksyk-i-kostaryka-od-dia-de-los-muertos-po-tropikalna-dzungle-spotkanie-podroznicze/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1933,7 +1463,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/choinkowe-zawieszki-warsztat-rekodziela/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -1981,7 +1511,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/haft-na-drewnie-zabawka-na-choinke/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2028,7 +1558,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/czuly-domek-spektakl-dla-dzieci-archipelag-mlodego-widza-3/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2075,7 +1605,7 @@
           "source": {
             "name": "Gdański Archipelag Kultury",
             "url": "https://gak.gda.pl/skorupka-spektakl-dla-dzieci-archipelag-mlodego-widza/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         }
@@ -2087,102 +1617,18 @@
         "name": "Instytut Kultury Miejskiej",
         "homepage": "https://ikm.gda.pl/",
         "ok": true,
-        "lastSuccess": "2026-12-02T07:55:33+01:00",
-        "lastAttempt": "2026-12-02T07:55:33+01:00",
-        "count": 18,
+        "lastSuccess": "2026-12-07T01:01:32+01:00",
+        "lastAttempt": "2026-12-07T01:01:32+01:00",
+        "count": 15,
         "rejected": 0,
         "lastError": null
       },
       "activities": [
         {
-          "id": "76b39e1fcd1e8026f535",
-          "kind": "event",
-          "title": "GFF x Kino IKM: Bogdan Borusewicz. Droga do wolności | pokaz i spotkanie z twórcami",
-          "description": null,
-          "category": "film",
-          "tags": [],
-          "start": "2026-12-01T18:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-01",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "ikm-targ-rakowy",
-          "venueName": "Instytut Kultury Miejskiej",
-          "address": "Targ Rakowy, Gdańsk",
-          "district": null,
-          "lat": 54.35079197,
-          "lon": 18.64453088,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": "na zaproszenia; specjalna pula biletów zostanie uruchomiona 24 listopada"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Instytut Kultury Miejskiej",
-            "url": "https://ikm.gda.pl/wydarzenie/gff-x-kino-ikm-bogdan-borusewicz-droga-do-wolnosci-pokaz-i-spotkanie-z-tworcami/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "9edc002d15c352bb28f3",
-          "kind": "event",
-          "title": "KINO IKM: Klub filmowy Widzialnych – Palestine 36. Pokaz z dyskusją",
-          "description": "W ramach cyklu filmowego Widzialnych, zapraszamy was na kolejne wydarzenie, które będzie miało miejsce w Instytucie Kultury Miejskiej w Gdańsku. Tym razem obejrzymy film „Palestine 36” w reżyserii Annemarie Jacir.",
-          "category": "film",
-          "tags": [],
-          "start": "2026-12-02T18:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-02",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "ikm-targ-rakowy",
-          "venueName": "Instytut Kultury Miejskiej",
-          "address": "Targ Rakowy, Gdańsk",
-          "district": null,
-          "lat": 54.35079197,
-          "lon": 18.64453088,
-          "price": {
-            "free": false,
-            "min": 15,
-            "max": 22,
-            "currency": "PLN",
-            "raw": "Bilety 15/22 zł do kupienia; Bilety w cenie 15/22 zł (ulgowy/normalny) do kupienia"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Instytut Kultury Miejskiej",
-            "url": "https://ikm.gda.pl/wydarzenie/kino-ikm-klub-filmowy-widzialnych-palestine-86-pokaz-z-dyskusja/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
           "id": "49237060404f01464bed",
           "kind": "event",
           "title": "KINO IKM x GFF: Pokaz filmu „Ryjówka przeznaczenia” i spotkanie z twórcami",
-          "description": "Dzień przed Mikołajkami zapraszamy najmłodszych widzów na wyjątkową filmową przygodę! Wybierzemy się do świata małych, ale niezwykle odważnych mieszkańców lasu, którzy staną przed wielkim wyzwaniem. Czy dzielnym ryjówkom uda się odnaleźć Ryjówkę Przeznaczenia i ocalić swój dom?",
+          "description": null,
           "category": "film",
           "tags": [],
           "start": "2026-12-05T11:00:00+01:00",
@@ -2201,12 +1647,10 @@
             "min": 15,
             "max": 15,
             "currency": "PLN",
-            "raw": "15 zł; sprzedaż zostanie uruchomiona 24 listopada"
+            "raw": "15 zł; [KUP TUTAJ]; Kategoria wiekowa: 6+"
           },
           "indoor": null,
-          "audience": [
-            "6+"
-          ],
+          "audience": [],
           "access": {
             "stepFree": null,
             "elevator": null,
@@ -2218,7 +1662,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/43089/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2226,7 +1670,7 @@
           "id": "ff7d4e5e331565e3fcf9",
           "kind": "event",
           "title": "KINO IKM: „Przez ścianę”. Pokaz przedpremierowy i rozmowa po filmie",
-          "description": "Przedpremierowy pokaz filmu „Przez ścianę” w reżyserii Macieja Sobieszczańskiego, który dostał Złote Lwy na 51 Festiwalu Filmów Fabularnych w Gdyni oraz Nagrodę Miedzynarodowego Stowarzyszenia Krytyków Filmowych. Mroczne czasy stalinowskiego terroru w Polsce.",
+          "description": null,
           "category": "film",
           "tags": [],
           "start": "2026-12-05T18:00:00+01:00",
@@ -2260,15 +1704,15 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/kino-ikm-przez-sciane-pokaz-przedpremierowy-i-rozmowa-po-filmie/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
         {
           "id": "b69e09a5681b794bc5f4",
           "kind": "event",
-          "title": "Mikołajki w Kinie IKM: Kicia Kocia pod choinkę",
-          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
+          "title": "Mikołajki w Kinie IKM",
+          "description": null,
           "category": "film",
           "tags": [],
           "start": "2026-12-06T10:00:00+01:00",
@@ -2290,11 +1734,7 @@
             "raw": "15 zł"
           },
           "indoor": null,
-          "audience": [
-            "dzieci",
-            "rodzice",
-            "rodziny"
-          ],
+          "audience": [],
           "access": {
             "stepFree": null,
             "elevator": null,
@@ -2306,145 +1746,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "2d5a0c7f1795ea2946ff",
-          "kind": "event",
-          "title": "Mikołajki w Kinie IKM: Pikkuli i świąteczny renifer",
-          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
-          "category": "film",
-          "tags": [],
-          "start": "2026-12-06T12:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "ikm-targ-rakowy",
-          "venueName": "Instytut Kultury Miejskiej",
-          "address": "Targ Rakowy, Gdańsk",
-          "district": null,
-          "lat": 54.35079197,
-          "lon": 18.64453088,
-          "price": {
-            "free": false,
-            "min": 15,
-            "max": 15,
-            "currency": "PLN",
-            "raw": "15 zł"
-          },
-          "indoor": null,
-          "audience": [
-            "dzieci",
-            "rodzice",
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Instytut Kultury Miejskiej",
-            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "0d3a801656f7700694ba",
-          "kind": "event",
-          "title": "Mikołajki w Kinie IKM: Święta z Astrid Lindgren",
-          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
-          "category": "film",
-          "tags": [],
-          "start": "2026-12-06T14:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "ikm-targ-rakowy",
-          "venueName": "Instytut Kultury Miejskiej",
-          "address": "Targ Rakowy, Gdańsk",
-          "district": null,
-          "lat": 54.35079197,
-          "lon": 18.64453088,
-          "price": {
-            "free": false,
-            "min": 15,
-            "max": 15,
-            "currency": "PLN",
-            "raw": "15 zł"
-          },
-          "indoor": null,
-          "audience": [
-            "dzieci",
-            "rodzice",
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Instytut Kultury Miejskiej",
-            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "172f66d2d3b1ea3ebda9",
-          "kind": "event",
-          "title": "Mikołajki w Kinie IKM: Magiczne święta Kacpra i Emmy",
-          "description": "Mikołajki to świetna okazja, by spędzić czas razem i wybrać się do kina! Zapraszamy dzieci, rodziców i całe rodziny na dzień pełen filmowych przygód, świątecznych opowieści i bohaterów, których nie sposób nie polubić.",
-          "category": "film",
-          "tags": [],
-          "start": "2026-12-06T16:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "ikm-targ-rakowy",
-          "venueName": "Instytut Kultury Miejskiej",
-          "address": "Targ Rakowy, Gdańsk",
-          "district": null,
-          "lat": 54.35079197,
-          "lon": 18.64453088,
-          "price": {
-            "free": false,
-            "min": 15,
-            "max": 15,
-            "currency": "PLN",
-            "raw": "15 zł"
-          },
-          "indoor": null,
-          "audience": [
-            "dzieci",
-            "rodzice",
-            "rodziny"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Instytut Kultury Miejskiej",
-            "url": "https://ikm.gda.pl/wydarzenie/mikolajki-w-kinie-ikm/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2486,7 +1788,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/podsumowanie-programu-oddolna-kultura-2026-prezentacja-projektow-z-dyskusja/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2528,7 +1830,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/wyklad-otwarty-dr-hab-jacek-friedrich-cykl-spotkan-remodernizacje/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2570,7 +1872,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/elektromagnetyzm-miasta-i-inne-eseje-spotkanie-z-marcinem-dymiterem/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2612,14 +1914,14 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/bye-bye-butterfly-favola-in-musica-glucha-orkiestra-perkusyjna-hubert-zemler-robert-piotrowicz-widowisko-muzyczno-wizualne/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
         {
           "id": "4805f050ed34166ec5ab",
           "kind": "event",
-          "title": "Spektakl „fotoalbum”",
+          "title": "Gdańska premiera spektaklu „fotoalbum”",
           "description": "Do ciemni nie wchodzi się więc bez ryzyka. Potrzeba chwili, aby oczy przyzwyczaiły się do nowych warunków, wzrok szuka jeszcze punktów odniesienia, jakie przyniósł ze sobą ze światła.",
           "category": "teatr",
           "tags": [],
@@ -2654,14 +1956,14 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/spektakl-fotoalbum/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
         {
           "id": "e29e64b79f81bd552666",
           "kind": "event",
-          "title": "Warsztaty tworzenia świątecznych kolaży",
+          "title": "Warsztaty tworzenia świątecznych kolaży | Warsztaty dla osób dorosłych",
           "description": "Koniec roku to dobry moment na małe porządki, wielkie podsumowania i… drugie życie rzeczy, które od dawna zalegają na półkach! Zapraszamy na świąteczne warsztaty dla dorosłych tworzenia upcyklingowych kolaży.",
           "category": "warsztaty",
           "tags": [],
@@ -2677,11 +1979,11 @@
           "lat": 54.35079197,
           "lon": 18.64453088,
           "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
+            "free": null,
+            "min": null,
+            "max": null,
             "currency": "PLN",
-            "raw": "Bezpłatne zapisy; Wstęp bezpłatny! Obowiązują zapisy 🙂"
+            "raw": "Bezpłatne zapisy; Warsztaty dla osób dorosłych; Wstęp bezpłatny! Obowiązują zapisy 🙂"
           },
           "indoor": null,
           "audience": [],
@@ -2696,7 +1998,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/warsztaty-tworzenia-swiatecznych-kolazy/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2738,7 +2040,91 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/wielka-mistyfikacja-literackie-swiaty-jerzego-limona-premiera-powiesci-wieloryb-wypisy-zrodlowe/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2be1ead3982de510ba1e",
+          "kind": "event",
+          "title": "Efekt Motyla: Silent Twins i Agnieszka Smoczyńska",
+          "description": "Zapraszamy na spotkanie poświęcone relacji między sztuką, nauką i doświadczeniem traumy.",
+          "category": "inne",
+          "tags": [],
+          "start": "2026-12-18T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-18",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ikm-targ-rakowy",
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": 54.35079197,
+          "lon": 18.64453088,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "Udział w wydarzeniu jest bezpłatny, ale wymaga wcześniejszego zapisu na stronie wydarzenia; Organizator: Fundacja Moonami"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/efekt-motyla-silent-twins-i-agnieszka-smoczynska/",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "fa3a401811a5a1a2a617",
+          "kind": "event",
+          "title": "Filmowe Podsumowanie Roku – przegląd ambitnego kina",
+          "description": null,
+          "category": "film",
+          "tags": [],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-27",
+          "dateEnd": "2026-12-29",
+          "openingHours": null,
+          "venueId": "ikm-targ-rakowy",
+          "venueName": "Instytut Kultury Miejskiej",
+          "address": "Targ Rakowy, Gdańsk",
+          "district": null,
+          "lat": 54.35079197,
+          "lon": 18.64453088,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "Bilety i program"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Instytut Kultury Miejskiej",
+            "url": "https://ikm.gda.pl/wydarzenie/filmowe-podsumowanie-roku-przeglad-ambitnego-kina/",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2780,7 +2166,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/czeresnie-wsrod-zwierzat-koncert-premierowy/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2822,7 +2208,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/iii-forum-narodowego-obserwatorium-kultury/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2864,7 +2250,7 @@
           "source": {
             "name": "Instytut Kultury Miejskiej",
             "url": "https://ikm.gda.pl/wydarzenie/narracje18-konsorcjum-centaurow/",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         }
@@ -2876,9 +2262,9 @@
         "name": "Nadbałtyckie Centrum Kultury",
         "homepage": "https://www.nck.org.pl/pl",
         "ok": true,
-        "lastSuccess": "2026-12-02T07:55:33+01:00",
-        "lastAttempt": "2026-12-02T07:55:33+01:00",
-        "count": 13,
+        "lastSuccess": "2026-12-07T01:01:32+01:00",
+        "lastAttempt": "2026-12-07T01:01:32+01:00",
+        "count": 9,
         "rejected": 0,
         "lastError": null
       },
@@ -2923,7 +2309,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7301/wojtek-mazolewski-solo-pomorski-jazz",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -2967,7 +2353,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7302/263-krakowski-salon-poezji-w-gdansku-kiedy-ucho-robi-oko",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3012,7 +2398,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7321/panel-maskowanie-na-pelen-etat-o-spektrum-autyzmu",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3056,7 +2442,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7323/jarmarki-swiateczne-w-dawnym-gdansku-wyklad-z-cyklu-historia-miesci-sie",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3100,7 +2486,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7327/historia-dotyku-koncert-dyplomowy-anny-wiosny-rogowskiej",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3145,7 +2531,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7329/podwieczorek-noblowski-z-anne-carson",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3189,7 +2575,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7324/actus-humanus-nativitas-2026",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3231,181 +2617,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7313/prawo-w-kulturze-nie-musisz-byc-prawnikiem-umowy-wizerunek-rodo-i-odpowiedzialnosc",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "d255f1db63a38b46940d",
-          "kind": "event",
-          "title": "bešeda | koncert z dźwiękami jedzenia | Bałtyckie Rewizje Soniczne",
-          "description": "bešeda to koncert z dźwiękami jedzenia: field recording, zamplifikowane dźwięki produktów i gotowania, głosy, historie, wróżby i zabawy. Wydarzenie zamyka pierwszą edycję Bałtyckich Rewizji Sonicznych. Wystąpią Agata Dyczko i Krzysztof Topolski. Koncert z dźwiękami jedzenia.",
-          "category": "muzyka",
-          "tags": [
-            "Bałtyk"
-          ],
-          "start": "2026-12-06T19:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "nck-ratusz-staromiejski",
-          "venueName": "NCK – Ratusz Staromiejski",
-          "address": "ul. Korzenna 33/35, Gdańsk",
-          "district": null,
-          "lat": 54.3539906,
-          "lon": 18.64816037,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "Wstęp: wolny"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": true,
-            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7328/beseda-koncert-z-dzwiekami-jedzenia-baltyckie-rewizje-soniczne"
-          },
-          "phone": null,
-          "source": {
-            "name": "Nadbałtyckie Centrum Kultury",
-            "url": "https://www.nck.org.pl/pl/wydarzenie/7328/beseda-koncert-z-dzwiekami-jedzenia-baltyckie-rewizje-soniczne",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "e6c416116257497c4019",
-          "kind": "event",
-          "title": "Finał 35. Międzynarodowego Festiwalu Filmowego EUROSHORTS Młodzi Filmowcy 2026",
-          "description": "Festiwal EUROSHORTS od 1992 roku promuje młodych filmowców i robi to z właściwą sobie energią.",
-          "category": "film",
-          "tags": [],
-          "start": "2026-12-05T18:00:00+01:00",
-          "end": "2026-12-05T20:00:00+01:00",
-          "dateStart": "2026-12-05",
-          "dateEnd": "2026-12-05",
-          "openingHours": null,
-          "venueId": "nck-ratusz-staromiejski",
-          "venueName": "NCK – Ratusz Staromiejski",
-          "address": "ul. Korzenna 33/35, Gdańsk",
-          "district": null,
-          "lat": 54.3539906,
-          "lon": 18.64816037,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "Wstęp: wolny"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": true,
-            "sourceUrl": "https://www.nck.org.pl/pl/wydarzenie/7331/final-35-miedzynarodowego-festiwalu-filmowego-euroshorts-mlodzi-filmowcy-2026"
-          },
-          "phone": null,
-          "source": {
-            "name": "Nadbałtyckie Centrum Kultury",
-            "url": "https://www.nck.org.pl/pl/wydarzenie/7331/final-35-miedzynarodowego-festiwalu-filmowego-euroshorts-mlodzi-filmowcy-2026",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "f15449e7b9ad7181b237",
-          "kind": "event",
-          "title": "Gala Wolontariatu „Aktywni w Mieście”",
-          "description": "Gdańsk ma tysiąc powodów, by docenić ludzi, którzy każdego dnia współtworzą wolontariat. Okazją do wyrażenia wdzięczności będzie gala „Aktywni w Mieście”, która odbędzie się w piątek, 4 grudnia, w NCK - Centrum św. Jana, w ramach Gdańskiego Tygodnia Wolontariatu.",
-          "category": "inne",
-          "tags": [],
-          "start": "2026-12-04T18:00:00+01:00",
-          "end": "2026-12-04T20:00:00+01:00",
-          "dateStart": "2026-12-04",
-          "dateEnd": "2026-12-04",
-          "openingHours": null,
-          "venueId": "nck-centrum-sw-jana",
-          "venueName": "NCK – Centrum św. Jana",
-          "address": "ul. Świętojańska 50, Gdańsk",
-          "district": null,
-          "lat": 54.35190208,
-          "lon": 18.65702661,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": "Wstęp: zapisy online"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Nadbałtyckie Centrum Kultury",
-            "url": "https://www.nck.org.pl/pl/wydarzenie/7322/gala-wolontariatu-aktywni-w-miescie",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "e136f8987df4a9fc7f1f",
-          "kind": "event",
-          "title": "Kultura tworzona wspólnie. Spotkanie o potrzebach osób z niepełnosprawnościami",
-          "description": "Jakie wydarzenia chcielibyście znaleźć w programie NCK Gdańsk? Co ułatwia Wam udział w kulturze, a co stanowi przeszkodę? Jak możemy lepiej odpowiadać na Wasze potrzeby?",
-          "category": "spotkania",
-          "tags": [],
-          "start": "2026-12-03T12:00:00+01:00",
-          "end": "2026-12-03T15:00:00+01:00",
-          "dateStart": "2026-12-03",
-          "dateEnd": "2026-12-03",
-          "openingHours": null,
-          "venueId": "nck-ratusz-staromiejski",
-          "venueName": "NCK – Ratusz Staromiejski",
-          "address": "ul. Korzenna 33/35, Gdańsk",
-          "district": null,
-          "lat": 54.3539906,
-          "lon": 18.64816037,
-          "price": {
-            "free": true,
-            "min": 0,
-            "max": 0,
-            "currency": "PLN",
-            "raw": "Wstęp: wolny, obowiązują zapisy"
-          },
-          "indoor": null,
-          "audience": [
-            "dorosłe osoby z niepełnosprawnościami",
-            "samorzeczniczki i samorzecznicy",
-            "osoby wspierające oraz osoby pracujące w fundacjach i placówkach opiekuńczych"
-          ],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Nadbałtyckie Centrum Kultury",
-            "url": "https://www.nck.org.pl/pl/wydarzenie/7303/kultura-tworzona-wspolnie-spotkanie-o-potrzebach-osob-z-niepelnosprawnosciami",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3447,7 +2659,7 @@
           "source": {
             "name": "Nadbałtyckie Centrum Kultury",
             "url": "https://www.nck.org.pl/pl/wydarzenie/7297/auty-biografia-rysunki-kasi-mazur-wystawa",
-            "fetchedAt": "2026-12-02T07:53:21+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         }
@@ -3459,8 +2671,8 @@
         "name": "Opera Bałtycka",
         "homepage": "https://operabaltycka.pl/",
         "ok": true,
-        "lastSuccess": "2026-12-07T00:51:50+01:00",
-        "lastAttempt": "2026-12-07T00:51:50+01:00",
+        "lastSuccess": "2026-12-07T01:01:32+01:00",
+        "lastAttempt": "2026-12-07T01:01:32+01:00",
         "count": 20,
         "rejected": 0,
         "lastError": null
@@ -3506,7 +2718,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-05_18:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3550,7 +2762,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/pomposo-i/2026-12-06_11:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3594,7 +2806,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-06_17:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3638,7 +2850,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/pomposo-i/2026-12-08_11:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3682,7 +2894,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-08_19:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3726,7 +2938,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/koncert-swiateczny-podroz-do-krainy-zwierzat/2026-12-09_12:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3770,7 +2982,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-10_19:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3814,7 +3026,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-11_19:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3858,7 +3070,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/opera-si/2026-12-12_12:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3902,7 +3114,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-12_18:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3946,7 +3158,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/opera-na-start/2026-12-13_10:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -3990,7 +3202,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/opera-na-start/2026-12-13_11:15",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4034,7 +3246,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/artetematy/2026-12-13_12:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4078,7 +3290,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/opera-na-start/2026-12-13_12:30",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4122,7 +3334,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/straszny-dwor-1/2026-12-13_17:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4166,7 +3378,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/operowo-nietypowo/2026-12-15_18:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4210,7 +3422,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/metropolis-refleksje-z-naszych-czasow/2026-12-18_19:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4254,7 +3466,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/metropolis-refleksje-z-naszych-czasow/2026-12-19_18:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4298,7 +3510,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/metropolis-refleksje-z-naszych-czasow/2026-12-20_17:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
@@ -4342,7 +3554,7 @@
           "source": {
             "name": "Opera Bałtycka",
             "url": "https://operabaltycka.pl/wydarzenie/sylwester-w-operze/2026-12-31_19:00",
-            "fetchedAt": "2026-12-07T00:51:27+01:00"
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         }
@@ -4354,25 +3566,339 @@
         "name": "Polska Filharmonia Bałtycka",
         "homepage": "https://filharmonia.gda.pl/",
         "ok": true,
-        "lastSuccess": "2026-12-02T19:47:16+01:00",
-        "lastAttempt": "2026-12-02T19:47:16+01:00",
-        "count": 10,
+        "lastSuccess": "2026-12-07T01:01:32+01:00",
+        "lastAttempt": "2026-12-07T01:01:32+01:00",
+        "count": 9,
         "rejected": 0,
         "lastError": null
       },
       "activities": [
         {
-          "id": "a8144f4921455e781a2f",
+          "id": "549d044e4fc00d4f2859",
           "kind": "event",
-          "title": "Luca Minnelli i Orkiestra Symfoniczna – Najpiękniejsze włoskie piosenki",
+          "title": "Koncert edukacyjny – Świąteczna opowieść o Mozarcie i skowronku Dzwonku",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert edukacyjny"
+          ],
+          "start": "2026-12-07T09:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": false,
+            "min": 29,
+            "max": 29,
+            "currency": "PLN",
+            "raw": "29 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2039-koncert-edukacyjny-swiateczna-opowiesc-o-mozarcie-i-skowronku-dzwonku",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "7f960ec6465424dc40c9",
+          "kind": "event",
+          "title": "Koncert edukacyjny – Świąteczna opowieść o Mozarcie i skowronku Dzwonku",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert edukacyjny"
+          ],
+          "start": "2026-12-07T11:15:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": false,
+            "min": 29,
+            "max": 29,
+            "currency": "PLN",
+            "raw": "29 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2040-koncert-edukacyjny-swiateczna-opowiesc-o-mozarcie-i-skowronku-dzwonku-2",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "995c4884c82082493e30",
+          "kind": "event",
+          "title": "Cała Polska gra Chopina – Bartosz Skłodowski",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert kameralny",
+            "Recital pianistyczny"
+          ],
+          "start": "2026-12-07T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Centrum Kultury i Biblioteka w Gniewinie",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2179-cala-polska-gra-chopina-bartosz-sklodowski-2",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9ad5023756c9e23fdbb7",
+          "kind": "event",
+          "title": "World Hits Symphony",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-07T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/1979-world-hits-symphony-2",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "5ce06d4ab6508425bfe2",
+          "kind": "event",
+          "title": "Koncert edukacyjny – Świąteczna opowieść o Mozarcie i skowronku Dzwonku",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert edukacyjny"
+          ],
+          "start": "2026-12-08T09:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": false,
+            "min": 29,
+            "max": 29,
+            "currency": "PLN",
+            "raw": "29 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2041-koncert-edukacyjny-swiateczna-opowiesc-o-mozarcie-i-skowronku-dzwonku-3",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "8ff9590de270e55277fe",
+          "kind": "event",
+          "title": "Koncert edukacyjny – Świąteczna opowieść o Mozarcie i skowronku Dzwonku",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "Wydarzenia Filharmonii",
+            "Koncert edukacyjny"
+          ],
+          "start": "2026-12-08T11:15:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": false,
+            "min": 29,
+            "max": 29,
+            "currency": "PLN",
+            "raw": "29 zł"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/repertuar/2042-koncert-edukacyjny-swiateczna-opowiesc-o-mozarcie-i-skowronku-dzwonku-4",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "81237921d775bc0182e0",
+          "kind": "event",
+          "title": "Trio Możdżer / Danielsson / Fresco – The Best Of",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "Wydarzenia innych organizatorów"
+          ],
+          "start": "2026-12-08T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "pfb-olowianka",
+          "venueName": "Polska Filharmonia Bałtycka",
+          "address": "ul. Ołowianka 1, Gdańsk",
+          "district": null,
+          "lat": 54.352404,
+          "lon": 18.66017073,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Polska Filharmonia Bałtycka",
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2020-trio-mozdzer-danielsson-fresco-the-best-of",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "abaf05acfdc1d5d29914",
+          "kind": "event",
+          "title": "Muzyka filmowa na Święta… i nie tylko!",
           "description": null,
           "category": "muzyka",
           "tags": [
             "Wydarzenia innych organizatorów"
           ],
-          "start": "2026-12-02T19:00:00+01:00",
+          "start": "2026-12-10T19:00:00+01:00",
           "end": null,
-          "dateStart": "2026-12-02",
+          "dateStart": "2026-12-10",
           "dateEnd": null,
           "openingHours": null,
           "venueId": "pfb-olowianka",
@@ -4400,291 +3926,24 @@
           "phone": null,
           "source": {
             "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2078-luca-minnelli-i-orkiestra-symfoniczna-najpiekniejsze-wloskie-piosenki",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
+            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/1909-muzyka-filmowa-na-swieta-i-nie-tylko-5",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         },
         {
-          "id": "cd6fbe796b6410499392",
+          "id": "abe616572f5f1b0af376",
           "kind": "event",
-          "title": "Aleksander Dębicz – 12 Dreams for Piano",
-          "description": null,
-          "category": "inne",
-          "tags": [
-            "Wydarzenia innych organizatorów"
-          ],
-          "start": "2026-12-02T20:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-02",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "pfb-olowianka",
-          "venueName": "Polska Filharmonia Bałtycka",
-          "address": "ul. Ołowianka 1, Gdańsk",
-          "district": null,
-          "lat": 54.352404,
-          "lon": 18.66017073,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": null
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2181-aleksander-debicz-12-dreams-for-piano",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "09300a4a173e223d9a76",
-          "kind": "event",
-          "title": "International Grand Ballet – Dziadek do orzechów",
-          "description": null,
-          "category": "inne",
-          "tags": [
-            "Wydarzenia innych organizatorów"
-          ],
-          "start": "2026-12-03T19:30:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-03",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "pfb-olowianka",
-          "venueName": "Polska Filharmonia Bałtycka",
-          "address": "ul. Ołowianka 1, Gdańsk",
-          "district": null,
-          "lat": 54.352404,
-          "lon": 18.66017073,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": null
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/1889-international-grand-ballet-dziadek-do-orzechow-3",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "85e5131e004c18269ac5",
-          "kind": "event",
-          "title": "Koncert symfoniczny – Bohdan Luts – laureat I Nagrody Konkursu Wieniawskiego",
+          "title": "XII Koncert Charytatywny „Muzyka Czyni Cuda” – Sir Bryn Terfel",
           "description": null,
           "category": "muzyka",
           "tags": [
             "Wydarzenia Filharmonii",
             "Koncert symfoniczny"
           ],
-          "start": "2026-12-04T19:00:00+01:00",
+          "start": "2026-12-11T19:00:00+01:00",
           "end": null,
-          "dateStart": "2026-12-04",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "pfb-olowianka",
-          "venueName": "Polska Filharmonia Bałtycka",
-          "address": "ul. Ołowianka 1, Gdańsk",
-          "district": null,
-          "lat": 54.352404,
-          "lon": 18.66017073,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": null
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/repertuar/2014-koncert-symfoniczny-laureat-i-nagrody-konkursu-wieniawskiego",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "b53ff155e11a0c3295c0",
-          "kind": "event",
-          "title": "Warsztaty muzyczne – Logorytmika – rytm, słowo, zabawa!",
-          "description": null,
-          "category": "warsztaty",
-          "tags": [
-            "Wydarzenia Filharmonii",
-            "Warsztaty muzyczne"
-          ],
-          "start": "2026-12-05T10:30:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-05",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": null,
-          "venueName": "Sala Biała",
-          "address": null,
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": false,
-            "min": 39,
-            "max": 39,
-            "currency": "PLN",
-            "raw": "39 zł"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/repertuar/2081-warsztaty-muzyczne-logorytmika-rytm-slowo-zabawa-3",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "20f33c39f5c88371bec6",
-          "kind": "event",
-          "title": "Warsztaty muzyczno-integracyjne dla seniorów – Muzyka nie zna wieku",
-          "description": null,
-          "category": "warsztaty",
-          "tags": [
-            "Wydarzenia Filharmonii",
-            "Warsztaty muzyczne"
-          ],
-          "start": "2026-12-05T11:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-05",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": null,
-          "venueName": "Sala Dębowa",
-          "address": null,
-          "district": null,
-          "lat": null,
-          "lon": null,
-          "price": {
-            "free": false,
-            "min": 19,
-            "max": 19,
-            "currency": "PLN",
-            "raw": "19 zł"
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/repertuar/2107-warsztaty-muzyczno-integracyjne-dla-seniorow-muzyka-nie-zna-wieku-16",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "63a25f7eee10dd3c061c",
-          "kind": "event",
-          "title": "Michał Bajor – Piosenki, które lubię",
-          "description": null,
-          "category": "inne",
-          "tags": [
-            "Wydarzenia innych organizatorów"
-          ],
-          "start": "2026-12-05T18:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-05",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "pfb-olowianka",
-          "venueName": "Polska Filharmonia Bałtycka",
-          "address": "ul. Ołowianka 1, Gdańsk",
-          "district": null,
-          "lat": 54.352404,
-          "lon": 18.66017073,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": null
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2115-michal-bajor-piosenki-ktore-lubie-2",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "2d952167bc7f8ce8beaf",
-          "kind": "event",
-          "title": "Koncert familijny – Elfik Zwiadowca komponuje Święta",
-          "description": null,
-          "category": "rodzina_dzieci",
-          "tags": [
-            "Wydarzenia Filharmonii",
-            "Koncert familijny"
-          ],
-          "start": "2026-12-06T12:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
+          "dateStart": "2026-12-11",
           "dateEnd": null,
           "openingHours": null,
           "venueId": "pfb-olowianka",
@@ -4695,10 +3954,10 @@
           "lon": 18.66017073,
           "price": {
             "free": false,
-            "min": 33,
-            "max": 90,
+            "min": 106.5,
+            "max": 315,
             "currency": "PLN",
-            "raw": "33-90 zł"
+            "raw": "106,50-315 zł"
           },
           "indoor": null,
           "audience": [],
@@ -4712,114 +3971,12 @@
           "phone": null,
           "source": {
             "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/repertuar/2032-koncert-familijny-elfik-zwiadowca-komponuje-swieta-2",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "7861f051edfa02a72feb",
-          "kind": "event",
-          "title": "Dziadek do orzechów – spektakl baletowy",
-          "description": null,
-          "category": "teatr",
-          "tags": [
-            "Wydarzenia innych organizatorów"
-          ],
-          "start": "2026-12-06T16:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "pfb-olowianka",
-          "venueName": "Polska Filharmonia Bałtycka",
-          "address": "ul. Ołowianka 1, Gdańsk",
-          "district": null,
-          "lat": 54.352404,
-          "lon": 18.66017073,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": null
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2196-dziadek-do-orzechow-spektakl-baletowy-4",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
-          },
-          "alsoIn": []
-        },
-        {
-          "id": "19a431f9f20d809c9beb",
-          "kind": "event",
-          "title": "Dziadek do orzechów – spektakl baletowy",
-          "description": null,
-          "category": "teatr",
-          "tags": [
-            "Wydarzenia innych organizatorów"
-          ],
-          "start": "2026-12-06T19:00:00+01:00",
-          "end": null,
-          "dateStart": "2026-12-06",
-          "dateEnd": null,
-          "openingHours": null,
-          "venueId": "pfb-olowianka",
-          "venueName": "Polska Filharmonia Bałtycka",
-          "address": "ul. Ołowianka 1, Gdańsk",
-          "district": null,
-          "lat": 54.352404,
-          "lon": 18.66017073,
-          "price": {
-            "free": null,
-            "min": null,
-            "max": null,
-            "currency": "PLN",
-            "raw": null
-          },
-          "indoor": null,
-          "audience": [],
-          "access": {
-            "stepFree": null,
-            "elevator": null,
-            "accessibleToilet": null,
-            "inductionLoop": null,
-            "sourceUrl": null
-          },
-          "phone": null,
-          "source": {
-            "name": "Polska Filharmonia Bałtycka",
-            "url": "https://filharmonia.gda.pl/wydarzenia-innych-organizatorow/2144-dziadek-do-orzechow-spektakl-baletowy",
-            "fetchedAt": "2026-12-02T19:47:04+01:00"
+            "url": "https://filharmonia.gda.pl/repertuar/2015-xii-koncert-charytatywny-muzyka-czyni-cuda-sir-bryn-terfel",
+            "fetchedAt": "2026-12-07T01:00:43+01:00"
           },
           "alsoIn": []
         }
       ]
-    },
-    "wbpg": {
-      "status": {
-        "id": "wbpg",
-        "name": "Wojewódzka i Miejska Biblioteka Publiczna w Gdańsku",
-        "homepage": "https://wbpg.org.pl/",
-        "ok": false,
-        "lastSuccess": null,
-        "lastAttempt": "2026-12-02T07:55:33+01:00",
-        "count": 0,
-        "rejected": 0,
-        "lastError": "Nie udało się przetworzyć danych z tego źródła."
-      },
-      "activities": []
     }
   }
 }
