@@ -121,6 +121,26 @@
     "prgId": "PL.PZGIK.200.PRG_82bb7ccb-2fae-4b10-8d29-0e2266f8049a_2026-11-25T17:20:14+02:00"
   },
   {
+    "id": "ecs",
+    "name": "Europejskie Centrum Solidarności",
+    "aliases": [],
+    "address": "pl. Solidarności 1, Gdańsk",
+    "addressUrl": "https://ecs.gda.pl/",
+    "lat": 54.36101091,
+    "lon": 18.64936898,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_3efd4e61-9d15-438f-b0bb-01b891ed0987_2026-11-25T17:12:11+02:00"
+  },
+  {
     "id": "gak-plama",
     "name": "GAK Plama",
     "aliases": [],

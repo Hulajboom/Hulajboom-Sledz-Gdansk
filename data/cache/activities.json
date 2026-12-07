@@ -1,7 +1,1078 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-07T01:13:41+01:00",
+  "savedAt": "2026-12-07T01:31:51+01:00",
   "sources": {
+    "ecs": {
+      "status": {
+        "id": "ecs",
+        "name": "Europejskie Centrum Solidarności",
+        "homepage": "https://ecs.gda.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-07T01:31:51+01:00",
+        "lastAttempt": "2026-12-07T01:31:51+01:00",
+        "count": 24,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "5dd43585e1a239698f69",
+          "kind": "event",
+          "title": "Natalia Hatalska i jej „Rzecz” / gdańska premiera",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "spotkanie autorskie"
+          ],
+          "start": "2026-12-03T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-03",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/natalia-hatalska-i-jej-rzecz/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "dabfe07165951933211d",
+          "kind": "event",
+          "title": "Las w słoiku / Między drzewami",
+          "description": null,
+          "category": "rodzina_dzieci",
+          "tags": [
+            "warsztaty dla rodzin (4–6 lat)"
+          ],
+          "start": "2026-12-05T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/las-w-sloiku/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9c35aa1952cdbd504b41",
+          "kind": "event",
+          "title": "Świąteczna pracownia / Mikołajki w ECS",
+          "description": null,
+          "category": "rodzina_dzieci",
+          "tags": [
+            "wydarzenie rodzinne"
+          ],
+          "start": "2026-12-06T11:00:00+01:00",
+          "end": "2026-12-06T13:30:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/swiateczna-pracownia-2026/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "39fee28117cc48c0683b",
+          "kind": "event",
+          "title": "Teatr w blasku choinki / Mikołajki ECS",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "warsztaty dla rodzin (5+)"
+          ],
+          "start": "2026-12-06T12:30:00+01:00",
+          "end": "2026-12-06T13:30:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/teatr-w-blasku-choinki/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "aec1f0b6df1de44ebea6",
+          "kind": "event",
+          "title": "Ceramiczne skrzaty / Mikołajki ECS",
+          "description": null,
+          "category": "rekodzielo",
+          "tags": [
+            "warsztaty dla rodzin (5+)"
+          ],
+          "start": "2026-12-06T12:30:00+01:00",
+          "end": "2026-12-06T13:30:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/ceramiczne-skrzaty/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "15929d334e1f07c50a86",
+          "kind": "event",
+          "title": "Piernikowa rodzina / Mikołajki w ECS",
+          "description": null,
+          "category": "rodzina_dzieci",
+          "tags": [
+            "warsztaty dla rodzin"
+          ],
+          "start": "2026-12-06T12:30:00+01:00",
+          "end": "2026-12-06T13:30:00+01:00",
+          "dateStart": "2026-12-06",
+          "dateEnd": "2026-12-06",
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/piernikowa-rodzina/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "928f09085a8a38a2ff11",
+          "kind": "event",
+          "title": "Magiczna Gwiazdka zwierzaków / Mikołajki w ECS",
+          "description": null,
+          "category": "film",
+          "tags": [
+            "pokaz filmu"
+          ],
+          "start": "2026-12-06T13:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/magiczna-gwiazdka-zwierzakow/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e6c9ae709edd65cff2ac",
+          "kind": "event",
+          "title": "W twoim kraju wojna! / czytamy Niezabitowską",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "czytanie performatywne"
+          ],
+          "start": "2026-12-07T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "bezpłatny bilet"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/w-twoim-kraju-wojna/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "a78d9b1857978d3215ff",
+          "kind": "event",
+          "title": "Aborcja i demokracja. Przeciw-historia Polski 1956–1993 / ECS Historia",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "spotkanie autorskie"
+          ],
+          "start": "2026-12-10T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-10",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/aborcja-i-demokracja/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "8fed09c441c5a3140985",
+          "kind": "event",
+          "title": "Jazz nocy generała / gdańska premiera filmu",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "projekcja filmu spotkanie"
+          ],
+          "start": "2026-12-11T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/jazz-nocy-generala/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "008f4e545587cf98a9e6",
+          "kind": "event",
+          "title": "Dwa grudnie",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "spacery subiektywne"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/dwa-grudnie-6/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "92f37077eb627c1667d8",
+          "kind": "event",
+          "title": "Elektroskop / Elektryczna stocznia",
+          "description": null,
+          "category": "rodzina_dzieci",
+          "tags": [
+            "warsztaty dla rodzin (6–10 lat)"
+          ],
+          "start": "2026-12-12T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/elektroskop/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "a8fa3b72a752064f00ee",
+          "kind": "event",
+          "title": "Śladami dwóch Grudniów",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "terenowy spacer przewodnicki"
+          ],
+          "start": "2026-12-12T12:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Gdańsk",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "bezpłatny bilet"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/sladami-dwoch-grudniow-1/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "874046d2676d57d83095",
+          "kind": "event",
+          "title": "Stan wojenny we wspomnieniach internowanych / rozmowa pierwsza",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "rozmowa"
+          ],
+          "start": "2026-12-12T12:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/stan-wojenny-rozmowa-1/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f4706a08be56e29d0ac1",
+          "kind": "event",
+          "title": "Odznaka Solidarności i Praw Człowieka ECS",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "uroczystość"
+          ],
+          "start": "2026-12-12T14:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/odznaka-solidarnosci/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "09cb12acacc080c7ceb9",
+          "kind": "event",
+          "title": "Stan wojenny we wspomnieniach internowanych / rozmowa druga",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "rozmowa"
+          ],
+          "start": "2026-12-12T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/stan-wojenny-rozmowa-2/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "6774e9975abb28ab2781",
+          "kind": "event",
+          "title": "Solidarność ziemi łódzkiej",
+          "description": null,
+          "category": "film",
+          "tags": [
+            "pokaz filmu"
+          ],
+          "start": "2026-12-12T17:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/solidarnosc-ziemi-lodzkiej/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ee364e6bd6463192c5dc",
+          "kind": "event",
+          "title": "Choinka / Stoczniowa stolarnia",
+          "description": null,
+          "category": "rodzina_dzieci",
+          "tags": [
+            "warsztaty dla rodzin (6–10 lat)"
+          ],
+          "start": "2026-12-13T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/choinka/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "eaeb54a059a64943422e",
+          "kind": "event",
+          "title": "Dwa grudnie",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "spacery subiektywne"
+          ],
+          "start": "2026-12-13T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/dwa-grudnie-7/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "018c822da0615ef51822",
+          "kind": "event",
+          "title": "Śladami dwóch Grudniów",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "terenowy spacer przewodnicki"
+          ],
+          "start": "2026-12-13T13:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": null,
+          "venueName": "Gdańsk",
+          "address": null,
+          "district": null,
+          "lat": null,
+          "lon": null,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": "bezpłatny bilet"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/sladami-dwoch-grudniow-2/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d6145598b9c990af4cb3",
+          "kind": "event",
+          "title": "Silni ’81 / retransmisja TVP 1",
+          "description": null,
+          "category": "muzyka",
+          "tags": [
+            "koncert"
+          ],
+          "start": "2026-12-13T17:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/silni-81-transmisja-tvp/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ed402532756d1a35bb51",
+          "kind": "event",
+          "title": "Jak realizować projekty społeczne i obywatelskie z młodzieżą?",
+          "description": null,
+          "category": "inne",
+          "tags": [
+            "szkolenie dla nauczycieli"
+          ],
+          "start": "2026-12-14T09:30:00+01:00",
+          "end": "2026-12-14T13:30:00+01:00",
+          "dateStart": "2026-12-14",
+          "dateEnd": "2026-12-14",
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "udział bezpłatny, obowiązują zapisy"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/jak-realizowac-projekty-spoleczne/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b2f0cf12b7eef4e9796c",
+          "kind": "event",
+          "title": "Aleksander Jurewicz: Wybór tekstów / gdańska premiera",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "spotkanie autorskie"
+          ],
+          "start": "2026-12-15T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/aleksander-jurewicz-wybor-tekstow/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "075defd80a69e5f15a4b",
+          "kind": "event",
+          "title": "Siła bezsilnych",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "oprowadzanie dla uczniów (szkoły ponadpodstawowe)"
+          ],
+          "start": null,
+          "end": null,
+          "dateStart": "2026-12-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "ecs",
+          "venueName": "Europejskie Centrum Solidarności",
+          "address": "pl. Solidarności 1, Gdańsk",
+          "district": null,
+          "lat": 54.36101091,
+          "lon": 18.64936898,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "udział bezpłatny, obowiązują zapisy"
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Europejskie Centrum Solidarności",
+            "url": "https://ecs.gda.pl/wydarzenia/sila-bezsilnych-3/",
+            "fetchedAt": "2026-12-07T01:31:21+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
     "gak": {
       "status": {
         "id": "gak",
