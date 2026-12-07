@@ -144,3 +144,7 @@ Adapter może mieć `enabled: false` z powodem: nie wywołuje go ani `npm run sc
 ## Opera Bałtycka jako źródło — 2026-12-07
 
 Doszło szóste źródło wydarzeń: Opera Bałtycka (termin z adresu spektaklu, miejsce = budynek Opery przy al. Zwycięstwa 15 z jej stopki, bo strony spektakli nie podają miejsca; warunki w docs/sources.md).
+
+## Teatr Szekspirowski jako źródło — 2026-12-07
+
+Doszło siódme źródło wydarzeń: Gdański Teatr Szekspirowski (jedno zapytanie o kalendarium, karty bez dokładnego terminu pomijamy, cena tylko z „wstęp wolny”, miejsce = budynek teatru z jego stopki; warunki w docs/sources.md).
