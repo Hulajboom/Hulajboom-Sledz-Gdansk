@@ -1,0 +1,13 @@
+{
+  "source": "wybrzeze",
+  "notes": "Próbka pobrana raz przez server/core/http.js (GET, robots.txt sprawdzony) do testów parsera. Plik bez zmian.",
+  "files": [
+    {
+      "file": "repertuar.html",
+      "url": "https://teatrwybrzeze.pl/repertuar",
+      "fetchedAt": "2026-12-07T01:06:12Z",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

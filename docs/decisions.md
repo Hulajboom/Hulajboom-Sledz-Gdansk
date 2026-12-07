@@ -152,3 +152,7 @@ Doszło siódme źródło wydarzeń: Gdański Teatr Szekspirowski (jedno zapytan
 ## ECS jako źródło — 2026-12-07
 
 Doszło ósme źródło wydarzeń: Europejskie Centrum Solidarności (lista i strona każdego wydarzenia, termin tylko ze strony, sale ECS = budynek przy pl. Solidarności 1, inne miasta i online pomijamy; warunki w docs/sources.md).
+
+## Teatr Wybrzeże jako źródło — 2026-12-07
+
+Doszło dziewiąte źródło wydarzeń: Teatr Wybrzeże (jedno zapytanie o repertuar, bez `/api`; sceny w Gdańsku z adresami ze strony kontaktu, Sopot pomijamy, cena tylko z „wstęp wolny”; regulamin dotyczy biletów i widowni, warunki w docs/sources.md).

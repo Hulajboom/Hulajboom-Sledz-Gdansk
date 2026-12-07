@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "savedAt": "2026-12-07T01:31:51+01:00",
+  "savedAt": "2026-12-07T02:12:26+01:00",
   "sources": {
     "ecs": {
       "status": {
@@ -5951,6 +5951,3189 @@
             "name": "Gdański Teatr Szekspirowski",
             "url": "https://teatrszekspirowski.pl/event/koncert-audiofeels/",
             "fetchedAt": "2026-12-07T01:13:39+01:00"
+          },
+          "alsoIn": []
+        }
+      ]
+    },
+    "wybrzeze": {
+      "status": {
+        "id": "wybrzeze",
+        "name": "Teatr Wybrzeże",
+        "homepage": "https://teatrwybrzeze.pl/",
+        "ok": true,
+        "lastSuccess": "2026-12-07T02:12:26+01:00",
+        "lastAttempt": "2026-12-07T02:12:26+01:00",
+        "count": 72,
+        "rejected": 0,
+        "lastError": null
+      },
+      "activities": [
+        {
+          "id": "8b70a175f3d3d55332ed",
+          "kind": "event",
+          "title": "Odcienie zimy nad Jarmarkiem Bożonarodzeniowym – warsztat malarski z Zuzą Szypowicz",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2026-12-07T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/odcienie-zimy-nad-jarmarkiem-bozonarodzeniowym--warsztat-malarski-z-zuza-szypowicz",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2e0ab428cb92cbe0f393",
+          "kind": "event",
+          "title": "Szelmostwa Lisa Witalisa",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-08T10:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/szelmostwa-lisa-witalisa",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "922ff51c80b4fc24383f",
+          "kind": "event",
+          "title": "Szelmostwa Lisa Witalisa",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-08T12:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/szelmostwa-lisa-witalisa",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "25794968511c642a2793",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-08T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "c0ab1bca87c94f7b21f6",
+          "kind": "event",
+          "title": "Szelmostwa Lisa Witalisa",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-09T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/szelmostwa-lisa-witalisa",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "5ed928ad5d8c9fd30b76",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-09T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "088831e13471bd0cbaef",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-10T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-10",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2fc09438be2b5c6ad9b4",
+          "kind": "event",
+          "title": "Awantura w Chioggi",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-11T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/awantura-w-chioggi",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f93c543dc02b1008e2ed",
+          "kind": "event",
+          "title": "Awantura w Chioggi",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-12T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/awantura-w-chioggi",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "09da21a65adb340e1cd4",
+          "kind": "event",
+          "title": "Upiory",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-12T19:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/upiory",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "c4596fa7153300b53047",
+          "kind": "event",
+          "title": "Zwiedzanie z widokiem na Jarmark Bożonarodzeniowy",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2026-12-13T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/zwiedzanie-z-widokiem-na-jarmark-bozonarodzeniowy",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b780e1fb9a07c1a72492",
+          "kind": "event",
+          "title": "Awantura w Chioggi",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-13T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/awantura-w-chioggi",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "87313a108f643586d4c4",
+          "kind": "event",
+          "title": "Upiory",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-13T19:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/upiory",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "0d7e6d13a381c12d85f0",
+          "kind": "event",
+          "title": "Ciemności kryją ziemię",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-15T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/ciemnosci-kryja-ziemie",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "93a2dde87cdfbfdfaf14",
+          "kind": "event",
+          "title": "97. Dyskusyjny Klub Teatralny do spektaklu „CIEMNOŚCI KRYJĄ ZIEMIĘ”",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2026-12-15T21:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/97-dyskusyjny-klub-teatralny-do-spektaklu-ciemnosci-kryja-ziemie",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "93d2f6e5b80bbd4dd567",
+          "kind": "event",
+          "title": "Ciemności kryją ziemię",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-16T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/ciemnosci-kryja-ziemie",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "0d7c269aaba568377ee1",
+          "kind": "event",
+          "title": "Pełnym głosem. Doświadczalnia teatralna z Sylwią Górą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2026-12-16T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/pelnym-glosem-doswiadczalnia-teatralna-z-sylwia-gora",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d0b09d3b8354d0d79316",
+          "kind": "event",
+          "title": "Żywot i śmierć pana Hersha Libkina z Sacramento w stanie Kalifornia",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-17T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-17",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/zywot-i-smierc-pana-hersha-libkina-z-sacramento-w-stanie-kalifornia",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "1ca700f4f23223725475",
+          "kind": "event",
+          "title": "Jej słowo. Jego słowo.",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-18T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-18",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/jej-slowo-jego-slowo",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "4bb7607954f6f57f1e1b",
+          "kind": "event",
+          "title": "Żywot i śmierć pana Hersha Libkina z Sacramento w stanie Kalifornia",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-18T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-18",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/zywot-i-smierc-pana-hersha-libkina-z-sacramento-w-stanie-kalifornia",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "33a93d56e60108ea0d7d",
+          "kind": "event",
+          "title": "Ciemności kryją ziemię",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-19T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-19",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/ciemnosci-kryja-ziemie",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "7f7bda9a2e331f7c5225",
+          "kind": "event",
+          "title": "Jej słowo. Jego słowo.",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-19T18:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-19",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/jej-slowo-jego-slowo",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ef7cc49f3c28eab93d9d",
+          "kind": "event",
+          "title": "Żywot i śmierć pana Hersha Libkina z Sacramento w stanie Kalifornia",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-19T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-19",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/zywot-i-smierc-pana-hersha-libkina-z-sacramento-w-stanie-kalifornia",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "770fa1cc2a9f922fdd50",
+          "kind": "event",
+          "title": "Ciemności kryją ziemię",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-20T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/ciemnosci-kryja-ziemie",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "3bf9732449013d73ab69",
+          "kind": "event",
+          "title": "Jej słowo. Jego słowo.",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-20T18:30:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/jej-slowo-jego-slowo",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "7fc1334ba9ade1aaaecd",
+          "kind": "event",
+          "title": "Żywot i śmierć pana Hersha Libkina z Sacramento w stanie Kalifornia",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-20T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/zywot-i-smierc-pana-hersha-libkina-z-sacramento-w-stanie-kalifornia",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d7158c7adc909647eedf",
+          "kind": "event",
+          "title": "Dziewczyna, która podeptała chleb",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-29T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-29",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/dziewczyna-ktora-podeptala-chleb",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d35c55c9cdd12ac1583b",
+          "kind": "event",
+          "title": "Potop",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-30T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-30",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/potop",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "91939596a64c86c554d3",
+          "kind": "event",
+          "title": "Potop",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2026-12-31T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2026-12-31",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/potop",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b9851dfb6e7cd813e949",
+          "kind": "event",
+          "title": "Potop",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-02T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-02",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/potop",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "7a7362221477a1c6bfeb",
+          "kind": "event",
+          "title": "Dziewczyna, która podeptała chleb",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-03T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-03",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/dziewczyna-ktora-podeptala-chleb",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "a61c77bfe88e25de1b03",
+          "kind": "event",
+          "title": "Potop",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-03T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-03",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/potop",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "819b16a552bc9a9e23ff",
+          "kind": "event",
+          "title": "Iwona, księżniczka Burgunda",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-05T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/iwona-ksiezniczka-burgunda",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e969967d28b72b10a105",
+          "kind": "event",
+          "title": "Dziewczyna, która podeptała chleb",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-05T20:30:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-05",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/dziewczyna-ktora-podeptala-chleb",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "082afed9b6a49c3a17a9",
+          "kind": "event",
+          "title": "Dziewczyna, która podeptała chleb",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-06T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/dziewczyna-ktora-podeptala-chleb",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d51ff098a597523146d9",
+          "kind": "event",
+          "title": "Iwona, księżniczka Burgunda",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-06T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-06",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/iwona-ksiezniczka-burgunda",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "da05d1d1565df3497000",
+          "kind": "event",
+          "title": "Iwona, księżniczka Burgunda",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-07T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-07",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/iwona-ksiezniczka-burgunda",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "522e3d5f08566fcc9990",
+          "kind": "event",
+          "title": "Memling, czyli historia końca świata",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-08T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-08",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/memling-czyli-historia-konca-swiata",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "5eef9e79d10b42f08bb4",
+          "kind": "event",
+          "title": "Memling, czyli historia końca świata",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-09T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-09",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/memling-czyli-historia-konca-swiata",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "e31d3752852fc88d2c28",
+          "kind": "event",
+          "title": "Memling, czyli historia końca świata",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-10T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-10",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/memling-czyli-historia-konca-swiata",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "bd7b01682fd2608e235c",
+          "kind": "event",
+          "title": "Dochodzenie. Warsztat do spektaklu \"Sprawa Dawida Frankfurtera\"",
+          "description": null,
+          "category": "warsztaty",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2027-01-11T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-11",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/dochodzenie-warsztat-do-spektaklu--sprawa-dawida-frankfurtera",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "aef7c7ec121946ac9643",
+          "kind": "event",
+          "title": "Sprawa Davida Frankfurtera",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-12T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-12",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/sprawa-davida-frankfurtera",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "a086deb485e55bc22243",
+          "kind": "event",
+          "title": "Sprawa Davida Frankfurtera",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-13T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/sprawa-davida-frankfurtera",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2154c3518c832ff02e65",
+          "kind": "event",
+          "title": "Sprawa Davida Frankfurtera",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-13T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-13",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/sprawa-davida-frankfurtera",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "035b25bbf3960a4c8d29",
+          "kind": "event",
+          "title": "Wszystko szwindel",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-15T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/wszystko-szwindel",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "2ae2fcb2c8530bfc1af8",
+          "kind": "event",
+          "title": "98. Dyskusyjny Klub Teatralny do spektaklu „Wszystko Szwindel”",
+          "description": null,
+          "category": "spotkania",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2027-01-15T21:30:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-15",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": true,
+            "min": 0,
+            "max": 0,
+            "currency": "PLN",
+            "raw": "wstęp wolny"
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/98-dyskusyjny-klub-teatralny-do-spektaklu-wszystko-szwindel",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "405e05abc7eaae97d63c",
+          "kind": "event",
+          "title": "Życie intymne Jarosława",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-16T17:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/zycie-intymne-jaroslawa",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "3e7acbf579b2bd2803c3",
+          "kind": "event",
+          "title": "Wszystko szwindel",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-16T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-16",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/wszystko-szwindel",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "f66354a4ca0f21e628e4",
+          "kind": "event",
+          "title": "Zwiedzanie teatru od kulis",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2027-01-17T11:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-17",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/zwiedzanie-teatru-od-kulis",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "204407e02c0a54c785ca",
+          "kind": "event",
+          "title": "Życie intymne Jarosława",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-17T15:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-17",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/zycie-intymne-jaroslawa",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "49d10d985b50a2afece9",
+          "kind": "event",
+          "title": "Wszystko szwindel",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-17T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-17",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/wszystko-szwindel",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b65be8b434e725ecefd0",
+          "kind": "event",
+          "title": "Nosferatu",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-20T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-20",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/nosferatu",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "b74b3942d0ded8f67764",
+          "kind": "event",
+          "title": "Nosferatu",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-21T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-21",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/nosferatu",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "bc92060ef2277d9f78d0",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-21T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-21",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "68da61a1cfddf84fc7c7",
+          "kind": "event",
+          "title": "Nosferatu",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-22T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-22",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/nosferatu",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "25a4258b6319684eeffe",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-22T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-22",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "5f6f77e1df3ffa4abf7c",
+          "kind": "event",
+          "title": "Kim jest pan Schmitt?",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-22T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-22",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/kim-jest-pan-schmitt",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "fdfcd8481e65b8d9c203",
+          "kind": "event",
+          "title": "Nosferatu",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-23T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-23",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/nosferatu",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "63ca05b3cf6acba115b4",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-23T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-23",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d7c485c500160cb0f871",
+          "kind": "event",
+          "title": "Spacer sensoryczny do spektaklu \"Kim jest Pan Schmitt?\"",
+          "description": null,
+          "category": "miasto_spacer",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2027-01-23T18:30:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-23",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": null,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/spacer-sensoryczny-do-spektaklu-kim-jest-pan-schmitt",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "c4c0f394be0dbfbf2490",
+          "kind": "event",
+          "title": "Kim jest pan Schmitt?",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-23T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-23",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/kim-jest-pan-schmitt",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "00c4f127fc3567d25e4a",
+          "kind": "event",
+          "title": "Nosferatu",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-24T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-24",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/nosferatu",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "41e0a9e7a9c12228e0f6",
+          "kind": "event",
+          "title": "Syn, matka i ojciec siedzą przy stole i długo milczą",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-24T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-24",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/syn-matka-i-ojciec-siedza-przy-stole-i-dlugo-milcza",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "d301bf977f1ac1b6f656",
+          "kind": "event",
+          "title": "Kim jest pan Schmitt?",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-24T20:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-24",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/kim-jest-pan-schmitt",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "503cabc24f421cee022f",
+          "kind": "event",
+          "title": "Rozczytywanie, rozgrywanie. Doświadczalnia teatralna z Piotrem Łukawskim",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "wydarzenie"
+          ],
+          "start": "2027-01-25T18:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-25",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/wydarzenia/rozczytywanie-rozgrywanie-doswiadczalnia-teatralna-z-piotrem-lukawskim",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "a287ca9fcbbb19bd00d9",
+          "kind": "event",
+          "title": "Podwójne życie Weroniki",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-29T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-29",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/podwojne-zycie-weroniki",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "ca4a004c4728910d3ab4",
+          "kind": "event",
+          "title": "Jej słowo. Jego słowo.",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-30T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-30",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/jej-slowo-jego-slowo",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "6722dae4e312015e59fb",
+          "kind": "event",
+          "title": "Emigrantki",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-30T16:30:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-30",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/emigrantki",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "8c9ce2aa2bf32c890fd8",
+          "kind": "event",
+          "title": "Podwójne życie Weroniki",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-30T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-30",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/podwojne-zycie-weroniki",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "5945ecaa66845767f9fa",
+          "kind": "event",
+          "title": "Jej słowo. Jego słowo.",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-31T16:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-31",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Scena Malarnia",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/jej-slowo-jego-slowo",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "3c5996417da8b51deb42",
+          "kind": "event",
+          "title": "Emigrantki",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-31T16:30:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-31",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-teatralna",
+          "venueName": "Teatr Wybrzeże – Stara Apteka",
+          "address": "ul. Teatralna 2, Gdańsk",
+          "district": null,
+          "lat": 54.35114313,
+          "lon": 18.64895759,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/emigrantki",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
+          },
+          "alsoIn": []
+        },
+        {
+          "id": "9a1b029c4aeb4480e640",
+          "kind": "event",
+          "title": "Podwójne życie Weroniki",
+          "description": null,
+          "category": "teatr",
+          "tags": [
+            "spektakl"
+          ],
+          "start": "2027-01-31T19:00:00+01:00",
+          "end": null,
+          "dateStart": "2027-01-31",
+          "dateEnd": null,
+          "openingHours": null,
+          "venueId": "wybrzeze-duza-scena",
+          "venueName": "Teatr Wybrzeże – Duża Scena",
+          "address": "ul. Św. Ducha 2, Gdańsk",
+          "district": null,
+          "lat": 54.35121502,
+          "lon": 18.6495952,
+          "price": {
+            "free": null,
+            "min": null,
+            "max": null,
+            "currency": "PLN",
+            "raw": null
+          },
+          "indoor": true,
+          "audience": [],
+          "access": {
+            "stepFree": null,
+            "elevator": null,
+            "accessibleToilet": null,
+            "inductionLoop": null,
+            "sourceUrl": null
+          },
+          "phone": null,
+          "source": {
+            "name": "Teatr Wybrzeże",
+            "url": "https://teatrwybrzeze.pl/spektakle/podwojne-zycie-weroniki",
+            "fetchedAt": "2026-12-07T02:12:25+01:00"
           },
           "alsoIn": []
         }

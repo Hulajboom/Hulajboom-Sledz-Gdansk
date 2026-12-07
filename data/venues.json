@@ -141,6 +141,49 @@
     "prgId": "PL.PZGIK.200.PRG_3efd4e61-9d15-438f-b0bb-01b891ed0987_2026-11-25T17:12:11+02:00"
   },
   {
+    "id": "wybrzeze-duza-scena",
+    "name": "Teatr Wybrzeże – Duża Scena",
+    "aliases": [],
+    "address": "ul. Św. Ducha 2, Gdańsk",
+    "addressUrl": "https://teatrwybrzeze.pl/kontakt",
+    "lat": 54.35121502,
+    "lon": 18.6495952,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_21bdd809-a384-4c79-8304-152f4bfc9980_2026-11-25T17:11:15+02:00"
+  },
+  {
+    "id": "wybrzeze-teatralna",
+    "name": "Teatr Wybrzeże – Scena Malarnia i Stara Apteka",
+    "aliases": [
+      "Teatr Wybrzeże – Scena Malarnia",
+      "Teatr Wybrzeże – Stara Apteka"
+    ],
+    "address": "ul. Teatralna 2, Gdańsk",
+    "addressUrl": "https://teatrwybrzeze.pl/kontakt",
+    "lat": 54.35114313,
+    "lon": 18.64895759,
+    "type": null,
+    "indoor": null,
+    "access": {
+      "stepFree": null,
+      "elevator": null,
+      "accessibleToilet": null,
+      "inductionLoop": null,
+      "sourceUrl": null
+    },
+    "sourceUrl": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+    "prgId": "PL.PZGIK.200.PRG_9714646b-b966-4cc9-b710-18bb82b4e8dc_2026-11-25T17:54:48+02:00"
+  },
+  {
     "id": "gak-plama",
     "name": "GAK Plama",
     "aliases": [],
